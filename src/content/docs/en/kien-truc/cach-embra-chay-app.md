@@ -47,12 +47,12 @@ Embra has two parts:
 - **Control plane**: takes requests from the console, CLI and GitHub webhooks; checks permissions; records every change as an operation with a state ([Operations and states](/en/kien-truc/operation-va-trang-thai/)).
 - **Host agent**: the only part that touches the server (volumes, containers, network, Postgres, backups). Only the control plane can call it; it takes no commands from the internet.
 
-Every change goes through an operation. When Embra is not sure a step finished (for example the connection drops mid-migration), it stops and blocks the environment instead of retrying: [`RECOVERY_REQUIRED`](/en/loi/#recovery_required), [`MIGRATION_UNKNOWN`](/en/loi/#migration_unknown).
+Every change goes through an operation. When Embra is not sure a step finished (for example the connection drops mid-migration), it stops and blocks the environment instead of retrying, because running a step again when its outcome is unknown can corrupt data: [`RECOVERY_REQUIRED`](/en/loi/#recovery_required), [`MIGRATION_UNKNOWN`](/en/loi/#migration_unknown).
 
 ## Migrations and rehearsal
 
 - Rehearsal runs your migrations on a ZFS clone of the production database; production is not touched.
-- Right before the real migration, Embra checks that production's schema is still the one that was rehearsed ([`SCHEMA_DRIFT`](/en/loi/#schema_drift) if not), then takes a snapshot.
+- Right before the real migration, Embra checks whether production's schema is still the one that was rehearsed (it reports [`SCHEMA_DRIFT`](/en/loi/#schema_drift) if not), then takes a snapshot.
 - New code starts only after the migration finishes.
 
 Details: [Database and migrations](/en/huong-dan/database-va-migration/).

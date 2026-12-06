@@ -5,7 +5,7 @@ sidebar:
   order: 3
 ---
 
-Map `docker-compose.yml` (or pm2, systemd) to `embra.toml`, get a Postgres dump, then follow [Move an existing app](/en/huong-dan/chuyen-app-co-san/) for the remaining steps.
+This page maps `docker-compose.yml` (or pm2, systemd) to `embra.toml` and shows how to get a Postgres dump. For the remaining steps, follow [Move an existing app](/en/huong-dan/chuyen-app-co-san/).
 
 ## Compose, pm2, systemd → Embra
 
@@ -22,7 +22,7 @@ Map `docker-compose.yml` (or pm2, systemd) to `embra.toml`, get a Postgres dump,
 | `volumes`, writing files to disk | S3 bucket | The filesystem is read-only; only `/tmp` is writable. [File storage](/en/huong-dan/luu-file/) |
 | `redis` service | No equivalent | Embra only sets up Postgres (`database = true`) |
 
-A migration command that runs at startup (an entrypoint script running `migrate`): remove it from `start` and move the schema to `migrations/NNNN_ten.sql`. See [Prepare your app](/en/huong-dan/chuan-bi-app/).
+If an entrypoint script runs a `migrate` command at startup, remove it from `start` and move the schema to `migrations/NNNN_ten.sql`, because the app can't change the schema itself on Embra. See [Prepare your app](/en/huong-dan/chuan-bi-app/).
 
 ## Get a Postgres dump
 
@@ -38,8 +38,8 @@ Postgres installed directly on the VPS:
 pg_dump --data-only --no-owner --no-acl -n public -d "<DATABASE_URL>" | gzip > data.sql.gz
 ```
 
-Then import it as in [Import your Postgres data](/en/huong-dan/chuyen-app-co-san/#import-your-postgres-data). Run the command **after** you stop writes on the old app.
+Run the commands above **after** you stop writes on the old app, because data written after the dump is not in the file. Then import it as in [Import your Postgres data](/en/huong-dan/chuyen-app-co-san/#import-your-postgres-data).
 
 ## Next
 
-The remaining steps (schema, secrets, import, domain) are in [Move an existing app to Embra](/en/huong-dan/chuyen-app-co-san/). If your database uses extensions, triggers, functions or views, read [this section](/en/huong-dan/chuyen-app-co-san/#database-with-extensions-triggers-functions-views) first.
+The remaining steps (schema, secrets, import, domain) are in [Move an existing app to Embra](/en/huong-dan/chuyen-app-co-san/). If your database uses extensions, triggers, functions or views, read [this section](/en/huong-dan/chuyen-app-co-san/#database-with-extensions-triggers-functions-views) first, because migrations containing them are rejected.

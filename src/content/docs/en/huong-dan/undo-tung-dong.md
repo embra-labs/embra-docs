@@ -3,7 +3,7 @@ title: Row-level undo
 description: Fix exactly the rows a bad UPDATE overwrote and keep data written afterwards. Embra generates SQL fix files; you deploy them through the migration gate.
 ---
 
-A bad `UPDATE` overwrote data, but the app kept writing good data afterwards? `embra db undo` gives back only the rows the incident transaction changed, instead of rewinding the whole database like a [restore](/en/huong-dan/rollback-va-khoi-phuc/#restoring-the-database-to-a-point-in-time).
+Say a bad `UPDATE` overwrote data, and the app kept writing good data afterwards. Restoring to before the bad statement would also lose that good data. In that case use `embra db undo`: it gives back only the rows the incident transaction changed, instead of rewinding the whole database like a [restore](/en/huong-dan/rollback-va-khoi-phuc/#restoring-the-database-to-a-point-in-time).
 
 ## Undo or restore?
 
@@ -44,7 +44,7 @@ embra db undo start --env <project>/<env> \
   --wait
 ```
 
-Embra builds an isolated copy of the database at that point (no network), then compares each row by primary key with production. Production is only read.
+Embra builds an isolated copy of the database at that point (no network), then compares each row with production by primary key. This step only reads production, so nothing on production has changed yet.
 
 **2. Read the result.**
 
@@ -86,7 +86,7 @@ embra db undo run <session_id> --xid <xid> --wait
 - `--table`: change the table list.
 - No `--xid`: compare again without generating files.
 
-Every statement is `UPDATE … WHERE <primary key> AND xmin = ANY (…)`: it only writes rows **still** holding the incident's version. Rows changed after the preview, including while waiting for approval, are skipped. Applying twice changes nothing.
+Every statement is `UPDATE … WHERE <primary key> AND xmin = ANY (…)`: so the statement only writes rows that **still** hold the version the incident transaction wrote. Rows changed after the preview, including while waiting for approval, are skipped, which means good data written later is not overwritten. Applying the file twice changes nothing more.
 
 **5. Download into your migrations directory.**
 
@@ -96,10 +96,10 @@ embra db undo fix <session_id> <op_id> --out migrations
 
 Files are named `NNNN_embra_undo_<k>.sql`, numbered after the last applied migration. The command checks hashes and never overwrites a file; if one file fails, none are written.
 
-**6. Deploy through the migration gate.** Commit and push. These are **data-changing** statements: the gate rehearses on a copy (row counts must match the preview) and **always needs an Owner or Admin to approve, staging included**. See [Database and migrations](/en/huong-dan/database-va-migration/).
+**6. Deploy through the migration gate.** Commit and push. The file counts as **data-changing**, so the gate rehearses it on a copy (row counts must match the preview) and **always needs an Owner or Admin to approve, staging included**. See [Database and migrations](/en/huong-dan/database-va-migration/).
 
 :::caution[Fix files stay in the repo forever]
-An applied migration can't be edited or removed ([`MIGRATION_HISTORY_CHANGED`](/en/loi/#migration_history_changed)). The old values in the file live in git history.
+An applied migration can't be edited or removed ([`MIGRATION_HISTORY_CHANGED`](/en/loi/#migration_history_changed)), so the fix file stays in the repo. The old values written in the file are also in git history.
 :::
 
 **7. Verify, then delete the copy.**
@@ -109,7 +109,7 @@ embra db undo run <session_id> --wait
 embra db undo discard <session_id>
 ```
 
-Comparing again on the same copy: `incident_update` must be 0, leaving only valid changes and new rows.
+This `run` compares again on the same copy. The correct result is `incident_update` at 0, leaving only valid changes and new rows.
 
 <details>
 <summary>Edge cases</summary>

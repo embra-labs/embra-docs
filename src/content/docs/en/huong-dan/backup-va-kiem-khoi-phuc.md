@@ -34,11 +34,11 @@ Details: **Kiến trúc** (architecture) → click the database → **Kiểm kh�
 The range comes from **"Mốc sớm nhất"** (earliest point) to **"Mốc mới nhất"** (latest point) in the restore dialog; how to restore is in [Rollback and restoring backups](/en/huong-dan/rollback-va-khoi-phuc/#restoring-the-database-to-a-point-in-time).
 
 - Database not written to since the last backup: **"Mốc mới nhất"** is the current time, not the time of the last backup.
-- The dialog shows **"Chưa có database"** (no database yet) when the environment has no Postgres, and **"Chờ backup đầu tiên"** (waiting for the first backup) when the first full backup and WAL are not done yet. Wait for the first backup; there is nothing to do.
+- The dialog shows **"Chưa có database"** (no database yet) when the environment has no Postgres, and **"Chờ backup đầu tiên"** (waiting for the first backup) when the first full backup and WAL are not done yet. For **"Chờ backup đầu tiên"** you only need to wait; there is nothing to do.
 
 ## Offsite backup lock
 
-Paid plans: the copy on Cloudfly is locked with S3 Object Lock (COMPLIANCE mode). While it is locked **nobody can delete it, not even Embra**, not even with the Cloudfly account key or root on the server.
+On paid plans, the copy on Cloudfly is locked with S3 Object Lock (COMPLIANCE mode). While it is locked, **nobody can delete it, not even Embra**, and having the Cloudfly account key or root on the server doesn't help.
 
 | Item | Detail |
 |---|---|

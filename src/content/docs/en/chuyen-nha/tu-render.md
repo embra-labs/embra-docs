@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-Map `render.yaml` to `embra.toml`, get a Postgres dump, then follow [Move an existing app](/en/huong-dan/chuyen-app-co-san/) for the remaining steps.
+This page maps `render.yaml` to `embra.toml` and shows how to get a Postgres dump. For the remaining steps, follow [Move an existing app](/en/huong-dan/chuyen-app-co-san/).
 
 ## Render Blueprint → Embra
 
@@ -27,15 +27,15 @@ Map `render.yaml` to `embra.toml`, get a Postgres dump, then follow [Move an exi
 
 ### Pre-deploy command
 
-Embra does not run a command between build and start. If `preDeployCommand` runs migrations, move the schema to `migrations/NNNN_ten.sql`: the app is not allowed to change the schema, migrations go through the migration gate. See [Prepare your app](/en/huong-dan/chuan-bi-app/) and [Run migrations safely](/en/huong-dan/migration-an-toan/).
+Embra does not run any command between build and start. If your `preDeployCommand` runs migrations, move the schema to `migrations/NNNN_ten.sql`, because the app is not allowed to change the schema and every migration goes through the migration gate. See [Prepare your app](/en/huong-dan/chuan-bi-app/) and [Run migrations safely](/en/huong-dan/migration-an-toan/).
 
-Other commands (seed, cache warm-up): put them in app code at startup and make them safe to run repeatedly.
+For other commands (seed, cache warm-up), put them in app code at startup and make them safe to run repeatedly, because the app starts again after every deploy.
 
 ### Env vars
 
-- `fromDatabase` (the Render Postgres connection string): drop it, Embra sets `DATABASE_URL` itself.
-- `generateValue: true` and `sync: false`: the values live in the Render dashboard, not in `render.yaml`. If the app must keep the old values (sessions, encrypted data), copy the running values into Secrets.
-- `RENDER_*` variables are gone: check whether the app reads them.
+- Drop `fromDatabase` (the Render Postgres connection string), because Embra sets `DATABASE_URL` itself.
+- With `generateValue: true` and `sync: false`, the values live in the Render dashboard, not in `render.yaml`. If the app must keep the old values (sessions, encrypted data), copy the running values from the dashboard into Secrets.
+- `RENDER_*` variables don't exist on Embra, so check whether the app reads them.
 
 ## Get a Postgres dump from Render
 
@@ -48,8 +48,8 @@ Other commands (seed, cache warm-up): put them in app code at startup and make t
 
 3. Import it as in [Import your Postgres data](/en/huong-dan/chuyen-app-co-san/#import-your-postgres-data).
 
-The export from Render's **Recovery** page (`.dir.tar.gz`, directory format) and dumps without `--data-only` cannot be imported: Embra only accepts plain data-only SQL.
+The export from Render's **Recovery** page (`.dir.tar.gz`, directory format) and dumps without `--data-only` cannot be imported, because Embra only accepts plain data-only SQL.
 
 ## Next
 
-The remaining steps (schema, secrets, import, domain) are in [Move an existing app to Embra](/en/huong-dan/chuyen-app-co-san/). If your database uses extensions, triggers, functions or views, read [this section](/en/huong-dan/chuyen-app-co-san/#database-with-extensions-triggers-functions-views) first.
+The remaining steps (schema, secrets, import, domain) are in [Move an existing app to Embra](/en/huong-dan/chuyen-app-co-san/). If your database uses extensions, triggers, functions or views, read [this section](/en/huong-dan/chuyen-app-co-san/#database-with-extensions-triggers-functions-views) first, because migrations containing them are rejected.

@@ -5,7 +5,7 @@ sidebar:
   order: 14
 ---
 
-Thứ tự: sửa app → deploy schema → import data → trỏ domain. Xong thì app chạy trên Embra với Postgres riêng chứa data cũ, domain trỏ về Embra.
+Làm theo thứ tự này: sửa app, deploy schema, import data, rồi trỏ domain. Schema phải lên trước vì Embra chỉ import row data vào bảng đã có. Xong thì app chạy trên Embra với Postgres riêng chứa data cũ, domain trỏ về Embra.
 
 Theo nơi cũ, xem thêm bảng map config và cách lấy dump: [Từ Railway](/chuyen-nha/tu-railway/), [Từ Render](/chuyen-nha/tu-render/), [Từ VPS hoặc Docker Compose](/chuyen-nha/tu-vps-docker-compose/).
 
@@ -29,7 +29,7 @@ Theo nơi cũ, xem thêm bảng map config và cách lấy dump: [Từ Railway](
 | Railway, Render, Heroku | Các nơi này cũng đặt `PORT`, nên app thường chạy được ngay. Lệnh start và process chạy nền đổi thành `[deploy] start` và `[processes.<name>]` |
 | VPS | Kiểm app có ghi log, ảnh upload hay cache ra đĩa không: chuyển sang `/tmp` hoặc bucket. Lệnh start trong pm2, systemd hay Docker Compose đổi thành `[deploy] start` |
 
-Backup tải về từ nhà cung cấp cũ thường không đúng định dạng Embra nhận. Tạo file bằng `pg_dump` ở bước import data.
+Backup tải về từ nhà cung cấp cũ thường không đúng định dạng Embra nhận, nên bạn tạo file mới bằng `pg_dump` ở bước import data.
 
 ## Database có extension, trigger, function, view
 
@@ -39,7 +39,7 @@ Migration có các lệnh sau bị từ chối với [`MIGRATION_UNSUPPORTED`](/
 - `CREATE FUNCTION`, `CREATE PROCEDURE`, `DO`, trigger, view.
 - Câu lệnh gọi hàm ngoài danh sách cho phép, ví dụ `uuid_generate_v4()`. Danh sách gồm `now()`, `gen_random_uuid()`, `lower()`, `md5()` và các hàm chuỗi, số, ngày giờ thông dụng.
 
-Import data không bị ảnh hưởng: file `--data-only` chỉ chứa row data, không chứa extension hay trigger. Vấn đề nằm ở schema bạn đưa vào `migrations/`.
+Import data thì không bị ảnh hưởng, vì file `--data-only` chỉ chứa row data, không chứa extension hay trigger. Phần bị từ chối là schema bạn đưa vào `migrations/`.
 
 | Database cũ dùng | Cách chuyển |
 |---|---|
@@ -91,9 +91,9 @@ Chỉ cần một bảng đích có data (ví dụ một người đăng ký th�
 6. Staging và preview: Embra import ngay. Production cần Owner hoặc Admin approve trong vòng 1 giờ, quá hạn thì lần import bị huỷ và phải upload lại:
    - Owner, Admin: gõ tên environment rồi bấm **"Duyệt và nhập dữ liệu"** ngay trong hộp thoại.
    - Developer: bấm **"Mở trang duyệt"**, gửi trang đó cho Owner hoặc Admin.
-7. Chờ **"Đã nhập … dòng vào … bảng."**, rồi mở app kiểm vài record bạn biết trước (mã đơn, tổng tiền), không chỉ đếm số dòng.
+7. Chờ **"Đã nhập … dòng vào … bảng."**, rồi mở app kiểm vài record bạn đã biết trước (mã đơn, tổng tiền), vì đếm số dòng không cho thấy giá trị có đúng không.
 
-Cả lần import chạy trong một transaction: lỗi ở đâu thì database không đổi gì. Trong lúc import, deploy của environment phải chờ.
+Cả lần import chạy trong một transaction, nên nếu lỗi ở bước nào thì database không đổi gì và bạn upload lại sau khi sửa. Trong lúc import, deploy của environment phải chờ.
 
 | Yêu cầu với file | Chi tiết |
 |---|---|
@@ -115,7 +115,7 @@ Embra chỉ import dump của Postgres; MySQL hay database khác chưa import đ
 
 ## Trỏ domain về Embra
 
-1. Hạ TTL record domain ở nhà cung cấp DNS xuống khoảng 300 giây, trước 1–2 ngày.
+1. Hạ TTL record domain ở nhà cung cấp DNS xuống khoảng 300 giây, trước 1–2 ngày, để lúc đổi record thì DNS cập nhật nhanh.
 2. Mở **Cài đặt → Domain** của environment production, nhập domain → **"Thêm domain"**.
 3. Thêm record TXT Embra hiện. Record này không ảnh hưởng app cũ.
 4. Import data xong thì đổi record CNAME (hoặc A với root domain) sang giá trị Embra hiện.

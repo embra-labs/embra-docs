@@ -27,7 +27,7 @@ sidebar:
 
 4. Check: ask the agent to "call the embra_workspace tool". The result has `token_scope` set to `agent` (or `viewer` with [read-only](#read-only-and-fewer-tools)).
 
-There is no remote MCP yet (a URL to paste into Claude.ai or ChatGPT). Only clients running on your machine work today.
+Embra has no remote MCP yet (a URL to paste into Claude.ai or ChatGPT), so only clients running on your machine work today.
 
 ## Limits
 
@@ -69,11 +69,11 @@ From CLI 0.1.3.
 
 `embra_workspace` returns `read_only` and `pinned_project` so the agent knows which mode it is in.
 
-Get write access back: run `embra login --agent` (without `--read-only`).
+To get write access back, run `embra login --agent` (without `--read-only`).
 
 ## Common errors
 
-When `embra mcp` does not start, the client reports a server error; the reason is in the client's MCP log.
+If `embra mcp` does not start, the client only reports a server error; the detailed reason is in the client's MCP log.
 
 | Error | Fix |
 |---|---|

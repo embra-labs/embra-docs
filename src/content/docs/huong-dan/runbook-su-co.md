@@ -3,16 +3,16 @@ title: Runbook sự cố
 description: Tra theo triệu chứng khi app production có vấn đề - nguyên nhân, cách xử lý, cách kiểm lại. Link tới trang chi tiết và mã lỗi.
 ---
 
-Tra theo triệu chứng. Mỗi mục: nguyên nhân → xử lý → kiểm lại. Chi tiết nằm ở trang được link.
+Tra theo triệu chứng. Mỗi mục có ba phần: nguyên nhân, cách xử lý, và cách kiểm lại xem đã hết chưa. Chi tiết nằm ở trang được link.
 
-Trước khi làm gì, mở environment xem dải trạng thái đầu trang (xem [Đọc trạng thái app](/huong-dan/log-va-theo-doi/#đọc-trạng-thái-app)), hoặc chạy:
+Trước khi sửa gì, mở environment xem dải trạng thái đầu trang để biết app đang ở trạng thái nào (xem [Đọc trạng thái app](/huong-dan/log-va-theo-doi/#đọc-trạng-thái-app)), hoặc chạy:
 
 ```sh
 embra status --env <project>/<env>
 ```
 
 :::danger[Khi console hiện "Cần xác minh dữ liệu" hoặc "Cần đội Embra hỗ trợ"]
-Đừng xoá environment, đừng chạy SQL tay, đừng push liên tục. Nhảy thẳng tới [mục đó](#console-hiện-cần-xác-minh-dữ-liệu).
+Đừng xoá environment, đừng chạy SQL tay, đừng push liên tục, vì Embra chưa biết thao tác trước đã xong hay chưa. Đọc ngay [mục đó](#console-hiện-cần-xác-minh-dữ-liệu) để biết cần gửi gì cho đội Embra.
 :::
 
 ## App trả lỗi 500 sau khi deploy
@@ -31,7 +31,7 @@ embra status --env <project>/<env>
 | **Xử lý** | Đọc khối **"Nội dung từ app (không do Embra viết)"** và log app, sửa, push |
 | **Kiểm lại** | Deploy mới tới **"Deploy thành công"** |
 
-Console ghi "Migration đã áp, code mới chưa chạy": schema đã đổi, **code cũ đang chạy trên schema mới**. Sửa code mới cho chạy được rồi push; đừng thêm migration đảo ngược vội.
+Nếu console ghi "Migration đã áp, code mới chưa chạy" thì schema đã đổi và **code cũ đang chạy trên schema mới**. Bạn sửa code mới cho chạy được rồi push, đừng vội thêm migration đảo ngược.
 
 ## Migration đã xoá cột, app lỗi
 
@@ -42,7 +42,7 @@ Console ghi "Migration đã áp, code mới chưa chạy": schema đã đổi, *
 | **Không làm được** | Rollback code ([`ROLLBACK_INCOMPATIBLE`](/loi/#rollback_incompatible)), restore về trước migration ([`MIGRATION_AFTER_RESTORE_POINT`](/loi/#migration_after_restore_point)), [undo từng dòng](/huong-dan/undo-tung-dong/) (chỉ so cột còn ở cả hai phía) |
 | **Kiểm lại** | `embra logs` hết `column "…" does not exist` |
 
-Tránh lần sau: xoá cột qua [expand/contract](/huong-dan/expand-contract/), export trước khi approve migration mất data.
+Để lần sau không gặp lại, xoá cột qua [expand/contract](/huong-dan/expand-contract/) và export trước khi approve migration làm mất data.
 
 ## Data bị xoá hoặc ghi sai
 
@@ -55,7 +55,7 @@ Chọn cách theo việc đã xảy ra:
 | `DELETE` | Có | Chưa tự làm được: undo chỉ đếm dòng bị xoá. Email hello@embra.cloud |
 | Có migration chạy sau mốc cần về | | Restore bị chặn ([`MIGRATION_AFTER_RESTORE_POINT`](/loi/#migration_after_restore_point)); undo vẫn chạy |
 
-- Tìm mốc: giây chẵn ngay trước lúc lệnh lỗi **bắt đầu**. Xem mốc deploy, migration, cron trong `embra events --env <project>/<env>` và log.
+- Tìm mốc: lấy giây chẵn ngay trước lúc lệnh lỗi **bắt đầu**. Để biết lệnh đó chạy lúc nào, xem mốc deploy, migration, cron trong `embra events --env <project>/<env>` và log.
 - Mốc phải nằm trong `embra db restore-points`.
 - **Kiểm lại:** undo: `embra db undo run <session_id>` cho `incident_update` về 0. Restore: số dòng ước tính trên trang operation đúng như bạn chờ, rồi mới **"Chuyển sang bản này"**.
 
@@ -96,7 +96,7 @@ Chọn cách theo việc đã xảy ra:
 
 ## Khi email hello@embra.cloud
 
-Gửi kèm: `operation_id`, workspace, project/environment, giờ (ghi rõ giờ Việt Nam hay UTC), mã lỗi. Xem [Khi cần liên hệ](/loi/#khi-cần-liên-hệ).
+Kèm các mục sau để đội Embra tìm đúng thao tác: `operation_id`, workspace, project/environment, giờ (ghi rõ giờ Việt Nam hay UTC), mã lỗi. Xem [Khi cần liên hệ](/loi/#khi-cần-liên-hệ).
 
 ## Xem thêm
 

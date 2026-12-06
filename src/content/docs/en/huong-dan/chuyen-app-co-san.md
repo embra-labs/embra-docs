@@ -5,7 +5,7 @@ sidebar:
   order: 14
 ---
 
-Order: adapt the app → deploy the schema → import the data → point the domain. When you're done, the app runs on Embra with its own Postgres holding your existing data, and your domain points to Embra.
+Follow this order: adapt the app, deploy the schema, import the data, then point the domain. The schema comes first because Embra only imports row data into tables that already exist. When you're done, the app runs on Embra with its own Postgres holding your existing data, and your domain points to Embra.
 
 Per old host, see the config mapping and how to get the dump: [From Railway](/en/chuyen-nha/tu-railway/), [From Render](/en/chuyen-nha/tu-render/), [From a VPS or Docker Compose](/en/chuyen-nha/tu-vps-docker-compose/).
 
@@ -29,7 +29,7 @@ Per old host, see the config mapping and how to get the dump: [From Railway](/en
 | Railway, Render, Heroku | These also set `PORT`, so the app usually runs as is. The start command and background processes become `[deploy] start` and `[processes.<name>]` |
 | VPS | Check whether the app writes logs, uploads or cache to disk: move those to `/tmp` or a bucket. A start command in pm2, systemd or Docker Compose becomes `[deploy] start` |
 
-Backups downloaded from your old provider are usually not in the format Embra accepts. Create the file with `pg_dump` in the import step.
+Backups downloaded from your old provider are usually not in the format Embra accepts, so create a new file with `pg_dump` in the import step.
 
 ## Database with extensions, triggers, functions, views
 
@@ -39,7 +39,7 @@ Migrations containing these are refused with [`MIGRATION_UNSUPPORTED`](/en/loi/#
 - `CREATE FUNCTION`, `CREATE PROCEDURE`, `DO`, triggers, views.
 - Statements that call a function outside the allowed list, for example `uuid_generate_v4()`. The list includes `now()`, `gen_random_uuid()`, `lower()`, `md5()` and the common string, number and date/time functions.
 
-The data import is not affected: a `--data-only` file holds row data only, no extensions or triggers. The problem is the schema you put in `migrations/`.
+The data import is not affected, because a `--data-only` file holds row data only, no extensions or triggers. What gets rejected is the schema you put in `migrations/`.
 
 | Old database uses | What to do |
 |---|---|
@@ -91,9 +91,9 @@ If even one target table has data (for example one test sign-up), the import is 
 6. Staging and previews: Embra imports right away. Production needs an Owner or Admin to approve within 1 hour; after that the import is cancelled and the file must be uploaded again:
    - Owner, Admin: type the environment name and click **"Duyệt và nhập dữ liệu"** (approve and import) right in the dialog.
    - Developer: click **"Mở trang duyệt"** (open approval page) and send that page to an Owner or Admin.
-7. Wait for **"Đã nhập … dòng vào … bảng."** (imported … rows into … tables), then open the app and check a few records you know (an order number, a total), not just row counts.
+7. Wait for **"Đã nhập … dòng vào … bảng."** (imported … rows into … tables), then open the app and check a few records you already know (an order number, a total), because a row count doesn't show whether the values are right.
 
-The whole import runs in one transaction: if anything fails, the database is left unchanged. Deploys of the environment wait while the import runs.
+The whole import runs in one transaction, so if any step fails the database is left unchanged and you upload again after fixing it. Deploys of the environment wait while the import runs.
 
 | File requirement | Detail |
 |---|---|
@@ -115,7 +115,7 @@ Embra only imports Postgres dumps; MySQL and other databases cannot be imported 
 
 ## Point your domain to Embra
 
-1. Lower the TTL of your domain's records at your DNS provider to about 300 seconds, 1–2 days ahead.
+1. Lower the TTL of your domain's records at your DNS provider to about 300 seconds, 1–2 days ahead, so DNS picks up the change quickly when you switch records.
 2. Open the production environment's **Cài đặt → Domain** (settings, domain), enter the domain → **"Thêm domain"** (add domain).
 3. Add the TXT record Embra shows. It does not affect the old app.
 4. Once the data is imported, change the CNAME record (or A for the bare domain) to the value Embra shows.

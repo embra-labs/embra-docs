@@ -116,7 +116,7 @@ Việc ghi "Chỉ web" (chọn gói, thanh toán, quản lý thành viên, duy�
 
 - Tạo token cũng cần người thật: pipeline CI không tự tạo thêm token được.
 - `embra token list`: xem loại token, người tạo, lần dùng gần nhất, hạn. `embra token revoke <id>`: thu hồi.
-- Trên web: **Cài đặt → "Token & thiết bị"** liệt kê token còn hiệu lực (loại, vai trò, hạn, lần dùng gần nhất) và có nút **"Thu hồi"**. Owner và Admin thấy mọi token, vai trò khác chỉ thấy token của mình. Owner thu hồi được mọi token; Admin thu hồi được mọi token trừ token của Owner (dòng đó ghi **"Chỉ owner"**); vai trò khác chỉ thu hồi token của mình. Trang chưa tạo được token.
+- Trên web: **Cài đặt → "Token & thiết bị"** liệt kê token còn hiệu lực (loại, vai trò, hạn, lần dùng gần nhất) và có nút **"Thu hồi"**. Owner và Admin thấy mọi token, vai trò khác chỉ thấy token của mình. Owner thu hồi được mọi token; Admin thu hồi được mọi token trừ token của Owner (dòng đó ghi **"Chỉ owner"**); vai trò khác chỉ thu hồi token của mình. Trang này chưa tạo được token; tạo bằng CLI.
 
 ## Mời thành viên
 
@@ -136,7 +136,7 @@ Mời trên web ở **Cài đặt → Thành viên**. `embra members list` chỉ
 
 ## Agency làm cho doanh nghiệp
 
-Nên chia: **chủ doanh nghiệp là Owner, agency là Developer.** Agency deploy staging và chuẩn bị plan production; chủ doanh nghiệp (hoặc Admin bên khách) approve production.
+Nên chia như sau: **chủ doanh nghiệp là Owner, agency là Developer.** Agency deploy staging và chuẩn bị plan production, còn chủ doanh nghiệp (hoặc Admin bên khách) approve production, vì Developer không approve được.
 
 Agency là người tạo workspace thì bàn giao như sau:
 
@@ -145,7 +145,7 @@ Agency là người tạo workspace thì bàn giao như sau:
 3. Chủ doanh nghiệp hạ agency xuống **Developer**, hoặc gỡ hẳn khi hết hợp đồng.
 
 :::caution[Kiểm token CI và agent trước bước 3]
-Token gắn với người tạo: gỡ agency thì mọi token agency tạo ngừng hoạt động ngay; hạ agency xuống Viewer thì token `agent` và `ci` của họ cũng ngừng. Pipeline cần chạy tiếp thì người ở lại tạo token mới trước.
+Token gắn với người tạo, nên khi gỡ agency thì mọi token agency tạo ngừng hoạt động ngay; hạ agency xuống Viewer thì token `agent` và `ci` của họ cũng ngừng. Nếu pipeline cần chạy tiếp, người ở lại tạo token mới trước.
 :::
 
 ## Lịch sử hoạt động

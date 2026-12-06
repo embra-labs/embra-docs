@@ -51,7 +51,7 @@ Một người có thể ở nhiều workspace, ví dụ dev của agency làm c
 2. Bấm **"Gỡ"** trên dòng của người đó.
 3. Bấm **"Gỡ khỏi workspace"** để xác nhận, hoặc **"Giữ lại"** để thôi.
 
-- Mọi session và token người đó tạo bị thu hồi ngay, kể cả token CI đang chạy trong pipeline. Pipeline cần chạy tiếp thì người ở lại tạo token mới trước khi gỡ.
+- Khi gỡ, mọi session và token người đó tạo bị thu hồi ngay, kể cả token CI đang chạy trong pipeline. Nếu pipeline cần chạy tiếp, nhờ người ở lại tạo token mới trước khi gỡ.
 - Workspace phải còn ít nhất một Owner.
 
 ## Tài khoản agency là gì
@@ -87,8 +87,8 @@ Chỉ Owner của tài khoản agency, trên browser.
 
 - Workspace có gói trả phí ngay, không qua dùng thử. Bạn là Owner của workspace đó.
 - Phí tính theo ngày từ hôm nay, vào hoá đơn của tài khoản agency.
-- Dòng dưới tên tài khoản ghi số workspace đang có trên số tối đa. Đủ rồi thì nút tạo bị tắt; cần thêm: email hello@embra.cloud.
-- Còn hoá đơn quá hạn thì chưa tạo được workspace mới.
+- Dòng dưới tên tài khoản ghi số workspace đang có trên số tối đa. Khi đủ số tối đa thì nút tạo bị tắt; cần thêm workspace thì email hello@embra.cloud.
+- Tài khoản còn hoá đơn quá hạn thì chưa tạo được workspace mới, nên thanh toán hoá đơn đó trước.
 
 ## Quản lý workspace của khách
 
@@ -100,7 +100,7 @@ Mục **"Workspace của khách"** liệt kê mọi workspace của tài khoản
 - **"Bạn chưa là thành viên"**: bạn chưa có role trong workspace đó nên không mở được. Owner của workspace mời bạn vào như thành viên bình thường.
 - Mời người của khách vào workspace: làm như [Mời một người vào workspace](#mời-một-người-vào-workspace). Cách chia role nên dùng: [Agency làm cho doanh nghiệp](/workspace/phan-quyen/#agency-làm-cho-doanh-nghiệp).
 
-Người trong workspace của khách không thấy số tiền. Trang **"Thanh toán"** của họ ghi "… thanh toán cho bạn", tức là tài khoản agency trả.
+Người trong workspace của khách không thấy số tiền, vì tài khoản agency là bên trả. Trang **"Thanh toán"** của họ chỉ ghi "… thanh toán cho bạn".
 
 ## Thanh toán hoá đơn gộp
 
@@ -128,7 +128,7 @@ Hoàn tiền kỳ trả trước theo [Điều khoản, mục 4](https://embra.c
 
 ## Chuyển workspace sang cho khách tự trả
 
-Console chưa có nút bàn giao. Muốn đổi người trả tiền của workspace (ví dụ agency bàn giao cho khách): email hello@embra.cloud, đội Embra làm tay. Đang trong kỳ trả trước thì kỳ đã trả đi theo workspace.
+Console chưa có nút bàn giao, nên khi muốn đổi người trả tiền của workspace (ví dụ agency bàn giao cho khách), bạn email hello@embra.cloud và đội Embra làm tay. Nếu đang trong kỳ trả trước thì kỳ đã trả đi theo workspace.
 
 Đổi Owner của workspace: làm theo [Agency làm cho doanh nghiệp](/workspace/phan-quyen/#agency-làm-cho-doanh-nghiệp).
 

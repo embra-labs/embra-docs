@@ -29,7 +29,7 @@ Mỗi thao tác thay đổi (build, deploy, rollback, restore, import…) là m�
 | `recovery_required` | Cần đội Embra hỗ trợ | Không rõ kết quả, environment bị chặn | `30` |
 | `migration_unknown` | Cần xác minh dữ liệu | Mất liên lạc lúc chạy migration, environment bị chặn | `30` |
 
-- **Exit code** là của `embra wait` / `embra status` khi operation đang ở state đó. "—" = state chưa kết thúc, exit code tính theo `reason_code` ([Exit code và JSON](/cli/exit-code-va-json/)).
+- **Exit code** là mã `embra wait` và `embra status` trả về khi operation đang ở state đó. Dấu "—" nghĩa là state chưa kết thúc, nên exit code tính theo `reason_code` ([Exit code và JSON](/cli/exit-code-va-json/)).
 - State cuối (không đổi nữa): `healthy`, `succeeded`, `failed`, `rejected`, `cancelled`, `recovery_required`, `migration_unknown`. `ready` **không** phải state cuối.
 - `embra wait` dừng ở state cuối hoặc ở `awaiting_approval`.
 
@@ -52,8 +52,8 @@ planned → rehearsing → awaiting_approval → ready → migrating → startin
 
 - Không có migration: bỏ qua `rehearsing` và `migrating`. Không cần approve (staging không có migration xoá data): bỏ qua `awaiting_approval`.
 - `ready` → `failed`: lỗi biết trước khi đụng production (ví dụ không chụp được snapshot trước migration).
-- Từ `migrating` chỉ có `starting`, `failed`, hoặc `migration_unknown`. Đã vào `migrating` thì không huỷ được.
-- Fail sau `migrating` (ví dụ health check): migration **đã áp**, code cũ chạy trên schema mới.
+- Từ `migrating` chỉ có `starting`, `failed`, hoặc `migration_unknown`. Đã vào `migrating` thì không huỷ được, vì migration đã bắt đầu áp lên production.
+- Nếu fail sau `migrating` (ví dụ ở health check), migration vẫn **đã áp** và code cũ tiếp tục chạy, trên schema mới.
 
 ## Các loại khác
 
@@ -73,4 +73,4 @@ Ngoài các bảng trên, mọi state chưa kết thúc đều có thể sang `r
 Hai state này nghĩa là Embra **không biết** bước vừa rồi đã xong chưa. Embra cố ý không retry, vì chạy lại một migration hay một lần chuyển database chưa rõ kết quả có thể làm hỏng data.
 
 - Environment bị chặn: mọi thao tác thay đổi trả [`ENVIRONMENT_BLOCKED`](/loi/#environment_blocked) tới khi đội Embra xác minh xong.
-- Không xoá environment, không chạy SQL tay. Xem [`RECOVERY_REQUIRED`](/loi/#recovery_required), [`MIGRATION_UNKNOWN`](/loi/#migration_unknown).
+- Trong lúc này đừng xoá environment hay chạy SQL tay. Xem [`RECOVERY_REQUIRED`](/loi/#recovery_required), [`MIGRATION_UNKNOWN`](/loi/#migration_unknown).
