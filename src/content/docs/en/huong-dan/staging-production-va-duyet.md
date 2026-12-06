@@ -7,12 +7,12 @@ sidebar:
 
 ## What an environment is
 
-Each project has one or more **environments**: each is a separate running copy of the app with its own Postgres, secrets, bucket and URL. Secrets on production are **not** on staging, and the other way round.
+Each project has one or more **environments**. Each environment is a separate running copy of the app with its own Postgres, secrets, bucket and URL. Because they are separate, secrets on production are **not** on staging, and the other way round: after you create staging, set its secrets again.
 
 | Kind | How it is created | Deploys |
 |---|---|---|
 | `production` | Created with the app when you deploy from GitHub | **Always wait for an Owner or Admin to approve** |
-| `staging` | Created by hand, at most one (see below) | Go out on their own, unless a migration changes or deletes data |
+| `staging` | Created by hand | Go out on their own, unless a migration changes or deletes data |
 | Preview `pr<number>` | Created per pull request, on plans with previews | Like staging. See [Pull request previews](/en/huong-dan/deploy-tu-github/#pull-request-previews) |
 
 Default URL of each environment:
@@ -30,13 +30,11 @@ That is `<project-name>-<environment-name>-<last 6 characters of the workspace i
 | Approval | Every plan, even without migrations | Only when a migration changes or deletes data |
 | Postgres | Its own | Its own, production data is **not** copied |
 | Secrets, bucket, domains | Its own | Its own, set them again for staging |
-| RAM, CPU | The app size in the plan's resource pool | Half of the plan's RAM, CPU and IOPS (at least 256 MiB RAM, 0.25 vCPU), outside the pool |
-| Disk | Per plan | Same as production |
-| Price | Included in the plan | The Start plan has no staging. Other plans charge a monthly add-on, see the [pricing page](https://embra.cloud/bang-gia/) |
+| RAM, CPU | The app size in the workspace pool | Taken from the pool, app size as production |
+| Disk | From the pool | From the pool: a new Postgres takes 1.5 GB |
+| Price | Included in the pool price | No separate charge: it uses pool RAM. See [Plans, limits and invoices](/en/huong-dan/goi-gioi-han-va-hoa-don/#how-the-pool-is-split) |
 
 ## Creating staging
-
-Only the **Owner** can create staging when it is billed, and it must be a real person who signed in recently.
 
 1. Open the project → **"Tạo mới"** (create) → **"Environment mới"** (new environment).
 2. Enter **Tên environment** (environment name), for example `staging` (lowercase letters, digits, `-`).
@@ -49,14 +47,9 @@ Only the **Owner** can create staging when it is billed, and it must be a real p
 
 From then on, every push to that branch builds and deploys staging.
 
-| If you see | Do this |
-|---|---|
-| `Gói … không có staging. …` or `Mỗi project có tối đa một staging. …` | Upgrade, or delete the old staging. The limit counts across the whole workspace. See [`QUOTA_EXCEEDED`](/en/loi/#quota_exceeded) |
-| `Workspace đang trong kỳ trả trước tới …` | Staging can't be added in the console during a prepaid term. Email hello@embra.cloud and the Embra team adds it for you |
-
 ## What a deploy plan is
 
-When a build finishes, Embra makes a **plan**: a summary of everything that will change on deploy. The approver reviews exactly this plan.
+When a build finishes, Embra makes a **plan**, a summary of everything that will change on deploy. The approver reads exactly this plan before deciding, so what you approve is what runs.
 
 ```
 push → build → plan → (diễn tập migration) → chờ duyệt? → deploy
@@ -71,7 +64,7 @@ push → build → plan → (diễn tập migration) → chờ duyệt? → depl
 | **Environment variables** | Added, removed or changed. See [Environment variables](/en/huong-dan/bien-moi-truong/) |
 | **Migration** | Files waiting to run, the rehearsal result on a copy of the data, schema changes and **Dữ liệu có thể mất** (data that may be lost) |
 
-A plan with migrations is first **rehearsed on a copy of the data**. If the rehearsal fails, the plan stops with [`MIGRATION_REHEARSAL_FAILED`](/en/loi/#migration_rehearsal_failed) and the real database is untouched.
+A plan with migrations is **rehearsed on a copy of the data** before it reaches the approver. If the rehearsal fails, the plan stops with [`MIGRATION_REHEARSAL_FAILED`](/en/loi/#migration_rehearsal_failed) and the real database is untouched. Fix the migration and push again.
 
 ## When a deploy waits for approval
 
@@ -88,9 +81,9 @@ A plan with migrations is first **rehearsed on a copy of the data**. If the rehe
 
 ## Who can approve
 
-- **Only Owners and Admins.** Developers, Viewers and AI agents can't approve, but Developers and agents can still **create** plans.
-- Needs a **real person**: a web session signed in within the last 12 hours. After 12 hours, sign in again ([`REAUTH_REQUIRED`](/en/loi/#reauth_required)).
-- Machine tokens (CI, agent) can never approve ([`HUMAN_REQUIRED`](/en/loi/#human_required)).
+- **Only Owners and Admins** can approve. Developers, Viewers and AI agents can't, but Developers and agents can still **create** plans for an Owner or Admin to review.
+- The approver must be a **real person**, meaning a web session signed in within the last 12 hours. After 12 hours, sign in again and then approve ([`REAUTH_REQUIRED`](/en/loi/#reauth_required)).
+- Machine tokens (CI, agent) can never approve ([`HUMAN_REQUIRED`](/en/loi/#human_required)), so a CI pipeline stops at creating the plan.
 
 Details: [Members and permissions](/en/workspace/phan-quyen/).
 
@@ -99,14 +92,14 @@ Details: [Members and permissions](/en/workspace/phan-quyen/).
 1. Open the environment's **Tổng quan** (overview). The plan bar shows **"… thay đổi chờ áp dụng"** (changes waiting), or the **"Chờ bạn duyệt"** (waiting for your approval) section → click **"Xem và duyệt"** (review and approve).
 2. Read **Tác động** (impact: code, secrets, environment variables) and **Migration** (rehearsal result, **Thay đổi schema** (schema changes), **Dữ liệu có thể mất** (data that may be lost)).
 3. Check **Hạn duyệt** (approval deadline) under **Quyết định của bạn** (your decision).
-4. Production only: type the environment name in the **"Gõ … để chắc là bạn đang duyệt đúng chỗ"** box (type the name to confirm you are in the right place).
+4. Production only: type the environment name in the **"Gõ {environment} để xác nhận"** box (type the name to confirm; `{environment}` is the environment name).
 5. Data-loss warning: type `CONFIRM_MIGRATION` in the **"Gõ CONFIRM_MIGRATION để xác nhận rủi ro dữ liệu"** box.
 6. Click **"Duyệt và deploy"** (approve and deploy), or **"Từ chối"** (reject).
 
-A Developer who opens this page can still read the plan, but the approval area only shows **"Chỉ owner hoặc admin thực hiện được"** (only an owner or admin can do this). Send the page link to an Owner or Admin.
+A Developer who opens this page can still read the plan, but the approval area only shows **"Chỉ owner hoặc admin thực hiện được"** (only an owner or admin can do this). In that case, send the page link to an Owner or Admin so they can approve.
 
 :::caution[A migration that drops data can't be undone on its own]
-Once you approve and the migration has run, you can't restore the database to a point before that migration. To keep the data, export it before approving. See [`MIGRATION_DATA_LOSS`](/en/loi/#migration_data_loss).
+After you approve and the migration has run, you can't restore the database to a point before that migration. If you need to keep the data, export it before approving. See [`MIGRATION_DATA_LOSS`](/en/loi/#migration_data_loss).
 :::
 
 ## After approving, rejecting or expiry
@@ -114,9 +107,9 @@ Once you approve and the migration has run, you can't restore the database to a 
 | Outcome | What happens |
 |---|---|
 | **Approved** | The deploy is queued: migrations (if any), then the new version runs next to the old one until it passes the health check. See [Health check](/en/huong-dan/chuan-bi-app/#health-check) |
-| **Rejected** | The plan is cancelled and nothing is applied. The running app keeps running. Fix the code and push again for a new plan |
+| **Rejected** | The plan is cancelled and nothing is applied, so the running app keeps running as before. To deploy anyway, fix the code and push again for a new plan |
 | **Expired** | The plan is cancelled ([`APPROVAL_EXPIRED`](/en/loi/#approval_expired)). Click **"Build lại"** (rebuild) for a new plan |
-| **A newer build** | Older plans created by a build are cancelled, so you never approve a stale version by mistake. Approve the new plan |
+| **A newer build** | Older plans created by a build are cancelled, so you don't approve a stale version by mistake. Approve the new plan |
 | **The environment changed while waiting** | The plan is cancelled ([`GENERATION_CONFLICT`](/en/loi/#generation_conflict)), for example after a rollback |
 
 | Plan | Approval deadline |

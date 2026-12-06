@@ -7,7 +7,7 @@ sidebar:
 
 ## Đăng nhập
 
-Vào console, bấm **"Đăng nhập bằng GitHub"**. Lần đầu login, Embra tạo cho bạn một **workspace dùng thử** mang tên account GitHub, bạn là Owner.
+Vào console và bấm **"Đăng nhập bằng GitHub"**. Ở lần login đầu tiên, Embra tạo cho bạn một **workspace dùng thử** mang tên account GitHub, và bạn là Owner của workspace đó.
 
 | Quy tắc | Chi tiết |
 |---|---|
@@ -18,11 +18,11 @@ Vào console, bấm **"Đăng nhập bằng GitHub"**. Lần đầu login, Embra
 
 Gặp **"Chưa vào được Embra"**? Có ba khả năng:
 
-- Login Google bằng email chưa được mời → nhờ Owner mời đúng email đó.
+- Bạn login Google bằng email chưa được mời. Nhờ Owner mời đúng email đó.
 - Account GitHub chưa đủ 30 ngày.
-- Hết lượt dùng thử hôm nay → thử lại hôm sau.
+- Hôm nay đã hết lượt dùng thử. Bạn thử lại vào hôm sau.
 
-Cần giúp: email hello@embra.cloud.
+Cần giúp thì email hello@embra.cloud.
 
 ## Gói dùng thử
 
@@ -34,53 +34,44 @@ Cần giúp: email hello@embra.cloud.
 | Postgres | 1 |
 | Domain riêng, preview theo PR, cron | Không có |
 
-Banner **"Dùng thử · xoá sau N ngày"** cho biết thời gian còn lại.
+Banner **"Dùng thử · xoá sau N ngày"** cho bạn biết còn bao nhiêu ngày.
 
 :::caution[Hết 7 ngày là xoá]
-Hết hạn thì mọi thao tác bị chặn, kể cả xem. Sau đó **toàn bộ workspace bị xoá**: app, database và backup. Chưa chọn gói thì không có thời gian ân hạn. Đã chọn gói trước khi hết hạn thì Embra giữ workspace thêm **72 giờ** chờ tiền về; Owner vẫn thấy mã chuyển khoản và QR trên màn hình hết hạn.
+Khi hết hạn, mọi thao tác bị chặn, kể cả xem. Sau đó **toàn bộ workspace bị xoá**, gồm app, database và backup. Nếu bạn chưa chọn gói thì không có thời gian ân hạn. Nếu bạn đã chọn gói trước khi hết hạn thì Embra giữ workspace thêm **72 giờ** để chờ tiền về, và Owner vẫn thấy mã chuyển khoản và QR trên màn hình hết hạn.
 
-Muốn giữ app thì **chọn gói và chuyển khoản trước khi hết hạn**. Embra gửi cảnh báo 24 giờ trước. Chỉ cần lấy data thì export ở **Cài đặt → Dữ liệu → Export** trước thời hạn.
+Muốn giữ app thì **chọn gói và chuyển khoản trước khi hết hạn**. Embra gửi cảnh báo 24 giờ trước. Nếu bạn chỉ cần lấy data thì export ở **Cài đặt → Dữ liệu → Export** trước thời hạn.
 :::
 
 ## Sau khi workspace bị xoá
 
-Mọi workspace của bạn đã bị xoá (bạn tự xoá, hoặc dùng thử hết hạn và bị dọn) thì lần login sau Embra mở một workspace **"Chưa có gói"**, bạn là Owner. Không có dùng thử lần hai.
+Khi mọi workspace của bạn đã bị xoá (bạn tự xoá, hoặc dùng thử hết hạn và bị dọn), lần login sau Embra mở cho bạn một workspace **"Chưa có gói"** và bạn là Owner. Embra không cho dùng thử lần hai.
 
 - Workspace "Chưa có gói" không tạo được project, environment hay fork: lỗi [`PLAN_REQUIRED`](/loi/#plan_required).
-- Chọn gói và chuyển khoản như bên dưới. Tiền về thì gói có hiệu lực, tạo project được ngay.
-- Data của workspace đã xoá không khôi phục được.
+- Bạn chọn gói và chuyển khoản như hướng dẫn bên dưới. Khi tiền về, gói có hiệu lực và bạn tạo project được ngay.
+- Data của workspace đã xoá không khôi phục lại được.
 
 ## Chọn gói và thanh toán
 
 Chỉ **Owner** chọn gói được, và chỉ trên browser.
 
 1. Bấm **"Chọn gói"** trên banner dùng thử, hoặc mở menu tài khoản → **"Thanh toán"**.
-2. Ở **"Trả trước"**, chọn 1, 3, 6 hoặc 12 tháng (giảm 0/5/10/20%). Cần thì thêm **"RAM thêm cho app"**.
-3. Bấm **"Chọn Start"**, **"Chọn Build"** hoặc **"Chọn Grow"**. Giá và giới hạn từng gói: [embra.cloud/bang-gia](https://embra.cloud/bang-gia/).
-4. Có thể ghi tên người hoặc công ty trên hoá đơn. Embra chưa có pháp nhân nên chưa xuất hoá đơn VAT.
+2. Ở thẻ **"Gói pool"**, chọn một **"Mức gợi ý"** (**Khởi đầu**, **Tăng trưởng**), hoặc chỉnh RAM và disk ở **"Tự chọn RAM và disk"**. Console hiện từng dòng giá và **"Tổng"**. Giá và giới hạn: [Gói, giới hạn và hoá đơn](/huong-dan/goi-gioi-han-va-hoa-don/).
+3. Bấm **"Chọn gói pool này"**.
+4. Ở hộp **"Xác nhận gói pool"**, có thể ghi tên người hoặc công ty trên hoá đơn. Embra chưa có pháp nhân nên chưa xuất hoá đơn VAT.
 5. Bấm **"Xác nhận và lấy mã VietQR"**.
 6. Quét mã bằng app ngân hàng, hoặc chuyển khoản tay đúng **số tiền** và **nội dung chuyển khoản** hiển thị (có nút **"Chép"**).
 
-![Trang Thanh toán: chọn kỳ trả trước, RAM thêm và gói Start, Build, Grow](../../../assets/screens/tai-khoan-chon-goi.png)
-
-- Gói có hiệu lực ngay khi Embra nhận được tiền. Từ lúc đó workspace không còn hạn dùng thử.
-- Chưa tự động xác nhận thì đội Embra xác nhận tay trong giờ làm việc.
+- Pool kích hoạt khi Embra nhận đủ tiền. Từ lúc đó workspace không còn hạn dùng thử, và app cùng data giữ nguyên.
+- Nếu lúc tiền về mà máy đã đầy, tiền nằm trong số dư và Embra tự thử lại. Xem [`CAPACITY_UNAVAILABLE`](/loi/#capacity_unavailable).
+- Nếu hệ thống chưa tự xác nhận được thanh toán, đội Embra xác nhận tay trong giờ làm việc.
 - Trạng thái hoá đơn ở mục **"Hoá đơn"**: Chưa thanh toán, Đang đối soát, Đã thanh toán hoặc Quá hạn.
 - Admin xem được billing nhưng không chọn gói hay thanh toán được. Xem [Thành viên và phân quyền](/workspace/phan-quyen/).
 
-## Đổi gói khi đã trả phí
+## Đổi pool khi đã trả phí
 
-Mở **"Thanh toán"** và chọn gói khác. Console ghi rõ số tiền hoặc ngày đổi trước khi bạn xác nhận.
+Mở **"Thanh toán"** → **"Pool của workspace"** → **"Đổi pool"**, chỉnh RAM hoặc disk, rồi bấm **"Tăng pool"** hoặc **"Giảm pool"**. Console ghi số tiền trước khi bạn xác nhận.
 
-**Nâng gói** (giá tháng cao hơn):
+- **Tăng pool:** bạn trả phần theo ngày từ hôm nay tới hết kỳ. Pool tăng khi tiền về, và nếu số dư đủ thì tăng ngay.
+- **Giảm pool:** áp dụng ngay, và phần chưa dùng được cộng vào số dư.
 
-- Trả phần chênh lệch theo ngày, từ hôm nay tới hết kỳ (đang trả trước thì tới hết kỳ trả trước, ở mức giảm của kỳ), làm tròn xuống 1.000đ.
-- **Gói chỉ đổi khi tiền về.** Số dư đủ thì gói đổi ngay.
-- Mã thanh toán dùng được tới hết kỳ hiện tại. Tiền về sau đó được ghi vào số dư và gói không đổi; khi đó chọn lại gói để nhận số tiền mới.
-
-**Hạ gói** (giá tháng thấp hơn):
-
-- Gói hiện tại giữ tới hết kỳ, gói mới áp dụng từ đầu kỳ kế. Đổi ý thì bấm **"Giữ gói …"** trước ngày đó.
-- Workspace phải vừa gói mới về domain riêng, staging, preview, dung lượng và số database. Cỡ app được tự giảm, áp dụng ở lần deploy sau.
-
-Còn hoá đơn quá hạn thì chưa đổi gói được. Quy định đầy đủ: [Điều khoản, mục 4](https://embra.cloud/terms/#goi).
+Quy tắc và ví dụ số tiền: [Tăng, giảm pool](/huong-dan/goi-gioi-han-va-hoa-don/#tăng-giảm-pool). Quy định đầy đủ: [Điều khoản, mục 4](https://embra.cloud/terms/#goi).

@@ -5,7 +5,7 @@ sidebar:
   order: 5
 ---
 
-Mọi thay đổi schema đi qua migration gate: rehearsal trên bản copy data → approve → chạy trên production → kiểm lại. Cách viết file migration: [Database và migration](/huong-dan/database-va-migration/).
+Mọi thay đổi schema đi qua migration gate. Embra rehearsal trên bản copy data, bạn approve, Embra chạy trên production rồi bạn kiểm lại. Cách viết file migration: [Database và migration](/huong-dan/database-va-migration/).
 
 ## Giới hạn
 
@@ -19,8 +19,8 @@ Mọi thay đổi schema đi qua migration gate: rehearsal trên bản copy data
 
 ## Cần có
 
-- **Owner** hoặc **Admin** để approve: trên web (session login trong 12 giờ), hoặc CLI trong 12 giờ sau `embra login`. Developer tạo plan được, không approve được.
-- Thư mục migration khai đúng chỗ:
+- Một **Owner** hoặc **Admin** để approve, trên web (session login trong 12 giờ) hoặc bằng CLI trong 12 giờ sau `embra login`. Developer tạo plan được nhưng không approve được.
+- Thư mục migration khai đúng chỗ, tuỳ cách bạn deploy:
 
 | Cách deploy | Khai ở |
 |---|---|
@@ -34,13 +34,13 @@ embra status --env <project>/<env>
 embra db restore-points --env <project>/<env>
 ```
 
-- Environment không bị chặn, không có operation đang chạy ([`OPERATION_IN_PROGRESS`](/loi/#operation_in_progress)).
-- Mục **Backup** ở đầu trang environment là **"Restore thử đạt"**.
-- Ghi lại **Mốc mới nhất**: mốc cuối cùng còn restore về được trước khi migration chạy.
+- Kiểm environment không bị chặn và không có operation nào đang chạy ([`OPERATION_IN_PROGRESS`](/loi/#operation_in_progress)).
+- Kiểm mục **Backup** ở đầu trang environment đang là **"Restore thử đạt"**, tức backup gần nhất restore được.
+- Ghi lại **Mốc mới nhất**, là mốc cuối cùng bạn còn restore về được trước khi migration chạy.
 
-Migration có `DROP`, `DELETE`, `UPDATE` hay đổi tên: **export trước** (**Cài đặt** → **Dữ liệu** → **Export**, hoặc `embra export --env <project>/<env>`). Migration chạy rồi thì export là đường duy nhất lấy lại data cũ.
+Migration có `DROP`, `DELETE`, `UPDATE` hay đổi tên thì **export trước** (**Cài đặt** → **Dữ liệu** → **Export**, hoặc `embra export --env <project>/<env>`). Sau khi migration chạy, export là đường duy nhất để lấy lại data cũ.
 
-Chưa có lệnh kiểm schema drift riêng. Embra tự kiểm ngay trước khi chạy migration (bước `verify_schema` bên dưới).
+Embra chưa có lệnh kiểm schema drift riêng. Embra tự kiểm ngay trước khi chạy migration, ở bước `verify_schema` bên dưới.
 
 ## 2. Rehearsal trước khi push (tuỳ chọn)
 
@@ -48,7 +48,7 @@ Chưa có lệnh kiểm schema drift riêng. Embra tự kiểm ngay trước khi
 embra plan --env <project>/<env> --wait
 ```
 
-Chạy migration trong `migrations_dir` trên bản copy data, không deploy, không tạo plan deploy.
+Lệnh này chạy migration trong `migrations_dir` trên bản copy data. Nó không deploy và không tạo plan deploy, nên bạn bắt lỗi SQL sớm mà không đụng tới production.
 
 | Exit | Nghĩa | Làm gì |
 |---|---|---|
@@ -64,7 +64,7 @@ Push lên branch đã connect, bấm **"Build lại"**, hoặc:
 embra build --env <project>/<env> --wait
 ```
 
-Build xong Embra rehearsal lại trên bản copy data mới nhất và tạo plan deploy.
+Build xong, Embra rehearsal lại trên bản copy data mới nhất rồi tạo plan deploy.
 
 | Exit của `embra build --wait` | Nghĩa |
 |---|---|
@@ -72,9 +72,9 @@ Build xong Embra rehearsal lại trên bản copy data mới nhất và tạo pl
 | `20` | Plan chờ approve ([`APPROVAL_REQUIRED`](/loi/#approval_required) hoặc [`MIGRATION_DATA_LOSS`](/loi/#migration_data_loss)) |
 | `10` | Build hoặc rehearsal fail, xem `reason_code` |
 
-Approve: bấm **"Xem và duyệt"**, đọc phần **Migration**, có cảnh báo mất data thì gõ `CONFIRM_MIGRATION`, bấm **"Duyệt và deploy"**. Chi tiết: [Duyệt production](/huong-dan/staging-production-va-duyet/#duyệt-trên-console).
+Để approve, bấm **"Xem và duyệt"** và đọc phần **Migration**. Nếu có cảnh báo mất data thì gõ `CONFIRM_MIGRATION`. Cuối cùng bấm **"Duyệt và deploy"**. Chi tiết: [Duyệt production](/huong-dan/staging-production-va-duyet/#duyệt-trên-console).
 
-Plan gắn với đúng nội dung bạn đã xem. Có build mới, environment đổi, hay quá 24 giờ thì plan bị huỷ: build lại để có plan mới.
+Plan gắn với đúng nội dung bạn đã xem. Nếu có build mới, environment đổi, hoặc quá 24 giờ thì plan bị huỷ, và bạn build lại để có plan mới.
 
 ## 4. Embra chạy gì sau khi approve
 
@@ -104,7 +104,7 @@ embra metrics --env <project>/<env>
 embra logs --env <project>/<env>
 ```
 
-`embra metrics` có mốc migration: so error rate và latency trước và sau mốc.
+`embra metrics` đánh dấu thời điểm migration chạy. Bạn so error rate và latency trước và sau mốc đó.
 
 ## Khi migration làm hỏng production
 
@@ -118,7 +118,7 @@ embra logs --env <project>/<env>
 | **Xử lý** | 1. Sửa code bỏ tham chiếu cột, push, approve: nhanh nhất. 2. Cần lại cột: migration mới `ADD COLUMN` (cho phép null). 3. Cần lại **data** của cột: lấy từ bản export ở bước pre-flight, đưa vào bằng migration `UPDATE` |
 | **Kiểm lại** | Error rate trong `embra metrics` về mức trước mốc migration |
 
-Không có export mà cần data cũ: email hello@embra.cloud kèm `operation_id`. Snapshot ở bước `pre_snapshot` chỉ đội Embra dùng được.
+Nếu bạn không có export mà cần data cũ, email hello@embra.cloud kèm `operation_id`. Snapshot ở bước `pre_snapshot` chỉ đội Embra dùng được.
 
 ### Các trường hợp khác
 

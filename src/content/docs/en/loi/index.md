@@ -24,7 +24,7 @@ Every error has three parts:
 | `contact_operator` | "Cần đội Embra kiểm tra trước khi tiếp tục." | `liên hệ người vận hành` | The Embra team needs to look. See [When to contact us](#when-to-contact-us) |
 | `none` | | `không cần làm gì thêm` | No error |
 
-The **"Nội dung từ app — không do Embra viết"** block (content from your app, not written by Embra) under an error is text taken from your app or repo: the tail of the build log, your app's response to the health check, a Postgres error, the DNS records Embra read. The real cause is often here.
+The **"Nội dung từ app (không do Embra viết)"** block (content from your app, not written by Embra) under an error is text taken from your app or repo: the tail of the build log, your app's response to the health check, a Postgres error, the DNS records Embra read. The real cause is often here.
 
 ## How to find a code
 
@@ -55,7 +55,7 @@ When an error needs the Embra team (`contact_operator`), the console has a **"Li
 
 <!-- /reason-meta -->
 
-Embra could not build an image from your code. The running app is not affected.
+Embra could not build an image from your code, so it deployed nothing and the running app is still the old version.
 
 If the sentence starts with `embra.toml:`, see [`REPO_CONFIG_INVALID`](#repo_config_invalid). Other sentences:
 
@@ -73,11 +73,11 @@ If the sentence starts with `embra.toml:`, see [`REPO_CONFIG_INVALID`](#repo_con
 
 **How to fix it:**
 
-1. Click **"Xem build logs"** (view build logs) and read from the bottom up. The first error from npm, pip, go or docker is usually the cause.
-2. Run the same build command on your machine. With a `Dockerfile`, run `docker build .` at the repo root (or in `root`).
-3. Log shows `egress từ chối "<host>"` (egress denied): the build needs a host that is not open yet. Email that host name to hello@embra.cloud. Open hosts: [How Embra builds your app](/en/huong-dan/chuan-bi-app/#how-embra-builds-your-app).
-4. Image too large: use a multi-stage Dockerfile that copies only the build output (for example `dist/`) into the last stage, install production dependencies only (`npm ci --omit=dev`), add a `.dockerignore` that drops `node_modules`, `.git` and test files.
-5. `builder = "dockerfile"` without a Dockerfile: remove the `builder` line so Embra picks Railpack, or fix `dockerfile` to the right path, relative to `root`.
+1. Click **"Xem build logs"** (view build logs) and read from the bottom up. The first error from npm, pip, go or docker is usually the real cause; the lines after it are consequences.
+2. Run the same build command on your machine to see whether the error reproduces. With a `Dockerfile`, run `docker build .` at the repo root (or in `root`).
+3. Log shows `egress từ chối "<host>"` (egress denied) means the build tried to download from a host Embra has not opened. Email that host name to hello@embra.cloud. Open hosts: [How Embra builds your app](/en/huong-dan/chuan-bi-app/#how-embra-builds-your-app).
+4. If the image is larger than your plan's disk space, make it smaller: use a multi-stage Dockerfile that copies only the build output (for example `dist/`) into the last stage, install production dependencies only (`npm ci --omit=dev`), add a `.dockerignore` that drops `node_modules`, `.git` and test files.
+5. If `embra.toml` sets `builder = "dockerfile"` but there is no Dockerfile at that path, remove the `builder` line so Embra picks Railpack, or fix `dockerfile` to the right path, relative to `root`.
 6. Commit and push again.
 
 <details>
@@ -104,7 +104,7 @@ CMD ["node", "dist/main.js"]
 
 **Data safe?** Yes. A failed build deploys nothing and does not touch the database.
 
-**Retry?** The same commit usually fails the same way. `không khởi động được VM.`, `VM tắt trước khi sẵn sàng.` and `mất kết nối với embra-buildd giữa chừng build.` are on Embra's side: click **"Build lại"** (rebuild) once.
+**Retry?** Rebuilding the same commit usually fails the same way, because the problem is in the code or config. `không khởi động được VM.`, `VM tắt trước khi sẵn sàng.` and `mất kết nối với embra-buildd giữa chừng build.` are on Embra's side: click **"Build lại"** (rebuild) once.
 
 **Contact us when:** an Embra-side error repeats after a rebuild, or the build works on your machine but fails on Embra and the log does not show why.
 
@@ -118,12 +118,12 @@ CMD ["node", "dist/main.js"]
 
 <!-- /reason-meta -->
 
-The build ran too long and was stopped. Sentence: `build vượt thời gian cho phép.` The build time limit depends on your plan and is never more than 25 minutes. The running app is not affected.
+The build ran past its time limit, so Embra stopped it. Sentence: `build vượt thời gian cho phép.` The build time limit depends on your plan and is never more than 25 minutes. The running app is not affected.
 
 | Cause | Fix |
 |---|---|
-| Installing dependencies without a lockfile, so the whole tree is resolved again | Commit your lockfile (`package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `poetry.lock`…) |
-| Tests, lint or large downloads inside the build | Move tests and lint to CI |
+| Installing dependencies without a lockfile, so every build resolves the whole dependency tree again | Commit your lockfile (`package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `poetry.lock`…) so the build installs only what is pinned |
+| The build runs tests, lint or large downloads, which do not need to be in the image | Move tests and lint to CI so the build only produces the image |
 | A Dockerfile step waits on a host that is not open until time runs out (log shows `egress từ chối`) | Email the host name to hello@embra.cloud |
 | The Dockerfile copies all code before installing dependencies, so every change reinstalls | Copy the dependency manifest and install first, code after (sample below) |
 
@@ -134,7 +134,7 @@ COPY . .
 RUN npm run build
 ```
 
-Open **"Xem build logs"** to see where the build stopped, fix it and push again.
+Open **"Xem build logs"** to see where the build stopped, fix it as in the table above and push again.
 
 **Data safe?** Yes. Nothing is deployed.
 
@@ -150,7 +150,7 @@ Open **"Xem build logs"** to see where the build stopped, fix it and push again.
 
 <!-- /reason-meta -->
 
-The new version started but did not answer the health check correctly, so Embra did not move traffic to it (or moved traffic back to the old version).
+The new version started but did not answer the health check correctly, so Embra did not move traffic to it, or moved traffic back to the old version if it failed after receiving traffic. The most common causes are an app listening on the wrong port or no route at `health_path`.
 
 | Error sentence | App right now |
 |---|---|
@@ -160,22 +160,22 @@ The new version started but did not answer the health check correctly, so Embra 
 | `App không chạy được trên bản khôi phục (không qua readiness). …` | The restore was cancelled; the old app and database keep running |
 | `Deploy đã xong nhưng app chưa trả lời kiểm tra sức khoẻ sau 2 phút. …` (CLI) | `embra deploy` waited 2 minutes and the app is not healthy yet. Check the app log |
 
-Embra sends a `GET` to `health_path` every 2 seconds and needs **3 consecutive 2xx responses** within `startup_grace_seconds` (60 seconds by default). Details: [Health check](/en/huong-dan/chuan-bi-app/#health-check).
+Embra sends a `GET` to `health_path` every 2 seconds. The app counts as ready only after **3 consecutive 2xx responses** within `startup_grace_seconds` (60 seconds by default). Details: [Health check](/en/huong-dan/chuan-bi-app/#health-check).
 
 | Cause | Fix |
 |---|---|
-| The app listens on `127.0.0.1` or `localhost`, unreachable from outside the container | Listen on `0.0.0.0` (framework samples below) |
-| The app listens on a port other than `[deploy] port` (3000 by default), such as the framework default (8000, 8080, 5173) | Read the port from the `PORT` env var. Embra sets `PORT` to `[deploy] port` unless you set a `PORT` secret yourself |
+| The app listens on `127.0.0.1` or `localhost`, so it is reachable only from inside the container, while Embra calls it from outside | Listen on `0.0.0.0` so it accepts connections from outside the container (framework samples below) |
+| The app listens on a port other than `[deploy] port` (3000 by default), such as the framework default (8000, 8080, 5173), so the health check calls a port nobody listens on | Read the port from the `PORT` env var. Embra sets `PORT` to `[deploy] port` unless you set a `PORT` secret yourself |
 | `health_path` returns 3xx: a redirect to login, to HTTPS or to add a trailing `/`. Redirects do not count as passing | Add a dedicated route, for example `/healthz`, returning 2xx with no login and no redirect |
 | `health_path` returns 4xx: the path does not exist, needs login, or the framework blocks an unknown `Host` header. Embra calls the container's internal IP directly, so `Host` is `IP:port`, not your domain | As above; for Django see the middleware sample below |
-| The app crashes on startup: missing secret, no database connection, migrations on startup (the app's database user cannot change the schema) | Read the app log. Remove startup migrations (`prisma migrate deploy`, TypeORM `synchronize: true`…): migrations go through Embra, see [Database and migrations](/en/huong-dan/database-va-migration/) |
-| The app takes longer to start than `startup_grace_seconds` | Raise `startup_grace_seconds` (at most 300) |
+| The app crashes on startup: missing secret, no database connection, migrations on startup (the app's database user cannot change the schema) | Read the app log. Remove startup migrations (`prisma migrate deploy`, TypeORM `synchronize: true`…) because the app's database user cannot change the schema. Migrations must go through Embra, see [Database and migrations](/en/huong-dan/database-va-migration/) |
+| The app takes longer to start than `startup_grace_seconds`, so time runs out before it returns 2xx | Raise `startup_grace_seconds` (at most 300) |
 
 **How to fix it:**
 
-1. Open **"Logs"** and read the app log around the failed deploy. Startup crashes show up clearly here.
-2. Read the **"Nội dung từ app — không do Embra viết"** block: your app's response to the last health check.
-3. Fix per the table above and set the health route in `embra.toml`:
+1. Open **"Logs"** and read the app log around the failed deploy. If the app crashed on startup, the error is here.
+2. Read the **"Nội dung từ app (không do Embra viết)"** block: your app's response to the last health check.
+3. Fix per the table above, then set the health route in `embra.toml`:
 
    ```toml
    [deploy]
@@ -281,7 +281,7 @@ CMD php artisan serve --host=0.0.0.0 --port=${PORT:-3000}
 
 <!-- /reason-meta -->
 
-Your `embra.toml` has an error. The sentence always starts with `embra.toml:` and names the wrong field. Found during a build, it shows as [`BUILD_FAILED`](#build_failed) with the same sentence.
+Embra read the `embra.toml` in your repo and found an error, so it did not build or deploy further. The sentence always starts with `embra.toml:` and names the wrong field. If the error is found during a build, it shows as [`BUILD_FAILED`](#build_failed) with the same sentence.
 
 | Error sentence (examples) | How to fix it |
 |---|---|
@@ -295,7 +295,7 @@ Your `embra.toml` has an error. The sentence always starts with `embra.toml:` an
 | `embra.toml: cron.<tên>.schedule: …` | 5-field cron, in UTC, at least 5 minutes apart |
 | `embra.toml: file vượt 65536 byte.` | Shorten the file to at most 64 KiB |
 
-Compare with the [`embra.toml` reference](/en/huong-dan/chuan-bi-app/#embratoml). Check the syntax locally, for example `python3 -c "import tomllib; tomllib.load(open('embra.toml','rb'))"`, then commit and push again.
+Compare your file with the [`embra.toml` reference](/en/huong-dan/chuan-bi-app/#embratoml). Check the syntax locally, for example `python3 -c "import tomllib; tomllib.load(open('embra.toml','rb'))"`, then commit and push again.
 
 **Data safe?** Yes. Nothing is deployed.
 
@@ -309,7 +309,7 @@ Compare with the [`embra.toml` reference](/en/huong-dan/chuan-bi-app/#embratoml)
 
 <!-- /reason-meta -->
 
-Embra cannot read this environment's GitHub repo.
+Embra cannot read the GitHub repo connected to this environment, so it cannot fetch code to build.
 
 **Sentences:**
 
@@ -329,7 +329,7 @@ Embra cannot read this environment's GitHub repo.
 
 **How to fix it:**
 
-1. Open **Cài đặt → "Source code"** (settings → source code) → **"Cài / cập nhật quyền GitHub App"** (install / update GitHub App permissions).
+1. Open **Cài đặt → "Source code"** (settings → source code) → **"Quyền GitHub App"** (GitHub App permissions).
 2. Grant access to the repo on GitHub again.
 3. Check the repo and branch names are still right. Branch renamed? Link the new one.
 4. Click **"Build lại"** (rebuild).
@@ -348,10 +348,10 @@ See also [Deploy from GitHub](/en/huong-dan/deploy-tu-github/#creating-the-app).
 
 <!-- /reason-meta -->
 
-A secret the deploy needs was revoked, or has no valid version left. For example: `Một secret của release đã bị thu hồi sau khi plan. Đặt version mới rồi plan lại.` or `Secret <TÊN> chưa có version nào còn hiệu lực. …`
+The deploy needs a secret that Embra can no longer use: it was revoked or deleted, or it has no valid version left. For example: `Một secret của release đã bị thu hồi sau khi plan. Đặt version mới rồi plan lại.` or `Secret <TÊN> chưa có version nào còn hiệu lực. …`
 
 1. Open **Cài đặt → "Secrets"**, enter a new value, click **"Lưu secret"** (save secret).
-2. Click **"Build lại"** (rebuild) to create a new plan. Secrets reach the app on the next build.
+2. Click **"Build lại"** (rebuild) to create a new plan. Secrets reach the app only on the next build, so after changing a secret you have to rebuild for it to take effect.
 
 See [Secrets](/en/huong-dan/secret/). Hit this while turning a paused app back on? The app stays off until you fix it.
 
@@ -365,7 +365,7 @@ See [Secrets](/en/huong-dan/secret/). Hit this while turning a paused app back o
 
 <!-- /reason-meta -->
 
-The new container runs with a config different from what Embra asked for, so Embra did not move traffic to it. The old version keeps running. This is a safety check on Embra's side; code changes won't fix it. Email hello@embra.cloud with the operation ID.
+The new container runs with a config different from what Embra asked for, so Embra did not move traffic to it and the old version keeps running. This is a check on Embra's side; changing the code in your repo won't fix it. Email hello@embra.cloud with the operation ID.
 
 ### `IMAGE_DIGEST_REQUIRED`
 
@@ -377,7 +377,7 @@ The new container runs with a config different from what Embra asked for, so Emb
 
 <!-- /reason-meta -->
 
-`embra deploy --image` needs an image pinned by digest: `<image>@sha256:<64 hex characters>`, not a tag like `:latest`.
+`embra deploy --image` accepts only an image pinned by digest, in the form `<image>@sha256:<64 hex characters>`, not a tag like `:latest`. Look up the image's digest and run it again in that form.
 
 ### `SOURCE_ARCHIVE_INVALID`
 
@@ -389,7 +389,7 @@ The new container runs with a config different from what Embra asked for, so Emb
 
 <!-- /reason-meta -->
 
-The source `embra deploy` uploaded was rejected (not a valid `tar.gz`, or it has a file type that is not allowed). Remove the unusual files or add them to `.embraignore`, and run again.
+Embra rejected the source that `embra deploy` uploaded, because it is not a valid `tar.gz` or it has a file type that is not allowed. Remove the unusual files or add them to `.embraignore`, and run `embra deploy` again.
 
 ### `SOURCE_TOO_LARGE`
 
@@ -401,7 +401,7 @@ The source `embra deploy` uploaded was rejected (not a valid `tar.gz`, or it has
 
 <!-- /reason-meta -->
 
-The upload is over your plan's limit: the source from `embra deploy`, or a dump file when importing data (larger than your plan's database space). The sentence states the file size and the limit. Make the file smaller (add `.embraignore`, drop tables you don't need) or upgrade.
+The file you uploaded is larger than your plan's limit. This happens with the source from `embra deploy`, or with a dump file when importing data (larger than your plan's database space). The sentence states the file size and the limit. Make the file smaller (add `.embraignore`, drop tables you don't need) or upgrade.
 
 ## Database and migrations
 
@@ -442,7 +442,7 @@ A statement in a migration file is of a kind Embra cannot run yet, so the plan i
 | `CREATE INDEX CONCURRENTLY` shares a file with other statements | Move it to its own file, with only that statement |
 | SQL for another database (MySQL, SQLite) or Postgres syntax Embra cannot parse | Rewrite it as Postgres SQL |
 
-Find the statement by its `#` number (counting from 1) in the file the sentence names; the original statement is in the **"Nội dung từ app — không do Embra viết"** block. The file never ran, so edit it directly, then commit and push again.
+Find the statement by its `#` number (counting from 1) in the file the sentence names; the original statement is in the **"Nội dung từ app (không do Embra viết)"** block. The file never ran, so edit it directly, then commit and push again.
 
 **Data safe?** Yes. Embra refuses at the planning step. Only `SQL của migration đã thay đổi bảng nội bộ của Embra.` happens while running, and Embra rolled that statement back.
 
@@ -456,14 +456,14 @@ Find the statement by its `#` number (counting from 1) in the file the sentence 
 
 <!-- /reason-meta -->
 
-A migration failed:
+A migration failed, either in the rehearsal or on production, and Embra stopped the deploy. There are two cases:
 
 | Error sentence | Where it failed |
 |---|---|
 | `Diễn tập migration thất bại trên bản sao dữ liệu; chưa đụng production. …` | On a copy of your data. Production was not touched |
 | `Migration lỗi trên production dù đã diễn tập thành công: production khác bản sao. Câu lệnh lỗi đã rollback.` | On production. The failing statement was rolled back |
 
-The Postgres error (for example `column "status" of relation "orders" contains null values`) is in the **"Nội dung từ app — không do Embra viết"** block, with the failing file and statement.
+The Postgres error (for example `column "status" of relation "orders" contains null values`) is in the **"Nội dung từ app (không do Embra viết)"** block, with the failing file and statement.
 
 **Common causes:**
 
@@ -471,9 +471,9 @@ The Postgres error (for example `column "status" of relation "orders" contains n
 - Creating a `UNIQUE` constraint or foreign key that existing data violates (duplicates, references to missing rows).
 - Changing a column type when old data cannot be converted (for example text to number).
 - Referencing a table or column that does not exist yet, because of file order.
-- A migration that works on an empty local database but fails with real data.
+- A migration that works on an empty local database but fails with real data, because the error only shows when some row violates it.
 
-**How to fix it:** change the SQL so it works with the existing data. For example, add a required column in three steps:
+**How to fix it:** change the SQL so it works with the data already in the table. For example, to add a required column to a table that already has rows, add the column first, fill in the old rows, and only then set `NOT NULL`:
 
 ```sql
 ALTER TABLE orders ADD COLUMN status text;
@@ -499,7 +499,7 @@ The failing file was not applied, so edit it directly. **Don't edit files applie
 
 <!-- /reason-meta -->
 
-The migration needs a table lock, but another query holds it too long. Embra retries many times with short timeouts so your app does not hang, then stops.
+The migration needs a table lock, but another query has held it too long. Embra waits for the lock with a short timeout and retries several times so your app does not hang, and stops when it runs out of attempts.
 
 Sentence: `Không lấy được khoá bảng trong thời gian cho phép (có truy vấn dài đang giữ). Chưa áp file nào còn dở; code cũ vẫn phục vụ.`
 
@@ -508,7 +508,7 @@ Sentence: `Không lấy được khoá bảng trong thời gian cho phép (có t
 **How to fix it:**
 
 1. Stop the long query: end the report job, or fix the code that opens a transaction without closing it.
-2. Pick a time with little traffic.
+2. Pick a time with little traffic, when fewer queries hold locks on that table.
 3. Create a new plan: click **"Build lại"** (rebuild), or run `embra build`.
 
 **Data safe?** Yes. The file waiting for the lock did not run, no file is half-applied, the old code keeps running. With several files, earlier ones may already be applied; the next plan only runs the rest.
@@ -525,7 +525,7 @@ Sentence: `Không lấy được khoá bảng trong thời gian cho phép (có t
 
 <!-- /reason-meta -->
 
-Not an error: the plan is waiting for approval, and the rehearsal shows the migration will **delete or overwrite data** (for example `DROP COLUMN`, `DROP TABLE`, `DELETE`). Applies to staging too.
+This is not an error. Embra rehearsed the migration and found that it will **delete or overwrite data** (for example `DROP COLUMN`, `DROP TABLE`, `DELETE`), so the plan stops and waits for your approval. This rule applies to staging too.
 
 1. Click **"Xem và duyệt"** (review and approve) and read what data will be lost: tables, columns, estimated rows.
 2. Need that data? Take it out first: **Cài đặt → "Dữ liệu" → "Export dữ liệu"** (settings → data → export data), or copy it to another table in a separate migration.
@@ -546,7 +546,7 @@ Only an Owner or Admin can approve. See [Approving production](/en/huong-dan/dep
 
 <!-- /reason-meta -->
 
-The migration files in the repo do not match what already ran on the environment.
+The migration files in the repo do not match the files that already ran on the environment, so Embra did not create a plan. A migration that has been applied cannot be changed: to change the schema further, add a new file.
 
 | Error sentence | How to fix it |
 |---|---|
@@ -573,7 +573,7 @@ The migration files in the repo do not match what already ran on the environment
 
 <!-- /reason-meta -->
 
-The production schema changed since the rehearsal, so the rehearsal result no longer holds and the plan was cancelled. No file was applied. Create a new plan (click **"Build lại"** (rebuild), or `embra build`) so Embra rehearses again.
+The production schema changed after Embra rehearsed the migration, so the rehearsal result no longer holds and the plan was cancelled. No file was applied. Click **"Build lại"** (rebuild) or run `embra build` to create a new plan, and Embra rehearses again on the current schema.
 
 ### `POOL_IOPS_BUDGET_EXCEEDED`
 
@@ -585,7 +585,7 @@ The production schema changed since the rehearsal, so the rehearsal result no lo
 
 <!-- /reason-meta -->
 
-The server has used up its disk-write budget, so Postgres could not be created. This is a limit on Embra's side. Email hello@embra.cloud with the operation ID.
+The server has used up its disk-write budget, so Embra could not create another Postgres. This is a limit on Embra's side; changing your app or config won't fix it. Email hello@embra.cloud with the operation ID.
 
 ## Domains
 
@@ -599,11 +599,11 @@ The server has used up its disk-write budget, so Postgres could not be created. 
 
 <!-- /reason-meta -->
 
-Embra could not verify your domain yet. It needs **both** the right TXT record and the domain pointing at Embra. The sentence names exactly what is missing, for example:
+Embra could not verify your domain yet. It needs **both** the right TXT record, to show that you own the domain, and the domain pointing at Embra, so traffic reaches the app. The sentence names exactly what is missing, for example:
 
 `Chưa xác minh được www.shop.vn: thiếu bản ghi TXT _embra-challenge.www.shop.vn = embra-verify=…; hostname chưa trỏ về Embra (cần CNAME tới …, hoặc A/AAAA tới IP của edge).`
 
-The DNS values Embra read are in the **"Nội dung từ app — không do Embra viết"** block.
+The DNS values Embra read are in the **"Nội dung từ app (không do Embra viết)"** block.
 
 | Cause | Fix |
 |---|---|
@@ -627,7 +627,7 @@ The records Embra asks for are under **Cài đặt → "Domain"**. When done, cl
 
 <!-- /reason-meta -->
 
-The domain is already verified on another environment on Embra; a domain can only be attached to one app. Sentence: `Hostname này đã được xác minh ở một environment khác.`
+The domain is already verified on another environment on Embra, and a domain can only be attached to one app, so Embra does not verify it again here. Sentence: `Hostname này đã được xác minh ở một environment khác.`
 
 **Causes:** the domain is still attached to an old app, to staging, or to another workspace of yours (for example a trial workspace); or someone else verified it earlier.
 
@@ -652,7 +652,7 @@ Not attached anywhere you know of? Email hello@embra.cloud with the domain name.
 
 <!-- /reason-meta -->
 
-Over a limit of your plan or of the server. The sentence says which limit, usually with numbers.
+What you just did would go over a limit of your plan or of the server, so Embra refused before doing it. The sentence says which limit, usually with numbers.
 
 | Error sentence (examples) | What to do |
 |---|---|
@@ -684,7 +684,7 @@ Over a limit of your plan or of the server. The sentence says which limit, usual
 
 <!-- /reason-meta -->
 
-The 7-day trial has ended. The console shows **"Dùng thử đã hết hạn"** (trial expired).
+Your 7-day trial has ended. The console shows **"Dùng thử đã hết hạn"** (trial expired).
 
 Sentence: `Gói dùng thử đã hết hạn: mọi request tới workspace này bị từ chối và dữ liệu sắp bị xoá. Dữ liệu cần lấy phải export trước hạn.`
 
@@ -709,7 +709,7 @@ Sentence: `Gói dùng thử đã hết hạn: mọi request tới workspace này
 
 <!-- /reason-meta -->
 
-Embra is not letting this account in yet. The console shows **"Chưa vào được Embra"** (cannot get into Embra yet).
+Embra is not letting this account sign up or enter a workspace yet. The console shows **"Chưa vào được Embra"** (cannot get into Embra yet).
 
 | Error sentence | What to do |
 |---|---|
@@ -732,11 +732,11 @@ See [Signing in](/en/huong-dan/tai-khoan-va-goi/#signing-in).
 
 <!-- /reason-meta -->
 
-The account still exists but every workspace it had is deleted: deleted by you, or a trial that ended and was cleaned up after the hold period. The console shows **"Workspace của bạn đã bị xoá"** (your workspace was deleted).
+Your account still exists, but every workspace it had is deleted: either you deleted it, or the trial ended and the workspace was cleaned up after the hold period, so there is no workspace to open. The console shows **"Workspace của bạn đã bị xoá"** (your workspace was deleted).
 
 The trial is once per account. Email hello@embra.cloud to open a new workspace on a paid plan. Data of a deleted workspace cannot be restored.
 
-Since the Embra release with T254, signing in again opens a workspace with no plan instead (see [`PLAN_REQUIRED`](#plan_required)); this code is only returned by older releases.
+Now, signing in again opens a workspace with no plan instead (see [`PLAN_REQUIRED`](#plan_required)); this code is only returned by older releases.
 
 **Retry?** No. Signing in again gives the same error until there is a new workspace.
 
@@ -750,7 +750,7 @@ Since the Embra release with T254, signing in again opens a workspace with no pl
 
 <!-- /reason-meta -->
 
-The workspace has no plan (**"Chưa có gói"**, no plan). Embra opens one when you sign in again after every earlier workspace was deleted: the trial is once per account. A workspace with no plan cannot create projects, environments or forks.
+This workspace has no plan (**"Chưa có gói"**, no plan). Embra opens one when you sign in again after every earlier workspace was deleted, because the trial is once per account. A workspace with no plan cannot create projects, environments or forks, so Embra refuses those.
 
 The owner opens **Thanh toán** (Billing), chooses a plan and pays by bank transfer with the VietQR code. Once the money arrives the plan is active and projects can be created.
 
@@ -813,7 +813,7 @@ The server has no room right now for what you are adding: a new workspace, envir
 
 <!-- /reason-meta -->
 
-Not an error: the plan is waiting for an Owner or Admin to approve. Production **always** needs approval, even without migrations. Staging and previews need approval when a migration changes or deletes data.
+This is not an error: the plan is waiting for an Owner or Admin to approve. Production **always** needs approval, even when there are no migrations. Staging and previews need approval only when a migration changes or deletes data.
 
 1. Open the overview page as an Owner or Admin → **"Xem và duyệt"** (review and approve).
 2. Review the code, config and data changes.
@@ -833,7 +833,7 @@ Developers and AI agents can create plans but cannot approve them. A pending pla
 
 <!-- /reason-meta -->
 
-Something waiting for approval went past its deadline and was cancelled. Nothing was applied.
+Something waiting for approval went past its deadline, so Embra cancelled it and nothing was applied.
 
 | Error sentence | What to do |
 |---|---|
@@ -855,7 +855,7 @@ Something waiting for approval went past its deadline and was cancelled. Nothing
 
 <!-- /reason-meta -->
 
-The environment changed since the plan was made (for example another deploy or rollback finished), so the old plan was cancelled to avoid approving the wrong thing. Create a new plan.
+The environment changed after the plan was made, for example another deploy or rollback just finished. Embra cancelled the old plan so nobody approves the wrong thing. Click **"Build lại"** (rebuild) or run `embra build` to create a new plan.
 
 ### `BINDING_MISMATCH`
 
@@ -867,7 +867,7 @@ The environment changed since the plan was made (for example another deploy or r
 
 <!-- /reason-meta -->
 
-You approved a different plan version from the one waiting (usually a stale page). Reload, review the plan and approve again.
+You approved a different plan version from the one waiting, usually because the page was opened earlier and the plan has changed since. Reload, review the new plan and approve again.
 
 ### `FORBIDDEN_SCOPE`
 
@@ -879,7 +879,7 @@ You approved a different plan version from the one waiting (usually a stale page
 
 <!-- /reason-meta -->
 
-Your role or token does not allow this. Ask an Owner or Admin, or get a higher role. See [Members and roles](/en/workspace/phan-quyen/).
+Your role or token does not allow this, so Embra refused. Ask an Owner or Admin to do it, or ask for a higher role. See [Members and roles](/en/workspace/phan-quyen/).
 
 ### `HUMAN_REQUIRED`
 
@@ -891,7 +891,7 @@ Your role or token does not allow this. Ask an Owner or Admin, or get a higher r
 
 <!-- /reason-meta -->
 
-This needs a real person, and you are using a machine token (CI, agent). Do it in the browser, or run `embra login` and try again. See [Actions that need a real person](/en/workspace/phan-quyen/#actions-that-need-a-real-person).
+This needs a real person, but your request uses a machine token (CI, agent), so Embra refused. Do it in the browser, or run `embra login` with a personal account and try again. See [Actions that need a real person](/en/workspace/phan-quyen/#actions-that-need-a-real-person).
 
 ### `REAUTH_REQUIRED`
 
@@ -903,7 +903,7 @@ This needs a real person, and you are using a machine token (CI, agent). Do it i
 
 <!-- /reason-meta -->
 
-Your sign-in is more than 12 hours old, and this action needs a fresh one. Console: click **"Đăng nhập lại bằng GitHub"** (sign in again with GitHub) or **"Đăng nhập lại bằng Google"** right under the error. CLI: run `embra login` again.
+This action needs a fresh sign-in, and yours is more than 12 hours old. Console: click **"Đăng nhập lại bằng GitHub"** (sign in again with GitHub) or **"Đăng nhập lại bằng Google"** right under the error. CLI: run `embra login` again.
 
 ### `LAST_OWNER`
 
@@ -915,7 +915,7 @@ Your sign-in is more than 12 hours old, and this action needs a fresh one. Conso
 
 <!-- /reason-meta -->
 
-This change would leave the workspace (or agency account) without an owner. Make someone else an owner first, then try again.
+This change would leave the workspace (or agency account) without any owner, so Embra refused. Make someone else an owner first, then repeat this change.
 
 ### `UNAUTHENTICATED`
 
@@ -927,7 +927,7 @@ This change would leave the workspace (or agency account) without an owner. Make
 
 <!-- /reason-meta -->
 
-The token is missing, wrong or expired. Sign in to the console again, run `embra login`, or use a valid token.
+The request carries no valid token: it is missing, wrong or expired. Sign in to the console again, run `embra login`, or use a valid token.
 
 ### `CSRF_FAILED`
 
@@ -939,7 +939,7 @@ The token is missing, wrong or expired. Sign in to the console again, run `embra
 
 <!-- /reason-meta -->
 
-The browser sent a request without a valid protection token, usually because the tab was open too long or opened from another site. Reload and try again.
+Embra refused the request because the browser did not send a valid CSRF protection token, usually because the tab was open too long or the request came from another site. Reload and try again.
 
 ### `DEVICE_ACCESS_DENIED`
 
@@ -951,7 +951,7 @@ The browser sent a request without a valid protection token, usually because the
 
 <!-- /reason-meta -->
 
-You clicked deny when approving the CLI sign-in. Run `embra login` again if it is your machine.
+You clicked deny when approving the CLI sign-in, so the CLI did not get access. If it is your machine and you clicked by mistake, run `embra login` again.
 
 ### `DEVICE_CODE_EXPIRED`
 
@@ -963,7 +963,7 @@ You clicked deny when approving the CLI sign-in. Run `embra login` again if it i
 
 <!-- /reason-meta -->
 
-The CLI sign-in code expired before you approved it in the browser. Run `embra login` again for a new code.
+The CLI sign-in code expired before you approved it in the browser, so it can no longer be used. Run `embra login` again for a new code.
 
 ## Rollback and restore
 
@@ -984,7 +984,7 @@ You cannot roll back to the chosen version because migrations ran after it. A ro
 - `Đã có N file migration áp lên environment sau release …. Rollback chỉ trả code, không tua dữ liệu: …`
 - `Đã có N migration áp lên database hiện tại sau lúc chuyển; database cũ không có chúng nên không rollback được.`
 
-The list of migrations is in the **"Nội dung từ app — không do Embra viết"** block.
+The list of migrations is in the **"Nội dung từ app (không do Embra viết)"** block.
 
 **What to do:**
 
@@ -1004,7 +1004,7 @@ The list of migrations is in the **"Nội dung từ app — không do Embra vi�
 
 <!-- /reason-meta -->
 
-The rollback target uses an old database (from before a restore), but that database was deleted when its retention ended. The old data only exists in an export you took earlier. See [Backups and restore](/en/huong-dan/database-va-migration/#backups-and-restore).
+The version you chose to roll back to uses an old database, one from before a restore. That database was deleted when its retention ended, so Embra cannot roll back. The old data only exists in an export you took earlier, if you took one. See [Backups and restore](/en/huong-dan/database-va-migration/#backups-and-restore).
 
 ### `RESTORE_POINT_UNAVAILABLE`
 
@@ -1016,7 +1016,7 @@ The rollback target uses an old database (from before a restore), but that datab
 
 <!-- /reason-meta -->
 
-The restore point you chose cannot be used: no usable backup yet, or the point is outside the restorable range. The sentence gives the valid range. Open **"Xem mốc khôi phục"** (view restore points) and pick a point inside it.
+Embra cannot restore to the point you chose, because there is no usable backup yet or the point is outside the restorable range. The sentence gives the valid range. Open **"Xem mốc khôi phục"** (view restore points) and pick a point inside it.
 
 ### `MIGRATION_AFTER_RESTORE_POINT`
 
@@ -1040,7 +1040,7 @@ A migration ran after the point you chose. Restoring there would remove table st
 
 <!-- /reason-meta -->
 
-The backup is missing data (WAL) before the chosen point, so the restore cannot reach that exact point. Production was not touched. Email hello@embra.cloud with the operation ID and the point you chose.
+The backup is missing part of the data (WAL) before the point you chose, so Embra cannot build a restore that reaches that exact point. Production was not touched. Email hello@embra.cloud with the operation ID and the point you chose.
 
 ### `BACKUP_WAL_GAP`
 
@@ -1052,7 +1052,7 @@ The backup is missing data (WAL) before the chosen point, so the restore cannot 
 
 <!-- /reason-meta -->
 
-The last automatic test restore found a gap in the backup. The console shows **"Lần restore thử gần nhất thiếu dữ liệu — vùng khôi phục cần kiểm tra lại."** (the last test restore was missing data; the restorable range needs checking). The running app and database are not affected, but don't rely on the restorable range until the Embra team checks it. Email hello@embra.cloud.
+The last automatic test restore found a gap in the backup. The console shows **"Lần restore thử gần nhất thiếu dữ liệu. Vùng khôi phục cần kiểm tra lại."** (the last test restore was missing data; the restorable range needs checking). The running app and database are not affected, but don't rely on the restorable range until the Embra team checks it. Email hello@embra.cloud.
 
 ### `BACKUP_DATA_CORRUPT`
 
@@ -1141,7 +1141,7 @@ Embra lost contact while running a migration on production, so it does not know 
 
 <!-- /reason-meta -->
 
-The environment is blocked after an incident with an unknown outcome ([`RECOVERY_REQUIRED`](#recovery_required) or [`MIGRATION_UNKNOWN`](#migration_unknown)). Every change is refused until the Embra team has checked, including approving a pending deploy or import plan. The plan stays awaiting approval: once unblocked you can approve it again (if it has not expired). **"Từ chối"** (reject) still works. The overview shows **"Đội Embra cần kiểm tra trước khi bạn deploy tiếp"**, and the service shows **"Chờ đội Embra kiểm tra"** (waiting for the Embra team to check).
+The environment is blocked after an incident with an unknown outcome ([`RECOVERY_REQUIRED`](#recovery_required) or [`MIGRATION_UNKNOWN`](#migration_unknown)). Every change is refused until the Embra team has checked, including approving a pending deploy or import plan. The plan stays awaiting approval: once unblocked you can approve it again (if it has not expired). **"Từ chối"** (reject) still works. The overview shows **"Đội Embra cần kiểm tra trước khi bạn deploy tiếp"**.
 
 Sentence: `Environment đang bị chặn sau một sự cố chưa rõ kết quả. Liên hệ đội Embra (hello@embra.cloud).`
 
@@ -1163,7 +1163,7 @@ The sentence `Database không ở trạng thái sẵn sàng (…). Liên hệ đ
 
 <!-- /reason-meta -->
 
-The environment has another operation still running (build, deploy, database creation, restore…), or it is being deleted. Wait for it to finish and try again. Follow progress under **"Lần deploy"** (deploys).
+The environment has another operation still running (build, deploy, database creation, restore…), or it is being deleted. Embra does not accept a new operation right now. Wait for that one to finish and try again. Follow progress under **"Lần deploy"** (deploys).
 
 ### `INVALID_INPUT`
 
@@ -1175,7 +1175,7 @@ The environment has another operation still running (build, deploy, database cre
 
 <!-- /reason-meta -->
 
-Invalid input: a name in the wrong format, a value out of range, a missing field. The sentence usually names the field. Fix it and try again.
+Embra did not accept the request because the input is invalid, for example a name in the wrong format, a value out of range, or a missing field. The sentence usually names the field. Fix it and try again.
 
 Common sentences:
 
@@ -1193,7 +1193,7 @@ Common sentences:
 
 <!-- /reason-meta -->
 
-What you asked for (project, environment, domain, token…) was not found. It may have been deleted, or it belongs to another workspace. Check the name or ID, and that you are in the right workspace.
+Embra could not find what you asked for (project, environment, domain, token…). Usually it was deleted, or it belongs to a different workspace from the one you are using. Check the name or ID again, and that you are in the right workspace.
 
 ### `IDEMPOTENCY_CONFLICT`
 
@@ -1205,7 +1205,7 @@ What you asked for (project, environment, domain, token…) was not found. It ma
 
 <!-- /reason-meta -->
 
-A repeated request used the same `Idempotency-Key` with different content, or the request already ran and its secret value cannot be returned again. Send a new request with a new key.
+Embra refused the request because this `Idempotency-Key` was already used: this time the content differs from the first request, or the earlier request already ran and its secret value cannot be returned again. Send a new request with a new key.
 
 ### `FORK_SECRET_IS_PROD`
 
@@ -1217,7 +1217,7 @@ A repeated request used the same `Idempotency-Key` with different content, or th
 
 <!-- /reason-meta -->
 
-The value you set for a fork is the same as a production secret. Forks may not use real keys. Create a test or sandbox key at the provider (payments, email…) and set that instead.
+The value you set for a fork is the same as a production secret, and forks may not use real keys. Create a test or sandbox key at the provider (payments, email…) and set that instead.
 
 ### `RATE_LIMITED`
 
@@ -1229,7 +1229,7 @@ The value you set for a fork is the same as a production secret. Forks may not u
 
 <!-- /reason-meta -->
 
-Too many requests in a short time. Wait a few seconds and try again. Safe to retry.
+You sent too many requests in a short time, so Embra is refusing them for now. Wait a few seconds and try again; it is safe to retry.
 
 ### `TEMPORARILY_UNAVAILABLE`
 
@@ -1277,7 +1277,7 @@ Raised by the CLI or `embra mcp`. You used `--wait`, `embra wait` or `embra_wait
 
 <!-- /reason-meta -->
 
-An error on Embra's side. Try once more. Still failing? Email hello@embra.cloud with the operation ID and time.
+An error on Embra's side, not caused by your input. Try once more. Still failing? Email hello@embra.cloud with the operation ID and time.
 
 ## CLI exit codes
 

@@ -22,7 +22,7 @@ A rollback reruns the deploy **right before** the running one: start, health che
 - No approval needed, even in production, because that version was already approved and ran.
 
 1. Open the environment and find the **"Lịch sử & khôi phục"** (history & restore) rail at the top.
-2. Click **"Quay về bản trước"** (roll back). The button only shows after at least 2 successful deploys, and is locked while another operation runs.
+2. Click **"Quay về bản trước"** (roll back). The button only shows after at least 2 successful deploys, because there must be a previous version to go back to, and it is locked while another operation runs.
 3. Production: type the environment name, then click **"Quay về bản trước"** in the dialog.
 4. Embra opens the operation page. The old version has traffic when the state reads **"Deploy thành công"** (deployed).
 
@@ -57,54 +57,11 @@ A rollback restores code, not the schema. Old code may not run on the new schema
 
 ## Database backups
 
-Every environment with Postgres is backed up automatically; nothing to turn on.
-
-| Item | Detail |
-|---|---|
-| Continuous | Every change is recorded (WAL) and pushed to the backup at least once a minute |
-| Full backups | Every 7 days; the 2 most recent are kept |
-| Restorable range | From the oldest full backup kept up to about 1–2 minutes ago. New database: starts at the first full backup. Database older than 2 weeks: 7 to 14 days long, depending on when the latest full backup ran |
-| Where | On the server, on a separate disk from the database, plus a copy on Cloudfly object storage in Hanoi (synced about every minute) |
-| Restore tests | Paid plans: **every day** Embra rebuilds the database on an isolated copy (snapshot + WAL), checks data integrity (databases up to 10 GiB) and measures the recovery time (RTO); **every week** it test-restores the offsite copy. Trial: every 7 and 30 days. The result shows under **Backup** in the status band at the top of the environment page |
-| Backup checks | Every hour Embra checks that the WAL in the backup has no gap, every day it compares the files with the offsite copy, and after each full backup it verifies the checksum of the whole backup |
-
-| Console shows | Meaning |
-|---|---|
-| **"Restore thử đạt"** (restore test passed) | The latest restore test succeeded |
-| **"Chưa restore thử"** (not restore-tested) | New database, first restore test not run yet |
-| **"Restore thử thiếu dữ liệu"** (restore test came up short) | The backup is missing a stretch ([`BACKUP_WAL_GAP`](/en/loi/#backup_wal_gap)) |
-| **"Restore thử thất bại"** (restore test failed) | The backup could not be rebuilt. Don't rely on the restore range; email hello@embra.cloud |
-| **"Dữ liệu có trang hỏng"** (damaged pages) | The restore test rebuilt the database, but the integrity check found damaged pages in the original database ([`BACKUP_DATA_CORRUPT`](/en/loi/#backup_data_corrupt)). Don't restore over it; email hello@embra.cloud |
-| **"Kho backup thiếu dữ liệu"** (backup missing data) | The latest restore test passed, but the backup is missing WAL, has damaged metadata, or the offsite copy is missing files, so some points in time cannot be restored yet. The Embra team has been alerted |
-
-Details: **Kiến trúc** (architecture) → click the database → **Kiểm khôi phục** (restore checks). It shows the latest restore test and its RTO, each backup check, the checks of the last 30 days, and **Kiểm ngay** (check now) for Owner, Admin and Developer.
+Moved to [Backups and restore checks](/en/huong-dan/backup-va-kiem-khoi-phuc/#database-backups).
 
 ### Offsite backup lock
 
-Paid plans: the copy on Cloudfly is locked with S3 Object Lock (COMPLIANCE mode). While it is locked **nobody can delete it, not even Embra**, not even with the Cloudfly account key or root on the server.
-
-| Item | Detail |
-|---|---|
-| Lock length | 3 to 4 days, extended continuously: when less than 3 days are left Embra moves it back to 4 days (checked every 10 minutes) |
-| Lock checks | Every hour Embra reads the lock directly from S3; every day it tries to delete a locked copy, and S3 must refuse |
-| Trial | Not locked |
-| Deleting an environment | The Cloudfly copy is deleted once its lock ends, within the limit in the [privacy policy](https://embra.cloud/privacy/#xoa-env) |
-
-The lock line under **Kiểm khôi phục** (restore checks):
-
-| Console shows | Meaning |
-|---|---|
-| **"Backup offsite khoá tới &lt;date&gt;, không ai xoá được trước lúc đó, kể cả Embra"** (locked until …, nobody can delete it before then, not even Embra) | The date comes from the latest lock read on S3, not from Embra's own records |
-| **"S3 từ chối lệnh xoá thử &lt;time&gt;"** (S3 refused a test delete) | The daily test delete was blocked by S3: the lock holds |
-| **"Khoá backup offsite còn dưới 2 ngày"** (lock has less than 2 days left) | Lock extension is not running. The Embra team has been alerted |
-| **"Backup offsite bị khoá dài bất thường, đội Embra đang kiểm"** (locked unusually long) | A lock is longer than the one Embra sets, so someone else set it |
-| **"Lệnh xoá thử backup offsite không bị chặn, đội Embra đang kiểm"** (test delete not blocked) | The daily test delete was not blocked by S3 |
-| **"Chưa đọc được khoá backup offsite"** (could not read the lock) | The latest lock read failed or is more than 3 hours old. It does not mean the lock is gone |
-| **"Backup offsite chưa khoá (chỉ gói trả phí)"** (not locked, paid plans only) | The database is on a trial |
-
-CLI: `embra db insurance --env <project>/<env>` prints a `Khoá offsite: …` line; `--json` has `offsite_lock_state` (`locked`, `short`, `tampered`, `unknown`, `not_covered`) and `offsite_locked_until` under `repo`.
-
-Backups pause while the database is stopped or the environment is blocked after an incident.
+Moved to [Backups and restore checks](/en/huong-dan/backup-va-kiem-khoi-phuc/#offsite-backup-lock).
 
 ## Restoring the database to a point in time
 
@@ -135,10 +92,10 @@ app vẫn dùng database cũ         database cũ giữ 72 giờ, chỉ đọc
 3. Click **"Chuyển sang bản này"** (switch to this copy), or **"Huỷ bản khôi phục"** (cancel this restore) to drop it.
 4. Embra moves the app to the new database without stopping it.
 
-The approver must have signed in on the web within 12 hours. If nobody approves within 2 hours, the copy is cancelled and cleaned up; start again from step 1.
+Whoever switches must have signed in on the web within 12 hours. You have 2 hours to switch; after that Embra cancels and cleans up the restored copy, and you start again from step 1.
 
 :::caution[Data written after the chosen point is lost]
-After the switch, anything the app wrote after the restore point is not in the new database. During the switch the old database becomes read-only, so the app may report write errors for a few seconds.
+The new database only has data up to the point you chose, so anything the app wrote after that point is not in it. During the switch the old database becomes read-only, so the app may report write errors for a few seconds.
 :::
 
 ### Going back to the old database after a restore
@@ -150,7 +107,7 @@ The old database is kept for **72 hours** after the switch (trial: 24 hours). Du
 - If a migration ran on the new database after the switch, the rollback is blocked with [`ROLLBACK_INCOMPATIBLE`](/en/loi/#rollback_incompatible).
 
 :::danger[Writes to the new database are lost]
-Going back to the old database discards everything the app wrote to the new database since the switch. There is no way to get that back.
+Going back to the old database means discarding everything the app wrote to the new database since the switch, and you can't get that back.
 :::
 
 ### When a restore does not work
@@ -190,10 +147,11 @@ embra db restore --env <project>/<env> --to 2026-11-01T08:30:00+07:00
 embra export --env <project>/<env>
 ```
 
-`embra db restore` only creates the restored copy. The switch still needs an Owner or Admin to approve.
+`embra db restore` only creates the restored copy. The switch still needs an Owner or Admin to approve, so after this command you go to the console (or ask an Owner or Admin) to switch.
 
 ## See also
 
+- [Backups and restore checks](/en/huong-dan/backup-va-kiem-khoi-phuc/)
 - [Row-level undo](/en/huong-dan/undo-tung-dong/)
 - [Incident runbook](/en/huong-dan/runbook-su-co/)
 - [Database and migrations](/en/huong-dan/database-va-migration/)

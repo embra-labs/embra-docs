@@ -18,18 +18,18 @@ migrations/
   0003_index_orders_created_at.sql
 ```
 
-- File names follow **`NNNN_name.sql`**: 4 digits, then lowercase letters, digits or `_`. Other names are skipped (the build log lists them).
-- Files run in name order. Only files directly in the folder are read, not subfolders.
+- Name files like **`NNNN_name.sql`**: 4 digits, then lowercase letters, digits or `_`. Files with other names are skipped, and the build log lists them.
+- Files run in name order. Embra only reads files directly in the folder, not subfolders.
 - **Never edit a file that has already run.** For a further change, add a new file with a higher number.
-- Each file runs in one transaction. Don't write `BEGIN` or `COMMIT`.
+- Each file runs in one transaction, so don't write `BEGIN` or `COMMIT`.
 - Each file is at most 256 KiB; each deploy at most 100 files and 2 MiB in total.
 
 ### Using Prisma
 
-Prisma stores migrations as `prisma/migrations/<timestamp>_<name>/migration.sql`, which Embra doesn't read. Remove `prisma migrate deploy` from the start command (keep `prisma generate` in the build), then pick one of two ways:
+Prisma stores migrations as `prisma/migrations/<timestamp>_<name>/migration.sql`, which Embra can't read. Remove `prisma migrate deploy` from the start command (keep `prisma generate` in the build), then pick one of two ways:
 
-- **The repo already has Prisma migrations:** copy them into a flat folder, numbered in order (run it again after each `prisma migrate dev` and commit; existing files keep their names, only new ones are added).
-- **Write each file yourself:** generate SQL with `prisma migrate diff … --script > migrations/0002_name.sql`, review and commit.
+- **The repo already has Prisma migrations:** copy them into a flat folder, numbered in order. After each `prisma migrate dev`, run it again and commit. Existing files keep their names and only new ones are added.
+- **Write each file yourself:** generate SQL with `prisma migrate diff … --script > migrations/0002_name.sql`, read it, then commit.
 
 <details>
 <summary>Script to copy Prisma migrations</summary>
@@ -49,11 +49,11 @@ done
 
 </details>
 
-A Dockerfile based on Alpine needs `RUN apk add --no-cache openssl` for Prisma; the build can download it.
+A Dockerfile based on Alpine needs `RUN apk add --no-cache openssl` before Prisma will run. The build's network can download this package.
 
 ## How Embra checks migrations
 
-Every plan with migrations is first **rehearsed on a copy of your data**. If the rehearsal fails, production hasn't been touched. Each statement goes into a group:
+Every plan with migrations is first **rehearsed on a copy of your data** before it runs for real, so if the rehearsal fails, production hasn't been touched. Embra puts each statement into a group:
 
 | Group | Examples | Needs approval |
 |---|---|---|
@@ -61,9 +61,9 @@ Every plan with migrations is first **rehearsed on a copy of your data**. If the
 | Changes or deletes data | `DROP TABLE`, `DROP COLUMN`, renaming a table or column, `UPDATE`, `DELETE`, `INSERT` | Always, staging included |
 | Locks a table for long | `CREATE INDEX` (without `CONCURRENTLY`), `ALTER COLUMN TYPE`, `SET NOT NULL`, adding a foreign key | Production only |
 | Cannot run in a transaction | `CREATE INDEX CONCURRENTLY`: must be the only statement in its file | Production only |
-| **Not supported yet** | functions, procedures, triggers, views, `DO`, extensions, `CREATE SCHEMA`, `GRANT`/`REVOKE`, `BEGIN`/`COMMIT`, `COPY` | Refused |
+| **Not supported yet** | functions, procedures, triggers, views, `DO`, extensions, `CREATE SCHEMA` (except `CREATE SCHEMA IF NOT EXISTS public`), `GRANT`/`REVOKE`, `BEGIN`/`COMMIT`, `COPY` | Refused |
 
-Production **always** needs an Owner or Admin to approve, even with no migration. If a migration may lose data, the approver also types `CONFIRM_MIGRATION`.
+Production **always** needs an Owner or Admin to approve, even when there is no migration. If a migration may lose data, the approver must also type `CONFIRM_MIGRATION`.
 
 ## When something goes wrong
 
@@ -76,4 +76,4 @@ Production **always** needs an Owner or Admin to approve, even with no migration
 
 ## Backups and restore
 
-Moved to [Database](/en/huong-dan/database/#backups) and [Rollback and restoring backups](/en/huong-dan/rollback-va-khoi-phuc/#database-backups).
+Moved to [Database](/en/huong-dan/database/#backups) and [Backups and restore checks](/en/huong-dan/backup-va-kiem-khoi-phuc/#database-backups).

@@ -20,8 +20,8 @@ An Owner or Admin does this in the browser. The CLI can only list members (`embr
 
 The invite shows in the list as **"Chờ đăng nhập · hết hạn …"** (Waiting to sign in · expires …). To cancel it, click **"Thu hồi"** (Revoke) on that row.
 
-:::note[Embra does not email invites yet]
-Embra sends no email for workspace invites. Tell the person yourself: open the console and sign in with the exact email that was invited.
+:::note[Invite email]
+Embra emails the invite to that address, with a **Nhận lời mời** (accept invite) button that opens the login page. The person still has to sign in with the exact email that was invited. If the email does not arrive, ask them to check spam, or to open the console and sign in with that email.
 :::
 
 ## What the invited person does
@@ -51,7 +51,7 @@ One person can belong to several workspaces, for example an agency developer wor
 2. Click **"Gỡ"** (Remove) on the person's row.
 3. Click **"Gỡ khỏi workspace"** (Remove from workspace) to confirm, or **"Giữ lại"** (Keep) to cancel.
 
-- Every session and token that person created is revoked at once, including CI tokens running in a pipeline. If a pipeline must keep running, someone who stays creates a new token before the removal.
+- When you remove someone, every session and token that person created is revoked at once, including CI tokens running in a pipeline. If a pipeline must keep running, ask someone who stays to create a new token before the removal.
 - The workspace must keep at least one Owner.
 
 ## What an agency account is
@@ -59,7 +59,7 @@ One person can belong to several workspaces, for example an agency developer wor
 An **agency account** is a partner's billing account that pays for several workspaces (one per client or project).
 
 - Embra opens agency accounts for partners. For the partner programme terms, email hello@embra.cloud.
-- Each client workspace keeps its own plan (Start, Build or Grow) and its own limits.
+- Each client workspace keeps its own plan and limits. A pool-plan workspace has its own pool.
 - The agency account gets **one consolidated invoice** for all its workspaces, with the discount on list prices agreed in the partner terms.
 - Once you belong to an agency account, the account menu shows **"Tài khoản agency"** (Agency account).
 
@@ -82,23 +82,25 @@ Only an Owner of the agency account, in the browser.
 1. Open the account menu → **"Tài khoản agency"** (Agency account).
 2. Click **"Tạo workspace cho khách"** (Create a client workspace).
 3. Enter **"Tên workspace (tên khách hoặc dự án)"** (Workspace name, client or project).
-4. Choose a **Gói** (Plan): Start, Build or Grow.
+4. Choose a **Gói** (Plan). The monthly price is shown next to the plan name.
 5. Click **"Tạo và mở workspace"** (Create and open workspace).
 
 - The workspace is on a paid plan at once, with no trial. You are its Owner.
 - It is billed by the day from today on the agency account's invoice.
-- The line under the account name shows how many workspaces you have out of the maximum. At the maximum the create button is disabled; email hello@embra.cloud for more.
-- While an invoice is overdue, you can't create new workspaces.
+- The line under the account name shows how many workspaces you have out of the maximum. When you reach the maximum the create button is disabled; to get more workspaces, email hello@embra.cloud.
+- While an invoice is overdue, you can't create new workspaces, so pay that invoice first.
 
 ## Managing client workspaces
 
-**"Workspace của khách"** (Client workspaces) lists every workspace of the account with its plan and monthly price.
+**"Workspace của khách"** (Client workspaces) lists every workspace of the account with its plan and monthly price. A pool-plan workspace shows **"Pool"** followed by its size.
 
 - Click **"Mở"** (Open) to switch to it.
+- **"Đổi pool"** (change pool; account Owner only, only on pool-plan rows): increase or lower that workspace's RAM and disk. Rules and amounts: [Increasing and lowering the pool](/en/huong-dan/goi-gioi-han-va-hoa-don/#increasing-and-lowering-the-pool).
+- **"Chuyển pool"** (move pool; account Owner only, shown when there are at least two pool-plan workspaces): move RAM (128 MiB per step) and disk (GB) from one workspace to the other, at no cost. A prepaid part moves only between two workspaces on the same prepaid period. The source must still have room for the apps and databases it has set up.
 - **"Bạn chưa là thành viên"** (You are not a member): you have no role in that workspace, so you can't open it. The workspace Owner invites you like any other member.
 - To invite the client's people, follow [Inviting someone into the workspace](#inviting-someone-into-the-workspace). Recommended role split: [Agencies working for a business](/en/workspace/phan-quyen/#agencies-working-for-a-business).
 
-People in a client workspace do not see amounts. Their **"Thanh toán"** (Billing) page says "… thanh toán cho bạn" (… pays for you), meaning the agency account pays.
+People in a client workspace do not see amounts, because the agency account is the one that pays. Their **"Thanh toán"** (Billing) page only says "… thanh toán cho bạn" (… pays for you).
 
 ## Paying the consolidated invoice
 
@@ -107,6 +109,8 @@ People in a client workspace do not see amounts. Their **"Thanh toán"** (Billin
 When an invoice is unpaid, the top of the page shows the VietQR code, the amount and the transfer note. Scan it with your banking app as for a normal workspace. See [Choosing a plan and paying](/en/huong-dan/tai-khoan-va-goi/#choosing-a-plan-and-paying).
 
 ## Prepaying 3, 6 or 12 months for a client
+
+Pool plans have no prepay yet.
 
 An Owner of the agency account can prepay each client workspace.
 
@@ -124,7 +128,7 @@ Refunds on a prepaid term follow the [Terms, section 4](https://embra.cloud/term
 
 ## Handing a workspace over to the client
 
-The console has no handover button yet. To change who pays for a workspace (for example an agency handing it to the client), email hello@embra.cloud; the Embra team does it by hand. During a prepaid term, the paid term goes with the workspace.
+The console has no handover button yet, so to change who pays for a workspace (for example an agency handing it to the client), you email hello@embra.cloud and the Embra team does it by hand. If the workspace is in a prepaid term, the paid term goes with the workspace.
 
 To change the workspace Owner, follow [Agencies working for a business](/en/workspace/phan-quyen/#agencies-working-for-a-business).
 

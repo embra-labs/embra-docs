@@ -13,20 +13,20 @@ sidebar:
 | Build-time: `VITE_*`, `NEXT_PUBLIC_*`… | `[build] env` in `embra.toml` | No |
 | `DATABASE_URL`, `PORT`, `S3_*` | Set by Embra | Yes |
 
-- `embra.toml` has **no** `[deploy] env`. Unknown fields in `embra.toml` fail the build ([`REPO_CONFIG_INVALID`](/en/loi/#repo_config_invalid)).
-- Adding, changing and revoking a single secret: see [Secrets](/en/huong-dan/secret/).
+- `embra.toml` has **no** `[deploy] env`. Unknown fields in `embra.toml` fail the build ([`REPO_CONFIG_INVALID`](/en/loi/#repo_config_invalid)), so don't try to declare runtime variables there.
+- To add, change or revoke a single secret, see [Secrets](/en/huong-dan/secret/).
 
 ## Pasting a whole .env file
 
 1. Open the environment's **Cài đặt → Secrets** → **"Dán .env"** (paste .env).
 2. Paste into **Nội dung .env** (.env contents), or pick a file under **"Hoặc chọn file .env"** (or choose a .env file).
-3. Check the table: each line is **Mới** (new), **Đổi giá trị** (replace value), **Giữ nguyên** (keep current) or **Bỏ qua** (skipped). Untick lines you don't want.
+3. Check the table: each line is marked **Mới** (new), **Đổi giá trị** (replace value), **Giữ nguyên** (keep current) or **Bỏ qua** (skipped). Untick the lines you don't want to save.
 4. Click **"Lưu … secret"** (save … secrets).
-5. Click **"Build lại"** (rebuild), if shown, so the app picks up the new values.
+5. Click **"Build lại"** (rebuild), if shown, because the app only picks up new values on the next build.
 
 ![Importing secrets from .env: each line is Mới, Đổi giá trị or Bỏ qua](../../../../assets/screens/env-paste.png)
 
-The file is read in your browser; only the lines you keep are sent to the server.
+The console reads the file in your browser, and only the lines you keep are sent to the server.
 
 <details>
 <summary>How the console reads a .env file</summary>
@@ -41,7 +41,7 @@ The file is read in your browser; only the lines you keep are sent to the server
 
 ## "Còn thiếu … biến" (… variables missing)
 
-If the repo has a `.env.example` (or `.env.sample`), Embra reads the variable **names** in it on every build. Names with no secret yet show under **"Còn thiếu … biến"** on the Secrets page → click **"Thêm"** (add) next to a name.
+If the repo has a `.env.example` (or `.env.sample`), Embra reads the variable **names** in it on every build. Names you have not set a secret for show under **"Còn thiếu … biến"** on the Secrets page. Click **"Thêm"** (add) next to a name to enter its value.
 
 <details>
 <summary>Details</summary>
@@ -62,12 +62,12 @@ If the repo has a `.env.example` (or `.env.sample`), Embra reads the variable **
 | `S3_ENDPOINT`, `S3_PUBLIC_ENDPOINT`, `S3_BUCKET`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_FORCE_PATH_STYLE` | The environment has an Embra bucket | See [File storage](/en/huong-dan/luu-file/) |
 | `EMBRA_GIT_SHA` | Builds from a GitHub commit | The full 40-character commit SHA. Not set for builds from an uploaded folder (`embra up`) |
 
-Embra does **not** set `TZ`: containers run on UTC. For Vietnam time, set a secret `TZ` = `Asia/Ho_Chi_Minh`.
+Embra does **not** set `TZ`, so containers run on UTC. For Vietnam time, set a secret `TZ` = `Asia/Ho_Chi_Minh`.
 
-On a name clash: a secret overrides an older plain variable; Embra's `DATABASE_URL` and `S3_*` override secrets. `PORT` is the exception: your secret wins.
+When two sources use the same name, a secret overrides an older plain variable, and Embra's `DATABASE_URL` and `S3_*` override secrets. `PORT` is the exception: your secret wins.
 
 :::caution[A `PORT` secret that differs from `[deploy] port` breaks the deploy]
-Embra health-checks the app on the port in `[deploy] port`. If a `PORT` secret makes the app listen elsewhere, the health check fails and the deploy stops with [`HEALTHCHECK_FAILED`](/en/loi/#healthcheck_failed). To change the port, edit `[deploy] port`.
+Embra health-checks the app on the port in `[deploy] port`. If a `PORT` secret makes the app listen on another port, the health check fails and the deploy stops with [`HEALTHCHECK_FAILED`](/en/loi/#healthcheck_failed). To change the port, edit `[deploy] port`.
 :::
 
 ## Names reserved for Embra
@@ -83,29 +83,29 @@ Embra health-checks the app on the port in `[deploy] port`. If a `PORT` secret m
 env = { VITE_API_URL = "https://api.cuahang.vn", NEXT_PUBLIC_SHOP = "Cửa hàng" }
 ```
 
-- Only exist during the build, never in the running app. **Don't put secret values here**: the file lives in your repo.
-- Builds receive **no** secrets.
-- With a `Dockerfile`, each variable is passed as a build arg; declare `ARG` before using it:
+- These variables only exist during the build, never in the running app. **Don't put secret values here**, because `embra.toml` lives in your repo.
+- Builds receive **no** secrets, so a value that must stay private can't be used at build time.
+- With a `Dockerfile`, each variable is passed as a build arg, and you must declare `ARG` before using it:
 
   ```dockerfile
   ARG VITE_API_URL
   RUN npm run build
   ```
 
-- Without a `Dockerfile` (Railpack), the variables are available during the build with no declaration.
+- Without a `Dockerfile` (Railpack), the variables are available during the build and you declare nothing extra.
 
 ## One set of variables per environment
 
-- Secrets on production are **not** on staging or previews, and the other way round. Set them per environment.
+- Secrets on production are **not** on staging or previews, and the other way round, so set secrets separately in each environment.
 - Pull request previews don't carry production secrets.
-- `[build] env` is the same everywhere because it lives in the repo.
+- `[build] env` is the same in every environment because it lives in the repo.
 
 See [Staging, production and approval](/en/huong-dan/staging-production-va-duyet/).
 
 ## When the app picks up new values
 
-- Saving a secret does **not** restart the app. New values arrive on the **next build + deploy**: push code, or click **"Deploy"** / **"Build lại"** (rebuild) on the overview page.
-- The plan shows the approver **Thêm secret**, **Bỏ secret**, **Đổi secret** (added, removed, changed secrets), never the values.
+- Saving a secret does **not** restart the app. New values arrive on the **next build + deploy**, so push code, or click **"Deploy"** / **"Build lại"** (rebuild) on the overview page.
+- The approver sees the lines **Thêm secret**, **Bỏ secret**, **Đổi secret** (added, removed, changed secrets) in the plan, without the values.
 - Production still waits for an Owner or Admin to approve, as with every deploy.
 
 ## Limits

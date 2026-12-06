@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-Embra là nền tảng hosting cho Việt Nam: connect repo GitHub → Embra build trong microVM → deploy app kèm Postgres riêng, luôn có đường lui cho data.
+Embra là nền tảng hosting cho Việt Nam. Bạn connect repo GitHub, Embra build trong microVM rồi deploy app kèm một Postgres riêng. Data luôn có đường lui nhờ backup liên tục và restore về một thời điểm, chi tiết ở bảng dưới.
 
 ## Embra làm gì
 
@@ -28,9 +28,9 @@ Embra là nền tảng hosting cho Việt Nam: connect repo GitHub → Embra bui
 
 ## Cách dùng
 
-- **Web console**: giao diện chính.
-- **CLI `embra`**: xem [danh sách lệnh](/cli/lenh/).
-- **HTTP API** `/v1`: chưa công bố tài liệu tham chiếu.
-- **MCP** (`embra mcp`): cho AI agent. Agent không bao giờ được approve, xoá hay export.
+- **Web console** là giao diện chính.
+- **CLI `embra`** dùng khi bạn muốn thao tác từ terminal. Xem [danh sách lệnh](/cli/lenh/).
+- **HTTP API** `/v1` đã có nhưng Embra chưa công bố tài liệu tham chiếu.
+- **MCP** (`embra mcp`) dành cho AI agent. Agent không bao giờ được approve, xoá hay export, nên mọi việc quan trọng vẫn cần một người trong workspace bấm.
 
 Bắt đầu: [Bắt đầu nhanh](/bat-dau/bat-dau-nhanh/).

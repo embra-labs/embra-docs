@@ -5,11 +5,11 @@ sidebar:
   order: 8
 ---
 
-AI agent (Claude Code, Cursor, GitHub Copilot, ChatGPT…) làm tốt nhất phần **chuẩn bị repo**: port, health check, `embra.toml`, migration, Dockerfile. Bạn push lên GitHub, Embra build và deploy như bình thường. Việc cần quyền như đặt secret và approve production vẫn do bạn làm trên web.
+AI agent (Claude Code, Cursor, GitHub Copilot, ChatGPT…) làm tốt nhất phần **chuẩn bị repo**: port, health check, `embra.toml`, migration, Dockerfile. Bạn push lên GitHub, Embra build và deploy như bình thường. Những việc cần quyền, như đặt secret và approve production, bạn vẫn làm trên web vì agent không có quyền đó.
 
 ## Cho agent đọc docs
 
-Đưa agent `https://docs.embra.cloud/llms.txt` trước: mục lục kèm mô tả từng trang và quy tắc cho agent. Agent tự chọn phần cần đọc.
+Đưa agent `https://docs.embra.cloud/llms.txt` trước. File này là mục lục kèm mô tả từng trang và quy tắc cho agent, nên agent tự chọn trang cần đọc thay vì đọc hết.
 
 | URL | Nội dung |
 |---|---|
@@ -71,14 +71,14 @@ Repo đã có migration Prisma hoặc ORM khác thì thêm: "Chuyển migration 
 
 ## Kiểm lại trước khi push
 
-Agent có thể sai. Kiểm nhanh trước khi push:
+Agent có thể sai, nên kiểm nhanh bốn việc này trước khi push:
 
 1. Đối chiếu `embra.toml` với [Chuẩn bị app](/huong-dan/chuan-bi-app/#embratoml).
 2. Chạy app local với `PORT=3000`, mở `http://localhost:3000<health_path>`, phải thấy 2xx.
 3. Soát diff xem có giá trị giống secret không (API key, password, connection string).
 4. Xem file migration mới: đúng thứ tự số, không sửa file cũ.
 
-Deploy fail thì dán nguyên văn mã lỗi + build log cho agent, kèm link [Mã lỗi và cách sửa](/loi/).
+Nếu deploy fail, dán nguyên văn mã lỗi và build log cho agent, kèm link [Mã lỗi và cách sửa](/loi/) để agent sửa theo hướng dẫn trong đó.
 
 ## Agent dùng CLI và MCP
 

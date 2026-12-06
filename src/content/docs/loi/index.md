@@ -24,7 +24,7 @@ Mỗi lỗi gồm ba phần:
 | `contact_operator` | "Cần đội Embra kiểm tra trước khi tiếp tục." | `liên hệ người vận hành` | Đội Embra cần xem. Xem [Khi cần liên hệ](#khi-cần-liên-hệ) |
 | `none` | | `không cần làm gì thêm` | Không có lỗi |
 
-Khối **"Nội dung từ app — không do Embra viết"** dưới câu lỗi là chữ lấy từ app hoặc repo của bạn: cuối build log, response app trả cho health check, lỗi Postgres, DNS record Embra đọc được. Nguyên nhân thật thường nằm ở đây.
+Khối **"Nội dung từ app (không do Embra viết)"** dưới câu lỗi là chữ lấy từ app hoặc repo của bạn: cuối build log, response app trả cho health check, lỗi Postgres, DNS record Embra đọc được. Nguyên nhân thật thường nằm ở đây.
 
 ## Cách tìm mã
 
@@ -55,7 +55,7 @@ Lỗi cần đội Embra (`contact_operator`) thì console có nút **"Liên h�
 
 <!-- /reason-meta -->
 
-Không build được image từ code. App đang chạy không bị ảnh hưởng.
+Embra không build được image từ code của bạn, nên không deploy gì và app đang chạy vẫn là bản cũ.
 
 Câu bắt đầu bằng `embra.toml:` thì xem [`REPO_CONFIG_INVALID`](#repo_config_invalid). Các câu khác:
 
@@ -73,11 +73,11 @@ Câu bắt đầu bằng `embra.toml:` thì xem [`REPO_CONFIG_INVALID`](#repo_co
 
 **Cách sửa:**
 
-1. Bấm **"Xem build logs"**, đọc từ dưới lên. Dòng lỗi đầu tiên của npm, pip, go, docker thường là nguyên nhân.
-2. Chạy lại đúng lệnh build đó trên máy. Repo có `Dockerfile` thì chạy `docker build .` ở thư mục gốc (hoặc ở `root`).
-3. Log có `egress từ chối "<host>"`: build cần tải từ host chưa được mở. Gửi tên host tới hello@embra.cloud. Host đang mở: [Embra build app thế nào](/huong-dan/chuan-bi-app/#embra-build-app-thế-nào).
-4. Image quá lớn: dùng Dockerfile multi-stage chỉ copy thư mục build (ví dụ `dist/`) vào stage cuối, cài dependency production (`npm ci --omit=dev`), thêm `.dockerignore` bỏ `node_modules`, `.git`, file test.
-5. `builder = "dockerfile"` mà không có Dockerfile: bỏ dòng `builder` để Embra tự chọn Railpack, hoặc sửa `dockerfile` đúng path tính từ `root`.
+1. Bấm **"Xem build logs"** và đọc từ dưới lên. Dòng lỗi đầu tiên của npm, pip, go hoặc docker thường là nguyên nhân thật, các dòng sau chỉ là hệ quả.
+2. Chạy lại đúng lệnh build đó trên máy để xem lỗi có tái hiện không. Repo có `Dockerfile` thì chạy `docker build .` ở thư mục gốc (hoặc ở `root`).
+3. Log có `egress từ chối "<host>"` nghĩa là build cố tải từ một host Embra chưa mở. Gửi tên host tới hello@embra.cloud. Host đang mở: [Embra build app thế nào](/huong-dan/chuan-bi-app/#embra-build-app-thế-nào).
+4. Image lớn hơn dung lượng đĩa của gói thì phải giảm cỡ image: dùng Dockerfile multi-stage chỉ copy thư mục build (ví dụ `dist/`) vào stage cuối, cài dependency production (`npm ci --omit=dev`), thêm `.dockerignore` bỏ `node_modules`, `.git`, file test.
+5. `embra.toml` đặt `builder = "dockerfile"` mà không có Dockerfile ở path đó thì bỏ dòng `builder` để Embra tự chọn Railpack, hoặc sửa `dockerfile` đúng path tính từ `root`.
 6. Commit và push lại.
 
 <details>
@@ -104,7 +104,7 @@ CMD ["node", "dist/main.js"]
 
 **Data an toàn?** Có. Build fail thì không deploy gì, database không bị đụng.
 
-**Retry?** Cùng commit thường ra cùng lỗi. Riêng `không khởi động được VM.`, `VM tắt trước khi sẵn sàng.`, `mất kết nối với embra-buildd giữa chừng build.` là lỗi phía Embra: bấm **"Build lại"** một lần.
+**Retry?** Build lại cùng commit thường ra cùng lỗi, vì lỗi nằm ở code hoặc config. Riêng `không khởi động được VM.`, `VM tắt trước khi sẵn sàng.`, `mất kết nối với embra-buildd giữa chừng build.` là lỗi phía Embra: bấm **"Build lại"** một lần.
 
 **Liên hệ khi:** lỗi phía Embra lặp lại sau khi build lại, hoặc build chạy được trên máy bạn mà fail trên Embra và log không chỉ ra lý do.
 
@@ -118,12 +118,12 @@ CMD ["node", "dist/main.js"]
 
 <!-- /reason-meta -->
 
-Build chạy quá giờ nên bị dừng. Câu lỗi: `build vượt thời gian cho phép.` Thời gian build tối đa theo gói, không quá 25 phút. App đang chạy không bị ảnh hưởng.
+Build chạy quá thời gian cho phép nên Embra dừng nó. Câu lỗi: `build vượt thời gian cho phép.` Thời gian build tối đa theo gói, không quá 25 phút. App đang chạy không bị ảnh hưởng.
 
 | Nguyên nhân | Cách sửa |
 |---|---|
-| Cài dependency không có lockfile, phải resolve lại cả cây | Commit lockfile (`package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `poetry.lock`…) |
-| Chạy test, lint hoặc tải data lớn trong bước build | Chuyển test, lint sang CI |
+| Cài dependency mà không có lockfile, nên mỗi lần build phải resolve lại cả cây dependency | Commit lockfile (`package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `poetry.lock`…) để build chỉ cài đúng những gì đã chốt |
+| Bước build chạy test, lint hoặc tải data lớn, những việc không cần nằm trong image | Chuyển test, lint sang CI, để build chỉ làm ra image |
 | Lệnh trong Dockerfile chờ host chưa được mở tới hết giờ (log có `egress từ chối`) | Gửi tên host tới hello@embra.cloud |
 | Dockerfile copy cả code trước khi cài dependency, sửa code là cài lại từ đầu | Copy file khai dependency và cài trước, copy code sau (mẫu dưới) |
 
@@ -134,7 +134,7 @@ COPY . .
 RUN npm run build
 ```
 
-Mở **"Xem build logs"** để thấy build dừng ở bước nào, sửa rồi push lại.
+Mở **"Xem build logs"** để xem build dừng ở bước nào, sửa theo bảng trên rồi push lại.
 
 **Data an toàn?** Có. Không deploy gì.
 
@@ -150,7 +150,7 @@ Mở **"Xem build logs"** để thấy build dừng ở bước nào, sửa rồ
 
 <!-- /reason-meta -->
 
-App mới chạy lên nhưng không trả lời health check đúng, nên Embra không chuyển traffic sang (hoặc đã trả traffic về bản cũ).
+App mới đã start nhưng không trả lời health check đúng, nên Embra không chuyển traffic sang bản mới, hoặc đã trả traffic về bản cũ nếu bản mới lỗi sau khi nhận traffic. Hay gặp nhất là app nghe sai port hoặc chưa có route cho `health_path`.
 
 | Câu lỗi | App lúc này |
 |---|---|
@@ -160,22 +160,22 @@ App mới chạy lên nhưng không trả lời health check đúng, nên Embra 
 | `App không chạy được trên bản khôi phục (không qua readiness). …` | Restore bị huỷ, app và database cũ vẫn chạy |
 | `Deploy đã xong nhưng app chưa trả lời kiểm tra sức khoẻ sau 2 phút. …` (CLI) | `embra deploy` chờ 2 phút mà app chưa healthy. Xem app log |
 
-Embra gọi `GET` tới `health_path` mỗi 2 giây, cần **3 lần 2xx liên tiếp** trong `startup_grace_seconds` (mặc định 60 giây). Chi tiết: [Health check](/huong-dan/chuan-bi-app/#health-check).
+Embra gọi `GET` tới `health_path` mỗi 2 giây. App chỉ được coi là sẵn sàng khi trả **3 lần 2xx liên tiếp** trong `startup_grace_seconds` (mặc định 60 giây). Chi tiết: [Health check](/huong-dan/chuan-bi-app/#health-check).
 
 | Nguyên nhân | Cách sửa |
 |---|---|
-| App listen `127.0.0.1` hoặc `localhost`, ngoài container không gọi được | Listen `0.0.0.0` (mẫu theo framework bên dưới) |
-| App listen port khác `[deploy] port` (mặc định 3000), ví dụ port mặc định của framework (8000, 8080, 5173) | Đọc port từ env var `PORT`. Embra đặt `PORT` bằng `[deploy] port`, trừ khi bạn tự đặt secret `PORT` |
+| App listen `127.0.0.1` hoặc `localhost`, nên chỉ gọi được từ bên trong container, còn Embra gọi từ bên ngoài | Listen `0.0.0.0` để nhận được kết nối từ ngoài container (mẫu theo framework bên dưới) |
+| App listen port khác `[deploy] port` (mặc định 3000), ví dụ port mặc định của framework (8000, 8080, 5173), nên health check gọi vào port không có ai nghe | Đọc port từ env var `PORT`. Embra đặt `PORT` bằng `[deploy] port`, trừ khi bạn tự đặt secret `PORT` |
 | `health_path` trả 3xx: redirect sang trang login, sang HTTPS hoặc thêm `/`. Redirect không tính là đạt | Làm route riêng, ví dụ `/healthz`, trả 2xx, không login, không redirect |
 | `health_path` trả 4xx: route không tồn tại, cần login, hoặc framework chặn header `Host` lạ. Embra gọi thẳng IP nội bộ của container, nên `Host` là `IP:cổng`, không phải domain của bạn | Như trên; với Django xem middleware mẫu bên dưới |
-| App crash khi start: thiếu secret, không connect được database, chạy migration lúc start (user database của app không có quyền đổi schema) | Đọc app log. Bỏ lệnh migration lúc start (`prisma migrate deploy`, TypeORM `synchronize: true`…): migration đi qua Embra, xem [Database và migration](/huong-dan/database-va-migration/) |
-| App start chậm hơn `startup_grace_seconds` | Tăng `startup_grace_seconds` (tối đa 300) |
+| App crash khi start: thiếu secret, không connect được database, chạy migration lúc start (user database của app không có quyền đổi schema) | Đọc app log. Bỏ lệnh migration lúc start (`prisma migrate deploy`, TypeORM `synchronize: true`…) vì user database của app không có quyền đổi schema. Migration phải đi qua Embra, xem [Database và migration](/huong-dan/database-va-migration/) |
+| App start lâu hơn `startup_grace_seconds`, nên hết giờ khi chưa kịp trả 2xx | Tăng `startup_grace_seconds` (tối đa 300) |
 
 **Cách sửa:**
 
-1. Mở **"Logs"**, đọc app log quanh giờ deploy fail. Crash khi start hiện rõ ở đây.
-2. Xem khối **"Nội dung từ app — không do Embra viết"**: response app trả ở lần health check cuối.
-3. Sửa theo bảng trên, khai route health check trong `embra.toml`:
+1. Mở **"Logs"** và đọc app log quanh giờ deploy fail. Nếu app crash lúc start thì lỗi hiện ở đây.
+2. Xem khối **"Nội dung từ app (không do Embra viết)"**: response app trả ở lần health check cuối.
+3. Sửa theo bảng trên, rồi khai route health check trong `embra.toml`:
 
    ```toml
    [deploy]
@@ -281,7 +281,7 @@ CMD php artisan serve --host=0.0.0.0 --port=${PORT:-3000}
 
 <!-- /reason-meta -->
 
-`embra.toml` có lỗi. Câu lỗi luôn bắt đầu bằng `embra.toml:` và nêu tên field sai. Phát hiện lúc build thì bạn thấy mã [`BUILD_FAILED`](#build_failed) với cùng câu.
+Embra đọc `embra.toml` trong repo và thấy lỗi, nên không build hay deploy tiếp. Câu lỗi luôn bắt đầu bằng `embra.toml:` và nêu tên field sai. Nếu lỗi bị phát hiện lúc build thì bạn thấy mã [`BUILD_FAILED`](#build_failed) với cùng câu.
 
 | Câu lỗi (ví dụ) | Cách sửa |
 |---|---|
@@ -295,7 +295,7 @@ CMD php artisan serve --host=0.0.0.0 --port=${PORT:-3000}
 | `embra.toml: cron.<tên>.schedule: …` | Cron 5 field, giờ UTC, cách nhau ít nhất 5 phút |
 | `embra.toml: file vượt 65536 byte.` | Rút gọn file, tối đa 64 KiB |
 
-So với [tham chiếu `embra.toml`](/huong-dan/chuan-bi-app/#embratoml). Kiểm cú pháp trên máy, ví dụ `python3 -c "import tomllib; tomllib.load(open('embra.toml','rb'))"`, rồi commit và push lại.
+Đối chiếu file với [tham chiếu `embra.toml`](/huong-dan/chuan-bi-app/#embratoml). Kiểm cú pháp trên máy, ví dụ `python3 -c "import tomllib; tomllib.load(open('embra.toml','rb'))"`, rồi commit và push lại.
 
 **Data an toàn?** Có. Không deploy gì.
 
@@ -309,7 +309,7 @@ So với [tham chiếu `embra.toml`](/huong-dan/chuan-bi-app/#embratoml). Kiểm
 
 <!-- /reason-meta -->
 
-Embra không đọc được repo GitHub của environment này.
+Embra không đọc được repo GitHub đã nối với environment này, nên không lấy được code để build.
 
 **Câu lỗi:**
 
@@ -329,7 +329,7 @@ Embra không đọc được repo GitHub của environment này.
 
 **Cách sửa:**
 
-1. Mở **Cài đặt → "Source code"** → **"Cài / cập nhật quyền GitHub App"**.
+1. Mở **Cài đặt → "Source code"** → **"Quyền GitHub App"**.
 2. Cấp lại quyền cho repo trên GitHub.
 3. Kiểm tên repo và branch còn đúng. Branch đổi tên thì connect lại branch mới.
 4. Bấm **"Build lại"**.
@@ -348,10 +348,10 @@ Xem thêm [Deploy từ GitHub](/huong-dan/deploy-tu-github/#tạo-app-lần-đ�
 
 <!-- /reason-meta -->
 
-Một secret mà bản deploy cần đã bị thu hồi, hoặc chưa có version nào còn hiệu lực. Ví dụ: `Một secret của release đã bị thu hồi sau khi plan. Đặt version mới rồi plan lại.` hoặc `Secret <TÊN> chưa có version nào còn hiệu lực. …`
+Bản deploy cần một secret mà Embra không còn dùng được: secret đã bị thu hồi hoặc xoá, hoặc chưa có version nào còn hiệu lực. Ví dụ: `Một secret của release đã bị thu hồi sau khi plan. Đặt version mới rồi plan lại.` hoặc `Secret <TÊN> chưa có version nào còn hiệu lực. …`
 
 1. Mở **Cài đặt → "Secrets"**, nhập giá trị mới, bấm **"Lưu secret"**.
-2. Bấm **"Build lại"** để tạo plan mới. Secret vào app ở lần build kế tiếp.
+2. Bấm **"Build lại"** để tạo plan mới. Secret chỉ vào app ở lần build kế tiếp, nên đổi secret xong phải build lại mới có hiệu lực.
 
 Xem [Secret](/huong-dan/secret/). Bật lại app đang tạm dừng mà gặp lỗi này thì app vẫn tắt tới khi bạn sửa.
 
@@ -365,7 +365,7 @@ Xem [Secret](/huong-dan/secret/). Bật lại app đang tạm dừng mà gặp l
 
 <!-- /reason-meta -->
 
-Container mới chạy lệch config Embra đã yêu cầu, nên Embra không chuyển traffic sang. Bản cũ vẫn chạy. Đây là kiểm tra an toàn phía Embra, sửa code không giải quyết được. Email hello@embra.cloud kèm mã operation.
+Container mới chạy với config khác config Embra đã yêu cầu, nên Embra không chuyển traffic sang và bản cũ vẫn chạy. Đây là bước kiểm tra phía Embra, sửa code trong repo không giải quyết được. Email hello@embra.cloud kèm mã operation.
 
 ### `IMAGE_DIGEST_REQUIRED`
 
@@ -377,7 +377,7 @@ Container mới chạy lệch config Embra đã yêu cầu, nên Embra không ch
 
 <!-- /reason-meta -->
 
-`embra deploy --image` cần image pin theo digest: `<image>@sha256:<64 ký tự hex>`, không dùng tag như `:latest`.
+`embra deploy --image` chỉ nhận image pin theo digest, dạng `<image>@sha256:<64 ký tự hex>`, không nhận tag như `:latest`. Lấy digest của image rồi chạy lại với dạng đó.
 
 ### `SOURCE_ARCHIVE_INVALID`
 
@@ -389,7 +389,7 @@ Container mới chạy lệch config Embra đã yêu cầu, nên Embra không ch
 
 <!-- /reason-meta -->
 
-Source mà `embra deploy` upload bị từ chối (không phải `tar.gz` hợp lệ, hoặc có loại file không được phép). Bỏ file lạ khỏi thư mục hoặc thêm vào `.embraignore`, rồi chạy lại.
+Embra từ chối source mà `embra deploy` upload, vì file không phải `tar.gz` hợp lệ hoặc có loại file không được phép. Bỏ file lạ khỏi thư mục hoặc thêm vào `.embraignore`, rồi chạy lại `embra deploy`.
 
 ### `SOURCE_TOO_LARGE`
 
@@ -401,7 +401,7 @@ Source mà `embra deploy` upload bị từ chối (không phải `tar.gz` hợp 
 
 <!-- /reason-meta -->
 
-File upload vượt giới hạn của gói: source của `embra deploy`, hoặc file dump khi nhập data (lớn hơn dung lượng database của gói). Câu lỗi ghi rõ cỡ file và giới hạn. Thu nhỏ file (thêm `.embraignore`, bỏ bảng không cần), hoặc nâng gói.
+File bạn upload lớn hơn giới hạn của gói. Việc này xảy ra với source của `embra deploy`, hoặc với file dump khi nhập data (lớn hơn dung lượng database của gói). Câu lỗi ghi rõ cỡ file và giới hạn. Thu nhỏ file (thêm `.embraignore`, bỏ bảng không cần), hoặc nâng gói.
 
 ## Database và migration
 
@@ -442,7 +442,7 @@ Một câu lệnh trong file migration thuộc loại Embra chưa chạy đượ
 | `CREATE INDEX CONCURRENTLY` chung file với câu khác | Tách ra file riêng, chỉ có đúng câu đó |
 | SQL viết cho database khác (MySQL, SQLite) hoặc cú pháp Postgres không parse được | Viết lại bằng SQL Postgres |
 
-Tìm câu lệnh theo số `#` (tính từ 1) trong file mà câu lỗi nêu; câu gốc nằm trong khối **"Nội dung từ app — không do Embra viết"**. File này chưa từng chạy nên sửa thẳng được, rồi commit và push lại.
+Tìm câu lệnh theo số `#` (tính từ 1) trong file mà câu lỗi nêu; câu gốc nằm trong khối **"Nội dung từ app (không do Embra viết)"**. File này chưa từng chạy nên sửa thẳng được, rồi commit và push lại.
 
 **Data an toàn?** Có. Embra từ chối từ bước lập plan. Riêng `SQL của migration đã thay đổi bảng nội bộ của Embra.` xảy ra lúc chạy, và Embra đã rollback câu lệnh đó.
 
@@ -456,14 +456,14 @@ Tìm câu lệnh theo số `#` (tính từ 1) trong file mà câu lỗi nêu; c�
 
 <!-- /reason-meta -->
 
-Migration chạy lỗi:
+Migration báo lỗi khi chạy thử hoặc khi chạy thật, và Embra dừng deploy. Có hai trường hợp:
 
 | Câu lỗi | Lỗi ở đâu |
 |---|---|
 | `Diễn tập migration thất bại trên bản sao dữ liệu; chưa đụng production. …` | Trên bản sao data. Production chưa bị đụng |
 | `Migration lỗi trên production dù đã diễn tập thành công: production khác bản sao. Câu lệnh lỗi đã rollback.` | Trên production. Câu lệnh lỗi đã rollback |
 
-Lỗi Postgres (ví dụ `column "status" of relation "orders" contains null values`) nằm trong khối **"Nội dung từ app — không do Embra viết"**, kèm tên file và câu lệnh lỗi.
+Lỗi Postgres (ví dụ `column "status" of relation "orders" contains null values`) nằm trong khối **"Nội dung từ app (không do Embra viết)"**, kèm tên file và câu lệnh lỗi.
 
 **Nguyên nhân hay gặp:**
 
@@ -471,9 +471,9 @@ Lỗi Postgres (ví dụ `column "status" of relation "orders" contains null val
 - Tạo `UNIQUE` hoặc foreign key khi data hiện có vi phạm (trùng giá trị, tham chiếu dòng không tồn tại).
 - Đổi kiểu cột mà data cũ không convert được (ví dụ chữ sang số).
 - Tham chiếu bảng hoặc cột chưa có, do thứ tự file sai.
-- Migration chạy được trên database rỗng ở máy bạn nhưng fail với data thật.
+- Migration chạy được trên database rỗng ở máy bạn nhưng fail với data thật, vì lỗi chỉ lộ ra khi có dòng vi phạm.
 
-**Cách sửa:** sửa SQL cho chạy được với data hiện có. Ví dụ thêm cột bắt buộc theo ba bước:
+**Cách sửa:** sửa SQL cho chạy được với data đang có trong bảng. Ví dụ, muốn thêm cột bắt buộc vào bảng đã có dòng thì thêm cột trước, điền giá trị cho các dòng cũ, rồi mới đặt `NOT NULL`:
 
 ```sql
 ALTER TABLE orders ADD COLUMN status text;
@@ -499,7 +499,7 @@ File lỗi chưa được áp nên sửa thẳng được. **Đừng sửa file 
 
 <!-- /reason-meta -->
 
-Migration cần khoá bảng nhưng có query khác giữ khoá quá lâu. Embra thử lại nhiều lần với timeout ngắn để không treo app, rồi dừng.
+Migration cần khoá bảng, nhưng có query khác đang giữ khoá quá lâu. Embra chỉ chờ khoá với timeout ngắn và thử lại nhiều lần để không làm app bị treo, hết số lần thì dừng.
 
 Câu lỗi: `Không lấy được khoá bảng trong thời gian cho phép (có truy vấn dài đang giữ). Chưa áp file nào còn dở; code cũ vẫn phục vụ.`
 
@@ -508,7 +508,7 @@ Câu lỗi: `Không lấy được khoá bảng trong thời gian cho phép (có
 **Cách sửa:**
 
 1. Dừng query dài: kết thúc job báo cáo, hoặc sửa code mở transaction mà không đóng.
-2. Chọn lúc ít traffic.
+2. Chọn lúc ít traffic, khi ít query đang giữ khoá trên bảng đó.
 3. Tạo plan mới: bấm **"Build lại"**, hoặc chạy `embra build`.
 
 **Data an toàn?** Có. File đang chờ khoá chưa chạy, không file nào áp dở, code cũ vẫn chạy. Plan nhiều file thì các file trước có thể đã áp; plan sau chỉ chạy các file còn lại.
@@ -525,7 +525,7 @@ Câu lỗi: `Không lấy được khoá bảng trong thời gian cho phép (có
 
 <!-- /reason-meta -->
 
-Không phải lỗi: plan đang chờ approve, và diễn tập cho thấy migration sẽ **xoá hoặc ghi đè data** (ví dụ `DROP COLUMN`, `DROP TABLE`, `DELETE`). Áp dụng cả ở staging.
+Đây không phải lỗi. Embra diễn tập migration và thấy nó sẽ **xoá hoặc ghi đè data** (ví dụ `DROP COLUMN`, `DROP TABLE`, `DELETE`), nên plan dừng lại chờ bạn approve. Quy tắc này áp dụng cả ở staging.
 
 1. Bấm **"Xem và duyệt"**, đọc phần data sẽ mất: bảng, cột, số dòng ước tính.
 2. Cần giữ data đó thì lấy ra trước: **Cài đặt → "Dữ liệu" → "Export dữ liệu"**, hoặc copy sang bảng khác bằng một migration riêng.
@@ -546,7 +546,7 @@ Chỉ Owner hoặc Admin approve được. Xem [Duyệt production](/huong-dan/d
 
 <!-- /reason-meta -->
 
-File migration trong repo không khớp với những gì đã chạy trên environment.
+File migration trong repo không khớp với những file đã chạy trên environment, nên Embra không lập plan. Migration đã áp rồi thì không sửa lại được: muốn đổi schema tiếp thì thêm file mới.
 
 | Câu lỗi | Cách sửa |
 |---|---|
@@ -573,7 +573,7 @@ File migration trong repo không khớp với những gì đã chạy trên envi
 
 <!-- /reason-meta -->
 
-Schema production đã đổi kể từ lúc diễn tập, nên kết quả diễn tập hết đúng và plan bị huỷ. Chưa file nào được áp. Tạo plan mới (bấm **"Build lại"**, hoặc `embra build`) để Embra diễn tập lại.
+Schema production đã đổi kể từ lúc Embra diễn tập migration, nên kết quả diễn tập không còn đúng và plan bị huỷ. Chưa file nào được áp. Bấm **"Build lại"** hoặc chạy `embra build` để tạo plan mới, Embra sẽ diễn tập lại trên schema hiện tại.
 
 ### `POOL_IOPS_BUDGET_EXCEEDED`
 
@@ -585,7 +585,7 @@ Schema production đã đổi kể từ lúc diễn tập, nên kết quả di�
 
 <!-- /reason-meta -->
 
-Server đã dùng hết budget ghi đĩa nên chưa dựng được Postgres. Đây là giới hạn phía Embra. Email hello@embra.cloud kèm mã operation.
+Server đã dùng hết budget ghi đĩa, nên Embra chưa dựng được thêm Postgres. Đây là giới hạn phía Embra, sửa app hay config không giải quyết được. Email hello@embra.cloud kèm mã operation.
 
 ## Domain
 
@@ -599,11 +599,11 @@ Server đã dùng hết budget ghi đĩa nên chưa dựng được Postgres. Đ
 
 <!-- /reason-meta -->
 
-Embra chưa verify được domain. Cần **cả hai**: TXT record đúng, và domain trỏ về Embra. Câu lỗi nêu chính xác phần còn thiếu, ví dụ:
+Embra chưa verify được domain. Embra cần **cả hai**: TXT record đúng để chứng minh bạn sở hữu domain, và domain trỏ về Embra để traffic tới được app. Câu lỗi nêu chính xác phần còn thiếu, ví dụ:
 
 `Chưa xác minh được www.shop.vn: thiếu bản ghi TXT _embra-challenge.www.shop.vn = embra-verify=…; hostname chưa trỏ về Embra (cần CNAME tới …, hoặc A/AAAA tới IP của edge).`
 
-Giá trị DNS Embra đọc được nằm trong khối **"Nội dung từ app — không do Embra viết"**.
+Giá trị DNS Embra đọc được nằm trong khối **"Nội dung từ app (không do Embra viết)"**.
 
 | Nguyên nhân | Cách sửa |
 |---|---|
@@ -627,7 +627,7 @@ Record Embra yêu cầu nằm ở **Cài đặt → "Domain"**. Sửa xong bấm
 
 <!-- /reason-meta -->
 
-Domain đã được verify ở một environment khác trên Embra; một domain chỉ gắn được vào một app. Câu lỗi: `Hostname này đã được xác minh ở một environment khác.`
+Domain này đã được verify ở một environment khác trên Embra, mà một domain chỉ gắn được vào một app, nên Embra không verify lại ở đây. Câu lỗi: `Hostname này đã được xác minh ở một environment khác.`
 
 **Nguyên nhân:** domain còn gắn ở app cũ, ở staging, hoặc ở workspace khác của bạn (ví dụ workspace dùng thử); hoặc người khác đã verify domain này trước.
 
@@ -652,7 +652,7 @@ Bạn không gắn domain này ở đâu cả thì email hello@embra.cloud kèm 
 
 <!-- /reason-meta -->
 
-Vượt giới hạn của gói hoặc của server. Câu lỗi ghi rõ giới hạn nào, thường kèm con số.
+Việc bạn vừa làm sẽ vượt giới hạn của gói hoặc của server, nên Embra từ chối trước khi làm. Câu lỗi ghi rõ giới hạn nào, thường kèm con số.
 
 | Câu lỗi (ví dụ) | Cách xử lý |
 |---|---|
@@ -684,7 +684,7 @@ Vượt giới hạn của gói hoặc của server. Câu lỗi ghi rõ giới h
 
 <!-- /reason-meta -->
 
-Hết 7 ngày dùng thử. Console hiện **"Dùng thử đã hết hạn"**.
+Gói dùng thử đã hết 7 ngày. Console hiện **"Dùng thử đã hết hạn"**.
 
 Câu lỗi: `Gói dùng thử đã hết hạn: mọi request tới workspace này bị từ chối và dữ liệu sắp bị xoá. Dữ liệu cần lấy phải export trước hạn.`
 
@@ -709,7 +709,7 @@ Câu lỗi: `Gói dùng thử đã hết hạn: mọi request tới workspace n�
 
 <!-- /reason-meta -->
 
-Embra chưa cho account này vào. Console hiện **"Chưa vào được Embra"**.
+Embra chưa cho account này đăng ký hoặc vào workspace. Console hiện **"Chưa vào được Embra"**.
 
 | Câu lỗi | Cách xử lý |
 |---|---|
@@ -732,11 +732,11 @@ Xem [Đăng nhập](/huong-dan/tai-khoan-va-goi/#đăng-nhập).
 
 <!-- /reason-meta -->
 
-Account vẫn còn nhưng mọi workspace của nó đã bị xoá: tự xoá, hoặc trial hết hạn và bị dọn sau thời gian giữ. Console hiện **"Workspace của bạn đã bị xoá"**.
+Account của bạn vẫn còn, nhưng mọi workspace của nó đã bị xoá: do bạn tự xoá, hoặc do dùng thử hết hạn và bị dọn sau thời gian giữ, nên không còn workspace nào để mở. Console hiện **"Workspace của bạn đã bị xoá"**.
 
 Trial chỉ có một lần mỗi account. Email hello@embra.cloud để mở workspace mới có gói trả phí. Data của workspace đã xoá không khôi phục được.
 
-Từ bản Embra có T254, login lại tự mở một workspace chưa có gói (xem [`PLAN_REQUIRED`](#plan_required)); mã này chỉ còn ở bản cũ.
+Hiện nay login lại tự mở một workspace chưa có gói (xem [`PLAN_REQUIRED`](#plan_required)); mã này chỉ còn ở bản cũ.
 
 **Retry?** Không. Login lại vẫn ra lỗi này cho tới khi có workspace mới.
 
@@ -750,7 +750,7 @@ Từ bản Embra có T254, login lại tự mở một workspace chưa có gói 
 
 <!-- /reason-meta -->
 
-Workspace chưa có gói (**"Chưa có gói"**). Embra mở workspace này khi bạn đăng nhập lại mà mọi workspace trước đã bị xoá: dùng thử chỉ có một lần mỗi account. Workspace chưa có gói không tạo được project, environment hay fork.
+Workspace này chưa có gói (**"Chưa có gói"**). Embra mở nó khi bạn đăng nhập lại mà mọi workspace trước đã bị xoá, vì dùng thử chỉ có một lần mỗi account. Workspace chưa có gói không tạo được project, environment hay fork, nên Embra từ chối các việc đó.
 
 Owner vào **Thanh toán**, chọn gói và chuyển khoản theo mã VietQR. Tiền về thì gói kích hoạt, tạo project được ngay.
 
@@ -813,7 +813,7 @@ Máy chủ đang hết chỗ cho phần bạn muốn thêm: tạo workspace, env
 
 <!-- /reason-meta -->
 
-Không phải lỗi: plan đang chờ Owner hoặc Admin approve. Production **luôn** cần approve, kể cả không có migration. Staging và preview cần approve khi migration đổi hoặc xoá data.
+Đây không phải lỗi: plan đang chờ Owner hoặc Admin approve. Production **luôn** cần approve, kể cả khi không có migration. Staging và preview chỉ cần approve khi migration đổi hoặc xoá data.
 
 1. Mở trang Tổng quan bằng account Owner hoặc Admin → **"Xem và duyệt"**.
 2. Xem thay đổi code, config, data.
@@ -833,7 +833,7 @@ Developer và AI agent tạo được plan nhưng không approve được. Plan 
 
 <!-- /reason-meta -->
 
-Việc chờ approve đã quá hạn nên bị huỷ. Không có gì được áp dụng.
+Việc đang chờ approve đã quá hạn nên Embra huỷ nó, và không có gì được áp dụng.
 
 | Câu lỗi | Cách xử lý |
 |---|---|
@@ -855,7 +855,7 @@ Việc chờ approve đã quá hạn nên bị huỷ. Không có gì được á
 
 <!-- /reason-meta -->
 
-Environment đã đổi từ lúc lập plan (ví dụ có deploy hoặc rollback khác vừa xong), nên plan cũ bị huỷ để không approve nhầm. Tạo plan mới.
+Environment đã đổi kể từ lúc lập plan, ví dụ vừa có một deploy hoặc rollback khác xong. Embra huỷ plan cũ để không ai approve nhầm. Bấm **"Build lại"** hoặc chạy `embra build` để tạo plan mới.
 
 ### `BINDING_MISMATCH`
 
@@ -867,7 +867,7 @@ Environment đã đổi từ lúc lập plan (ví dụ có deploy hoặc rollbac
 
 <!-- /reason-meta -->
 
-Bạn approve một version plan khác version đang chờ (thường do trang đã cũ). Reload trang, xem lại plan rồi approve.
+Bạn approve một version plan khác với version đang chờ, thường vì trang đã mở từ trước và plan đã đổi. Reload trang, xem lại plan mới rồi approve.
 
 ### `FORBIDDEN_SCOPE`
 
@@ -879,7 +879,7 @@ Bạn approve một version plan khác version đang chờ (thường do trang �
 
 <!-- /reason-meta -->
 
-Role hoặc token của bạn không có quyền làm việc này. Nhờ Owner hoặc Admin làm, hoặc nâng role. Xem [Thành viên và phân quyền](/workspace/phan-quyen/).
+Role hoặc token của bạn không có quyền làm việc này, nên Embra từ chối. Nhờ Owner hoặc Admin làm thay, hoặc xin nâng role. Xem [Thành viên và phân quyền](/workspace/phan-quyen/).
 
 ### `HUMAN_REQUIRED`
 
@@ -891,7 +891,7 @@ Role hoặc token của bạn không có quyền làm việc này. Nhờ Owner h
 
 <!-- /reason-meta -->
 
-Việc này cần người thật, mà bạn đang dùng token máy (CI, agent). Làm trên browser, hoặc chạy `embra login` rồi thử lại. Xem [Việc cần người thật](/workspace/phan-quyen/#việc-cần-người-thật).
+Việc này cần người thật làm, nhưng request của bạn dùng token máy (CI, agent), nên Embra từ chối. Làm trên browser, hoặc chạy `embra login` bằng tài khoản người rồi thử lại. Xem [Việc cần người thật](/workspace/phan-quyen/#việc-cần-người-thật).
 
 ### `REAUTH_REQUIRED`
 
@@ -903,7 +903,7 @@ Việc này cần người thật, mà bạn đang dùng token máy (CI, agent).
 
 <!-- /reason-meta -->
 
-Lần login đã quá 12 giờ, mà việc này cần người vừa login. Console: bấm **"Đăng nhập lại bằng GitHub"** (hoặc **"Đăng nhập lại bằng Google"**) ngay dưới câu lỗi. CLI: chạy lại `embra login`.
+Việc này cần người vừa login, mà lần login của bạn đã quá 12 giờ. Console: bấm **"Đăng nhập lại bằng GitHub"** (hoặc **"Đăng nhập lại bằng Google"**) ngay dưới câu lỗi. CLI: chạy lại `embra login`.
 
 ### `LAST_OWNER`
 
@@ -915,7 +915,7 @@ Lần login đã quá 12 giờ, mà việc này cần người vừa login. Cons
 
 <!-- /reason-meta -->
 
-Thay đổi này làm workspace (hoặc account agency) không còn owner. Nâng người khác lên owner trước, rồi làm lại.
+Thay đổi này sẽ làm workspace (hoặc account agency) không còn owner nào, nên Embra từ chối. Nâng một người khác lên owner trước, rồi làm lại thay đổi này.
 
 ### `UNAUTHENTICATED`
 
@@ -927,7 +927,7 @@ Thay đổi này làm workspace (hoặc account agency) không còn owner. Nâng
 
 <!-- /reason-meta -->
 
-Thiếu token, token sai hoặc hết hạn. Login lại trên console, chạy `embra login`, hoặc dùng token còn hạn.
+Request không kèm token hợp lệ: thiếu token, token sai hoặc đã hết hạn. Login lại trên console, chạy `embra login`, hoặc dùng token còn hạn.
 
 ### `CSRF_FAILED`
 
@@ -939,7 +939,7 @@ Thiếu token, token sai hoặc hết hạn. Login lại trên console, chạy `
 
 <!-- /reason-meta -->
 
-Browser gửi request không kèm mã bảo vệ hợp lệ, thường do tab mở quá lâu hoặc mở từ trang khác. Reload trang rồi thử lại.
+Embra từ chối request vì browser không gửi kèm mã bảo vệ CSRF hợp lệ, thường do tab đã mở quá lâu hoặc request đến từ trang khác. Reload trang rồi thử lại.
 
 ### `DEVICE_ACCESS_DENIED`
 
@@ -951,7 +951,7 @@ Browser gửi request không kèm mã bảo vệ hợp lệ, thường do tab m�
 
 <!-- /reason-meta -->
 
-Bạn đã bấm từ chối khi duyệt login CLI. Chạy lại `embra login` nếu đó là máy của bạn.
+Bạn đã bấm từ chối khi duyệt login CLI, nên CLI không nhận được quyền. Nếu đó là máy của bạn và bạn bấm nhầm, chạy lại `embra login`.
 
 ### `DEVICE_CODE_EXPIRED`
 
@@ -963,7 +963,7 @@ Bạn đã bấm từ chối khi duyệt login CLI. Chạy lại `embra login` n
 
 <!-- /reason-meta -->
 
-Mã login CLI hết hạn trước khi bạn duyệt trên browser. Chạy lại `embra login` để lấy mã mới.
+Mã login CLI đã hết hạn trước khi bạn duyệt trên browser, nên không dùng được nữa. Chạy lại `embra login` để lấy mã mới.
 
 ## Rollback và khôi phục
 
@@ -984,11 +984,11 @@ Không rollback được về bản đã chọn vì đã có migration chạy sa
 - `Đã có N file migration áp lên environment sau release …. Rollback chỉ trả code, không tua dữ liệu: …`
 - `Đã có N migration áp lên database hiện tại sau lúc chuyển; database cũ không có chúng nên không rollback được.`
 
-Danh sách migration nằm trong khối **"Nội dung từ app — không do Embra viết"**.
+Danh sách migration nằm trong khối **"Nội dung từ app (không do Embra viết)"**.
 
 **Cách xử lý:**
 
-1. Fix bằng commit mới chạy được với schema hiện tại, rồi deploy như bình thường.
+1. Sửa bằng một commit mới chạy được với schema hiện tại, rồi deploy như bình thường.
 2. Thật sự cần schema cũ thì viết migration mới đổi ngược lại.
 3. Cần data trước migration đó thì email hello@embra.cloud kèm mã operation.
 
@@ -1004,7 +1004,7 @@ Danh sách migration nằm trong khối **"Nội dung từ app — không do Emb
 
 <!-- /reason-meta -->
 
-Bản đích của rollback dùng database cũ (từ trước một lần restore), nhưng database đó đã bị xoá khi hết hạn giữ. Data cũ chỉ còn trong bản export bạn lấy trước đó. Xem [Backup và khôi phục](/huong-dan/database-va-migration/#backup-và-khôi-phục).
+Bản bạn chọn rollback về dùng database cũ, tức database từ trước một lần restore. Database đó đã bị xoá khi hết hạn giữ nên Embra không rollback được. Data cũ chỉ còn trong bản export bạn lấy trước đó, nếu có. Xem [Backup và khôi phục](/huong-dan/database-va-migration/#backup-và-khôi-phục).
 
 ### `RESTORE_POINT_UNAVAILABLE`
 
@@ -1016,7 +1016,7 @@ Bản đích của rollback dùng database cũ (từ trước một lần restor
 
 <!-- /reason-meta -->
 
-Mốc restore bạn chọn không dùng được: chưa có đủ backup, hoặc mốc nằm ngoài khoảng restore được. Câu lỗi ghi khoảng hợp lệ. Mở **"Xem mốc khôi phục"** và chọn mốc trong khoảng đó.
+Embra không restore về mốc bạn chọn được, vì chưa có đủ backup hoặc mốc nằm ngoài khoảng restore được. Câu lỗi ghi khoảng hợp lệ. Mở **"Xem mốc khôi phục"** và chọn một mốc trong khoảng đó.
 
 ### `MIGRATION_AFTER_RESTORE_POINT`
 
@@ -1040,7 +1040,7 @@ Có migration chạy sau mốc bạn chọn. Restore về mốc đó sẽ mất 
 
 <!-- /reason-meta -->
 
-Backup thiếu data (WAL) trước mốc đã chọn nên không dựng được bản restore tới đúng mốc. Production không bị đụng. Email hello@embra.cloud kèm mã operation và mốc bạn chọn.
+Backup thiếu một phần data (WAL) trước mốc bạn chọn, nên Embra không dựng được bản restore tới đúng mốc đó. Production không bị đụng. Email hello@embra.cloud kèm mã operation và mốc bạn chọn.
 
 ### `BACKUP_WAL_GAP`
 
@@ -1052,7 +1052,7 @@ Backup thiếu data (WAL) trước mốc đã chọn nên không dựng được
 
 <!-- /reason-meta -->
 
-Lần restore thử tự động gần nhất phát hiện backup thiếu một đoạn data. Console hiện **"Lần restore thử gần nhất thiếu dữ liệu — vùng khôi phục cần kiểm tra lại."** App và database đang chạy không bị ảnh hưởng, nhưng đừng dựa vào khoảng restore tới khi đội Embra kiểm tra. Email hello@embra.cloud.
+Lần restore thử tự động gần nhất phát hiện backup thiếu một đoạn data. Console hiện **"Lần restore thử gần nhất thiếu dữ liệu. Vùng khôi phục cần kiểm tra lại."** App và database đang chạy không bị ảnh hưởng, nhưng đừng dựa vào khoảng restore tới khi đội Embra kiểm tra. Email hello@embra.cloud.
 
 ### `BACKUP_DATA_CORRUPT`
 
@@ -1141,7 +1141,7 @@ Embra mất liên lạc lúc đang chạy migration trên production, nên khôn
 
 <!-- /reason-meta -->
 
-Environment bị chặn sau một sự cố chưa rõ kết quả ([`RECOVERY_REQUIRED`](#recovery_required) hoặc [`MIGRATION_UNKNOWN`](#migration_unknown)). Mọi thao tác thay đổi bị từ chối tới khi đội Embra kiểm tra xong, kể cả approve plan deploy hay import đang chờ. Plan vẫn giữ trạng thái chờ approve: gỡ chặn xong approve lại được (nếu chưa quá hạn). **"Từ chối"** plan thì vẫn làm được. Trang Tổng quan hiện **"Đội Embra cần kiểm tra trước khi bạn deploy tiếp"**, service hiện **"Chờ đội Embra kiểm tra"**.
+Environment bị chặn sau một sự cố chưa rõ kết quả ([`RECOVERY_REQUIRED`](#recovery_required) hoặc [`MIGRATION_UNKNOWN`](#migration_unknown)). Mọi thao tác thay đổi bị từ chối tới khi đội Embra kiểm tra xong, kể cả approve plan deploy hay import đang chờ. Plan vẫn giữ trạng thái chờ approve: gỡ chặn xong approve lại được (nếu chưa quá hạn). **"Từ chối"** plan thì vẫn làm được. Trang Tổng quan hiện **"Đội Embra cần kiểm tra trước khi bạn deploy tiếp"**.
 
 Câu lỗi: `Environment đang bị chặn sau một sự cố chưa rõ kết quả. Liên hệ đội Embra (hello@embra.cloud).`
 
@@ -1163,7 +1163,7 @@ Câu `Database không ở trạng thái sẵn sàng (…). Liên hệ đội Emb
 
 <!-- /reason-meta -->
 
-Environment đang có thao tác khác chưa xong (build, deploy, dựng database, restore…), hoặc đang bị xoá. Chờ xong rồi thử lại. Xem tiến độ ở **"Lần deploy"**.
+Environment đang có một thao tác khác chưa xong (build, deploy, dựng database, restore…), hoặc đang bị xoá. Embra chưa nhận thao tác mới lúc này. Chờ thao tác đó xong rồi thử lại. Xem tiến độ ở **"Lần deploy"**.
 
 ### `INVALID_INPUT`
 
@@ -1175,7 +1175,7 @@ Environment đang có thao tác khác chưa xong (build, deploy, dựng database
 
 <!-- /reason-meta -->
 
-Input không hợp lệ: tên sai mẫu, giá trị ngoài khoảng cho phép, thiếu field. Câu lỗi thường nêu field nào sai. Sửa theo câu lỗi rồi làm lại.
+Embra không nhận request vì input không hợp lệ, ví dụ tên sai mẫu, giá trị ngoài khoảng cho phép, hoặc thiếu field. Câu lỗi thường nêu field nào sai. Sửa theo câu lỗi rồi làm lại.
 
 Câu hay gặp:
 
@@ -1193,7 +1193,7 @@ Câu hay gặp:
 
 <!-- /reason-meta -->
 
-Không tìm thấy thứ bạn yêu cầu (project, environment, domain, token…). Có thể đã bị xoá, hoặc nằm ở workspace khác. Kiểm tên hoặc mã, và kiểm bạn đang ở đúng workspace.
+Embra không tìm thấy thứ bạn yêu cầu (project, environment, domain, token…). Thường là nó đã bị xoá, hoặc nằm ở workspace khác với workspace bạn đang dùng. Kiểm lại tên hoặc mã, và kiểm bạn đang ở đúng workspace.
 
 ### `IDEMPOTENCY_CONFLICT`
 
@@ -1205,7 +1205,7 @@ Không tìm thấy thứ bạn yêu cầu (project, environment, domain, token�
 
 <!-- /reason-meta -->
 
-Request gửi lại dùng cùng `Idempotency-Key` nhưng nội dung khác lần trước, hoặc request đã chạy và không trả lại giá trị bí mật lần nữa. Gửi request mới với key mới.
+Embra từ chối request vì `Idempotency-Key` này đã được dùng trước đó: lần này nội dung khác lần trước, hoặc request cũ đã chạy xong và giá trị bí mật của nó không được trả lại lần nữa. Gửi request mới với key mới.
 
 ### `FORK_SECRET_IS_PROD`
 
@@ -1217,7 +1217,7 @@ Request gửi lại dùng cùng `Idempotency-Key` nhưng nội dung khác lần 
 
 <!-- /reason-meta -->
 
-Giá trị bạn đặt cho fork trùng secret của production. Fork không được dùng key thật. Tạo key test hoặc sandbox ở nhà cung cấp (thanh toán, email…) rồi đặt lại.
+Giá trị bạn đặt cho fork trùng với secret của production, mà fork không được dùng key thật. Tạo key test hoặc sandbox ở nhà cung cấp (thanh toán, email…) rồi đặt lại.
 
 ### `RATE_LIMITED`
 
@@ -1229,7 +1229,7 @@ Giá trị bạn đặt cho fork trùng secret của production. Fork không đ�
 
 <!-- /reason-meta -->
 
-Gửi quá nhiều request trong thời gian ngắn. Chờ vài giây rồi thử lại. Retry an toàn.
+Bạn gửi quá nhiều request trong thời gian ngắn nên Embra tạm từ chối. Chờ vài giây rồi thử lại; retry an toàn.
 
 ### `TEMPORARILY_UNAVAILABLE`
 
@@ -1277,7 +1277,7 @@ Do CLI hoặc `embra mcp` báo. Bạn dùng `--wait`, `embra wait` hoặc `embra
 
 <!-- /reason-meta -->
 
-Lỗi phía Embra. Thử lại một lần. Vẫn lỗi thì email hello@embra.cloud kèm mã operation và giờ.
+Lỗi phía Embra, không phải do input của bạn. Thử lại một lần. Vẫn lỗi thì email hello@embra.cloud kèm mã operation và giờ.
 
 ## Mã thoát của CLI
 

@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-Every person in a workspace has a **role**. Besides people, there are **machine tokens** for AI agents and CI. Roles, invites and the activity history are on **every plan**, including Start.
+Every person in a workspace has a **role**. Besides people, there are **machine tokens** for AI agents and CI. Roles, invites and the activity history are on **every plan**.
 
 Three principles:
 
@@ -116,6 +116,7 @@ Actions marked "Web only" (choosing a plan, paying, managing members, approving 
 
 - Creating a token needs a real person too: a CI pipeline can't mint more tokens.
 - `embra token list`: each token's kind, creator, last use and expiry. `embra token revoke <id>`: revoke one.
+- On the web: **Cài đặt → "Token & thiết bị"** (Settings → Tokens & devices) lists active tokens (kind, role, expiry, last use) with a **"Thu hồi"** (revoke) button. Owners and Admins see every token; other roles see only their own. An Owner can revoke any token; an Admin can revoke any token except an Owner's (that row shows **"Chỉ owner"**, owner only); other roles can revoke only their own. This page cannot create tokens; create them with the CLI.
 
 ## Inviting members
 
@@ -135,7 +136,7 @@ Invite on the web under **Cài đặt → Thành viên** (settings, members). `e
 
 ## Agencies working for a business
 
-Recommended split: **the business owner is Owner, the agency is Developer.** The agency deploys staging and prepares production plans; the business owner (or an Admin on their side) approves production.
+Recommended split: **the business owner is Owner, the agency is Developer.** The agency deploys staging and prepares production plans, and the business owner (or an Admin on their side) approves production, because a Developer can't approve.
 
 If the agency created the workspace, hand it over like this:
 
@@ -144,7 +145,7 @@ If the agency created the workspace, hand it over like this:
 3. The business owner demotes the agency to **Developer**, or removes them when the contract ends.
 
 :::caution[Check CI and agent tokens before step 3]
-Tokens belong to whoever created them: removing the agency stops every token the agency created, immediately; demoting the agency to Viewer stops their `agent` and `ci` tokens too. If a pipeline must keep running, someone who is staying creates a new token first.
+Tokens belong to whoever created them, so removing the agency stops every token the agency created, immediately; demoting the agency to Viewer stops their `agent` and `ci` tokens too. If a pipeline must keep running, someone who is staying should create a new token first.
 :::
 
 ## Activity history
@@ -164,7 +165,6 @@ Tokens belong to whoever created them: removing the agency stops every token the
 - **No tokens limited to one project or environment.** A token works across the whole workspace.
 - **No two-person approval.** An admin who creates a production plan can approve it themselves.
 - **No "Guest: view and approve" role.**
-- **No token page on the web.** Use `embra token list` and `embra token revoke`.
 - No SSO.
 
 ## Related error codes

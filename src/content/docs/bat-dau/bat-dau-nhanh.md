@@ -22,7 +22,7 @@ Mỗi bước có trang hướng dẫn riêng (link ở cuối bước).
 6. **Đặt secret.** **Cài đặt → Secrets**. App đọc mỗi secret qua env var cùng tên, từ lần build tiếp theo. → [Secret](/huong-dan/secret/)
 7. **Approve production, mở app.** Production luôn cần Owner hoặc Admin approve: **"Xem và duyệt"** → gõ tên environment → **"Duyệt và deploy"**. App chạy ở `https://<app>-production-<mã>.onembra.com`.
 8. **Gắn domain riêng.** **Cài đặt → Domain**, thêm record TXT và CNAME. Dùng Cloudflare thì để đám mây **xám** (DNS only). → [Domain riêng](/huong-dan/domain-rieng/)
-9. **Mời đội, trả tiền.** **Cài đặt → Thành viên**. Người được mời nhận lời mời ở lần login sau, bằng đúng email được mời, kể cả khi đã có workspace riêng. Chọn gói trước khi hết 7 ngày dùng thử, nếu không app và data bị xoá. → [Thành viên và phân quyền](/workspace/phan-quyen/), [Tài khoản, dùng thử và thanh toán](/huong-dan/tai-khoan-va-goi/)
+9. **Mời đội, trả tiền.** **Cài đặt → Thành viên**. Người được mời nhận lời mời ở lần login sau, bằng đúng email được mời, kể cả khi đã có workspace riêng. Chọn gói pool và thanh toán trước khi hết 7 ngày dùng thử, nếu không app và data bị xoá. → [Thành viên và phân quyền](/workspace/phan-quyen/), [Chọn gói và thanh toán](/huong-dan/tai-khoan-va-goi/#chọn-gói-và-thanh-toán)
 
 ## Dùng CLI?
 
@@ -34,4 +34,4 @@ Mọi bước ở trên làm được bằng CLI `embra`: [cài đặt](/cli/cai
 |---|---|
 | Build fail | Bấm **"Xem build logs"** ở trang Tổng quan, tra mã lỗi ở [Mã lỗi và cách sửa](/loi/) |
 | App không lên (`HEALTHCHECK_FAILED`) | Kiểm port và health check path. Xem [Health check](/huong-dan/chuan-bi-app/#health-check) |
-| Environment hiện "Cần xác minh dữ liệu", "Cần đội Embra hỗ trợ" hoặc "Chờ đội Embra kiểm tra" | Một thao tác chưa rõ kết quả, Embra dừng thay vì tự retry. Email hello@embra.cloud, xem [Khi Embra dừng lại chờ kiểm tra](/loi/#recovery_required) |
+| Environment hiện "Cần xác minh dữ liệu" hoặc "Cần đội Embra hỗ trợ" | Một thao tác chưa rõ kết quả, Embra dừng thay vì tự retry. Email hello@embra.cloud, xem [Khi Embra dừng lại chờ kiểm tra](/loi/#recovery_required) |

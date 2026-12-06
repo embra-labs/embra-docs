@@ -20,7 +20,7 @@ Every role in the workspace, Viewer included, can read logs and metrics.
 
 ## Reading the app status
 
-The band at the top of the environment page sums things up in one label, plus three items: **Health check**, **Traffic**, **Backup**. The console refreshes every 5 seconds and only says **"Mọi thứ ổn"** (all good) once all three are confirmed.
+The band at the top of the environment page has one summary label, plus three items: **Health check**, **Traffic**, **Backup**. The console refreshes every 5 seconds and only says **"Mọi thứ ổn"** (all good) once all three items are confirmed. If you don't see that label, check each item to find the one that isn't confirmed yet.
 
 | Label | Meaning |
 |---|---|
@@ -40,7 +40,6 @@ The band at the top of the environment page sums things up in one label, plus th
 | **"Không qua health check"** (failing health check) | `health_path` returns an error code or refuses the connection |
 | **"Chưa có kết quả health check"** (no health check result yet) | The server could not be asked |
 | **"Chưa kiểm tra được worker"** (worker not checked yet) | Workers have no health check of their own |
-| **"Chờ đội Embra kiểm tra"** (waiting for the Embra team) | The environment is blocked after an incident, see [`ENVIRONMENT_BLOCKED`](/en/loi/#environment_blocked) |
 
 </details>
 
@@ -63,7 +62,7 @@ If a build fails, look up the error code in [Error codes and fixes](/en/loi/). B
 - **APP** lines come from your app; **EMBRA** lines are platform messages.
 - Filter by text, source, log level or time. **"Tạm dừng cuộn"** (pause scrolling) to read, **"Theo dòng mới nhất"** (follow newest) to resume.
 - Only the running version is shown. Logs of older versions are in **"Lịch sử"** (history) mode.
-- If the app isn't running yet, the tab shows **"Chưa có log của app"** (no app logs yet) → click **"Xem build log"** (view build logs) to see the preparation steps.
+- If the app isn't running yet, the tab shows **"Chưa có runtime log"** (no runtime log yet) → click **"Xem build log"** (view build logs) to see the preparation steps.
 
 | Limit | Value |
 |---|---|
@@ -72,7 +71,7 @@ If a build fails, look up the error code in [Error codes and fixes](/en/loi/). B
 
 ### Times in the log
 
-Containers run on UTC; for Vietnam time set the secret `TZ` = `Asia/Ho_Chi_Minh`. The time the console shows next to each line is when Embra read that line, not when the app wrote it.
+Containers run on UTC, so for Vietnam time set the secret `TZ` = `Asia/Ho_Chi_Minh`. The time the console shows next to each line is when Embra read that line, not when the app wrote it, so the two times can differ.
 
 ## Searching log history
 
@@ -81,9 +80,9 @@ Containers run on UTC; for Vietnam time set the secret `TZ` = `Asia/Ho_Chi_Minh`
 3. Pick a time span, from **"30 phút qua"** (last 30 minutes) to **"30 ngày qua"** (last 30 days) → **"Tìm"** (search).
 
 - History includes logs of earlier versions, and request lines from the edge (choose the **"Request (edge)"** source).
-- Each search returns at most the 500 newest lines. If older lines remain, narrow the time span or add search text.
+- Each search returns at most the 500 newest lines. If you need older lines, narrow the time span or add search text so the result is under 500 lines.
 - How many days are kept depends on your plan, up to 30 days; the console shows the number for your plan. Picking a longer span fails with [`QUOTA_EXCEEDED`](/en/loi/#quota_exceeded).
-- If you see `Máy chủ này chưa bật lịch sử log` ([`TEMPORARILY_UNAVAILABLE`](/en/loi/#temporarily_unavailable)), log history is not on for your server; use **"Trực tiếp"** (live) mode.
+- If you see `Máy chủ này chưa bật lịch sử log` ([`TEMPORARILY_UNAVAILABLE`](/en/loi/#temporarily_unavailable)), log history is not on for your server, so use **"Trực tiếp"** (live) mode to read logs.
 
 ## Viewing metrics
 
@@ -123,7 +122,13 @@ The **"Lịch sử & khôi phục"** (history & restore) rail at the top of the 
 
 ## Notifications when the app fails
 
-Embra doesn't send email or messages yet when a build, deploy or the app fails. Watch the console, or use `embra wait` and `embra events` in scripts.
+Embra emails the workspace's owners, admins and developers (never viewers, never tokens) when:
+
+- A production deploy is waiting for approval. The person who created the plan doesn't get this one.
+- A build or deploy fails. The email has the error code and a link to [Error codes and fixes](/en/loi/).
+- The app stopped or keeps restarting. At most one email per environment every 24 hours.
+
+Emails never contain logs or text from your app. To stop them, click the unsubscribe link in the email. Embra has no Zalo, Slack or webhook notifications yet; if a script needs to know, use `embra wait` and `embra events`.
 
 ## Using the CLI
 

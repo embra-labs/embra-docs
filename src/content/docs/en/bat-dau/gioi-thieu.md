@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-Embra is a hosting platform for Vietnam: connect a GitHub repo → Embra builds it in a microVM → deploys the app with its own Postgres, always with a way back for your data.
+Embra is a hosting platform for Vietnam. You connect a GitHub repo, Embra builds it in a microVM and deploys the app with its own Postgres. Your data always has a way back thanks to continuous backup and point-in-time restore, described in the table below.
 
 ## What Embra does
 
@@ -28,9 +28,9 @@ Embra is a hosting platform for Vietnam: connect a GitHub repo → Embra builds 
 
 ## Ways to use Embra
 
-- **Web console**: the main interface.
-- **CLI `embra`**: see the [command list](/en/cli/lenh/).
-- **HTTP API** `/v1`: the reference is not published yet.
-- **MCP** (`embra mcp`): for AI agents. An agent can never approve, delete or export.
+- **Web console** is the main interface.
+- **CLI `embra`** is for working from a terminal. See the [command list](/en/cli/lenh/).
+- **HTTP API** `/v1` exists, but Embra has not published the reference yet.
+- **MCP** (`embra mcp`) is for AI agents. An agent can never approve, delete or export, so anything important still needs a person in the workspace to click.
 
 Get going: [Quick start](/en/bat-dau/bat-dau-nhanh/).

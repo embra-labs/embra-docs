@@ -5,7 +5,7 @@ sidebar:
   order: 5
 ---
 
-Every schema change goes through the migration gate: rehearsal on a copy of your data → approval → run on production → verify. How to write migration files: [Database and migrations](/en/huong-dan/database-va-migration/).
+Every schema change goes through the migration gate. Embra rehearses on a copy of your data, you approve, Embra runs it on production, and then you verify. How to write migration files: [Database and migrations](/en/huong-dan/database-va-migration/).
 
 ## Limits
 
@@ -19,8 +19,8 @@ Every schema change goes through the migration gate: rehearsal on a copy of your
 
 ## You need
 
-- An **Owner** or **Admin** to approve: on the web (session signed in within 12 hours), or the CLI within 12 hours of `embra login`. A Developer can create plans, not approve them.
-- The migrations folder declared in the right place:
+- An **Owner** or **Admin** to approve, on the web (session signed in within 12 hours) or with the CLI within 12 hours of `embra login`. A Developer can create plans but can't approve them.
+- The migrations folder declared in the right place, depending on how you deploy:
 
 | How you deploy | Declared in |
 |---|---|
@@ -34,13 +34,13 @@ embra status --env <project>/<env>
 embra db restore-points --env <project>/<env>
 ```
 
-- The environment isn't blocked and has no operation running ([`OPERATION_IN_PROGRESS`](/en/loi/#operation_in_progress)).
-- The **Backup** item at the top of the environment page reads **"Restore thử đạt"** (test restore passed).
-- Note the **Mốc mới nhất** (latest point): the last moment you can still restore to before the migration runs.
+- Check that the environment isn't blocked and has no operation running ([`OPERATION_IN_PROGRESS`](/en/loi/#operation_in_progress)).
+- Check that the **Backup** item at the top of the environment page reads **"Restore thử đạt"** (test restore passed), meaning the latest backup could be restored.
+- Note the **Mốc mới nhất** (latest point), the last moment you can still restore to before the migration runs.
 
-Migration has `DROP`, `DELETE`, `UPDATE` or a rename: **export first** (**Cài đặt** → **Dữ liệu** → **Export**, or `embra export --env <project>/<env>`). Once the migration has run, the export is the only way to get the old data back.
+If the migration has `DROP`, `DELETE`, `UPDATE` or a rename, **export first** (**Cài đặt** → **Dữ liệu** → **Export**, or `embra export --env <project>/<env>`). After the migration has run, the export is the only way to get the old data back.
 
-There is no standalone schema drift check yet. Embra checks automatically right before running the migration (the `verify_schema` step below).
+Embra has no standalone schema drift check yet. It checks automatically right before running the migration, in the `verify_schema` step below.
 
 ## 2. Rehearse before pushing (optional)
 
@@ -48,7 +48,7 @@ There is no standalone schema drift check yet. Embra checks automatically right 
 embra plan --env <project>/<env> --wait
 ```
 
-Runs the migrations in `migrations_dir` on a copy of your data. It doesn't deploy and doesn't create a deploy plan.
+This runs the migrations in `migrations_dir` on a copy of your data. It doesn't deploy and doesn't create a deploy plan, so you catch SQL errors early without touching production.
 
 | Exit | Meaning | Do |
 |---|---|---|
@@ -64,7 +64,7 @@ Push to the connected branch, click **"Build lại"**, or:
 embra build --env <project>/<env> --wait
 ```
 
-After the build, Embra rehearses again on a fresh copy of your data and creates a deploy plan.
+When the build finishes, Embra rehearses again on a fresh copy of your data and then creates a deploy plan.
 
 | Exit of `embra build --wait` | Meaning |
 |---|---|
@@ -72,9 +72,9 @@ After the build, Embra rehearses again on a fresh copy of your data and creates 
 | `20` | Plan awaits approval ([`APPROVAL_REQUIRED`](/en/loi/#approval_required) or [`MIGRATION_DATA_LOSS`](/en/loi/#migration_data_loss)) |
 | `10` | Build or rehearsal failed, see `reason_code` |
 
-To approve: click **"Xem và duyệt"** (review and approve), read the **Migration** section, type `CONFIRM_MIGRATION` if there's a data-loss warning, click **"Duyệt và deploy"** (approve and deploy). Details: [Approving in the console](/en/huong-dan/staging-production-va-duyet/#approving-in-the-console).
+To approve, click **"Xem và duyệt"** (review and approve) and read the **Migration** section. If there's a data-loss warning, type `CONFIRM_MIGRATION`. Finally click **"Duyệt và deploy"** (approve and deploy). Details: [Approving in the console](/en/huong-dan/staging-production-va-duyet/#approving-in-the-console).
 
-A plan is bound to exactly what you reviewed. A new build, an environment change, or 24 hours passing cancels it: build again for a new plan.
+A plan is bound to exactly what you reviewed. A new build, an environment change, or 24 hours passing cancels it, and you build again to get a new plan.
 
 ## 4. What Embra runs after approval
 
@@ -104,7 +104,7 @@ embra metrics --env <project>/<env>
 embra logs --env <project>/<env>
 ```
 
-`embra metrics` marks migrations: compare error rate and latency before and after the mark.
+`embra metrics` marks the moment a migration ran. Compare error rate and latency before and after that mark.
 
 ## When a migration breaks production
 
@@ -118,7 +118,7 @@ embra logs --env <project>/<env>
 | **Fix** | 1. Remove the column reference from code, push, approve: fastest. 2. Need the column back: new migration `ADD COLUMN` (nullable). 3. Need the column's **data** back: take it from the pre-flight export, load it with an `UPDATE` migration |
 | **Verify** | Error rate in `embra metrics` back to the level before the migration mark |
 
-No export but you need the old data: email hello@embra.cloud with the `operation_id`. The `pre_snapshot` snapshot is only usable by the Embra team.
+If you have no export but need the old data, email hello@embra.cloud with the `operation_id`. The `pre_snapshot` snapshot is only usable by the Embra team.
 
 ### Other cases
 

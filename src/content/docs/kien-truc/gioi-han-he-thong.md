@@ -29,17 +29,17 @@ Những gì Embra **chưa** làm, ghi ra để bạn tự quyết cần thêm g�
 | Kiểm backup | WAL liền mạch: mỗi giờ. So file với bản copy ngoài server: mỗi ngày. Checksum toàn bộ backup: sau mỗi bản đầy đủ |
 | Restore về trước một migration đã chạy | Không được ([`MIGRATION_AFTER_RESTORE_POINT`](/loi/#migration_after_restore_point)) |
 
-Chi tiết và cách restore: [Rollback và khôi phục backup](/huong-dan/rollback-va-khoi-phuc/).
+Chi tiết: [Backup và kiểm khôi phục](/huong-dan/backup-va-kiem-khoi-phuc/). Cách restore: [Rollback và khôi phục backup](/huong-dan/rollback-va-khoi-phuc/).
 
 ## Nên tự làm
 
-- Data không được mất: chạy [export](/huong-dan/rollback-va-khoi-phuc/#export-dữ-liệu) định kỳ và giữ bundle ở nơi khác. Bundle tự xoá trên Embra sau 24 giờ.
-- Trước migration có `DROP` hoặc `DELETE`: export trước khi approve.
-- App cần uptime cao hơn một server: đừng chỉ dựa vào Embra.
+- Nếu data không được phép mất, chạy [export](/huong-dan/rollback-va-khoi-phuc/#export-dữ-liệu) định kỳ và giữ bundle ở nơi khác, vì bundle tự xoá trên Embra sau 24 giờ.
+- Trước migration có `DROP` hoặc `DELETE`, export trước khi approve, vì restore về trước một migration đã chạy không được.
+- Nếu app cần uptime cao hơn mức một server, đừng chỉ dựa vào Embra, vì Embra không có HA hay failover.
 
 ## Khi không chắc kết quả
 
-Embra không tự retry một thao tác chưa rõ kết quả: environment bị chặn tới khi đội Embra xác minh ([`RECOVERY_REQUIRED`](/loi/#recovery_required)). Thời gian chặn phụ thuộc lúc đội Embra xử lý; Embra chưa công bố cam kết thời gian.
+Embra không tự retry một thao tác chưa rõ kết quả. Environment bị chặn tới khi đội Embra xác minh ([`RECOVERY_REQUIRED`](/loi/#recovery_required)). Thời gian chặn phụ thuộc lúc đội Embra xử lý, và Embra chưa công bố cam kết thời gian.
 
 ## Xem thêm
 

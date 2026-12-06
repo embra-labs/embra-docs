@@ -20,7 +20,7 @@ Mọi role trong workspace, kể cả Viewer, đều xem được log và metric
 
 ## Đọc trạng thái app
 
-Dải đầu trang environment tóm tắt bằng một nhãn, kèm ba mục: **Health check**, **Traffic**, **Backup**. Console refresh mỗi 5 giây, chỉ báo **"Mọi thứ ổn"** khi cả ba đã xác nhận.
+Dải đầu trang environment có một nhãn tóm tắt, kèm ba mục: **Health check**, **Traffic**, **Backup**. Console refresh mỗi 5 giây và chỉ báo **"Mọi thứ ổn"** khi cả ba mục đã xác nhận. Chưa thấy nhãn đó thì xem từng mục để biết mục nào chưa đạt.
 
 | Nhãn | Nghĩa |
 |---|---|
@@ -40,7 +40,6 @@ Dải đầu trang environment tóm tắt bằng một nhãn, kèm ba mục: **H
 | **"Không qua health check"** | `health_path` trả mã lỗi hoặc không nhận kết nối |
 | **"Chưa có kết quả health check"** | Chưa hỏi được server |
 | **"Chưa kiểm tra được worker"** | Worker chưa có health check riêng |
-| **"Chờ đội Embra kiểm tra"** | Environment bị chặn sau sự cố, xem [`ENVIRONMENT_BLOCKED`](/loi/#environment_blocked) |
 
 </details>
 
@@ -63,7 +62,7 @@ Build fail thì tra mã lỗi ở [Mã lỗi và cách sửa](/loi/). Build log 
 - Dòng **APP** do app ghi, dòng **EMBRA** là thông báo của platform.
 - Filter theo chuỗi, nguồn, log level hoặc thời gian. **"Tạm dừng cuộn"** để đọc, **"Theo dòng mới nhất"** để chạy tiếp.
 - Chỉ xem được bản đang chạy. Log bản cũ nằm ở chế độ **"Lịch sử"**.
-- App chưa chạy thì tab hiện **"Chưa có log của app"** → bấm **"Xem build log"** để xem bước chuẩn bị.
+- App chưa chạy thì tab hiện **"Chưa có runtime log"** → bấm **"Xem build log"** để xem bước chuẩn bị.
 
 | Giới hạn | Mức |
 |---|---|
@@ -72,7 +71,7 @@ Build fail thì tra mã lỗi ở [Mã lỗi và cách sửa](/loi/). Build log 
 
 ### Giờ trong log
 
-Container chạy giờ UTC; muốn app in giờ Việt Nam thì đặt secret `TZ` = `Asia/Ho_Chi_Minh`. Giờ console ghi cạnh mỗi dòng là lúc Embra đọc dòng đó, không phải lúc app ghi.
+Container chạy giờ UTC, nên muốn app in giờ Việt Nam thì đặt secret `TZ` = `Asia/Ho_Chi_Minh`. Giờ console ghi cạnh mỗi dòng là lúc Embra đọc dòng đó, không phải lúc app ghi, vì vậy hai giờ này có thể lệch nhau.
 
 ## Tìm trong lịch sử log
 
@@ -81,9 +80,9 @@ Container chạy giờ UTC; muốn app in giờ Việt Nam thì đặt secret `T
 3. Chọn khoảng thời gian, từ **"30 phút qua"** tới **"30 ngày qua"** → **"Tìm"**.
 
 - Lịch sử gồm log của các bản đã chạy trước, và request log ở edge (chọn nguồn **"Request (edge)"**).
-- Mỗi lần tìm trả tối đa 500 dòng mới nhất. Còn dòng cũ hơn thì thu hẹp khoảng thời gian hoặc thêm chuỗi tìm.
+- Mỗi lần tìm trả tối đa 500 dòng mới nhất. Cần dòng cũ hơn thì thu hẹp khoảng thời gian hoặc thêm chuỗi tìm, để kết quả ít hơn 500 dòng.
 - Số ngày giữ tuỳ gói, tối đa 30 ngày; console ghi số ngày của gói bạn. Chọn khoảng dài hơn thì báo [`QUOTA_EXCEEDED`](/loi/#quota_exceeded).
-- Thấy `Máy chủ này chưa bật lịch sử log` ([`TEMPORARILY_UNAVAILABLE`](/loi/#temporarily_unavailable)): server của bạn chưa bật lịch sử log, dùng chế độ **"Trực tiếp"**.
+- Thấy `Máy chủ này chưa bật lịch sử log` ([`TEMPORARILY_UNAVAILABLE`](/loi/#temporarily_unavailable)): server của bạn chưa bật lịch sử log, nên bạn dùng chế độ **"Trực tiếp"** để xem log.
 
 ## Xem metrics
 
@@ -123,7 +122,13 @@ Dải **"Lịch sử & khôi phục"** ở đầu trang vẽ các lần deploy t
 
 ## Thông báo khi app lỗi
 
-Embra chưa gửi email hay tin nhắn khi build, deploy hoặc app lỗi. Theo dõi trên console, hoặc dùng `embra wait` và `embra events` trong script.
+Embra gửi email cho owner, admin và developer của workspace (không gửi viewer, không gửi token) khi:
+
+- Một deploy production đang chờ duyệt. Người tạo plan không nhận email này.
+- Build hoặc deploy fail. Email có mã lỗi và link tới [Mã lỗi và cách sửa](/loi/).
+- App dừng hoặc restart liên tục. Tối đa một email mỗi environment trong 24 giờ.
+
+Email không chứa log hay nội dung từ app. Không muốn nhận thì bấm link huỷ đăng ký trong email. Embra chưa có thông báo qua Zalo, Slack hay webhook; nếu cần báo trong script thì dùng `embra wait` và `embra events`.
 
 ## Dùng CLI
 

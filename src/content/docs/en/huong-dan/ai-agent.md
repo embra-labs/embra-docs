@@ -5,11 +5,11 @@ sidebar:
   order: 8
 ---
 
-AI agents (Claude Code, Cursor, GitHub Copilot, ChatGPT…) do best at **preparing the repo**: port, health check, `embra.toml`, migrations, Dockerfile. You push to GitHub and Embra builds and deploys as usual. Anything that needs permissions, like setting secrets and approving production, you still do on the web.
+AI agents (Claude Code, Cursor, GitHub Copilot, ChatGPT…) do best at **preparing the repo**: port, health check, `embra.toml`, migrations, Dockerfile. You push to GitHub and Embra builds and deploys as usual. Anything that needs permissions, like setting secrets and approving production, you still do on the web, because the agent doesn't have those permissions.
 
 ## Let the agent read the docs
 
-Give the agent `https://docs.embra.cloud/en/llms.txt` first: an index with a line per page and rules for agents. The agent picks what to read.
+Give the agent `https://docs.embra.cloud/en/llms.txt` first. It is an index with a line per page and rules for agents, so the agent picks the pages to read instead of reading everything.
 
 | URL | Contents |
 |---|---|
@@ -71,14 +71,14 @@ If the repo already has Prisma or other ORM migrations, add: "Convert the migrat
 
 ## Check before you push
 
-Agents make mistakes. Check quickly before pushing:
+Agents make mistakes, so run these four quick checks before pushing:
 
 1. Compare `embra.toml` with [Prepare your app](/en/huong-dan/chuan-bi-app/#embratoml).
 2. Run the app locally with `PORT=3000`, open `http://localhost:3000<health_path>` and see a 2xx.
 3. Look through the diff for anything that looks like a secret (API keys, passwords, connection strings).
 4. Review new migration files: numbers in order, no old file edited.
 
-If a deploy fails, paste the exact error code and the build log to the agent, with a link to [Error codes and fixes](/en/loi/).
+If a deploy fails, paste the exact error code and the build log to the agent, with a link to [Error codes and fixes](/en/loi/) so it can follow the fix described there.
 
 ## Agents using the CLI and MCP
 

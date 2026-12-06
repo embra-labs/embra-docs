@@ -109,7 +109,7 @@ export const sets: { slug: string; label: Record<Lang, string>; about: Record<La
 		slug: 'deploy',
 		label: { vi: 'Đưa app lên', en: 'Ship an app' },
 		about: { vi: 'chuẩn bị app, embra.toml, deploy từ GitHub, env var, secret, domain', en: 'app prep, embra.toml, deploy from GitHub, env vars, secrets, domains' },
-		match: (s) => /^bat-dau\/|^huong-dan\/(chuan-bi-app|deploy-tu-github|chuyen-app-co-san|bien-moi-truong|secret|domain-rieng|luu-file|staging-production-va-duyet|ai-agent|mcp)$/.test(s),
+		match: (s) => /^bat-dau\/|^framework\/|^chuyen-nha\/|^huong-dan\/(chuan-bi-app|monorepo|deploy-tu-github|chuyen-app-co-san|bien-moi-truong|secret|domain-rieng|luu-file|staging-production-va-duyet|ai-agent|mcp)$/.test(s),
 	},
 	{
 		slug: 'migration',
@@ -120,8 +120,8 @@ export const sets: { slug: string; label: Record<Lang, string>; about: Record<La
 	{
 		slug: 'recovery',
 		label: { vi: 'Khôi phục sự cố', en: 'Incident recovery' },
-		about: { vi: 'runbook theo triệu chứng, rollback, restore, undo từng dòng, giới hạn hệ thống', en: 'symptom runbook, rollback, restore, row-level undo, system limits' },
-		match: (s) => /^huong-dan\/(runbook-su-co|rollback-va-khoi-phuc|undo-tung-dong|log-va-theo-doi)$|^kien-truc\//.test(s),
+		about: { vi: 'runbook theo triệu chứng, backup, rollback, restore, undo từng dòng, giới hạn hệ thống', en: 'symptom runbook, backups, rollback, restore, row-level undo, system limits' },
+		match: (s) => /^huong-dan\/(runbook-su-co|backup-va-kiem-khoi-phuc|rollback-va-khoi-phuc|undo-tung-dong|log-va-theo-doi)$|^kien-truc\//.test(s),
 	},
 	{
 		slug: 'errors',

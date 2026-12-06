@@ -5,9 +5,9 @@ sidebar:
   order: 6
 ---
 
-Right after a migration runs, **old code is still serving on the new schema** until the new code passes its health check. If the health check fails, old code stays on the new schema. And once a migration has run, rolling code back to the previous version is blocked ([`ROLLBACK_INCOMPATIBLE`](/en/loi/#rollback_incompatible)).
+Right after a migration runs, **old code is still serving on the new schema** until the new code passes its health check. If the health check fails, old code stays on the new schema. Also, once a migration has run, Embra blocks rolling code back to the previous version ([`ROLLBACK_INCOMPATIBLE`](/en/loi/#rollback_incompatible)).
 
-So every migration must work with **both old and new code**. A `DROP COLUMN` or a column rename in one deploy doesn't, so split it into 3.
+So every migration must work with **both old and new code**. A `DROP COLUMN` or a column rename in one deploy doesn't, because old code still reads the old column. Split the change into 3 deploys.
 
 ## Renaming a column: `orders.note` → `orders.comment`
 
@@ -18,7 +18,7 @@ So every migration must work with **both old and new code**. A `DROP COLUMN` or 
 | 3. Contract | `ALTER TABLE orders DROP COLUMN note;` | Use only `comment` |
 
 - Push deploy 3 only once deploy 2 is `healthy` and no code reads `note` any more.
-- Large tables: split the `UPDATE` by id range across several files to avoid long locks ([`MIGRATION_LOCK_TIMEOUT`](/en/loi/#migration_lock_timeout)).
+- For large tables, split the `UPDATE` by id range across several files to avoid holding locks for long ([`MIGRATION_LOCK_TIMEOUT`](/en/loi/#migration_lock_timeout)).
 
 ## Dropping a column
 
@@ -27,13 +27,13 @@ So every migration must work with **both old and new code**. A `DROP COLUMN` or 
 | 1 | None | Remove every read and write of the column |
 | 2 | `ALTER TABLE … DROP COLUMN …;` | Unchanged |
 
-`NOT NULL` column without a `DEFAULT`: deploy 1 adds a migration `ALTER TABLE … ALTER COLUMN … DROP NOT NULL;` so new code can insert without writing that column.
+If the column is `NOT NULL` with no `DEFAULT`, deploy 1 also needs a migration `ALTER TABLE … ALTER COLUMN … DROP NOT NULL;` so new code can insert without writing that column.
 
 ## Approval
 
 - `UPDATE`, `DROP COLUMN` and `DROP NOT NULL` are in the **changes or deletes data** group: approval is needed **on staging too**.
 - If rehearsal finds data will be lost ([`MIGRATION_DATA_LOSS`](/en/loi/#migration_data_loss)), the approver also types `CONFIRM_MIGRATION` on the web.
-- Need to keep the column's data: export before the contract deploy. After the migration you can't restore to a moment before it.
+- If you need to keep the column's data, export before the contract deploy, because after the migration you can't restore to a moment before it.
 
 ## See also
 

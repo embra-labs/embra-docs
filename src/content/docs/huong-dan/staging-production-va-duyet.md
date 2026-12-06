@@ -7,12 +7,12 @@ sidebar:
 
 ## Environment là gì
 
-Mỗi project có một hoặc nhiều **environment**: mỗi cái là một bản chạy riêng của app, có Postgres, secret, bucket và URL riêng. Secret ở production **không** có ở staging, và ngược lại.
+Mỗi project có một hoặc nhiều **environment**. Mỗi environment là một bản chạy riêng của app, có Postgres, secret, bucket và URL riêng. Vì tách riêng nên secret ở production **không** có ở staging, và ngược lại: tạo staging xong bạn phải đặt lại secret cho nó.
 
 | Loại | Tạo thế nào | Deploy |
 |---|---|---|
 | `production` | Tự có khi tạo app từ GitHub | **Luôn chờ Owner hoặc Admin approve** |
-| `staging` | Tạo tay, tối đa một cái (xem bên dưới) | Tự deploy, trừ khi migration đổi hoặc xoá data |
+| `staging` | Tạo tay | Tự deploy, trừ khi migration đổi hoặc xoá data |
 | Preview `pr<số>` | Tự tạo theo pull request, ở gói có preview | Như staging. Xem [Preview theo pull request](/huong-dan/deploy-tu-github/#preview-theo-pull-request) |
 
 URL mặc định của mỗi environment:
@@ -28,13 +28,11 @@ https://<tên-project>-<tên-environment>-<6 ký tự cuối mã workspace>.onem
 | Approve | Mọi plan, kể cả không có migration | Chỉ khi migration đổi hoặc xoá data |
 | Postgres | Riêng | Riêng, **không** copy data production |
 | Secret, bucket, domain | Riêng | Riêng, đặt lại cho staging |
-| RAM, CPU | Cỡ app trong resource pool của gói | Một nửa RAM, CPU và IOPS của gói (tối thiểu 256 MiB RAM, 0,25 vCPU), không lấy từ pool |
-| Disk | Theo gói | Như production |
-| Giá | Trong giá gói | Gói Start không có staging. Gói khác tính thêm hằng tháng, xem [bảng giá](https://embra.cloud/bang-gia/) |
+| RAM, CPU | Cỡ app trong pool của workspace | Lấy từ pool, cỡ app như production |
+| Disk | Từ pool | Từ pool: Postgres mới lấy 1,5 GB |
+| Giá | Trong giá pool | Không tính riêng: dùng RAM của pool. Xem [Gói, giới hạn và hoá đơn](/huong-dan/goi-gioi-han-va-hoa-don/#pool-chia-thế-nào) |
 
 ## Tạo staging
-
-Chỉ **Owner** tạo được staging khi staging tính tiền vào hoá đơn, và phải là người thật vừa login.
 
 1. Mở project → **"Tạo mới"** → **"Environment mới"**.
 2. Nhập **Tên environment**, ví dụ `staging` (chữ thường, số, dấu `-`).
@@ -47,14 +45,9 @@ Chỉ **Owner** tạo được staging khi staging tính tiền vào hoá đơn,
 
 Từ giờ, mỗi lần push lên branch đó, Embra build và deploy staging.
 
-| Nếu bạn thấy | Làm gì |
-|---|---|
-| `Gói … không có staging. …` hoặc `Mỗi project có tối đa một staging. …` | Nâng gói, hoặc xoá staging cũ. Giới hạn tính trên cả workspace. Xem [`QUOTA_EXCEEDED`](/loi/#quota_exceeded) |
-| `Workspace đang trong kỳ trả trước tới …` | Chưa thêm staging trên console được khi đang trả trước. Gửi email hello@embra.cloud, đội Embra làm giúp |
-
 ## Plan deploy là gì
 
-Build xong, Embra tạo **plan**: tóm tắt mọi thứ sẽ đổi khi deploy. Người duyệt xem đúng plan này.
+Build xong, Embra tạo **plan**, một bản tóm tắt mọi thứ sẽ đổi khi deploy. Người duyệt đọc đúng plan này rồi mới quyết định, nên cái bạn duyệt là cái sẽ chạy.
 
 ```
 push → build → plan → (diễn tập migration) → chờ duyệt? → deploy
@@ -67,7 +60,7 @@ push → build → plan → (diễn tập migration) → chờ duyệt? → depl
 | **Environment variables** | Thêm, bỏ hoặc đổi. Xem [Biến môi trường](/huong-dan/bien-moi-truong/) |
 | **Migration** | File chờ chạy, kết quả rehearsal trên bản copy data, thay đổi schema và **Dữ liệu có thể mất** |
 
-Plan có migration được **rehearsal trên bản copy data** trước. Rehearsal fail thì plan dừng với [`MIGRATION_REHEARSAL_FAILED`](/loi/#migration_rehearsal_failed), database thật chưa bị đụng tới.
+Plan có migration được **rehearsal trên bản copy data** trước khi tới tay người duyệt. Nếu rehearsal fail, plan dừng với [`MIGRATION_REHEARSAL_FAILED`](/loi/#migration_rehearsal_failed) và database thật chưa bị đụng tới. Bạn sửa migration rồi push lại.
 
 ## Khi nào phải chờ duyệt
 
@@ -84,9 +77,9 @@ Plan có migration được **rehearsal trên bản copy data** trước. Rehear
 
 ## Ai duyệt được
 
-- **Chỉ Owner và Admin.** Developer, Viewer và AI agent không approve được, nhưng Developer và agent vẫn **tạo** được plan.
-- Cần **người thật**: session web login trong vòng 12 giờ. Quá 12 giờ thì login lại ([`REAUTH_REQUIRED`](/loi/#reauth_required)).
-- Machine token (CI, agent) không bao giờ approve được ([`HUMAN_REQUIRED`](/loi/#human_required)).
+- **Chỉ Owner và Admin** approve được. Developer, Viewer và AI agent thì không, nhưng Developer và agent vẫn **tạo** được plan để Owner hoặc Admin duyệt.
+- Người approve phải là **người thật**, tức session web login trong vòng 12 giờ. Quá 12 giờ thì login lại rồi approve ([`REAUTH_REQUIRED`](/loi/#reauth_required)).
+- Machine token (CI, agent) không bao giờ approve được ([`HUMAN_REQUIRED`](/loi/#human_required)), nên pipeline CI chỉ dừng ở bước tạo plan.
 
 Chi tiết: [Thành viên và phân quyền](/workspace/phan-quyen/).
 
@@ -95,14 +88,14 @@ Chi tiết: [Thành viên và phân quyền](/workspace/phan-quyen/).
 1. Mở trang **Tổng quan** của environment. Thanh plan hiện **"… thay đổi chờ áp dụng"**, hoặc mục **"Chờ bạn duyệt"** → bấm **"Xem và duyệt"**.
 2. Đọc phần **Tác động** (code, secret, environment variables) và phần **Migration** (kết quả rehearsal, **Thay đổi schema**, **Dữ liệu có thể mất**).
 3. Xem **Hạn duyệt** ở phần **Quyết định của bạn**.
-4. Chỉ production: gõ tên environment vào ô **"Gõ … để chắc là bạn đang duyệt đúng chỗ"**.
+4. Chỉ production: gõ tên environment vào ô **"Gõ {environment} để xác nhận"** (`{environment}` là tên environment).
 5. Có cảnh báo mất data: gõ `CONFIRM_MIGRATION` vào ô **"Gõ CONFIRM_MIGRATION để xác nhận rủi ro dữ liệu"**.
 6. Bấm **"Duyệt và deploy"**, hoặc **"Từ chối"**.
 
-Developer mở trang này vẫn xem được plan, nhưng chỗ nút duyệt chỉ hiện **"Chỉ owner hoặc admin thực hiện được"**. Gửi link trang cho Owner hoặc Admin.
+Developer mở trang này vẫn xem được plan, nhưng chỗ nút duyệt chỉ hiện **"Chỉ owner hoặc admin thực hiện được"**. Lúc đó bạn gửi link trang cho Owner hoặc Admin để họ duyệt.
 
 :::caution[Migration làm mất data không tự undo được]
-Đã approve và migration đã chạy thì không restore database về mốc trước migration đó được. Cần giữ data thì export trước khi approve. Xem [`MIGRATION_DATA_LOSS`](/loi/#migration_data_loss).
+Sau khi bạn approve và migration đã chạy, không restore database về mốc trước migration đó được. Nếu cần giữ data thì export trước khi approve. Xem [`MIGRATION_DATA_LOSS`](/loi/#migration_data_loss).
 :::
 
 ## Sau khi duyệt, từ chối hoặc hết hạn
@@ -110,9 +103,9 @@ Developer mở trang này vẫn xem được plan, nhưng chỗ nút duyệt ch�
 | Kết quả | Chuyện gì xảy ra |
 |---|---|
 | **Duyệt** | Deploy vào hàng chạy: migration (nếu có), rồi bản mới chạy song song bản cũ tới khi đạt health check. Xem [Health check](/huong-dan/chuan-bi-app/#health-check) |
-| **Từ chối** | Plan bị huỷ, không áp dụng gì. App đang chạy vẫn chạy. Sửa code rồi push lại để có plan mới |
+| **Từ chối** | Plan bị huỷ và không áp dụng gì, app đang chạy vẫn chạy bình thường. Muốn deploy tiếp thì sửa code rồi push lại để có plan mới |
 | **Hết hạn** | Plan bị huỷ ([`APPROVAL_EXPIRED`](/loi/#approval_expired)). Bấm **"Build lại"** để có plan mới |
-| **Có build mới** | Plan cũ do build tạo bị huỷ, để không bao giờ approve nhầm bản cũ. Duyệt plan mới |
+| **Có build mới** | Plan cũ do build tạo bị huỷ, để bạn không approve nhầm bản cũ. Duyệt plan mới |
 | **Environment đổi trong lúc chờ** | Plan bị huỷ ([`GENERATION_CONFLICT`](/loi/#generation_conflict)), ví dụ vì vừa rollback |
 
 | Loại plan | Hạn duyệt |

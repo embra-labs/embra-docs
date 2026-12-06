@@ -27,7 +27,7 @@ sidebar:
 
 4. Kiểm tra: bảo agent "gọi tool embra_workspace". Kết quả có `token_scope` là `agent` (hoặc `viewer` nếu dùng [chỉ đọc](#chỉ-đọc-và-giới-hạn-tool)).
 
-Chưa có MCP remote (URL dán vào Claude.ai hay ChatGPT). Hiện chỉ dùng được với client chạy trên máy bạn.
+Embra chưa có MCP remote (URL dán vào Claude.ai hay ChatGPT), nên hiện chỉ dùng được với client chạy trên máy bạn.
 
 ## Giới hạn
 
@@ -69,11 +69,11 @@ Từ CLI 0.1.3.
 
 `embra_workspace` trả `read_only` và `pinned_project` để agent biết mình đang ở chế độ nào.
 
-Lấy lại quyền ghi: chạy `embra login --agent` (không `--read-only`).
+Muốn lấy lại quyền ghi, chạy `embra login --agent` (không `--read-only`).
 
 ## Lỗi thường gặp
 
-`embra mcp` không khởi động thì client báo server lỗi; dòng lỗi nằm trong log MCP của client.
+Nếu `embra mcp` không khởi động, client chỉ báo server lỗi; dòng lỗi chi tiết nằm trong log MCP của client.
 
 | Lỗi | Sửa |
 |---|---|

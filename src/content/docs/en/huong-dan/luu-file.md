@@ -5,27 +5,21 @@ sidebar:
   order: 6
 ---
 
-Apps on Embra can't write to disk (only `/tmp`, lost on restart). Files your users upload, such as images, videos and documents, belong in an **Embra S3 bucket**: it lives on the same servers in Vietnam and speaks S3, so any S3 library works.
+Apps on Embra can't write files to disk, except in `/tmp`, and `/tmp` is wiped on every app restart. So files your users upload, such as images, videos and documents, belong in an **Embra S3 bucket**. The bucket lives on the same servers in Vietnam and speaks S3, so any S3 library works.
 
-## Which plans include a bucket
+## Bucket size
 
-Every plan includes **1 bucket per environment**:
+Each environment has **1 bucket**. Each bucket takes **512 MiB** from the pool's disk (trial: 1 GiB). If the pool doesn't have enough free disk, the bucket can't be created. In that case increase the pool, see [Plans, limits and invoices](/en/huong-dan/goi-gioi-han-va-hoa-don/#how-the-pool-is-split).
 
-| Plan | Bucket size |
-|---|---|
-| Trial, Start | 1 GiB |
-| Build | 2 GiB |
-| Grow | 5 GiB |
-
-Writes beyond the size are refused. Buckets are backed up nightly, but can't be restored to an arbitrary point in time the way Postgres can.
+Writes beyond the size are refused. Buckets are backed up nightly, but unlike Postgres you can't restore them to an arbitrary point in time.
 
 ## Create a bucket
 
 1. Open the environment → **"＋ Tạo mới"** (create) → **"Bucket"** → **"Xác nhận tạo bucket"** (confirm).
-2. Click **"Deploy"** on the overview page or push code. The app receives the `S3_*` variables **from the next deploy**. Production waits for approval as usual.
+2. Click **"Deploy"** on the overview page or push code. The app only receives the `S3_*` variables **from the next deploy**, so you need to deploy once after creating the bucket. Production waits for approval as usual.
 
-- Each bucket has its own key, which can only access that bucket.
-- Deleting the environment deletes the bucket and every file in it.
+- Each bucket has its own key, and that key can only access its own bucket.
+- When you delete the environment, the bucket and every file in it are deleted too.
 
 ## Env vars your app receives
 
@@ -38,10 +32,10 @@ Writes beyond the size are refused. Buckets are backed up nightly, but can't be 
 | `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | the bucket's own key | |
 | `S3_FORCE_PATH_STYLE` | `true` | path-style addressing is required |
 
-Embra sets these: a secret with the same name is overridden, and the dashboard never shows the key values.
+Embra sets these itself, so a secret with the same name is overridden. The dashboard never shows the key values.
 
 :::caution[Two endpoints, two jobs]
-Browsers **cannot** reach `S3_ENDPOINT`. Any link sent to a browser (images, downloads) must be signed with a client that uses `S3_PUBLIC_ENDPOINT`.
+Browsers **cannot** reach `S3_ENDPOINT`. Any link you send to a browser (images, downloads) must be signed with a client that uses `S3_PUBLIC_ENDPOINT`.
 :::
 
 ## Code sample: Node.js (AWS SDK v3)
@@ -104,8 +98,8 @@ url = s3_public.generate_presigned_url("get_object", Params={"Bucket": bucket, "
 | **Unsigned public files.** Every link is a time-limited presigned URL | Your backend creates links while rendering, as `fileUrl` does above |
 | **A custom CDN in front of the bucket** | — |
 
-If you already use external S3 (Cloudflare R2, AWS S3…) and need those features, keep it:
+If you already use external S3 (Cloudflare R2, AWS S3…) and need those features, keep using it:
 
 - Set that provider's `S3_*` values as [secrets](/en/huong-dan/secret/).
-- Do **not** create an Embra bucket for that environment, because an Embra bucket overrides those variables.
+- Do **not** create an Embra bucket for that environment, because an Embra bucket overrides these `S3_*` variables.
 - Allow your app's origins (`*.onembra.com`, your custom domain) in that bucket's CORS.

@@ -3,7 +3,7 @@ title: Undo từng dòng
 description: Sửa đúng các dòng bị một lệnh UPDATE sai ghi đè, giữ nguyên data ghi sau đó. Embra sinh file SQL sửa, bạn deploy qua migration gate.
 ---
 
-Lệnh `UPDATE` sai ghi đè data, nhưng sau đó app vẫn ghi tiếp data đúng? `embra db undo` chỉ trả lại các dòng do giao dịch sự cố sửa, không tua cả database như [restore](/huong-dan/rollback-va-khoi-phuc/#khôi-phục-database-về-một-mốc-thời-gian).
+Giả sử một lệnh `UPDATE` sai ghi đè data, và sau đó app vẫn ghi tiếp data đúng. Restore về trước lệnh sai sẽ làm mất luôn phần data đúng này. Với trường hợp đó, dùng `embra db undo`: lệnh chỉ trả lại các dòng do giao dịch sự cố sửa, không tua cả database như [restore](/huong-dan/rollback-va-khoi-phuc/#khôi-phục-database-về-một-mốc-thời-gian).
 
 ## Undo hay restore?
 
@@ -44,7 +44,7 @@ embra db undo start --env <project>/<env> \
   --wait
 ```
 
-Embra dựng bản copy database tại mốc đó (cách ly, không network), rồi so từng dòng theo primary key với production. Production chỉ bị đọc.
+Embra dựng bản copy database tại mốc đó (cách ly, không network), rồi so từng dòng với production theo primary key. Bước này chỉ đọc production, nên chưa có gì thay đổi trên production.
 
 **2. Xem kết quả.**
 
@@ -86,7 +86,7 @@ embra db undo run <session_id> --xid <xid> --wait
 - `--table`: đổi danh sách bảng cần so.
 - Không có `--xid`: chỉ so lại, không sinh file.
 
-Mỗi câu trong file là `UPDATE … WHERE <primary key> AND xmin = ANY (…)`: chỉ ghi dòng **vẫn còn** đúng phiên bản giao dịch sự cố đã ghi. Dòng bị đổi tiếp sau lúc preview, kể cả lúc chờ approve, được bỏ qua. Áp lại lần hai không đổi gì.
+Mỗi câu trong file là `UPDATE … WHERE <primary key> AND xmin = ANY (…)`, nghĩa là câu lệnh chỉ ghi vào dòng **vẫn còn** đúng phiên bản mà giao dịch sự cố đã ghi. Dòng nào đã bị đổi tiếp sau lúc preview, kể cả trong lúc chờ approve, thì được bỏ qua, nên data đúng ghi sau đó không bị ghi đè. Áp file hai lần cũng không đổi gì thêm.
 
 **5. Tải file vào thư mục migration.**
 
@@ -96,10 +96,10 @@ embra db undo fix <session_id> <op_id> --out migrations
 
 File tên `NNNN_embra_undo_<k>.sql`, số đặt sau migration đã áp cuối cùng. Lệnh kiểm hash, không ghi đè file có sẵn; một file lỗi thì không ghi file nào.
 
-**6. Deploy qua migration gate.** Commit file rồi push. Đây là lớp **Đổi hoặc xoá data**: gate rehearsal trên bản copy (số dòng phải khớp preview) và **luôn cần Owner hoặc Admin approve, kể cả staging**. Xem [Database và migration](/huong-dan/database-va-migration/#embra-kiểm-migration-thế-nào).
+**6. Deploy qua migration gate.** Commit file rồi push. File này thuộc lớp **Đổi hoặc xoá data**, nên gate rehearsal nó trên bản copy (số dòng phải khớp preview) và **luôn cần Owner hoặc Admin approve, kể cả staging**. Xem [Database và migration](/huong-dan/database-va-migration/#embra-kiểm-migration-thế-nào).
 
 :::caution[File sửa ở lại repo mãi]
-Migration đã áp không được sửa hay xoá ([`MIGRATION_HISTORY_CHANGED`](/loi/#migration_history_changed)). Giá trị cũ trong file nằm trong lịch sử git.
+Migration đã áp thì không sửa hay xoá được ([`MIGRATION_HISTORY_CHANGED`](/loi/#migration_history_changed)), nên file sửa ở lại repo mãi. Giá trị cũ ghi trong file cũng nằm trong lịch sử git.
 :::
 
 **7. Kiểm lại rồi xoá bản copy.**
@@ -109,7 +109,7 @@ embra db undo run <session_id> --wait
 embra db undo discard <session_id>
 ```
 
-So lại trên cùng bản copy: nhóm `incident_update` phải về 0, chỉ còn dòng đổi hợp lệ và dòng mới.
+Lệnh `run` này so lại trên cùng bản copy. Kết quả đúng là nhóm `incident_update` về 0, chỉ còn dòng đổi hợp lệ và dòng mới.
 
 <details>
 <summary>Trường hợp đặc biệt</summary>

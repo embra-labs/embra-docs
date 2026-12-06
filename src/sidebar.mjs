@@ -20,10 +20,25 @@ export const sidebar = [
 		translations: { en: 'Ship your app' },
 		items: [
 			'huong-dan/chuan-bi-app',
+			'huong-dan/monorepo',
 			'huong-dan/deploy-tu-github',
 			'huong-dan/chuyen-app-co-san',
+			'chuyen-nha/tu-railway',
+			'chuyen-nha/tu-render',
+			'chuyen-nha/tu-vps-docker-compose',
 			'huong-dan/ai-agent',
 			'huong-dan/mcp',
+		],
+	},
+	{
+		label: 'Theo framework',
+		translations: { en: 'By framework' },
+		items: [
+			'framework/nextjs',
+			'framework/nestjs',
+			'framework/astro',
+			'framework/express',
+			'framework/fastapi',
 		],
 	},
 	{
@@ -59,6 +74,7 @@ export const sidebar = [
 		translations: { en: 'Incident recovery' },
 		items: [
 			'huong-dan/runbook-su-co',
+			'huong-dan/backup-va-kiem-khoi-phuc',
 			'huong-dan/rollback-va-khoi-phuc',
 			'huong-dan/undo-tung-dong',
 		],
@@ -72,6 +88,11 @@ export const sidebar = [
 			'workspace/phan-quyen',
 			'workspace/thanh-vien-va-agency',
 		],
+	},
+	{
+		label: 'Có gì mới',
+		translations: { en: "What's new" },
+		items: ['co-gi-moi'],
 	},
 	{
 		label: 'Xử lý lỗi',

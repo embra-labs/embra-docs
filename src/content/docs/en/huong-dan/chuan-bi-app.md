@@ -17,21 +17,21 @@ sidebar:
 
 ## Health check
 
-On each deploy, the new version runs next to the old one.
+On each deploy the new version runs next to the old one, and traffic only moves once the new one looks healthy.
 
-1. Embra calls `health_path` every 2 seconds. It needs **3 consecutive 2xx** within the startup window (`startup_grace_seconds`, 60 seconds by default).
-2. Pass → traffic moves to the new version. Embra watches for another 30 seconds; more than 2 failures sends traffic back to the old version.
-3. Fail → the deploy stops with `HEALTHCHECK_FAILED` and the old version keeps running.
+1. Embra calls `health_path` every 2 seconds. The new version needs **3 consecutive 2xx** responses within the startup window (`startup_grace_seconds`, 60 seconds by default).
+2. If it passes, traffic moves to the new version. Embra keeps watching for another 30 seconds. If there are more than 2 failures in that time, Embra sends traffic back to the old version.
+3. If it fails, the deploy stops with `HEALTHCHECK_FAILED` and the old version keeps running.
 
-Slow startup (for example loading a large cache)? Raise `startup_grace_seconds`, up to 300.
+If your app starts slowly, for example because it loads a large cache before accepting requests, raise `startup_grace_seconds` (up to 300) so Embra waits longer.
 
 ## How Embra builds your app
 
-- `Dockerfile` at the repo root (or under `root`) → Embra uses it. None → Embra uses **Railpack** to detect and build (Node, Python, Go…).
-- Each build has at most 25 minutes and runs in its own VM.
-- **Builds receive no secrets.** `[build] env` is only used during the build, never reaches the app, and must not hold secret values.
+- If the repo has a `Dockerfile` at the root (or under `root` in a monorepo), Embra builds with it. If not, Embra uses **Railpack** to detect the language and build (Node, Python, Go…).
+- Each build runs in its own VM and stops after 25 minutes.
+- **Builds receive no secrets.** `[build] env` only applies during the build and never reaches the app, so don't put secret values there.
 - The image must fit in your plan's disk space.
-- Embra caches images, npm packages and Node, so later builds are faster.
+- Embra caches images, npm packages and Node, so later builds are usually faster than the first.
 
 <details>
 <summary>Where the build can reach on the network</summary>
@@ -44,7 +44,7 @@ If the build log says `egress từ chối "<host>"` (egress denied), the build n
 
 ## `embra.toml`
 
-Optional file at the repo root. Without it Embra uses the defaults. Unknown fields and wrong types are errors.
+This file is optional and lives at the repo root. Without it Embra uses the defaults. Unknown fields and wrong types are errors, so a misspelled field name is not silently ignored.
 
 ```toml
 # root = "apps/web"          # monorepo: the app's folder, from the repo root
