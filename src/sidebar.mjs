@@ -75,6 +75,11 @@ export const sidebar = [
 		],
 	},
 	{
+		label: 'Có gì mới',
+		translations: { en: "What's new" },
+		items: ['co-gi-moi'],
+	},
+	{
 		label: 'Xử lý lỗi',
 		translations: { en: 'Troubleshooting' },
 		items: [{ autogenerate: { directory: 'loi' } }],
