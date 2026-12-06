@@ -22,7 +22,7 @@ Rollback chạy lại bản deploy **ngay trước** bản đang chạy: khởi 
 - Không cần approve, kể cả production, vì bản đó đã từng được approve và chạy.
 
 1. Mở environment, tìm dải **"Lịch sử & khôi phục"** ở đầu trang.
-2. Bấm **"Quay về bản trước"**. Nút chỉ hiện khi đã có ít nhất 2 lần deploy thành công, và bị khoá khi đang có operation khác chạy.
+2. Bấm **"Quay về bản trước"**. Nút chỉ hiện khi đã có ít nhất 2 lần deploy thành công, vì cần có bản trước để quay về, và bị khoá khi đang có operation khác chạy.
 3. Production: gõ tên environment rồi bấm **"Quay về bản trước"** trong hộp thoại.
 4. Embra mở trang chi tiết operation. Bản cũ nhận traffic khi trạng thái là **"Deploy thành công"**.
 
@@ -90,10 +90,10 @@ app vẫn dùng database cũ         database cũ giữ 72 giờ, chỉ đọc
 3. Bấm **"Chuyển sang bản này"**, hoặc **"Huỷ bản khôi phục"** nếu không dùng.
 4. Embra chuyển app sang database mới, không dừng app.
 
-Người approve phải login web trong vòng 12 giờ. Quá 2 giờ không approve thì bản khôi phục bị huỷ và dọn đi; làm lại từ bước 1.
+Người chuyển phải login web trong vòng 12 giờ. Bạn có 2 giờ để chuyển; quá 2 giờ thì Embra huỷ và dọn bản khôi phục, và bạn làm lại từ bước 1.
 
 :::caution[Data ghi sau mốc chọn sẽ mất]
-Sau khi chuyển, mọi thứ app ghi sau mốc khôi phục không có trong database mới. Trong lúc chuyển, database cũ thành read-only nên app có thể báo lỗi ghi vài giây.
+Database mới chỉ có data tới mốc bạn chọn, nên mọi thứ app ghi sau mốc đó không có trong database mới. Trong lúc chuyển, database cũ thành read-only, vì vậy app có thể báo lỗi ghi vài giây.
 :::
 
 ### Quay lại database cũ sau khi khôi phục
@@ -105,7 +105,7 @@ Database cũ được giữ **72 giờ** sau khi chuyển (dùng thử: 24 giờ
 - Đã có migration chạy trên database mới sau lúc chuyển: rollback bị chặn với [`ROLLBACK_INCOMPATIBLE`](/loi/#rollback_incompatible).
 
 :::danger[Mất data ghi trên database mới]
-Quay về database cũ là bỏ mọi thứ app đã ghi vào database mới kể từ lúc chuyển. Không lấy lại được phần đó.
+Quay về database cũ nghĩa là bỏ mọi thứ app đã ghi vào database mới kể từ lúc chuyển, và bạn không lấy lại được phần đó.
 :::
 
 ### Khi không khôi phục được
@@ -145,7 +145,7 @@ embra db restore --env <project>/<env> --to 2026-11-01T08:30:00+07:00
 embra export --env <project>/<env>
 ```
 
-`embra db restore` chỉ tạo bản khôi phục. Bước chuyển vẫn cần Owner hoặc Admin approve.
+`embra db restore` chỉ tạo bản khôi phục. Bước chuyển vẫn cần Owner hoặc Admin approve, nên sau lệnh này bạn vào console (hoặc nhờ Owner hoặc Admin) để chuyển.
 
 ## Xem thêm
 

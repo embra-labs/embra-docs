@@ -22,7 +22,7 @@ A rollback reruns the deploy **right before** the running one: start, health che
 - No approval needed, even in production, because that version was already approved and ran.
 
 1. Open the environment and find the **"Lịch sử & khôi phục"** (history & restore) rail at the top.
-2. Click **"Quay về bản trước"** (roll back). The button only shows after at least 2 successful deploys, and is locked while another operation runs.
+2. Click **"Quay về bản trước"** (roll back). The button only shows after at least 2 successful deploys, because there must be a previous version to go back to, and it is locked while another operation runs.
 3. Production: type the environment name, then click **"Quay về bản trước"** in the dialog.
 4. Embra opens the operation page. The old version has traffic when the state reads **"Deploy thành công"** (deployed).
 
@@ -92,10 +92,10 @@ app vẫn dùng database cũ         database cũ giữ 72 giờ, chỉ đọc
 3. Click **"Chuyển sang bản này"** (switch to this copy), or **"Huỷ bản khôi phục"** (cancel this restore) to drop it.
 4. Embra moves the app to the new database without stopping it.
 
-The approver must have signed in on the web within 12 hours. If nobody approves within 2 hours, the copy is cancelled and cleaned up; start again from step 1.
+Whoever switches must have signed in on the web within 12 hours. You have 2 hours to switch; after that Embra cancels and cleans up the restored copy, and you start again from step 1.
 
 :::caution[Data written after the chosen point is lost]
-After the switch, anything the app wrote after the restore point is not in the new database. During the switch the old database becomes read-only, so the app may report write errors for a few seconds.
+The new database only has data up to the point you chose, so anything the app wrote after that point is not in it. During the switch the old database becomes read-only, so the app may report write errors for a few seconds.
 :::
 
 ### Going back to the old database after a restore
@@ -107,7 +107,7 @@ The old database is kept for **72 hours** after the switch (trial: 24 hours). Du
 - If a migration ran on the new database after the switch, the rollback is blocked with [`ROLLBACK_INCOMPATIBLE`](/en/loi/#rollback_incompatible).
 
 :::danger[Writes to the new database are lost]
-Going back to the old database discards everything the app wrote to the new database since the switch. There is no way to get that back.
+Going back to the old database means discarding everything the app wrote to the new database since the switch, and you can't get that back.
 :::
 
 ### When a restore does not work
@@ -147,7 +147,7 @@ embra db restore --env <project>/<env> --to 2026-11-01T08:30:00+07:00
 embra export --env <project>/<env>
 ```
 
-`embra db restore` only creates the restored copy. The switch still needs an Owner or Admin to approve.
+`embra db restore` only creates the restored copy. The switch still needs an Owner or Admin to approve, so after this command you go to the console (or ask an Owner or Admin) to switch.
 
 ## See also
 

@@ -7,7 +7,7 @@ sidebar:
 
 ## What an environment is
 
-Each project has one or more **environments**: each is a separate running copy of the app with its own Postgres, secrets, bucket and URL. Secrets on production are **not** on staging, and the other way round.
+Each project has one or more **environments**. Each environment is a separate running copy of the app with its own Postgres, secrets, bucket and URL. Because they are separate, secrets on production are **not** on staging, and the other way round: after you create staging, set its secrets again.
 
 | Kind | How it is created | Deploys |
 |---|---|---|
@@ -49,7 +49,7 @@ From then on, every push to that branch builds and deploys staging.
 
 ## What a deploy plan is
 
-When a build finishes, Embra makes a **plan**: a summary of everything that will change on deploy. The approver reviews exactly this plan.
+When a build finishes, Embra makes a **plan**, a summary of everything that will change on deploy. The approver reads exactly this plan before deciding, so what you approve is what runs.
 
 ```
 push → build → plan → (diễn tập migration) → chờ duyệt? → deploy
@@ -64,7 +64,7 @@ push → build → plan → (diễn tập migration) → chờ duyệt? → depl
 | **Environment variables** | Added, removed or changed. See [Environment variables](/en/huong-dan/bien-moi-truong/) |
 | **Migration** | Files waiting to run, the rehearsal result on a copy of the data, schema changes and **Dữ liệu có thể mất** (data that may be lost) |
 
-A plan with migrations is first **rehearsed on a copy of the data**. If the rehearsal fails, the plan stops with [`MIGRATION_REHEARSAL_FAILED`](/en/loi/#migration_rehearsal_failed) and the real database is untouched.
+A plan with migrations is **rehearsed on a copy of the data** before it reaches the approver. If the rehearsal fails, the plan stops with [`MIGRATION_REHEARSAL_FAILED`](/en/loi/#migration_rehearsal_failed) and the real database is untouched. Fix the migration and push again.
 
 ## When a deploy waits for approval
 
@@ -81,9 +81,9 @@ A plan with migrations is first **rehearsed on a copy of the data**. If the rehe
 
 ## Who can approve
 
-- **Only Owners and Admins.** Developers, Viewers and AI agents can't approve, but Developers and agents can still **create** plans.
-- Needs a **real person**: a web session signed in within the last 12 hours. After 12 hours, sign in again ([`REAUTH_REQUIRED`](/en/loi/#reauth_required)).
-- Machine tokens (CI, agent) can never approve ([`HUMAN_REQUIRED`](/en/loi/#human_required)).
+- **Only Owners and Admins** can approve. Developers, Viewers and AI agents can't, but Developers and agents can still **create** plans for an Owner or Admin to review.
+- The approver must be a **real person**, meaning a web session signed in within the last 12 hours. After 12 hours, sign in again and then approve ([`REAUTH_REQUIRED`](/en/loi/#reauth_required)).
+- Machine tokens (CI, agent) can never approve ([`HUMAN_REQUIRED`](/en/loi/#human_required)), so a CI pipeline stops at creating the plan.
 
 Details: [Members and permissions](/en/workspace/phan-quyen/).
 
@@ -96,10 +96,10 @@ Details: [Members and permissions](/en/workspace/phan-quyen/).
 5. Data-loss warning: type `CONFIRM_MIGRATION` in the **"Gõ CONFIRM_MIGRATION để xác nhận rủi ro dữ liệu"** box.
 6. Click **"Duyệt và deploy"** (approve and deploy), or **"Từ chối"** (reject).
 
-A Developer who opens this page can still read the plan, but the approval area only shows **"Chỉ owner hoặc admin thực hiện được"** (only an owner or admin can do this). Send the page link to an Owner or Admin.
+A Developer who opens this page can still read the plan, but the approval area only shows **"Chỉ owner hoặc admin thực hiện được"** (only an owner or admin can do this). In that case, send the page link to an Owner or Admin so they can approve.
 
 :::caution[A migration that drops data can't be undone on its own]
-Once you approve and the migration has run, you can't restore the database to a point before that migration. To keep the data, export it before approving. See [`MIGRATION_DATA_LOSS`](/en/loi/#migration_data_loss).
+After you approve and the migration has run, you can't restore the database to a point before that migration. If you need to keep the data, export it before approving. See [`MIGRATION_DATA_LOSS`](/en/loi/#migration_data_loss).
 :::
 
 ## After approving, rejecting or expiry
@@ -107,9 +107,9 @@ Once you approve and the migration has run, you can't restore the database to a 
 | Outcome | What happens |
 |---|---|
 | **Approved** | The deploy is queued: migrations (if any), then the new version runs next to the old one until it passes the health check. See [Health check](/en/huong-dan/chuan-bi-app/#health-check) |
-| **Rejected** | The plan is cancelled and nothing is applied. The running app keeps running. Fix the code and push again for a new plan |
+| **Rejected** | The plan is cancelled and nothing is applied, so the running app keeps running as before. To deploy anyway, fix the code and push again for a new plan |
 | **Expired** | The plan is cancelled ([`APPROVAL_EXPIRED`](/en/loi/#approval_expired)). Click **"Build lại"** (rebuild) for a new plan |
-| **A newer build** | Older plans created by a build are cancelled, so you never approve a stale version by mistake. Approve the new plan |
+| **A newer build** | Older plans created by a build are cancelled, so you don't approve a stale version by mistake. Approve the new plan |
 | **The environment changed while waiting** | The plan is cancelled ([`GENERATION_CONFLICT`](/en/loi/#generation_conflict)), for example after a rollback |
 
 | Plan | Approval deadline |

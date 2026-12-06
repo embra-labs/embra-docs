@@ -31,14 +31,14 @@ Chi tiết: **Kiến trúc** → bấm vào database → mục **Kiểm khôi ph
 
 ## Khoảng restore được
 
-Khoảng nằm giữa **"Mốc sớm nhất"** và **"Mốc mới nhất"** trong hộp thoại khôi phục; cách restore ở [Rollback và khôi phục backup](/huong-dan/rollback-va-khoi-phuc/#khôi-phục-database-về-một-mốc-thời-gian).
+Khoảng restore được là phần nằm giữa **"Mốc sớm nhất"** và **"Mốc mới nhất"** trong hộp thoại khôi phục. Cách restore ở [Rollback và khôi phục backup](/huong-dan/rollback-va-khoi-phuc/#khôi-phục-database-về-một-mốc-thời-gian).
 
 - Database không có ghi mới kể từ backup gần nhất: **"Mốc mới nhất"** là thời điểm hiện tại, không đứng ở lần backup cuối.
-- Hộp thoại hiện **"Chưa có database"** khi environment không có Postgres, và **"Chờ backup đầu tiên"** khi bản đầy đủ đầu tiên và WAL chưa xong. Chờ backup đầu tiên, không cần làm gì.
+- Hộp thoại hiện **"Chưa có database"** khi environment không có Postgres, và **"Chờ backup đầu tiên"** khi bản đầy đủ đầu tiên và WAL chưa xong. Với **"Chờ backup đầu tiên"** thì bạn chỉ cần chờ, không cần làm gì.
 
 ## Khoá backup offsite
 
-Gói trả phí: bản copy ở Cloudfly bị khoá bằng S3 Object Lock (chế độ COMPLIANCE). Trong thời gian khoá **không ai xoá được bản đó, kể cả Embra**, kể cả khi có key tài khoản Cloudfly hay quyền root trên server.
+Ở gói trả phí, bản copy ở Cloudfly được khoá bằng S3 Object Lock (chế độ COMPLIANCE). Trong thời gian khoá, **không ai xoá được bản đó, kể cả Embra**, và có key tài khoản Cloudfly hay quyền root trên server cũng không xoá được.
 
 | Mục | Chi tiết |
 |---|---|
