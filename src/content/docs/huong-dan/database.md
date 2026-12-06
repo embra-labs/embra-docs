@@ -14,7 +14,7 @@ Thêm vào `embra.toml`:
 database = true
 ```
 
-Lần build đầu có dòng này, Embra dựng Postgres riêng cho environment rồi mới deploy app. Bật từ đầu hay thêm sau lần deploy đầu đều được.
+Ở lần build đầu có dòng này, Embra dựng một Postgres riêng cho environment rồi mới deploy app, để app có sẵn `DATABASE_URL` khi khởi động. Bạn bật từ đầu hay thêm sau lần deploy đầu đều được.
 
 | Mục | Chi tiết |
 |---|---|
@@ -26,27 +26,27 @@ Lần build đầu có dòng này, Embra dựng Postgres riêng cho environment 
 | Extension | Chưa hỗ trợ (`CREATE EXTENSION`) |
 
 :::note
-Bỏ `database = true` khỏi `embra.toml` sau này **không** gỡ hay xoá database đang có.
+Sau này nếu bạn bỏ `database = true` khỏi `embra.toml`, database đang có **không** bị gỡ hay xoá.
 :::
 
 ## Đổi cỡ database
 
-Cho workspace gói pool, environment production hoặc staging. Cần quyền đổi cỡ (Owner, Admin hoặc Developer; vai trò khác không thấy nút).
+Tính năng này dành cho workspace gói pool, ở environment production hoặc staging. Bạn cần quyền đổi cỡ (Owner, Admin hoặc Developer), vai trò khác không thấy nút.
 
 1. Mở panel của database → khung **"Cỡ database"**.
 2. Bấm **"Đổi cỡ…"**.
 3. Tăng **RAM** (mỗi bước 128 MiB) và/hoặc **Disk** (mỗi bước 1 GB). Hộp thoại hiện **"RAM còn trống"** và **"Disk còn trống"** của pool.
 4. Bấm **"Đổi cỡ"**.
 
-- Chỉ tăng được, trong phần còn trống của pool. Pool đầy thì tăng pool trước: [Tăng, giảm pool](/huong-dan/goi-gioi-han-va-hoa-don/#tăng-giảm-pool).
-- Không khởi động lại Postgres (**"Khởi động lại"**: **Không**).
-- `shared_buffers` chỉ áp ở lần Postgres khởi động kế tiếp. Trước đó RAM cấp thêm đã có, nhưng `shared_buffers` giữ giá trị cũ.
-- **Chưa giảm cỡ được**, cả RAM lẫn disk.
-- Preview và fork giữ cỡ lúc tạo, không đổi được.
+- Bạn chỉ tăng được, và chỉ trong phần còn trống của pool. Nếu pool đã đầy thì tăng pool trước: [Tăng, giảm pool](/huong-dan/goi-gioi-han-va-hoa-don/#tăng-giảm-pool).
+- Đổi cỡ không khởi động lại Postgres (hộp thoại ghi **"Khởi động lại"**: **Không**).
+- `shared_buffers` chỉ áp ở lần Postgres khởi động kế tiếp. Trước đó RAM cấp thêm đã có, nhưng `shared_buffers` vẫn giữ giá trị cũ.
+- Embra **chưa giảm cỡ được**, cả RAM lẫn disk.
+- Preview và fork giữ cỡ lúc tạo và không đổi được.
 
 ## Backup
 
-Environment có Postgres được backup tự động, không cần bật.
+Environment có Postgres được backup tự động, bạn không cần bật gì.
 
 | Mục | Chi tiết |
 |---|---|

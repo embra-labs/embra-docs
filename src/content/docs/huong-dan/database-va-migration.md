@@ -18,18 +18,18 @@ migrations/
   0003_index_orders_created_at.sql
 ```
 
-- Tên file đúng mẫu **`NNNN_ten.sql`**: 4 chữ số, rồi chữ thường, số hoặc `_`. File sai mẫu bị bỏ qua (build log có ghi).
-- File chạy theo thứ tự tên. Chỉ đọc file ngay trong thư mục, không đọc thư mục con.
-- **Không sửa file đã chạy.** Muốn đổi tiếp thì thêm file mới số lớn hơn.
-- Mỗi file chạy trong một transaction. Không viết `BEGIN` hay `COMMIT`.
+- Đặt tên file theo mẫu **`NNNN_ten.sql`**: 4 chữ số, rồi chữ thường, số hoặc `_`. File sai mẫu bị bỏ qua, và build log có ghi tên file đó.
+- File chạy theo thứ tự tên. Embra chỉ đọc file nằm ngay trong thư mục, không đọc thư mục con.
+- **Không sửa file đã chạy.** Muốn đổi tiếp thì thêm một file mới có số lớn hơn.
+- Mỗi file chạy trong một transaction, nên đừng viết `BEGIN` hay `COMMIT`.
 - Mỗi file tối đa 256 KiB; mỗi lần deploy tối đa 100 file, tổng 2 MiB.
 
 ### Dùng Prisma
 
-Prisma lưu migration dạng `prisma/migrations/<thời gian>_<tên>/migration.sql`, Embra không đọc được. Bỏ `prisma migrate deploy` khỏi start command (giữ `prisma generate` lúc build), rồi chọn một trong hai cách:
+Prisma lưu migration dạng `prisma/migrations/<thời gian>_<tên>/migration.sql`, mà Embra không đọc được. Bạn bỏ `prisma migrate deploy` khỏi start command (vẫn giữ `prisma generate` lúc build), rồi chọn một trong hai cách:
 
-- **Repo đã có migration Prisma:** copy sang thư mục phẳng, đánh số theo thứ tự (chạy lại sau mỗi `prisma migrate dev` rồi commit; file cũ giữ tên, chỉ thêm file mới).
-- **Viết từng file:** sinh SQL bằng `prisma migrate diff … --script > migrations/0002_ten.sql`, review rồi commit.
+- **Repo đã có migration Prisma:** copy sang thư mục phẳng và đánh số theo thứ tự. Sau mỗi `prisma migrate dev`, chạy lại rồi commit. File cũ giữ nguyên tên, chỉ thêm file mới.
+- **Viết từng file:** sinh SQL bằng `prisma migrate diff … --script > migrations/0002_ten.sql`, đọc lại rồi commit.
 
 <details>
 <summary>Script copy migration Prisma</summary>
@@ -49,11 +49,11 @@ done
 
 </details>
 
-Dockerfile dựa trên Alpine cần `RUN apk add --no-cache openssl` để Prisma chạy; build tải được package này.
+Dockerfile dựa trên Alpine cần thêm `RUN apk add --no-cache openssl` thì Prisma mới chạy được. Lúc build, network tải được package này.
 
 ## Embra kiểm migration thế nào
 
-Mỗi plan có migration được **rehearsal trên bản copy data** trước. Rehearsal fail thì production chưa bị đụng tới. Mỗi câu lệnh được xếp vào một nhóm:
+Mỗi plan có migration được **rehearsal trên bản copy data** trước khi chạy thật, nên nếu rehearsal fail thì production chưa bị đụng tới. Embra xếp mỗi câu lệnh vào một nhóm:
 
 | Nhóm | Ví dụ | Cần approve |
 |---|---|---|
@@ -63,7 +63,7 @@ Mỗi plan có migration được **rehearsal trên bản copy data** trước. 
 | Không chạy trong transaction | `CREATE INDEX CONCURRENTLY`: phải là câu lệnh duy nhất trong file | Chỉ ở production |
 | **Chưa hỗ trợ** | function, procedure, trigger, view, `DO`, extension, `CREATE SCHEMA` (trừ `CREATE SCHEMA IF NOT EXISTS public`), `GRANT`/`REVOKE`, `BEGIN`/`COMMIT`, `COPY` | Bị từ chối |
 
-Production **luôn** cần Owner hoặc Admin approve, kể cả không có migration. Migration có thể làm mất data thì người duyệt gõ thêm `CONFIRM_MIGRATION`.
+Production **luôn** cần Owner hoặc Admin approve, kể cả khi không có migration. Nếu migration có thể làm mất data thì người duyệt phải gõ thêm `CONFIRM_MIGRATION`.
 
 ## Khi có sự cố
 
