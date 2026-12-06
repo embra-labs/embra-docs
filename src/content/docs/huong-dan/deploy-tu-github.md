@@ -8,10 +8,10 @@ sidebar:
 ## Tạo app lần đầu
 
 1. Bấm **"＋ Tạo mới"** → **"Deploy từ GitHub"**.
-2. Bấm **"Kết nối GitHub ↗"**, cài Embra GitHub App cho account hoặc organization chứa repo. Bạn chọn repo nào Embra được thấy.
+2. Bấm **"Kết nối GitHub ↗"**, cài Embra GitHub App cho account hoặc organization chứa repo. Bạn chọn repo nào thì Embra chỉ thấy repo đó.
 3. Chọn repo → **"Tiếp tục"**.
 4. Đặt **Tên app**: chữ thường, số, dấu `-`, bắt đầu bằng chữ cái. Monorepo hoặc không dùng branch mặc định thì mở **"Advanced config"** để chọn **Git branch** và **Root directory**.
-5. Bấm **"Tạo và deploy"**. Embra tạo environment `production`, connect repo + branch rồi build.
+5. Bấm **"Tạo và deploy"**. Embra tạo environment `production`, connect repo và branch bạn chọn, rồi bắt đầu build. Bạn theo dõi build ở trang Tổng quan.
 
 ![Hộp thoại Deploy từ GitHub, bước Config & deploy](../../../assets/screens/deploy-github-config.png)
 
@@ -19,7 +19,7 @@ Không thấy repo? Bấm **"Không thấy repo? Cập nhật quyền GitHub ↗
 
 ## Duyệt production
 
-Build xong, Embra tạo **plan**: tóm tắt thay đổi (image mới, secret thêm/bớt/đổi, migration đang chờ).
+Build xong, Embra chưa chạy bản mới ngay mà tạo một **plan**, tóm tắt những gì sắp đổi: image mới, secret thêm/bớt/đổi, migration đang chờ. Bạn xem plan rồi mới duyệt.
 
 ![Thanh plan "2 thay đổi chờ áp dụng" với nút Xem và duyệt](../../../assets/screens/deploy-github-plan.png)
 
@@ -42,9 +42,9 @@ https://<tên-app>-production-<mã workspace>.onembra.com
 
 ## Auto build khi push
 
-- Push lên branch đã connect → Embra build commit đó. Push branch khác hoặc tạo tag thì không build.
-- Build mới huỷ build cũ đang chạy của cùng environment.
-- Muốn build lại commit mới nhất mà không push: bấm **"Deploy"** ở trang Tổng quan (nút thành **"Build lại"** khi đang có plan chờ duyệt).
+- Bạn push lên branch đã connect thì Embra build commit đó. Push lên branch khác hoặc tạo tag thì không build.
+- Push thêm khi build trước còn đang chạy thì build mới huỷ build cũ của cùng environment.
+- Muốn build lại commit mới nhất mà không cần push, bấm **"Deploy"** ở trang Tổng quan. Khi đang có plan chờ duyệt, nút này đổi thành **"Build lại"**.
 - Production chờ approve sau mỗi build. Staging và preview tự deploy, trừ khi migration đổi data.
 
 ## Preview theo pull request
@@ -69,7 +69,7 @@ Gói có preview (xem [bảng giá](https://embra.cloud/bang-gia/)): mỗi PR v�
 
 Bấm **Quay về bản trước** ở dải **Lịch sử & khôi phục** trên trang environment. Web luôn lùi đúng một bản.
 
-- Không cần approve, vì rollback chỉ chạy lại code đã được approve.
-- Embra từ chối nếu migration đã chạy tiếp sau bản đó.
+- Không cần approve, vì rollback chỉ chạy lại code đã được approve trước đó.
+- Nếu sau bản đó đã có migration chạy tiếp thì Embra từ chối rollback.
 
 Chi tiết: [Rollback và khôi phục backup](/huong-dan/rollback-va-khoi-phuc/). Cần hỗ trợ gấp: hello@embra.cloud.
