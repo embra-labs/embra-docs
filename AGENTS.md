@@ -32,6 +32,23 @@ Public docs for Embra, built with Astro Starlight. See `README.md` for commands 
 - Say a thing once. Link to the page that owns it instead of repeating it (e.g. `TZ`, approval rules, CLI login status).
 - Cutting text never changes a fact: numbers, `code`, links and `/loi/#` anchors that disappear must be deliberate.
 
+### Voice (founder 06/12: dễ đọc, không bán hàng)
+
+Two registers, chosen by page type:
+
+- **Readable** for quickstart/tutorial steps, how-to prose, concept pages, the "what it means / common causes / fix" text of `/loi/` entries, and the `framework/`, `chuyen-nha/` pages. Each point says three things where they apply: **what happens**, **why** (one clause), **what you do next**. Prefer a concrete example over a formula. Full sentences, natural Vietnamese order, like a developer explaining to a colleague who is new to Embra. Roughly 1.5× the terse version, not more.
+- **Terse** for reference: price/limit tables, CLI flag tables, generated `/loi/` metadata rows, config key tables. Table cells stay short.
+
+Examples (terse → readable):
+
+| Terse | Readable |
+|---|---|
+| Filesystem read-only. Chỉ `/tmp` ghi được (tối đa 256 MB, mất khi app restart). | App không ghi file ra đĩa được, trừ thư mục `/tmp`. `/tmp` chứa tối đa 256 MB và mất sạch mỗi lần app restart, nên file người dùng upload thì lưu vào bucket. |
+| Tăng pool: trả phần theo ngày từ hôm nay tới hết kỳ, làm tròn xuống 1.000đ. | Tăng pool giữa kỳ thì bạn chỉ trả cho số ngày còn lại, tính cả hôm nay. Kỳ 31 ngày, ngày 17 thêm 256 MiB RAM thì trả 19.000đ, không phải nguyên 40.000đ của cả tháng. |
+| `HEALTHCHECK_FAILED`: health check fail. Kiểm port và `health_path`. | App đã start nhưng gọi vào `health_path` không thấy trả 200, nên Embra giữ bản cũ chạy tiếp. Hay gặp nhất là app nghe sai port hoặc chưa có route `/healthz`. |
+
+Never, in either register (founder: Claude copy "đọc như quảng cáo"): selling words (dễ dàng, tối đa, mạnh mẽ, nhanh chóng, liền mạch, an toàn tuyệt đối, chỉ với vài bước), "không chỉ… mà còn", "khác ở chỗ…", bold-headline bullets that pitch a benefit, rhetorical questions, openers/closers ("Chúc mừng!", "Thật đơn giản"), emoji. Say plainly what is missing or untested ("Embra chưa có…", "chưa kiểm"), and when another tool fits better. The readable register never adds a fact that is not in code: the "why" must be the real reason.
+
 ### Vietnamese style
 
 Write like a Vietnamese developer explains to a teammate: short, direct, technical terms in English.
