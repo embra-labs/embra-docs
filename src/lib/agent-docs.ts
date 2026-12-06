@@ -120,8 +120,8 @@ export const sets: { slug: string; label: Record<Lang, string>; about: Record<La
 	{
 		slug: 'recovery',
 		label: { vi: 'Khôi phục sự cố', en: 'Incident recovery' },
-		about: { vi: 'runbook theo triệu chứng, rollback, restore, undo từng dòng, giới hạn hệ thống', en: 'symptom runbook, rollback, restore, row-level undo, system limits' },
-		match: (s) => /^huong-dan\/(runbook-su-co|rollback-va-khoi-phuc|undo-tung-dong|log-va-theo-doi)$|^kien-truc\//.test(s),
+		about: { vi: 'runbook theo triệu chứng, backup, rollback, restore, undo từng dòng, giới hạn hệ thống', en: 'symptom runbook, backups, rollback, restore, row-level undo, system limits' },
+		match: (s) => /^huong-dan\/(runbook-su-co|backup-va-kiem-khoi-phuc|rollback-va-khoi-phuc|undo-tung-dong|log-va-theo-doi)$|^kien-truc\//.test(s),
 	},
 	{
 		slug: 'errors',

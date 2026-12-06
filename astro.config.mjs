@@ -29,6 +29,7 @@ export default defineConfig({
 			social: [
 				{ icon: 'external', label: 'embra.cloud', href: 'https://embra.cloud/' },
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/embra-labs' },
+				{ icon: 'open-book', label: 'Blog', href: 'https://embra.cloud/engineering/' },
 			],
 			customCss: ['./src/styles/fonts.css', './src/styles/theme.css'],
 			components: {

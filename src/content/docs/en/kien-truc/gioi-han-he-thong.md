@@ -29,7 +29,7 @@ What Embra does **not** do yet, written down so you can decide what you need on 
 | Backup checks | WAL has no gap: every hour. Files compared with the offsite copy: every day. Checksum of the whole backup: after each full backup |
 | Restore to before an applied migration | Not possible ([`MIGRATION_AFTER_RESTORE_POINT`](/en/loi/#migration_after_restore_point)) |
 
-Details and how to restore: [Rollback and restoring backups](/en/huong-dan/rollback-va-khoi-phuc/).
+Details: [Backups and restore checks](/en/huong-dan/backup-va-kiem-khoi-phuc/). How to restore: [Rollback and restoring backups](/en/huong-dan/rollback-va-khoi-phuc/).
 
 ## Do it yourself
 

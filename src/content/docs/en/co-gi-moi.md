@@ -1,0 +1,60 @@
+---
+title: What's new
+description: "Embra changes by date since 31/10/2026: backups, restore, plans, CLI, MCP."
+sidebar:
+  order: 99
+---
+
+Only changes that are running in production, newest first.
+
+## 27/11/2026
+
+A database with no new writes since the last backup: **"Mốc mới nhất"** (latest point) in the restore dialog is now the current time, not the time of the last backup. [Backups and restore checks](/en/huong-dan/backup-va-kiem-khoi-phuc/#restore-range)
+
+## 17/11/2026
+
+Pool plans (Khởi đầu, Tăng trưởng) are on sale. The base fee on the invoice is labelled **"Bảo hiểm dữ liệu"** (data insurance). New customers only see pool plans; workspaces on the old plans are unchanged. [Pricing](https://embra.cloud/bang-gia/)
+
+## 17/11/2026
+
+Workspaces on a pool plan can grow a running Postgres without rebuilding the database. [Plans, limits and invoices](/en/huong-dan/goi-gioi-han-va-hoa-don/)
+
+## 16/11/2026
+
+`embra db insurance` and the console show the offsite backup lock state, read directly from S3. [Offsite backup lock](/en/huong-dan/backup-va-kiem-khoi-phuc/#offsite-backup-lock)
+
+## 15/11/2026
+
+Paid plans: the backup copy on Cloudfly is locked with S3 Object Lock (COMPLIANCE) for 3 to 4 days, extended continuously. Nobody can delete it while locked, not even Embra. [Offsite backup lock](/en/huong-dan/backup-va-kiem-khoi-phuc/#offsite-backup-lock)
+
+## 14/11/2026
+
+**"Kiểm khôi phục"** (restore checks) in the console: the latest restore test, RTO, each backup check, and the **"Kiểm ngay"** (check now) button. [Backups and restore checks](/en/huong-dan/backup-va-kiem-khoi-phuc/)
+
+## 13/11/2026
+
+Paid plans: every day Embra test-restores the database on an isolated copy and measures the RTO; every hour it checks the WAL in the backup has no gap. [Database backups](/en/huong-dan/backup-va-kiem-khoi-phuc/#database-backups)
+
+## 05/11/2026
+
+`embra mcp` accepts a read-only `viewer` token, a `--toolsets` option to drop tools, and pinning to a project. CLI 0.1.2 adds tools that look up error codes and docs. [MCP for AI agents](/en/huong-dan/mcp/#read-only-and-fewer-tools)
+
+## 05/11/2026
+
+Database backups are copied to Cloudfly object storage in Hanoi, synced about every minute. [Database backups](/en/huong-dan/backup-va-kiem-khoi-phuc/#database-backups)
+
+## 04/11/2026
+
+The CLI installs with `install.sh`, with minisign signature verification (`--require-signature`). [Installing the CLI](/en/cli/cai-dat/)
+
+## 03/11/2026
+
+The docs have `/llms.txt` and a Markdown version of every page (`/<slug>.md`) for AI agents. [For AI agents](/en/huong-dan/ai-agent/)
+
+## 31/10/2026
+
+Upgrading a plan: it applies once paid. Downgrading: it applies from the start of the next cycle. [Plans, limits and invoices](/en/huong-dan/goi-gioi-han-va-hoa-don/)
+
+## 31/10/2026
+
+An agency can create workspaces for clients under one agency account and prepay 3, 6 or 12 months. [Inviting members and working with an agency](/en/workspace/thanh-vien-va-agency/)

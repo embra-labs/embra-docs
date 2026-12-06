@@ -59,6 +59,7 @@ export const sidebar = [
 		translations: { en: 'Incident recovery' },
 		items: [
 			'huong-dan/runbook-su-co',
+			'huong-dan/backup-va-kiem-khoi-phuc',
 			'huong-dan/rollback-va-khoi-phuc',
 			'huong-dan/undo-tung-dong',
 		],
@@ -72,6 +73,11 @@ export const sidebar = [
 			'workspace/phan-quyen',
 			'workspace/thanh-vien-va-agency',
 		],
+	},
+	{
+		label: 'Có gì mới',
+		translations: { en: "What's new" },
+		items: ['co-gi-moi'],
 	},
 	{
 		label: 'Xử lý lỗi',

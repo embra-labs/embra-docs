@@ -29,7 +29,7 @@ Những gì Embra **chưa** làm, ghi ra để bạn tự quyết cần thêm g�
 | Kiểm backup | WAL liền mạch: mỗi giờ. So file với bản copy ngoài server: mỗi ngày. Checksum toàn bộ backup: sau mỗi bản đầy đủ |
 | Restore về trước một migration đã chạy | Không được ([`MIGRATION_AFTER_RESTORE_POINT`](/loi/#migration_after_restore_point)) |
 
-Chi tiết và cách restore: [Rollback và khôi phục backup](/huong-dan/rollback-va-khoi-phuc/).
+Chi tiết: [Backup và kiểm khôi phục](/huong-dan/backup-va-kiem-khoi-phuc/). Cách restore: [Rollback và khôi phục backup](/huong-dan/rollback-va-khoi-phuc/).
 
 ## Nên tự làm
 
