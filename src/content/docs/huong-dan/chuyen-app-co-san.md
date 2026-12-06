@@ -7,6 +7,8 @@ sidebar:
 
 Thứ tự: sửa app → deploy schema → import data → trỏ domain. Xong thì app chạy trên Embra với Postgres riêng chứa data cũ, domain trỏ về Embra.
 
+Theo nơi cũ, xem thêm bảng map config và cách lấy dump: [Từ Railway](/chuyen-nha/tu-railway/), [Từ Render](/chuyen-nha/tu-render/), [Từ VPS hoặc Docker Compose](/chuyen-nha/tu-vps-docker-compose/).
+
 ## Kiểm những gì cần đổi
 
 | Mục | Vì sao | Cách làm |
@@ -15,7 +17,7 @@ Thứ tự: sửa app → deploy schema → import data → trỏ domain. Xong t
 | Health check | Bản mới chỉ nhận traffic sau 3 lần `GET` trả 2xx liên tiếp | Đặt `[deploy] health_path` tới path trả 2xx, không redirect. [Health check](/huong-dan/chuan-bi-app/#health-check) |
 | Ghi file | Filesystem read-only, chỉ `/tmp` ghi được và mất khi restart | Lưu file user upload vào bucket S3. [Lưu file](/huong-dan/luu-file/) |
 | Schema database | Database user của app không đổi được schema | Đưa schema vào `migrations/NNNN_ten.sql`, bỏ lệnh migrate lúc start. [Database và migration](/huong-dan/database-va-migration/) |
-| Extension, function, trigger, view | Migration có các lệnh này bị từ chối | App phụ thuộc vào chúng thì chưa chuyển nguyên trạng được |
+| Extension, function, trigger, view | Migration có các lệnh này bị từ chối | Viết lại theo [phần bên dưới](#database-có-extension-trigger-function-view) |
 | Env var | App đọc mỗi secret qua env var cùng tên | Dán file `.env` vào Secrets (xem bên dưới). [Secret](/huong-dan/secret/) |
 | Lệnh start, worker, cron | Embra đọc từ `embra.toml` | `[deploy] start`, `[processes.<name>]`, `[cron.<name>]` (giờ UTC). [Chuẩn bị app](/huong-dan/chuan-bi-app/#embratoml) |
 
@@ -28,6 +30,25 @@ Thứ tự: sửa app → deploy schema → import data → trỏ domain. Xong t
 | VPS | Kiểm app có ghi log, ảnh upload hay cache ra đĩa không: chuyển sang `/tmp` hoặc bucket. Lệnh start trong pm2, systemd hay Docker Compose đổi thành `[deploy] start` |
 
 Backup tải về từ nhà cung cấp cũ thường không đúng định dạng Embra nhận. Tạo file bằng `pg_dump` ở bước import data.
+
+## Database có extension, trigger, function, view
+
+Migration có các lệnh sau bị từ chối với [`MIGRATION_UNSUPPORTED`](/loi/#migration_unsupported), trước khi đụng database:
+
+- `CREATE EXTENSION` (không extension nào được bật).
+- `CREATE FUNCTION`, `CREATE PROCEDURE`, `DO`, trigger, view.
+- Câu lệnh gọi hàm ngoài danh sách cho phép, ví dụ `uuid_generate_v4()`. Danh sách gồm `now()`, `gen_random_uuid()`, `lower()`, `md5()` và các hàm chuỗi, số, ngày giờ thông dụng.
+
+Import data không bị ảnh hưởng: file `--data-only` chỉ chứa row data, không chứa extension hay trigger. Vấn đề nằm ở schema bạn đưa vào `migrations/`.
+
+| Database cũ dùng | Cách chuyển |
+|---|---|
+| `uuid-ossp`: `DEFAULT uuid_generate_v4()` | Đổi thành `DEFAULT gen_random_uuid()` trong `CREATE TABLE`. Hàm này có sẵn từ Postgres 13, Embra chạy Postgres 18 và nhận nó. Thêm cột `DEFAULT gen_random_uuid()` vào bảng đã có thì bị xếp vào nhóm khoá bảng lâu, cần approve ở production |
+| Trigger (ví dụ tự cập nhật `updated_at`) | Chuyển logic vào code app |
+| Function, view | Chuyển vào code app hoặc query của app |
+| Extension khác (`pgcrypto`, `pg_trgm`, PostGIS…) | Chưa chuyển nguyên trạng được. Email hello@embra.cloud kèm tên extension và tính năng app đang dùng |
+
+Dump schema cũ bằng `pg_dump --schema-only` để liệt kê những gì cần viết lại. Lệnh này chỉ để bạn đọc, đừng upload file đó.
 
 ## Đưa app và schema lên Embra
 
