@@ -20,10 +20,22 @@ export const sidebar = [
 		translations: { en: 'Ship your app' },
 		items: [
 			'huong-dan/chuan-bi-app',
+			'huong-dan/monorepo',
 			'huong-dan/deploy-tu-github',
 			'huong-dan/chuyen-app-co-san',
 			'huong-dan/ai-agent',
 			'huong-dan/mcp',
+		],
+	},
+	{
+		label: 'Theo framework',
+		translations: { en: 'By framework' },
+		items: [
+			'framework/nextjs',
+			'framework/nestjs',
+			'framework/astro',
+			'framework/express',
+			'framework/fastapi',
 		],
 	},
 	{
