@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-Cấu hình dưới đây lấy từ app mẫu đội Embra đã deploy thử (NestJS 12, Prisma 7). Nếu Nest nằm chung repo với frontend thì xem [Monorepo](/huong-dan/monorepo/).
+Cấu hình dưới đây lấy từ [app mẫu](https://github.com/embra-labs/sample-astro-nest) (NestJS 12, Prisma 7). Nếu Nest nằm chung repo với frontend thì xem [Monorepo](/huong-dan/monorepo/).
 
 ## embra.toml
 

@@ -5,7 +5,7 @@ sidebar:
   order: 2.5
 ---
 
-Cách đã được thử deploy trên Embra là chạy **một service**: NestJS phục vụ luôn frontend đã build, nên mỗi environment Embra chỉ chạy một app. Cấu hình dưới đây lấy từ app mẫu đội Embra đã deploy thử (Astro 7 + React 19, NestJS 12, Prisma 7, Postgres).
+Cách đã được thử deploy trên Embra là chạy **một service**: NestJS phục vụ luôn frontend đã build, nên mỗi environment Embra chỉ chạy một app. Cấu hình dưới đây lấy từ [app mẫu](https://github.com/embra-labs/sample-astro-nest) (Astro 7 + React 19, NestJS 12, Prisma 7, Postgres).
 
 ## Cấu trúc repo
 

@@ -5,7 +5,7 @@ sidebar:
   order: 2.5
 ---
 
-The setup that has been deployed on Embra runs **one service**: NestJS also serves the built frontend, so Embra runs a single app per environment. The config below comes from a sample app the Embra team has deployed (Astro 7 + React 19, NestJS 12, Prisma 7, Postgres).
+The setup that has been deployed on Embra runs **one service**: NestJS also serves the built frontend, so Embra runs a single app per environment. The config below comes from the [sample app](https://github.com/embra-labs/sample-astro-nest) (Astro 7 + React 19, NestJS 12, Prisma 7, Postgres).
 
 ## Repo layout
 
