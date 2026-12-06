@@ -5,7 +5,7 @@ sidebar:
   order: 5
 ---
 
-Cấu hình lấy từ template `fastapi-postgres`. Django chưa được kiểm với Railpack nên trang này không có.
+Cấu hình dưới đây lấy từ template `fastapi-postgres`. Trang này không có Django vì Django chưa được kiểm với Railpack.
 
 ## embra.toml
 
@@ -21,7 +21,7 @@ migrations = "migrations"
 database = true
 ```
 
-Template ghim package trong `requirements.txt` (sinh từ `requirements.in`, chưa có hash).
+Template ghim version package trong `requirements.txt`, file này sinh từ `requirements.in` và chưa có hash.
 
 ## Health check
 
@@ -36,11 +36,11 @@ def healthz():
     return {"ok": True}
 ```
 
-`DATABASE_URL` do Embra đặt khi `database = true`. Health check phải trả 2xx, không redirect: [Health check](/huong-dan/chuan-bi-app/#health-check).
+Embra tự đặt `DATABASE_URL` khi `database = true`. Health check phải trả 2xx và không được redirect: [Health check](/huong-dan/chuan-bi-app/#health-check).
 
 ## Migration
 
-File `migrations/NNNN_ten.sql`, template có `0001_init.sql`. Không chạy migration lúc start. Quy tắc file và nhóm câu lệnh: [Database và migration](/huong-dan/database-va-migration/). Template không dùng Alembic hay ORM migration khác; trang này không hướng dẫn chuyển từ chúng sang SQL.
+Viết migration thành file `migrations/NNNN_ten.sql`; template đã có sẵn `0001_init.sql`. Đừng chạy migration lúc start, vì migration đi qua gate. Quy tắc file và nhóm câu lệnh nằm ở [Database và migration](/huong-dan/database-va-migration/). Template không dùng Alembic hay công cụ migration của ORM khác, và trang này không hướng dẫn chuyển từ chúng sang SQL.
 
 ## Lỗi hay gặp
 

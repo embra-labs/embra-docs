@@ -5,7 +5,7 @@ sidebar:
   order: 4
 ---
 
-Cấu hình lấy từ template `express-postgres`.
+Cấu hình dưới đây lấy từ template `express-postgres`.
 
 ## embra.toml
 
@@ -38,11 +38,11 @@ const port = Number(process.env.PORT || 3000);
 app.listen(port, '0.0.0.0');
 ```
 
-`DATABASE_URL` do Embra đặt khi `database = true`. Health check phải trả 2xx, không redirect: [Health check](/huong-dan/chuan-bi-app/#health-check).
+Embra tự đặt `DATABASE_URL` khi `database = true`. Health check phải trả 2xx và không được redirect: [Health check](/huong-dan/chuan-bi-app/#health-check).
 
 ## Migration
 
-File `migrations/NNNN_ten.sql`, template có `0001_init.sql`. Không chạy migration lúc start. Với Prisma: [Database và migration](/huong-dan/database-va-migration/#dùng-prisma). Quy tắc file và nhóm câu lệnh cũng ở trang đó.
+Viết migration thành file `migrations/NNNN_ten.sql`; template đã có sẵn `0001_init.sql`. Đừng chạy migration lúc start, vì migration đi qua gate. Nếu dùng Prisma thì xem [Database và migration](/huong-dan/database-va-migration/#dùng-prisma). Quy tắc file và nhóm câu lệnh cũng nằm ở trang đó.
 
 ## Lỗi hay gặp
 

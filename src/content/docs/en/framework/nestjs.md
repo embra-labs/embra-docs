@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-The config comes from the `sample-astro-nest` repo (NestJS 12, Prisma 7). For Nest with a frontend in the same repo, see [Monorepo](/en/huong-dan/monorepo/).
+The config below comes from the `sample-astro-nest` repo (NestJS 12, Prisma 7). If Nest shares a repo with a frontend, see [Monorepo](/en/huong-dan/monorepo/).
 
 ## embra.toml
 
@@ -20,7 +20,7 @@ migrations = "migrations"
 database = true
 ```
 
-`package.json`: `"build"` runs `prisma generate && nest build`, `"start"` is `node dist/main.js`.
+In `package.json`, `"build"` runs `prisma generate && nest build` and `"start"` is `node dist/main.js`.
 
 ## Listen and health check
 
@@ -44,7 +44,7 @@ export class HealthController {
 }
 ```
 
-`setGlobalPrefix` excludes `healthz` so the health check is at `/healthz`, not `/api/healthz`.
+`setGlobalPrefix` excludes `healthz` from the prefix, so the health check is at `/healthz` instead of `/api/healthz`. Embra only calls the `health_path` you declared.
 
 ## Database and migrations
 

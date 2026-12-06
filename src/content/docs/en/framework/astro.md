@@ -5,14 +5,14 @@ sidebar:
   order: 3
 ---
 
-Embra health-checks a listening port, so the static files from `astro build` must be served by a process. Two ways:
+Embra health-checks a listening port, so the static files that `astro build` produces need a process to serve them. There are two ways:
 
 | Way | When |
 |---|---|
 | Nest serves `web/dist` with `@nestjs/serve-static` | The repo also has an API: [Monorepo](/en/huong-dan/monorepo/). Deployed and tested |
 | A small Node server serving `dist/` | Frontend only. The sample comes from the `vite-static` template (Vite + React) |
 
-Plain Astro with the second way has not been deployed as a test; the tested template is Vite + React. Astro with an SSR adapter has not been checked on Embra.
+The second way with plain Astro has not been deployed as a test, because the tested template is Vite + React. Astro with an SSR adapter has not been checked on Embra either.
 
 ## Static frontend with a Node server
 
@@ -28,7 +28,7 @@ health_path = "/healthz"
 start = ["node", "server.js"]
 ```
 
-`package.json`: `"build": "astro build"`, `"start": "node server.js"`. Keep the output in `dist/` next to `server.js`.
+In `package.json`, set `"build": "astro build"` and `"start": "node server.js"`, and keep the output in `dist/` next to `server.js`.
 
 <details>
 <summary><code>server.js</code> (no external packages)</summary>
@@ -99,20 +99,20 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 }
 ```
 
-SPA: a path without a file extension falls back to `index.html`. A multi-page static Astro site may need `/about` mapped to `about/index.html`; the sample does not do that.
+For an SPA, a path without a file extension falls back to `index.html`. A multi-page static Astro site may need `/about` mapped to `about/index.html`, and the sample does not do that.
 
 </details>
 
 ## Build-time variables
 
-Put them in `[build] env`, no secrets ([Environment variables](/en/huong-dan/bien-moi-truong/#build-time-variables)):
+Put the variables in `[build] env` and don't put secrets there ([Environment variables](/en/huong-dan/bien-moi-truong/#build-time-variables)):
 
 ```toml
 [build]
 env = { PUBLIC_API_URL = "https://api.cuahang.vn" }
 ```
 
-Astro only exposes variables prefixed `PUBLIC_` to client code (an Astro convention).
+Astro only exposes variables prefixed `PUBLIC_` to client code (that is an Astro convention).
 
 ## Common errors
 

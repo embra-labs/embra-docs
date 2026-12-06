@@ -5,7 +5,7 @@ sidebar:
   order: 4
 ---
 
-The config comes from the `express-postgres` template.
+The config below comes from the `express-postgres` template.
 
 ## embra.toml
 
@@ -38,11 +38,11 @@ const port = Number(process.env.PORT || 3000);
 app.listen(port, '0.0.0.0');
 ```
 
-Embra sets `DATABASE_URL` when `database = true`. The health check must return 2xx with no redirect: [Health check](/en/huong-dan/chuan-bi-app/#health-check).
+Embra sets `DATABASE_URL` itself when `database = true`. The health check must return 2xx and must not redirect: [Health check](/en/huong-dan/chuan-bi-app/#health-check).
 
 ## Migrations
 
-Files `migrations/NNNN_name.sql`; the template has `0001_init.sql`. Do not run migrations at startup. With Prisma: [Database and migrations](/en/huong-dan/database-va-migration/#using-prisma). File rules and statement classes are on that page too.
+Write migrations as files `migrations/NNNN_name.sql`; the template already has `0001_init.sql`. Don't run migrations at startup, because migrations go through the gate. If you use Prisma, see [Database and migrations](/en/huong-dan/database-va-migration/#using-prisma). File rules and statement classes are on that page too.
 
 ## Common errors
 

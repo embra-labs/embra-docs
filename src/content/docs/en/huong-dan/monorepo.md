@@ -5,7 +5,7 @@ sidebar:
   order: 2.5
 ---
 
-The setup that has been deployed on Embra is **one service**: NestJS serves the built frontend, and Embra runs one app per environment. The config comes from the `sample-astro-nest` repo (Astro 7 + React 19, NestJS 12, Prisma 7, Postgres).
+The setup that has been deployed on Embra runs **one service**: NestJS also serves the built frontend, so Embra runs a single app per environment. The config below comes from the `sample-astro-nest` repo (Astro 7 + React 19, NestJS 12, Prisma 7, Postgres).
 
 ## Repo layout
 
@@ -22,7 +22,7 @@ web/
   src/
 ```
 
-`web/dist`, `dist` and `src/generated` are not committed (they are in `.gitignore`); the build creates them.
+You don't commit `web/dist`, `dist` or `src/generated` (they are in `.gitignore`), because the build creates them.
 
 ## embra.toml
 
@@ -37,11 +37,11 @@ migrations = "migrations"
 database = true
 ```
 
-There is no `start`: the app runs the `start` script in `package.json` (`node dist/main.js`).
+There is no `start` here, because the app runs the `start` script in `package.json` (`node dist/main.js`).
 
 ## Build: frontend first, then the API
 
-The `build` script in the root `package.json` builds the frontend, generates the Prisma client, then builds Nest:
+The `build` script in the root `package.json` builds the frontend first, then generates the Prisma client, and finally builds Nest:
 
 ```json
 {
@@ -52,7 +52,7 @@ The `build` script in the root `package.json` builds the frontend, generates the
 }
 ```
 
-`web/` is a **separate package** (its own `package.json` and lockfile). In the sample, Astro 7 needs `cookie` 2.x while Express 5 inside Nest pulls `cookie` 0.7; in one package `astro build` fails.
+`web/` is a **separate package**, with its own `package.json` and lockfile. The reason is that in the sample, Astro 7 needs `cookie` 2.x while Express 5 inside Nest pulls `cookie` 0.7, so in a single package `astro build` fails.
 
 ## Nest serves the frontend
 
@@ -70,7 +70,7 @@ The `build` script in the root `package.json` builds the frontend, generates the
 export class AppModule {}
 ```
 
-`src/main.ts`: listen on `0.0.0.0` at `PORT`, API under `/api`, `/healthz` at the root:
+In `src/main.ts` the app listens on `0.0.0.0` at `PORT`, puts the API under `/api` and keeps `/healthz` at the root:
 
 ```ts
 const app = await NestFactory.create(AppModule);
@@ -80,7 +80,7 @@ await app.listen(Number(process.env.PORT ?? 3000), '0.0.0.0');
 
 ## Health check
 
-`/healthz` returns 200 and touches the DB:
+The `/healthz` route returns 200 and touches the DB, so the health check also catches an app that can't reach its database:
 
 ```ts
 @Controller('healthz')
@@ -94,7 +94,7 @@ export class HealthController {
 }
 ```
 
-Embra calls this route every 2 seconds and needs 3 consecutive 2xx: [Health check](/en/huong-dan/chuan-bi-app/#health-check).
+Embra calls this route every 2 seconds and needs 3 consecutive 2xx responses: [Health check](/en/huong-dan/chuan-bi-app/#health-check).
 
 ## Migrations
 
@@ -104,11 +104,11 @@ Embra calls this route every 2 seconds and needs 3 consecutive 2xx: [Health chec
 | Generate SQL from Prisma | `npx prisma migrate diff --from-schema <schema cũ> --to-schema prisma/schema.prisma --script > migrations/000N_ten.sql` (use `--from-empty` the first time) |
 | At startup | No `prisma migrate deploy`, no `synchronize: true`. The app role has no DDL rights |
 
-Prisma adds the line `CREATE SCHEMA IF NOT EXISTS "public";`; the gate accepts exactly that line. File rules and statement classes: [Database and migrations](/en/huong-dan/database-va-migration/).
+Prisma adds the line `CREATE SCHEMA IF NOT EXISTS "public";` to its SQL, and the gate accepts exactly that line. File rules and statement classes: [Database and migrations](/en/huong-dan/database-va-migration/).
 
 ## A repo with several apps
 
-Set `root` in `embra.toml`, or fill in **Thư mục gốc** (root directory) under **"Cấu hình nâng cao"** (advanced config) when creating the app. Embra builds the `root` directory, and `migrations` and `Dockerfile` are relative to `root`. The build context is only the contents of `root`, so files outside `root` are not available at build time.
+Set `root` in `embra.toml`, or fill in **Thư mục gốc** (root directory) under **"Cấu hình nâng cao"** (advanced config) when creating the app. Embra builds the `root` directory, and `migrations` and `Dockerfile` are relative to `root`. The build context is only the contents of `root`, so files outside `root` are not there at build time.
 
 <details>
 <summary>Versions tried with the sample</summary>

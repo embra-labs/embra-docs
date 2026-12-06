@@ -5,14 +5,14 @@ sidebar:
   order: 3
 ---
 
-Embra health check bằng một port đang listen, nên file tĩnh của `astro build` phải được một process phục vụ. Hai cách:
+Embra health check bằng một port đang listen, nên file tĩnh `astro build` tạo ra phải có một process phục vụ. Có hai cách:
 
 | Cách | Khi nào |
 |---|---|
 | Nest phục vụ `web/dist` bằng `@nestjs/serve-static` | Repo có cả API: [Monorepo](/huong-dan/monorepo/). Đã thử deploy |
 | Server Node nhỏ phục vụ `dist/` | Chỉ có frontend. Mẫu lấy từ template `vite-static` (Vite + React) |
 
-Astro thuần với cách thứ hai chưa được deploy thử; template đã thử là Vite + React. Astro dùng adapter SSR chưa được kiểm trên Embra.
+Cách thứ hai với Astro thuần chưa được deploy thử, vì template đã thử là Vite + React. Astro dùng adapter SSR cũng chưa được kiểm trên Embra.
 
 ## Frontend tĩnh với server Node
 
@@ -28,7 +28,7 @@ health_path = "/healthz"
 start = ["node", "server.js"]
 ```
 
-`package.json`: `"build": "astro build"`, `"start": "node server.js"`. Giữ output ở `dist/` cạnh `server.js`.
+Trong `package.json`, đặt `"build": "astro build"` và `"start": "node server.js"`, và giữ output ở `dist/` cạnh `server.js`.
 
 <details>
 <summary><code>server.js</code> (không cần package ngoài)</summary>
@@ -99,20 +99,20 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 }
 ```
 
-Trang SPA: đường dẫn không có đuôi file rơi về `index.html`. Site Astro nhiều trang tĩnh có thể cần map `/about` sang `about/index.html`; mẫu chưa làm việc này.
+Với SPA, đường dẫn không có đuôi file rơi về `index.html`. Site Astro nhiều trang tĩnh có thể cần map `/about` sang `about/index.html`, và mẫu chưa làm việc này.
 
 </details>
 
 ## Biến lúc build
 
-Đặt trong `[build] env`, không đặt secret ([Biến môi trường](/huong-dan/bien-moi-truong/#biến-lúc-build)):
+Đặt biến trong `[build] env` và đừng đặt secret ở đó ([Biến môi trường](/huong-dan/bien-moi-truong/#biến-lúc-build)):
 
 ```toml
 [build]
 env = { PUBLIC_API_URL = "https://api.cuahang.vn" }
 ```
 
-Astro chỉ đưa biến có tiền tố `PUBLIC_` ra code phía client (quy ước của Astro).
+Astro chỉ đưa ra code phía client những biến có tiền tố `PUBLIC_` (đó là quy ước của Astro).
 
 ## Lỗi hay gặp
 

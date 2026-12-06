@@ -5,7 +5,7 @@ sidebar:
   order: 2.5
 ---
 
-Cách đã thử deploy trên Embra: **một service**. NestJS phục vụ frontend đã build, Embra chạy một app mỗi environment. Cấu hình lấy từ repo mẫu `sample-astro-nest` (Astro 7 + React 19, NestJS 12, Prisma 7, Postgres).
+Cách đã được thử deploy trên Embra là chạy **một service**: NestJS phục vụ luôn frontend đã build, nên mỗi environment Embra chỉ chạy một app. Cấu hình dưới đây lấy từ repo mẫu `sample-astro-nest` (Astro 7 + React 19, NestJS 12, Prisma 7, Postgres).
 
 ## Cấu trúc repo
 
@@ -22,7 +22,7 @@ web/
   src/
 ```
 
-`web/dist`, `dist`, `src/generated` không commit (đã nằm trong `.gitignore`), build tạo ra chúng.
+Bạn không commit `web/dist`, `dist` và `src/generated` (đã nằm trong `.gitignore`), vì build tự tạo ra chúng.
 
 ## embra.toml
 
@@ -37,11 +37,11 @@ migrations = "migrations"
 database = true
 ```
 
-Không đặt `start`: app chạy bằng script `start` trong `package.json` (`node dist/main.js`).
+Không đặt `start` ở đây, vì app chạy bằng script `start` trong `package.json` (`node dist/main.js`).
 
 ## Build: frontend trước, rồi API
 
-Script `build` ở `package.json` gốc build frontend, rồi generate Prisma client, rồi build Nest:
+Script `build` ở `package.json` gốc build frontend trước, sau đó generate Prisma client, cuối cùng build Nest:
 
 ```json
 {
@@ -52,7 +52,7 @@ Script `build` ở `package.json` gốc build frontend, rồi generate Prisma cl
 }
 ```
 
-`web/` là **package riêng** (có `package.json` và lockfile riêng). Trong mẫu, Astro 7 cần `cookie` 2.x còn Express 5 trong Nest kéo `cookie` 0.7; để chung một package thì `astro build` lỗi.
+`web/` là **package riêng**, có `package.json` và lockfile riêng. Lý do là trong mẫu, Astro 7 cần `cookie` 2.x còn Express 5 trong Nest kéo `cookie` 0.7, nên để chung một package thì `astro build` lỗi.
 
 ## Nest phục vụ frontend
 
@@ -70,7 +70,7 @@ Script `build` ở `package.json` gốc build frontend, rồi generate Prisma cl
 export class AppModule {}
 ```
 
-`src/main.ts`: nghe `0.0.0.0` trên `PORT`, API nằm dưới `/api`, `/healthz` ở gốc:
+Trong `src/main.ts`, app nghe `0.0.0.0` trên `PORT`, đặt API dưới `/api` và để `/healthz` ở gốc:
 
 ```ts
 const app = await NestFactory.create(AppModule);
@@ -80,7 +80,7 @@ await app.listen(Number(process.env.PORT ?? 3000), '0.0.0.0');
 
 ## Health check
 
-`/healthz` trả 200 và chạm DB:
+Route `/healthz` trả 200 và chạm DB, nên health check cũng bắt được trường hợp app không kết nối được database:
 
 ```ts
 @Controller('healthz')
@@ -94,7 +94,7 @@ export class HealthController {
 }
 ```
 
-Embra gọi route này mỗi 2 giây, cần 3 lần 2xx liên tiếp: [Health check](/huong-dan/chuan-bi-app/#health-check).
+Embra gọi route này mỗi 2 giây và cần 3 lần 2xx liên tiếp: [Health check](/huong-dan/chuan-bi-app/#health-check).
 
 ## Migration
 
@@ -104,11 +104,11 @@ Embra gọi route này mỗi 2 giây, cần 3 lần 2xx liên tiếp: [Health ch
 | Sinh SQL từ Prisma | `npx prisma migrate diff --from-schema <schema cũ> --to-schema prisma/schema.prisma --script > migrations/000N_ten.sql` (lần đầu dùng `--from-empty`) |
 | Lúc start | Không `prisma migrate deploy`, không `synchronize: true`. Role của app không có quyền DDL |
 
-Prisma tự thêm dòng `CREATE SCHEMA IF NOT EXISTS "public";`; gate chấp nhận đúng dòng này. Quy tắc file và các nhóm câu lệnh: [Database và migration](/huong-dan/database-va-migration/).
+Prisma tự thêm dòng `CREATE SCHEMA IF NOT EXISTS "public";` vào SQL, và gate chấp nhận đúng dòng này. Quy tắc file và các nhóm câu lệnh: [Database và migration](/huong-dan/database-va-migration/).
 
 ## Repo có nhiều app
 
-Đặt `root` trong `embra.toml` hoặc chọn **Thư mục gốc** ở **"Cấu hình nâng cao"** khi tạo app. Embra build thư mục `root`, và `migrations`, `Dockerfile` tính từ `root`. Build chỉ lấy nội dung thư mục `root` làm build context, nên file ngoài `root` không có lúc build.
+Đặt `root` trong `embra.toml` hoặc chọn **Thư mục gốc** ở **"Cấu hình nâng cao"** khi tạo app. Embra build thư mục `root`, còn `migrations` và `Dockerfile` được tính từ `root`. Build chỉ lấy nội dung thư mục `root` làm build context, nên file nằm ngoài `root` không có mặt lúc build.
 
 <details>
 <summary>Phiên bản đã thử với mẫu</summary>

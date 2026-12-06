@@ -5,7 +5,7 @@ sidebar:
   order: 5
 ---
 
-The config comes from the `fastapi-postgres` template. Django has not been checked with Railpack, so it is not on this page.
+The config below comes from the `fastapi-postgres` template. Django is not on this page because it has not been checked with Railpack.
 
 ## embra.toml
 
@@ -21,7 +21,7 @@ migrations = "migrations"
 database = true
 ```
 
-The template pins packages in `requirements.txt` (generated from `requirements.in`, no hashes yet).
+The template pins package versions in `requirements.txt`, which is generated from `requirements.in` and has no hashes yet.
 
 ## Health check
 
@@ -36,11 +36,11 @@ def healthz():
     return {"ok": True}
 ```
 
-Embra sets `DATABASE_URL` when `database = true`. The health check must return 2xx with no redirect: [Health check](/en/huong-dan/chuan-bi-app/#health-check).
+Embra sets `DATABASE_URL` itself when `database = true`. The health check must return 2xx and must not redirect: [Health check](/en/huong-dan/chuan-bi-app/#health-check).
 
 ## Migrations
 
-Files `migrations/NNNN_name.sql`; the template has `0001_init.sql`. Do not run migrations at startup. File rules and statement classes: [Database and migrations](/en/huong-dan/database-va-migration/). The template does not use Alembic or another ORM migration tool; this page does not cover converting from them to SQL.
+Write migrations as files `migrations/NNNN_name.sql`; the template already has `0001_init.sql`. Don't run migrations at startup, because migrations go through the gate. File rules and statement classes are in [Database and migrations](/en/huong-dan/database-va-migration/). The template does not use Alembic or another ORM migration tool, and this page does not cover converting from them to SQL.
 
 ## Common errors
 

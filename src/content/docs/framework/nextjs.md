@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-Cấu hình lấy từ template `nextjs-postgres` (Next.js 16, Node 22).
+Cấu hình dưới đây lấy từ template `nextjs-postgres` (Next.js 16, Node 22).
 
 ## embra.toml
 
@@ -44,13 +44,13 @@ export async function GET() {
 }
 ```
 
-`checkHealth` chạy `SELECT 1 FROM embra_sample LIMIT 1` và trả 200, lỗi thì 503. Route phải trả 2xx, không redirect: [Health check](/huong-dan/chuan-bi-app/#health-check).
+`checkHealth` chạy `SELECT 1 FROM embra_sample LIMIT 1` và trả 200, nếu lỗi thì trả 503. Route phải trả 2xx và không được redirect: [Health check](/huong-dan/chuan-bi-app/#health-check).
 
 ## Migration
 
-- Mỗi thay đổi schema là một file `migrations/NNNN_ten.sql`. Template có `migrations/0001_init.sql`.
-- Dùng Prisma: sinh SQL bằng `npx prisma migrate diff --from-schema <schema cũ> --to-schema prisma/schema.prisma --script > migrations/000N_ten.sql` (lần đầu `--from-empty`), rồi review. Chi tiết: [Database và migration](/huong-dan/database-va-migration/#dùng-prisma).
-- Bỏ lệnh migrate khỏi `start` và `build`.
+- Mỗi thay đổi schema là một file `migrations/NNNN_ten.sql`. Template đã có sẵn `migrations/0001_init.sql`.
+- Dùng Prisma: sinh SQL bằng `npx prisma migrate diff --from-schema <schema cũ> --to-schema prisma/schema.prisma --script > migrations/000N_ten.sql` (lần đầu `--from-empty`), rồi đọc lại SQL trước khi commit. Chi tiết: [Database và migration](/huong-dan/database-va-migration/#dùng-prisma).
+- Bỏ mọi lệnh migrate khỏi `start` và `build`, vì app không có quyền đổi schema và migration phải đi qua gate.
 
 ## Lỗi hay gặp
 

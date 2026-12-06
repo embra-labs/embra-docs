@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-Cấu hình lấy từ repo mẫu `sample-astro-nest` (NestJS 12, Prisma 7). Nest kèm frontend trong cùng repo: xem [Monorepo](/huong-dan/monorepo/).
+Cấu hình dưới đây lấy từ repo mẫu `sample-astro-nest` (NestJS 12, Prisma 7). Nếu Nest nằm chung repo với frontend thì xem [Monorepo](/huong-dan/monorepo/).
 
 ## embra.toml
 
@@ -20,7 +20,7 @@ migrations = "migrations"
 database = true
 ```
 
-`package.json`: `"build"` chạy `prisma generate && nest build`, `"start"` là `node dist/main.js`.
+Trong `package.json`, `"build"` chạy `prisma generate && nest build` và `"start"` là `node dist/main.js`.
 
 ## Listen và health check
 
@@ -44,7 +44,7 @@ export class HealthController {
 }
 ```
 
-`setGlobalPrefix` loại `healthz` để health check nằm ở `/healthz`, không phải `/api/healthz`.
+`setGlobalPrefix` loại `healthz` ra khỏi prefix, để health check nằm ở `/healthz` thay vì `/api/healthz`. Embra chỉ gọi đúng `health_path` đã khai.
 
 ## Database và migration
 

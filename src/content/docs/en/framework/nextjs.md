@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-The config comes from the `nextjs-postgres` template (Next.js 16, Node 22).
+The config below comes from the `nextjs-postgres` template (Next.js 16, Node 22).
 
 ## embra.toml
 
@@ -44,13 +44,13 @@ export async function GET() {
 }
 ```
 
-`checkHealth` runs `SELECT 1 FROM embra_sample LIMIT 1` and returns 200, or 503 on error. The route must return 2xx with no redirect: [Health check](/en/huong-dan/chuan-bi-app/#health-check).
+`checkHealth` runs `SELECT 1 FROM embra_sample LIMIT 1` and returns 200, or 503 if it fails. The route must return 2xx and must not redirect: [Health check](/en/huong-dan/chuan-bi-app/#health-check).
 
 ## Migrations
 
-- Each schema change is a file `migrations/NNNN_name.sql`. The template has `migrations/0001_init.sql`.
-- With Prisma, generate SQL with `npx prisma migrate diff --from-schema <schema cũ> --to-schema prisma/schema.prisma --script > migrations/000N_ten.sql` (`--from-empty` the first time) and review it. Details: [Database and migrations](/en/huong-dan/database-va-migration/#using-prisma).
-- Remove migrate commands from `start` and `build`.
+- Each schema change is a file `migrations/NNNN_name.sql`. The template already has `migrations/0001_init.sql`.
+- With Prisma, generate SQL with `npx prisma migrate diff --from-schema <schema cũ> --to-schema prisma/schema.prisma --script > migrations/000N_ten.sql` (`--from-empty` the first time) and read the SQL before you commit. Details: [Database and migrations](/en/huong-dan/database-va-migration/#using-prisma).
+- Remove any migrate command from `start` and `build`, because the app has no right to change the schema and migrations must go through the gate.
 
 ## Common errors
 
