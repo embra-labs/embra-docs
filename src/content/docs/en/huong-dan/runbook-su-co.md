@@ -3,16 +3,16 @@ title: Incident runbook
 description: Look up by symptom when a production app has a problem - cause, fix, how to verify. Links to the detailed page and error code.
 ---
 
-Look up by symptom. Each entry: cause → fix → verify. Details live on the linked page.
+Look up by symptom. Each entry has three parts: the cause, how to fix it, and how to verify it is gone. Details live on the linked page.
 
-Before doing anything, open the environment and read the status band at the top (see [Reading the app status](/en/huong-dan/log-va-theo-doi/#reading-the-app-status)), or run:
+Before fixing anything, open the environment and read the status band at the top to see what state the app is in (see [Reading the app status](/en/huong-dan/log-va-theo-doi/#reading-the-app-status)), or run:
 
 ```sh
 embra status --env <project>/<env>
 ```
 
 :::danger[When the console shows "Cần xác minh dữ liệu" or "Cần đội Embra hỗ trợ"]
-Don't delete the environment, don't run SQL by hand, don't keep pushing. Jump straight to [that entry](#console-shows-cần-xác-minh-dữ-liệu).
+Don't delete the environment, don't run SQL by hand, don't keep pushing, because Embra doesn't yet know whether the earlier operation finished. Read [that entry](#console-shows-cần-xác-minh-dữ-liệu) right away to see what to send the Embra team.
 :::
 
 ## The app returns 500 after a deploy
@@ -31,7 +31,7 @@ Don't delete the environment, don't run SQL by hand, don't keep pushing. Jump st
 | **Fix** | Read the **"Nội dung từ app (không do Embra viết)"** (content from your app) block and the app log, fix, push |
 | **Verify** | The new deploy reaches **"Deploy thành công"** (deployed) |
 
-Console says "Migration đã áp, code mới chưa chạy" (migration applied, new code not running): the schema changed and **the old code is running on the new schema**. Fix the new code and push; don't rush a reverse migration.
+If the console says "Migration đã áp, code mới chưa chạy" (migration applied, new code not running), the schema has changed and **the old code is running on the new schema**. Fix the new code so it works with that schema and push; don't rush to add a reverse migration.
 
 ## A migration dropped a column, the app fails
 
@@ -42,7 +42,7 @@ Console says "Migration đã áp, code mới chưa chạy" (migration applied, n
 | **Not possible** | Code rollback ([`ROLLBACK_INCOMPATIBLE`](/en/loi/#rollback_incompatible)), restore to before the migration ([`MIGRATION_AFTER_RESTORE_POINT`](/en/loi/#migration_after_restore_point)), [row-level undo](/en/huong-dan/undo-tung-dong/) (compares only columns present on both sides) |
 | **Verify** | `embra logs` has no more `column "…" does not exist` |
 
-Next time: drop columns with [expand/contract](/en/huong-dan/expand-contract/), and export before approving a data-loss migration.
+To avoid this next time, drop columns with [expand/contract](/en/huong-dan/expand-contract/) and export before approving a data-loss migration.
 
 ## Data deleted or written wrong
 
@@ -55,7 +55,7 @@ Pick by what happened:
 | `DELETE` | Yes | Not self-service yet: undo only counts deleted rows. Email hello@embra.cloud |
 | A migration ran after the point you need | | Restore is refused ([`MIGRATION_AFTER_RESTORE_POINT`](/en/loi/#migration_after_restore_point)); undo still works |
 
-- Finding the point: the whole second just before the bad statement **started**. Deploy, migration and cron markers are in `embra events --env <project>/<env>` and the logs.
+- Finding the point: take the whole second just before the bad statement **started**. To work out when it ran, look at the deploy, migration and cron markers in `embra events --env <project>/<env>` and the logs.
 - The point must be inside `embra db restore-points`.
 - **Verify:** undo: `embra db undo run <session_id>` shows `incident_update` at 0. Restore: the estimated row counts on the operation page match what you expect before you click **"Chuyển sang bản này"** (switch).
 
@@ -96,7 +96,7 @@ Pick by what happened:
 
 ## When you email hello@embra.cloud
 
-Include: `operation_id`, workspace, project/environment, time (say Vietnam time or UTC), error code. See [When to contact us](/en/loi/#when-to-contact-us).
+Include these so the Embra team can find the right operation: `operation_id`, workspace, project/environment, time (say Vietnam time or UTC), error code. See [When to contact us](/en/loi/#when-to-contact-us).
 
 ## See also
 
