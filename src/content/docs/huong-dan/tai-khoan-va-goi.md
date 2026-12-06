@@ -55,32 +55,23 @@ Mọi workspace của bạn đã bị xoá (bạn tự xoá, hoặc dùng thử 
 Chỉ **Owner** chọn gói được, và chỉ trên browser.
 
 1. Bấm **"Chọn gói"** trên banner dùng thử, hoặc mở menu tài khoản → **"Thanh toán"**.
-2. Ở **"Trả trước"**, chọn 1, 3, 6 hoặc 12 tháng (giảm 0/5/10/20%). Cần thì thêm **"RAM thêm cho app"**.
-3. Bấm **"Chọn Start"**, **"Chọn Build"** hoặc **"Chọn Grow"**. Giá và giới hạn từng gói: [embra.cloud/bang-gia](https://embra.cloud/bang-gia/).
-4. Có thể ghi tên người hoặc công ty trên hoá đơn. Embra chưa có pháp nhân nên chưa xuất hoá đơn VAT.
+2. Ở thẻ **"Gói pool"**, chọn một **"Mức gợi ý"** (**Khởi đầu**, **Tăng trưởng**), hoặc chỉnh RAM và disk ở **"Tự chọn RAM và disk"**. Console hiện từng dòng giá và **"Tổng"**. Giá và giới hạn: [Gói, giới hạn và hoá đơn](/huong-dan/goi-gioi-han-va-hoa-don/).
+3. Bấm **"Chọn gói pool này"**.
+4. Ở hộp **"Xác nhận gói pool"**, có thể ghi tên người hoặc công ty trên hoá đơn. Embra chưa có pháp nhân nên chưa xuất hoá đơn VAT.
 5. Bấm **"Xác nhận và lấy mã VietQR"**.
 6. Quét mã bằng app ngân hàng, hoặc chuyển khoản tay đúng **số tiền** và **nội dung chuyển khoản** hiển thị (có nút **"Chép"**).
 
-![Trang Thanh toán: chọn kỳ trả trước, RAM thêm và gói Start, Build, Grow](../../../assets/screens/tai-khoan-chon-goi.png)
-
-- Gói có hiệu lực ngay khi Embra nhận được tiền. Từ lúc đó workspace không còn hạn dùng thử.
+- Pool kích hoạt khi Embra nhận đủ tiền. Từ lúc đó workspace không còn hạn dùng thử, app và data giữ nguyên.
+- Máy đầy lúc tiền về: tiền nằm trong số dư, Embra tự thử lại. Xem [`CAPACITY_UNAVAILABLE`](/loi/#capacity_unavailable).
 - Chưa tự động xác nhận thì đội Embra xác nhận tay trong giờ làm việc.
 - Trạng thái hoá đơn ở mục **"Hoá đơn"**: Chưa thanh toán, Đang đối soát, Đã thanh toán hoặc Quá hạn.
 - Admin xem được billing nhưng không chọn gói hay thanh toán được. Xem [Thành viên và phân quyền](/workspace/phan-quyen/).
 
-## Đổi gói khi đã trả phí
+## Đổi pool khi đã trả phí
 
-Mở **"Thanh toán"** và chọn gói khác. Console ghi rõ số tiền hoặc ngày đổi trước khi bạn xác nhận.
+Mở **"Thanh toán"** → **"Pool của workspace"** → **"Đổi pool"**, chỉnh RAM hoặc disk, rồi bấm **"Tăng pool"** hoặc **"Giảm pool"**. Console ghi số tiền trước khi bạn xác nhận.
 
-**Nâng gói** (giá tháng cao hơn):
+- **Tăng pool:** trả phần theo ngày từ hôm nay tới hết kỳ. Pool tăng khi tiền về; số dư đủ thì tăng ngay.
+- **Giảm pool:** áp dụng ngay, phần chưa dùng vào số dư.
 
-- Trả phần chênh lệch theo ngày, từ hôm nay tới hết kỳ (đang trả trước thì tới hết kỳ trả trước, ở mức giảm của kỳ), làm tròn xuống 1.000đ.
-- **Gói chỉ đổi khi tiền về.** Số dư đủ thì gói đổi ngay.
-- Mã thanh toán dùng được tới hết kỳ hiện tại. Tiền về sau đó được ghi vào số dư và gói không đổi; khi đó chọn lại gói để nhận số tiền mới.
-
-**Hạ gói** (giá tháng thấp hơn):
-
-- Gói hiện tại giữ tới hết kỳ, gói mới áp dụng từ đầu kỳ kế. Đổi ý thì bấm **"Giữ gói …"** trước ngày đó.
-- Workspace phải vừa gói mới về domain riêng, staging, preview, dung lượng và số database. Cỡ app được tự giảm, áp dụng ở lần deploy sau.
-
-Còn hoá đơn quá hạn thì chưa đổi gói được. Quy định đầy đủ: [Điều khoản, mục 4](https://embra.cloud/terms/#goi).
+Quy tắc và ví dụ số tiền: [Tăng, giảm pool](/huong-dan/goi-gioi-han-va-hoa-don/#tăng-giảm-pool). Quy định đầy đủ: [Điều khoản, mục 4](https://embra.cloud/terms/#goi).
