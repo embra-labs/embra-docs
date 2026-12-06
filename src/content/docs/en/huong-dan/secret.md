@@ -35,6 +35,8 @@ Put non-secret config (shop name, public URL, `TZ=Asia/Ho_Chi_Minh` so the app p
 
 - **Change the value:** save again under the same name. Embra creates a new version; from the next build the app uses the newest one.
 - **Remove:** click **"Thu hồi"** (revoke) on the newest version. From the next build, that secret is gone from the app. Embra does **not** fall back to an older version.
-- Versions deployed earlier keep exactly the secret version they used. Revoking a version means releases that use it can no longer be redeployed.
+- **Delete the whole secret:** click the delete button (**"Xoá {name}"**) on the secret's row → **"Xác nhận xoá"** (confirm delete), or **"Giữ secret"** (keep secret) to cancel. Embra revokes every version at once, deletes the value and hides the name from the list. Setting the same name again creates the next version.
+- Versions deployed earlier keep exactly the secret version they used. Revoking a version, or deleting the secret, means releases that use it can no longer be redeployed or rolled back ([`SECRET_REVOKED`](/en/loi/#secret_revoked)).
+- A running app keeps the value in memory until its next start; that start fails with `SECRET_REVOKED`.
 
 Who can set secrets and see their names: see [Members and permissions](/en/workspace/phan-quyen/). AI agents cannot set secrets.

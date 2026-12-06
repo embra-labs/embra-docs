@@ -40,7 +40,6 @@ Dải đầu trang environment tóm tắt bằng một nhãn, kèm ba mục: **H
 | **"Không qua health check"** | `health_path` trả mã lỗi hoặc không nhận kết nối |
 | **"Chưa có kết quả health check"** | Chưa hỏi được server |
 | **"Chưa kiểm tra được worker"** | Worker chưa có health check riêng |
-| **"Chờ đội Embra kiểm tra"** | Environment bị chặn sau sự cố, xem [`ENVIRONMENT_BLOCKED`](/loi/#environment_blocked) |
 
 </details>
 
@@ -63,7 +62,7 @@ Build fail thì tra mã lỗi ở [Mã lỗi và cách sửa](/loi/). Build log 
 - Dòng **APP** do app ghi, dòng **EMBRA** là thông báo của platform.
 - Filter theo chuỗi, nguồn, log level hoặc thời gian. **"Tạm dừng cuộn"** để đọc, **"Theo dòng mới nhất"** để chạy tiếp.
 - Chỉ xem được bản đang chạy. Log bản cũ nằm ở chế độ **"Lịch sử"**.
-- App chưa chạy thì tab hiện **"Chưa có log của app"** → bấm **"Xem build log"** để xem bước chuẩn bị.
+- App chưa chạy thì tab hiện **"Chưa có runtime log"** → bấm **"Xem build log"** để xem bước chuẩn bị.
 
 | Giới hạn | Mức |
 |---|---|

@@ -5,12 +5,7 @@ sidebar:
   order: 7
 ---
 
-| Gói | Số domain |
-|---|---|
-| Dùng thử | Không có |
-| Start | 3 |
-| Build | 5 |
-| Grow | 10 |
+Gói pool cho tối đa **5** domain riêng (gói dùng thử: không có).
 
 Đếm chung mọi environment của workspace. **Mỗi tên tính là một domain**: `shop.vn` và `www.shop.vn` là hai domain.
 

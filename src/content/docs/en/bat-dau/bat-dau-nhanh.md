@@ -24,7 +24,7 @@ Each step has its own guide (linked at the end of the step).
 6. **Set secrets.** **Cài đặt → Secrets** (settings, secrets). The app reads each secret from an env var of the same name, from the next build on. → [Secrets](/en/huong-dan/secret/)
 7. **Approve production, open the app.** Production always needs an Owner or Admin to approve: **"Xem và duyệt"** (review and approve) → type the environment name → **"Duyệt và deploy"** (approve and deploy). The app runs at `https://<app>-production-<code>.onembra.com`.
 8. **Add your own domain.** **Cài đặt → Domain**, add the TXT and CNAME records. On Cloudflare, keep the cloud **grey** (DNS only). → [Custom domains](/en/huong-dan/domain-rieng/)
-9. **Invite your team, pay.** **Cài đặt → Thành viên** (members). Invitees accept on their next sign-in with the invited email, even if they already have a workspace. Choose a plan before the 7-day trial ends, or the app and data are deleted. → [Members and permissions](/en/workspace/phan-quyen/), [Account, trial and payment](/en/huong-dan/tai-khoan-va-goi/)
+9. **Invite your team, pay.** **Cài đặt → Thành viên** (members). Invitees accept on their next sign-in with the invited email, even if they already have a workspace. Choose a pool plan and pay before the 7-day trial ends, or the app and data are deleted. → [Members and permissions](/en/workspace/phan-quyen/), [Choosing a plan and paying](/en/huong-dan/tai-khoan-va-goi/#choosing-a-plan-and-paying)
 
 ## Using the CLI?
 
@@ -36,4 +36,4 @@ Every step above also works with the `embra` CLI: [install](/en/cli/cai-dat/) wi
 |---|---|
 | Build failed | Click **"Xem build logs"** (view build logs) on the overview page, look up the code in [Error codes and fixes](/en/loi/) |
 | App does not come up (`HEALTHCHECK_FAILED`) | Check the port and health check path. See [Health check](/en/huong-dan/chuan-bi-app/#health-check) |
-| The environment shows "Cần xác minh dữ liệu" (data needs checking), "Cần đội Embra hỗ trợ" (needs the Embra team) or "Chờ đội Embra kiểm tra" (waiting for the Embra team) | An action ended with an unknown outcome; Embra stops instead of retrying. Email hello@embra.cloud, see [When Embra stops for a check](/en/loi/#recovery_required) |
+| The environment shows "Cần xác minh dữ liệu" (data needs checking) or "Cần đội Embra hỗ trợ" (needs the Embra team) | An action ended with an unknown outcome; Embra stops instead of retrying. Email hello@embra.cloud, see [When Embra stops for a check](/en/loi/#recovery_required) |

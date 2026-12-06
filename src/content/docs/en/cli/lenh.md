@@ -12,6 +12,7 @@ Run `embra <command> --help` to see every flag. Add `--json` for machine-readabl
 | Command | What it does |
 |---|---|
 | `embra login` | Sign in through the browser and get a token carrying your role |
+| `embra login --device` | Force browser sign-in even when stdin is not a terminal |
 | `embra login --agent` | Request an `agent` token for `embra mcp` |
 | `embra login --profile <name>` | Sign in into a separate profile (one token per workspace, e.g. each client's workspace). Switch workspace on the web before approving |
 | `embra profile list` / `use <name>` / `remove <name>` | List, switch, remove profiles on this machine. One command with another profile: `embra --profile <name> …` or `EMBRA_PROFILE` |
@@ -28,7 +29,7 @@ Run `embra <command> --help` to see every flag. Add `--json` for machine-readabl
 | Command | What it does |
 |---|---|
 | `embra project create <slug>` / `list` | Create / list projects |
-| `embra env create <project> <slug>` / `list <project>` | Create / list environments |
+| `embra env create <project> <slug> --kind <production\|staging>` / `list <project>` | Create / list environments. `--kind` is required |
 | `embra env pause <project>/<env>` / `resume <project>/<env>` | Pause the app (data kept, backups kept) / run the active release again, starting the database too if it is stopped |
 | `embra github connect` | Connect GitHub |
 | `embra source set` | Link an environment to a repo + branch through the installed GitHub App |
@@ -40,7 +41,9 @@ You can omit `--env` when the directory (or a parent inside the same repo) has `
 
 | Command | What it does |
 |---|---|
-| `embra up [directory]` (`--detach`: exit once the build exists) | Upload a directory, build and deploy |
+| `embra up [directory]` (`--detach`: exit once the build exists) | Upload a directory, build and deploy to the `dev` environment |
+| `embra up --prod` | Create a production plan that waits for the workspace owner to approve; never approves itself |
+| `embra up --database` | Create Postgres for the environment before building (Owner, Developer only) |
 | `embra build` | Build from the linked repo; when the build finishes, a deploy plan is created |
 | `embra deploy` | Create a deploy plan from `embra.json` and an image pinned by digest |
 | `embra approve <op_id> --binding <sha256:…>` | An Owner or Admin approves a plan they have reviewed |
@@ -59,11 +62,11 @@ You can omit `--env` when the directory (or a parent inside the same repo) has `
 | Command | What it does |
 |---|---|
 | `embra db create` | Set up a dedicated Postgres for the environment |
-| `embra db url` | Print the runtime role's connection string (contains the password) |
+| `embra db url --role runtime` | Print the runtime role's connection string (contains the password). `--role` is required and only `runtime` is supported |
 | `embra db verify` | Check that backups can be restored |
 | `embra db stop` / `db start` | Stop the database (the app must be paused; data and backups kept) / start it again; the app stays paused until `embra env resume` |
 | `embra db restore-points` | The time range you can restore to (PITR) |
-| `embra db restore` | Restore to a point in time; switches only after an Owner or Admin approves |
+| `embra db restore --to <time>` | Restore to a point in time; switches only after an Owner or Admin approves. `--dry-run`: only checks that `--to` is inside the restorable range, sends nothing |
 | `embra db import --env <project>/<env> <file>` | Import data from a `pg_dump --data-only` file (gzip allowed). Target tables must be empty; production waits for an Owner or Admin to approve. See [Move an existing app](/en/huong-dan/chuyen-app-co-san/) |
 | `embra db undo start` / `run` / `fix` … | Row-level undo: build a copy at a point in time, compare with production, generate SQL fix files (never applied automatically). See [Row-level undo](/en/huong-dan/undo-tung-dong/) |
 
@@ -75,7 +78,7 @@ You can omit `--env` when the directory (or a parent inside the same repo) has `
 | `embra secret import --file .env` | Set many secrets from a `.env` file at once (all or nothing; `--dry-run` lists the names only) |
 | `embra secret list` | List secrets (without values) |
 | `embra secret unset KEY --version N` | Revoke one version of a secret |
-| `embra logs` | Logs of the app (`--env`) or of a build (`--build <op_id>`) |
+| `embra logs` | Logs of the app (`--env`) or of a build (`--build <op_id>`). `--source app\|edge\|system`: one source only when searching (`app` is what the app prints, `edge` is the edge's request lines) |
 | `embra metrics` | CPU, RAM, HTTP, Postgres with deploy/migration markers |
 | `embra env size <project>/<env> [<size>]` | Show app size and resources; add a size (e.g. `256MiB`) to set the production app size, applied on the next deploy |
 
@@ -83,7 +86,7 @@ You can omit `--env` when the directory (or a parent inside the same repo) has `
 
 | Command | What it does |
 |---|---|
-| `embra export --env <project>/<env>` | Export an app + data bundle to run elsewhere (Owner, Admin) |
+| `embra export --env <project>/<env>` | Export an app + data bundle to run elsewhere (Owner, Admin). By default a bucket has only its object list; `--include-objects` adds the object contents |
 | `embra env delete <project>/<env> --confirm <env-slug>` (add `--dry-run` to preview) | Delete an environment, cannot be undone (Owner, Admin) |
 | `embra workspace delete --confirm <workspace-name>` | Delete the whole workspace, cannot be undone (Owner only) |
 
@@ -96,5 +99,6 @@ Exports and deleting production need a real person: do it on the web, or within 
 | Command | What it does |
 |---|---|
 | `embra version` (or `embra --version`) | Print the embra version |
+| `embra completion bash\|zsh\|fish\|powershell` | Print the shell completion script. `--env` and the `<project>/<env>` argument complete from the API. `--no-descriptions` drops the descriptions |
 | `embra commands` | Print every command, flag and exit code as JSON (for AI agents) |
 | `--field <path>` (global flag) | Print only one value of the JSON result, e.g. `--field url`. See [Exit codes and JSON](/en/cli/exit-code-va-json/) |

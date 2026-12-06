@@ -5,12 +5,7 @@ sidebar:
   order: 7
 ---
 
-| Plan | Domains |
-|---|---|
-| Trial | None |
-| Start | 3 |
-| Build | 5 |
-| Grow | 10 |
+A pool plan allows up to **5** custom domains (trial: none).
 
 Counted across all environments of the workspace. **Each name counts as one domain**: `shop.vn` and `www.shop.vn` are two domains.
 

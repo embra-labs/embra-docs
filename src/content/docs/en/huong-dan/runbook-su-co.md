@@ -28,7 +28,7 @@ Don't delete the environment, don't run SQL by hand, don't keep pushing. Jump st
 | | |
 |---|---|
 | **Cause** | The new version fails the health check ([`HEALTHCHECK_FAILED`](/en/loi/#healthcheck_failed)): wrong `PORT`, `health_path` returns an error, missing env var, crash on start |
-| **Fix** | Read the **"Nội dung từ app — không do Embra viết"** (content from your app) block and the app log, fix, push |
+| **Fix** | Read the **"Nội dung từ app (không do Embra viết)"** (content from your app) block and the app log, fix, push |
 | **Verify** | The new deploy reaches **"Deploy thành công"** (deployed) |
 
 Console says "Migration đã áp, code mới chưa chạy" (migration applied, new code not running): the schema changed and **the old code is running on the new schema**. Fix the new code and push; don't rush a reverse migration.

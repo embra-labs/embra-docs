@@ -24,7 +24,7 @@ Every error has three parts:
 | `contact_operator` | "Cần đội Embra kiểm tra trước khi tiếp tục." | `liên hệ người vận hành` | The Embra team needs to look. See [When to contact us](#when-to-contact-us) |
 | `none` | | `không cần làm gì thêm` | No error |
 
-The **"Nội dung từ app — không do Embra viết"** block (content from your app, not written by Embra) under an error is text taken from your app or repo: the tail of the build log, your app's response to the health check, a Postgres error, the DNS records Embra read. The real cause is often here.
+The **"Nội dung từ app (không do Embra viết)"** block (content from your app, not written by Embra) under an error is text taken from your app or repo: the tail of the build log, your app's response to the health check, a Postgres error, the DNS records Embra read. The real cause is often here.
 
 ## How to find a code
 
@@ -174,7 +174,7 @@ Embra sends a `GET` to `health_path` every 2 seconds and needs **3 consecutive 2
 **How to fix it:**
 
 1. Open **"Logs"** and read the app log around the failed deploy. Startup crashes show up clearly here.
-2. Read the **"Nội dung từ app — không do Embra viết"** block: your app's response to the last health check.
+2. Read the **"Nội dung từ app (không do Embra viết)"** block: your app's response to the last health check.
 3. Fix per the table above and set the health route in `embra.toml`:
 
    ```toml
@@ -329,7 +329,7 @@ Embra cannot read this environment's GitHub repo.
 
 **How to fix it:**
 
-1. Open **Cài đặt → "Source code"** (settings → source code) → **"Cài / cập nhật quyền GitHub App"** (install / update GitHub App permissions).
+1. Open **Cài đặt → "Source code"** (settings → source code) → **"Quyền GitHub App"** (GitHub App permissions).
 2. Grant access to the repo on GitHub again.
 3. Check the repo and branch names are still right. Branch renamed? Link the new one.
 4. Click **"Build lại"** (rebuild).
@@ -348,7 +348,7 @@ See also [Deploy from GitHub](/en/huong-dan/deploy-tu-github/#creating-the-app).
 
 <!-- /reason-meta -->
 
-A secret the deploy needs was revoked, or has no valid version left. For example: `Một secret của release đã bị thu hồi sau khi plan. Đặt version mới rồi plan lại.` or `Secret <TÊN> chưa có version nào còn hiệu lực. …`
+A secret the deploy needs was revoked or deleted, or has no valid version left. For example: `Một secret của release đã bị thu hồi sau khi plan. Đặt version mới rồi plan lại.` or `Secret <TÊN> chưa có version nào còn hiệu lực. …`
 
 1. Open **Cài đặt → "Secrets"**, enter a new value, click **"Lưu secret"** (save secret).
 2. Click **"Build lại"** (rebuild) to create a new plan. Secrets reach the app on the next build.
@@ -442,7 +442,7 @@ A statement in a migration file is of a kind Embra cannot run yet, so the plan i
 | `CREATE INDEX CONCURRENTLY` shares a file with other statements | Move it to its own file, with only that statement |
 | SQL for another database (MySQL, SQLite) or Postgres syntax Embra cannot parse | Rewrite it as Postgres SQL |
 
-Find the statement by its `#` number (counting from 1) in the file the sentence names; the original statement is in the **"Nội dung từ app — không do Embra viết"** block. The file never ran, so edit it directly, then commit and push again.
+Find the statement by its `#` number (counting from 1) in the file the sentence names; the original statement is in the **"Nội dung từ app (không do Embra viết)"** block. The file never ran, so edit it directly, then commit and push again.
 
 **Data safe?** Yes. Embra refuses at the planning step. Only `SQL của migration đã thay đổi bảng nội bộ của Embra.` happens while running, and Embra rolled that statement back.
 
@@ -463,7 +463,7 @@ A migration failed:
 | `Diễn tập migration thất bại trên bản sao dữ liệu; chưa đụng production. …` | On a copy of your data. Production was not touched |
 | `Migration lỗi trên production dù đã diễn tập thành công: production khác bản sao. Câu lệnh lỗi đã rollback.` | On production. The failing statement was rolled back |
 
-The Postgres error (for example `column "status" of relation "orders" contains null values`) is in the **"Nội dung từ app — không do Embra viết"** block, with the failing file and statement.
+The Postgres error (for example `column "status" of relation "orders" contains null values`) is in the **"Nội dung từ app (không do Embra viết)"** block, with the failing file and statement.
 
 **Common causes:**
 
@@ -603,7 +603,7 @@ Embra could not verify your domain yet. It needs **both** the right TXT record a
 
 `Chưa xác minh được www.shop.vn: thiếu bản ghi TXT _embra-challenge.www.shop.vn = embra-verify=…; hostname chưa trỏ về Embra (cần CNAME tới …, hoặc A/AAAA tới IP của edge).`
 
-The DNS values Embra read are in the **"Nội dung từ app — không do Embra viết"** block.
+The DNS values Embra read are in the **"Nội dung từ app (không do Embra viết)"** block.
 
 | Cause | Fix |
 |---|---|
@@ -736,7 +736,7 @@ The account still exists but every workspace it had is deleted: deleted by you, 
 
 The trial is once per account. Email hello@embra.cloud to open a new workspace on a paid plan. Data of a deleted workspace cannot be restored.
 
-Since the Embra release with T254, signing in again opens a workspace with no plan instead (see [`PLAN_REQUIRED`](#plan_required)); this code is only returned by older releases.
+Now, signing in again opens a workspace with no plan instead (see [`PLAN_REQUIRED`](#plan_required)); this code is only returned by older releases.
 
 **Retry?** No. Signing in again gives the same error until there is a new workspace.
 
@@ -984,7 +984,7 @@ You cannot roll back to the chosen version because migrations ran after it. A ro
 - `Đã có N file migration áp lên environment sau release …. Rollback chỉ trả code, không tua dữ liệu: …`
 - `Đã có N migration áp lên database hiện tại sau lúc chuyển; database cũ không có chúng nên không rollback được.`
 
-The list of migrations is in the **"Nội dung từ app — không do Embra viết"** block.
+The list of migrations is in the **"Nội dung từ app (không do Embra viết)"** block.
 
 **What to do:**
 
@@ -1052,7 +1052,7 @@ The backup is missing data (WAL) before the chosen point, so the restore cannot 
 
 <!-- /reason-meta -->
 
-The last automatic test restore found a gap in the backup. The console shows **"Lần restore thử gần nhất thiếu dữ liệu — vùng khôi phục cần kiểm tra lại."** (the last test restore was missing data; the restorable range needs checking). The running app and database are not affected, but don't rely on the restorable range until the Embra team checks it. Email hello@embra.cloud.
+The last automatic test restore found a gap in the backup. The console shows **"Lần restore thử gần nhất thiếu dữ liệu. Vùng khôi phục cần kiểm tra lại."** (the last test restore was missing data; the restorable range needs checking). The running app and database are not affected, but don't rely on the restorable range until the Embra team checks it. Email hello@embra.cloud.
 
 ### `BACKUP_DATA_CORRUPT`
 
@@ -1141,7 +1141,7 @@ Embra lost contact while running a migration on production, so it does not know 
 
 <!-- /reason-meta -->
 
-The environment is blocked after an incident with an unknown outcome ([`RECOVERY_REQUIRED`](#recovery_required) or [`MIGRATION_UNKNOWN`](#migration_unknown)). Every change is refused until the Embra team has checked, including approving a pending deploy or import plan. The plan stays awaiting approval: once unblocked you can approve it again (if it has not expired). **"Từ chối"** (reject) still works. The overview shows **"Đội Embra cần kiểm tra trước khi bạn deploy tiếp"**, and the service shows **"Chờ đội Embra kiểm tra"** (waiting for the Embra team to check).
+The environment is blocked after an incident with an unknown outcome ([`RECOVERY_REQUIRED`](#recovery_required) or [`MIGRATION_UNKNOWN`](#migration_unknown)). Every change is refused until the Embra team has checked, including approving a pending deploy or import plan. The plan stays awaiting approval: once unblocked you can approve it again (if it has not expired). **"Từ chối"** (reject) still works. The overview shows **"Đội Embra cần kiểm tra trước khi bạn deploy tiếp"**.
 
 Sentence: `Environment đang bị chặn sau một sự cố chưa rõ kết quả. Liên hệ đội Embra (hello@embra.cloud).`
 

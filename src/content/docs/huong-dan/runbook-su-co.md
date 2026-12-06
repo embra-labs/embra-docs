@@ -28,7 +28,7 @@ embra status --env <project>/<env>
 | | |
 |---|---|
 | **Nguyên nhân** | Bản mới không qua health check ([`HEALTHCHECK_FAILED`](/loi/#healthcheck_failed)): sai `PORT`, `health_path` trả lỗi, thiếu env var, app crash khi start |
-| **Xử lý** | Đọc khối **"Nội dung từ app — không do Embra viết"** và log app, sửa, push |
+| **Xử lý** | Đọc khối **"Nội dung từ app (không do Embra viết)"** và log app, sửa, push |
 | **Kiểm lại** | Deploy mới tới **"Deploy thành công"** |
 
 Console ghi "Migration đã áp, code mới chưa chạy": schema đã đổi, **code cũ đang chạy trên schema mới**. Sửa code mới cho chạy được rồi push; đừng thêm migration đảo ngược vội.

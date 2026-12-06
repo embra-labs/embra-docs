@@ -20,8 +20,8 @@ Owner hoặc Admin làm trên browser. CLI chỉ xem danh sách (`embra members 
 
 Lời mời hiện trong danh sách với dòng **"Chờ đăng nhập · hết hạn …"**. Huỷ thì bấm **"Thu hồi"** trên dòng đó.
 
-:::note[Embra chưa gửi email mời]
-Embra không gửi email cho lời mời vào workspace. Bạn tự báo người đó: mở console, login bằng đúng email đã được mời.
+:::note[Email mời]
+Embra gửi email mời tới địa chỉ đó, kèm nút **Nhận lời mời** mở trang login. Người được mời vẫn phải login bằng đúng email đã được mời. Chưa thấy email thì báo họ kiểm tra thư rác, hoặc mở console và login bằng email đó.
 :::
 
 ## Người được mời làm gì
@@ -59,7 +59,7 @@ Một người có thể ở nhiều workspace, ví dụ dev của agency làm c
 **Tài khoản agency** là tài khoản thanh toán của một đối tác, trả tiền cho nhiều workspace (mỗi workspace là một khách hoặc một dự án).
 
 - Embra mở tài khoản agency cho đối tác. Điều kiện chương trình đối tác: email hello@embra.cloud.
-- Mỗi workspace của khách vẫn có gói riêng (Start, Build hoặc Grow) và giới hạn riêng.
+- Mỗi workspace của khách vẫn có gói và giới hạn riêng. Workspace gói pool có pool riêng.
 - Tài khoản agency nhận **một hoá đơn gộp** cho mọi workspace của nó, với mức giảm trên giá niêm yết theo thoả thuận đối tác.
 - Đã thuộc một tài khoản agency thì menu tài khoản có thêm **"Tài khoản agency"**.
 
@@ -82,7 +82,7 @@ Chỉ Owner của tài khoản agency, trên browser.
 1. Mở menu tài khoản → **"Tài khoản agency"**.
 2. Bấm **"Tạo workspace cho khách"**.
 3. Nhập **"Tên workspace (tên khách hoặc dự án)"**.
-4. Chọn **Gói**: Start, Build hoặc Grow.
+4. Chọn **Gói**. Giá mỗi tháng hiện cạnh tên gói.
 5. Bấm **"Tạo và mở workspace"**.
 
 - Workspace có gói trả phí ngay, không qua dùng thử. Bạn là Owner của workspace đó.
@@ -92,9 +92,11 @@ Chỉ Owner của tài khoản agency, trên browser.
 
 ## Quản lý workspace của khách
 
-Mục **"Workspace của khách"** liệt kê mọi workspace của tài khoản, kèm gói và giá mỗi tháng.
+Mục **"Workspace của khách"** liệt kê mọi workspace của tài khoản, kèm gói và giá mỗi tháng. Workspace gói pool ghi **"Pool {pool}"**.
 
 - Bấm **"Mở"** để chuyển sang workspace đó.
+- **"Đổi pool"** (chỉ Owner của tài khoản, chỉ ở dòng gói pool): tăng hoặc giảm RAM và disk của workspace đó. Quy tắc và số tiền: [Tăng, giảm pool](/huong-dan/goi-gioi-han-va-hoa-don/#tăng-giảm-pool).
+- **"Chuyển pool"** (chỉ Owner của tài khoản, hiện khi có ít nhất hai workspace gói pool): chuyển RAM (mỗi bước 128 MiB) và disk (GB) từ workspace này sang workspace kia, 0đ. Phần trả trước chỉ chuyển giữa hai workspace cùng kỳ trả trước. Workspace nguồn phải còn đủ chỗ cho app và database đang đặt.
 - **"Bạn chưa là thành viên"**: bạn chưa có role trong workspace đó nên không mở được. Owner của workspace mời bạn vào như thành viên bình thường.
 - Mời người của khách vào workspace: làm như [Mời một người vào workspace](#mời-một-người-vào-workspace). Cách chia role nên dùng: [Agency làm cho doanh nghiệp](/workspace/phan-quyen/#agency-làm-cho-doanh-nghiệp).
 
@@ -107,6 +109,8 @@ Mục **"Hoá đơn gộp"** liệt kê từng kỳ với số tiền và trạn
 Có hoá đơn chưa trả thì đầu trang hiện mã VietQR, số tiền và nội dung chuyển khoản. Quét bằng app ngân hàng như workspace thường. Xem [Chọn gói và thanh toán](/huong-dan/tai-khoan-va-goi/#chọn-gói-và-thanh-toán).
 
 ## Trả trước 3, 6 hoặc 12 tháng cho một khách
+
+Gói pool chưa có trả trước.
 
 Owner của tài khoản agency trả trước được cho từng workspace của khách.
 

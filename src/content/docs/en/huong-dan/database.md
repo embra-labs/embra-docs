@@ -22,12 +22,27 @@ On the first build with this line, Embra sets up a dedicated Postgres for the en
 | Connection string | Env var **`DATABASE_URL`**. Don't set it yourself |
 | Network | Only the app in the same environment can connect; not exposed to the internet |
 | App permissions | Only **read/write data** (SELECT, INSERT, UPDATE, DELETE), no creating or altering tables. The schema only changes through migrations |
-| Size, RAM | Follow your plan |
+| Size, RAM | Taken from the workspace pool. A new Postgres gets 1.5 GB of disk. It can grow later: [Resizing a database](#resizing-a-database) |
 | Extensions | Not supported yet (`CREATE EXTENSION`) |
 
 :::note
 Removing `database = true` from `embra.toml` later does **not** detach or delete the existing database.
 :::
+
+## Resizing a database
+
+For pool-plan workspaces, production or staging environments. You need the resize permission (Owner, Admin or Developer; other roles do not see the button).
+
+1. Open the database's panel → the **"Cỡ database"** (database size) card.
+2. Click **"Đổi cỡ…"** (resize).
+3. Increase **RAM** (128 MiB per step) and/or **Disk** (1 GB per step). The dialog shows the pool's **"RAM còn trống"** and **"Disk còn trống"** (free RAM, free disk).
+4. Click **"Đổi cỡ"**.
+
+- Growing only, within the free part of the pool. Pool full: increase the pool first, see [Increasing and lowering the pool](/en/huong-dan/goi-gioi-han-va-hoa-don/#increasing-and-lowering-the-pool).
+- Postgres is not restarted (**"Khởi động lại"** (restart): **Không** (none)).
+- `shared_buffers` is applied only at the next Postgres start. Until then the extra RAM is available, but `shared_buffers` keeps its old value.
+- **It cannot shrink yet**, neither RAM nor disk.
+- Previews and forks keep the size they were created with and cannot be resized.
 
 ## Backups
 

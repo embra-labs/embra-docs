@@ -12,7 +12,7 @@ Mỗi project có một hoặc nhiều **environment**: mỗi cái là một b�
 | Loại | Tạo thế nào | Deploy |
 |---|---|---|
 | `production` | Tự có khi tạo app từ GitHub | **Luôn chờ Owner hoặc Admin approve** |
-| `staging` | Tạo tay, tối đa một cái (xem bên dưới) | Tự deploy, trừ khi migration đổi hoặc xoá data |
+| `staging` | Tạo tay | Tự deploy, trừ khi migration đổi hoặc xoá data |
 | Preview `pr<số>` | Tự tạo theo pull request, ở gói có preview | Như staging. Xem [Preview theo pull request](/huong-dan/deploy-tu-github/#preview-theo-pull-request) |
 
 URL mặc định của mỗi environment:
@@ -28,13 +28,11 @@ https://<tên-project>-<tên-environment>-<6 ký tự cuối mã workspace>.onem
 | Approve | Mọi plan, kể cả không có migration | Chỉ khi migration đổi hoặc xoá data |
 | Postgres | Riêng | Riêng, **không** copy data production |
 | Secret, bucket, domain | Riêng | Riêng, đặt lại cho staging |
-| RAM, CPU | Cỡ app trong resource pool của gói | Một nửa RAM, CPU và IOPS của gói (tối thiểu 256 MiB RAM, 0,25 vCPU), không lấy từ pool |
-| Disk | Theo gói | Như production |
-| Giá | Trong giá gói | Gói Start không có staging. Gói khác tính thêm hằng tháng, xem [bảng giá](https://embra.cloud/bang-gia/) |
+| RAM, CPU | Cỡ app trong pool của workspace | Lấy từ pool, cỡ app như production |
+| Disk | Từ pool | Từ pool: Postgres mới lấy 1,5 GB |
+| Giá | Trong giá pool | Không tính riêng: dùng RAM của pool. Xem [Gói, giới hạn và hoá đơn](/huong-dan/goi-gioi-han-va-hoa-don/#pool-chia-thế-nào) |
 
 ## Tạo staging
-
-Chỉ **Owner** tạo được staging khi staging tính tiền vào hoá đơn, và phải là người thật vừa login.
 
 1. Mở project → **"Tạo mới"** → **"Environment mới"**.
 2. Nhập **Tên environment**, ví dụ `staging` (chữ thường, số, dấu `-`).
@@ -46,11 +44,6 @@ Chỉ **Owner** tạo được staging khi staging tính tiền vào hoá đơn,
 5. Mở **Cài đặt → Secrets**, đặt secret cho staging. Xem [Secret](/huong-dan/secret/).
 
 Từ giờ, mỗi lần push lên branch đó, Embra build và deploy staging.
-
-| Nếu bạn thấy | Làm gì |
-|---|---|
-| `Gói … không có staging. …` hoặc `Mỗi project có tối đa một staging. …` | Nâng gói, hoặc xoá staging cũ. Giới hạn tính trên cả workspace. Xem [`QUOTA_EXCEEDED`](/loi/#quota_exceeded) |
-| `Workspace đang trong kỳ trả trước tới …` | Chưa thêm staging trên console được khi đang trả trước. Gửi email hello@embra.cloud, đội Embra làm giúp |
 
 ## Plan deploy là gì
 
@@ -95,7 +88,7 @@ Chi tiết: [Thành viên và phân quyền](/workspace/phan-quyen/).
 1. Mở trang **Tổng quan** của environment. Thanh plan hiện **"… thay đổi chờ áp dụng"**, hoặc mục **"Chờ bạn duyệt"** → bấm **"Xem và duyệt"**.
 2. Đọc phần **Tác động** (code, secret, environment variables) và phần **Migration** (kết quả rehearsal, **Thay đổi schema**, **Dữ liệu có thể mất**).
 3. Xem **Hạn duyệt** ở phần **Quyết định của bạn**.
-4. Chỉ production: gõ tên environment vào ô **"Gõ … để chắc là bạn đang duyệt đúng chỗ"**.
+4. Chỉ production: gõ tên environment vào ô **"Gõ {environment} để xác nhận"** (`{environment}` là tên environment).
 5. Có cảnh báo mất data: gõ `CONFIRM_MIGRATION` vào ô **"Gõ CONFIRM_MIGRATION để xác nhận rủi ro dữ liệu"**.
 6. Bấm **"Duyệt và deploy"**, hoặc **"Từ chối"**.
 

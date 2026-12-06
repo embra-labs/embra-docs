@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-Mỗi người trong workspace có một **role**. Ngoài người còn có **token máy** cho AI agent và CI. Role, lời mời và lịch sử hoạt động có ở **mọi gói**, kể cả gói Start.
+Mỗi người trong workspace có một **role**. Ngoài người còn có **token máy** cho AI agent và CI. Role, lời mời và lịch sử hoạt động có ở **mọi gói**.
 
 Ba nguyên tắc:
 
@@ -116,6 +116,7 @@ Việc ghi "Chỉ web" (chọn gói, thanh toán, quản lý thành viên, duy�
 
 - Tạo token cũng cần người thật: pipeline CI không tự tạo thêm token được.
 - `embra token list`: xem loại token, người tạo, lần dùng gần nhất, hạn. `embra token revoke <id>`: thu hồi.
+- Trên web: **Cài đặt → "Token & thiết bị"** liệt kê token còn hiệu lực (loại, vai trò, hạn, lần dùng gần nhất) và có nút **"Thu hồi"**. Owner và Admin thấy mọi token, vai trò khác chỉ thấy token của mình. Owner thu hồi được mọi token; Admin thu hồi được mọi token trừ token của Owner (dòng đó ghi **"Chỉ owner"**); vai trò khác chỉ thu hồi token của mình. Trang chưa tạo được token.
 
 ## Mời thành viên
 
@@ -164,7 +165,6 @@ Mục **Hoạt động** hiện **tên người** kèm role (ví dụ "lan (Deve
 - **Chưa có token gắn riêng một project hay environment.** Token có hiệu lực trên cả workspace.
 - **Chưa có approve hai người.** Admin tự tạo plan production thì tự approve được.
 - **Chưa có role "Khách: xem và duyệt".**
-- **Chưa có trang quản lý token trên web.** Dùng `embra token list` và `embra token revoke`.
 - Chưa có SSO.
 
 ## Mã lỗi liên quan

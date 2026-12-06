@@ -35,6 +35,8 @@ Config không bí mật (tên shop, URL public, `TZ=Asia/Ho_Chi_Minh` để app 
 
 - **Đổi giá trị:** lưu lại cùng tên. Embra tạo version mới; lần build sau app dùng version mới nhất.
 - **Gỡ:** bấm **"Thu hồi"** trên version mới nhất. Từ lần build sau, secret đó không còn trong app. Embra **không** tự quay về version cũ hơn.
-- Bản đã deploy trước đó giữ đúng version nó dùng. Thu hồi một version thì các bản đang dùng version đó không redeploy được nữa.
+- **Xoá cả secret:** bấm nút xoá (**"Xoá {name}"**) trên dòng secret → **"Xác nhận xoá"** (hoặc **"Giữ secret"** để thôi). Embra thu hồi mọi version cùng lúc, xoá giá trị và ẩn tên khỏi danh sách. Đặt lại cùng tên thì tạo version kế tiếp.
+- Bản đã deploy trước đó giữ đúng version nó dùng. Thu hồi một version, hoặc xoá secret, thì các bản đang dùng version đó không redeploy hay rollback được nữa ([`SECRET_REVOKED`](/loi/#secret_revoked)).
+- App đang chạy giữ giá trị trong bộ nhớ tới lần khởi động kế; lần đó báo `SECRET_REVOKED`.
 
 Ai được đặt và xem tên secret: xem [Thành viên và phân quyền](/workspace/phan-quyen/). AI agent không đặt được secret.

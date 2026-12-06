@@ -1,6 +1,6 @@
 ---
 title: Account, trial and payment
-description: Sign in, the 7-day trial, choose a paid plan, pay by VietQR.
+description: Sign in, the 7-day trial, choose a pool plan, pay by VietQR.
 sidebar:
   order: 1
 ---
@@ -55,32 +55,23 @@ If every workspace you had is deleted (you deleted it, or the trial ended and wa
 Only the **Owner** can choose a plan, and only in the browser.
 
 1. Click **"Chọn gói"** (choose a plan) on the trial banner, or open the account menu → **"Thanh toán"** (billing).
-2. Under **"Trả trước"** (prepay), choose 1, 3, 6 or 12 months (0/5/10/20% off). Add **"RAM thêm cho app"** (extra app RAM) if needed.
-3. Click **"Chọn Start"**, **"Chọn Build"** or **"Chọn Grow"**. Prices and limits: [embra.cloud/bang-gia](https://embra.cloud/bang-gia/).
-4. Optionally enter the person or company name for the invoice. Embra is not yet a registered company, so it cannot issue VAT invoices.
+2. In the **"Gói pool"** (pool plan) card, choose a **"Mức gợi ý"** (suggested size: **Khởi đầu**, **Tăng trưởng**), or set RAM and disk under **"Tự chọn RAM và disk"** (choose your own RAM and disk). The console shows each price line and the **"Tổng"** (total). Prices and limits: [Plans, limits and invoices](/en/huong-dan/goi-gioi-han-va-hoa-don/).
+3. Click **"Chọn gói pool này"** (choose this pool plan).
+4. In the **"Xác nhận gói pool"** (confirm pool plan) box, optionally enter the person or company name for the invoice. Embra is not yet a registered company, so it cannot issue VAT invoices.
 5. Click **"Xác nhận và lấy mã VietQR"** (confirm and get the VietQR code).
 6. Scan the code with your banking app, or transfer by hand with exactly the **amount** and **transfer note** shown (each has a **"Chép"** copy button).
 
-![The Thanh toán page: prepay term, extra RAM and the Start, Build, Grow plans](../../../../assets/screens/tai-khoan-chon-goi.png)
-
-- The plan takes effect as soon as Embra receives the money, and the workspace no longer has a trial deadline.
+- The pool takes effect when Embra receives the full amount. From then on the workspace has no trial deadline; app and data stay as they are.
+- Machine full when the money arrives: the money sits in your balance and Embra retries. See [`CAPACITY_UNAVAILABLE`](/en/loi/#capacity_unavailable).
 - If the payment is not confirmed automatically, the Embra team confirms it by hand during working hours.
 - Invoice status is under **"Hoá đơn"** (invoices): unpaid, reconciling, paid or overdue.
 - Admins can see billing but cannot choose a plan or pay. See [Members and permissions](/en/workspace/phan-quyen/).
 
-## Changing plans after paying
+## Changing the pool after paying
 
-Open **"Thanh toán"** (billing) and choose another plan. The console shows the amount or the change date before you confirm.
+Open **"Thanh toán"** (billing) → **"Pool của workspace"** (workspace pool) → **"Đổi pool"** (change pool), adjust RAM or disk, then click **"Tăng pool"** (increase pool) or **"Giảm pool"** (lower pool). The console shows the amount before you confirm.
 
-**Upgrade** (higher monthly price):
+- **Increase:** pay the daily-prorated part from today to the end of the period. The pool grows when the money arrives; if your balance covers it, it grows at once.
+- **Lower:** applies immediately, the unused part goes to your balance.
 
-- Pay the daily-prorated difference from today to the end of the period (on a prepaid term: to the end of the term, at the term discount), rounded down to 1,000 ₫.
-- **The plan changes only when the money arrives.** If your balance covers it, the plan changes at once.
-- The payment code works until the end of the current period. Money arriving later goes to your balance and the plan stays; choose the plan again for a new amount.
-
-**Downgrade** (lower monthly price):
-
-- The current plan stays until the end of the period; the new one starts with the next period. Changed your mind? Click **"Giữ gói …"** (keep plan) before that day.
-- The workspace must fit the new plan in custom domains, staging, previews, storage and number of databases. App sizes shrink automatically at the next deploy.
-
-While an invoice is overdue, plans cannot be changed. Full rules: [Terms, section 4](https://embra.cloud/terms/#goi) (Vietnamese).
+Rules and worked amounts: [Increasing and lowering the pool](/en/huong-dan/goi-gioi-han-va-hoa-don/#increasing-and-lowering-the-pool). Full rules: [Terms, section 4](https://embra.cloud/terms/#goi) (Vietnamese).

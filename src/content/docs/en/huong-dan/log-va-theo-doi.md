@@ -40,7 +40,6 @@ The band at the top of the environment page sums things up in one label, plus th
 | **"Không qua health check"** (failing health check) | `health_path` returns an error code or refuses the connection |
 | **"Chưa có kết quả health check"** (no health check result yet) | The server could not be asked |
 | **"Chưa kiểm tra được worker"** (worker not checked yet) | Workers have no health check of their own |
-| **"Chờ đội Embra kiểm tra"** (waiting for the Embra team) | The environment is blocked after an incident, see [`ENVIRONMENT_BLOCKED`](/en/loi/#environment_blocked) |
 
 </details>
 
@@ -63,7 +62,7 @@ If a build fails, look up the error code in [Error codes and fixes](/en/loi/). B
 - **APP** lines come from your app; **EMBRA** lines are platform messages.
 - Filter by text, source, log level or time. **"Tạm dừng cuộn"** (pause scrolling) to read, **"Theo dòng mới nhất"** (follow newest) to resume.
 - Only the running version is shown. Logs of older versions are in **"Lịch sử"** (history) mode.
-- If the app isn't running yet, the tab shows **"Chưa có log của app"** (no app logs yet) → click **"Xem build log"** (view build logs) to see the preparation steps.
+- If the app isn't running yet, the tab shows **"Chưa có runtime log"** (no runtime log yet) → click **"Xem build log"** (view build logs) to see the preparation steps.
 
 | Limit | Value |
 |---|---|

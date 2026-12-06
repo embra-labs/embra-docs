@@ -22,12 +22,27 @@ Lần build đầu có dòng này, Embra dựng Postgres riêng cho environment 
 | Connection string | Env var **`DATABASE_URL`**. Đừng tự đặt biến này |
 | Network | Chỉ app trong cùng environment kết nối được, không mở ra internet |
 | Quyền của app | Chỉ **đọc/ghi data** (SELECT, INSERT, UPDATE, DELETE), không tạo hay sửa bảng. Schema chỉ đổi qua migration |
-| Dung lượng, RAM | Theo gói |
+| Dung lượng, RAM | Lấy từ pool của workspace. Postgres mới có 1,5 GB disk. Tăng sau được: [Đổi cỡ database](#đổi-cỡ-database) |
 | Extension | Chưa hỗ trợ (`CREATE EXTENSION`) |
 
 :::note
 Bỏ `database = true` khỏi `embra.toml` sau này **không** gỡ hay xoá database đang có.
 :::
+
+## Đổi cỡ database
+
+Cho workspace gói pool, environment production hoặc staging. Cần quyền đổi cỡ (Owner, Admin hoặc Developer; vai trò khác không thấy nút).
+
+1. Mở panel của database → khung **"Cỡ database"**.
+2. Bấm **"Đổi cỡ…"**.
+3. Tăng **RAM** (mỗi bước 128 MiB) và/hoặc **Disk** (mỗi bước 1 GB). Hộp thoại hiện **"RAM còn trống"** và **"Disk còn trống"** của pool.
+4. Bấm **"Đổi cỡ"**.
+
+- Chỉ tăng được, trong phần còn trống của pool. Pool đầy thì tăng pool trước: [Tăng, giảm pool](/huong-dan/goi-gioi-han-va-hoa-don/#tăng-giảm-pool).
+- Không khởi động lại Postgres (**"Khởi động lại"**: **Không**).
+- `shared_buffers` chỉ áp ở lần Postgres khởi động kế tiếp. Trước đó RAM cấp thêm đã có, nhưng `shared_buffers` giữ giá trị cũ.
+- **Chưa giảm cỡ được**, cả RAM lẫn disk.
+- Preview và fork giữ cỡ lúc tạo, không đổi được.
 
 ## Backup
 

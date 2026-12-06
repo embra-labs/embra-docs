@@ -12,6 +12,7 @@ Chạy `embra <lệnh> --help` để xem đủ flag. Thêm `--json` để lấy 
 | Lệnh | Việc |
 |---|---|
 | `embra login` | Login qua browser, nhận token mang role của bạn |
+| `embra login --device` | Ép login qua browser kể cả khi stdin không phải terminal |
 | `embra login --agent` | Xin token `agent` cho `embra mcp` |
 | `embra login --profile <tên>` | Login vào một profile riêng (mỗi workspace một token, ví dụ workspace của từng khách). Chuyển workspace trên web trước khi approve |
 | `embra profile list` / `use <tên>` / `remove <tên>` | Xem, chuyển, xoá profile trên máy. Một lệnh với profile khác: `embra --profile <tên> …` hoặc `EMBRA_PROFILE` |
@@ -28,7 +29,7 @@ Chạy `embra <lệnh> --help` để xem đủ flag. Thêm `--json` để lấy 
 | Lệnh | Việc |
 |---|---|
 | `embra project create <slug>` / `list` | Tạo / liệt kê project |
-| `embra env create <project> <slug>` / `list <project>` | Tạo / liệt kê environment |
+| `embra env create <project> <slug> --kind <production\|staging>` / `list <project>` | Tạo / liệt kê environment. `--kind` bắt buộc |
 | `embra env pause <project>/<env>` / `resume <project>/<env>` | Tạm dừng app (không xoá data, backup giữ nguyên) / chạy lại đúng release đang active, bật cả database nếu đang dừng |
 | `embra github connect` | Connect GitHub |
 | `embra source set` | Connect environment với repo + branch qua GitHub App đã cài |
@@ -40,7 +41,9 @@ Bỏ `--env` được khi thư mục (hoặc thư mục cha trong cùng repo) c�
 
 | Lệnh | Việc |
 |---|---|
-| `embra up [directory]` | Upload thư mục, build và deploy (`--detach`: thoát ngay khi build đã tạo) |
+| `embra up [directory]` | Upload thư mục, build và deploy lên environment `dev` (`--detach`: thoát ngay khi build đã tạo) |
+| `embra up --prod` | Tạo plan production chờ chủ workspace duyệt, không bao giờ tự duyệt |
+| `embra up --database` | Dựng Postgres cho environment trước khi build (chỉ Owner, Developer) |
 | `embra build` | Build từ repo đã connect; build xong tự tạo plan deploy |
 | `embra deploy` | Tạo plan deploy từ `embra.json` và image pin theo digest |
 | `embra approve <op_id> --binding <sha256:…>` | Owner hoặc Admin approve plan đã xem |
@@ -59,11 +62,11 @@ Bỏ `--env` được khi thư mục (hoặc thư mục cha trong cùng repo) c�
 | Lệnh | Việc |
 |---|---|
 | `embra db create` | Dựng Postgres riêng cho environment |
-| `embra db url` | In connection string role runtime (chứa mật khẩu) |
+| `embra db url --role runtime` | In connection string role runtime (chứa mật khẩu). `--role` bắt buộc, chỉ hỗ trợ `runtime` |
 | `embra db verify` | Kiểm tra backup restore được |
 | `embra db stop` / `db start` | Dừng database (app phải đang tạm dừng; data và backup giữ nguyên) / bật lại; app vẫn dừng tới `embra env resume` |
 | `embra db restore-points` | Khoảng thời gian restore được (PITR) |
-| `embra db restore` | Restore về một mốc thời gian; chờ Owner hoặc Admin approve rồi mới chuyển |
+| `embra db restore --to <mốc>` | Restore về một mốc thời gian; chờ Owner hoặc Admin approve rồi mới chuyển. `--dry-run`: chỉ kiểm mốc `--to` có trong khoảng restore được, không gửi gì |
 | `embra db import --env <project>/<env> <file>` | Import data từ file `pg_dump --data-only` (gzip được). Bảng đích phải trống; production chờ Owner hoặc Admin approve. Xem [Chuyển app có sẵn](/huong-dan/chuyen-app-co-san/) |
 | `embra db undo start` / `run` / `fix` … | Undo từng dòng: dựng bản copy về một mốc, so với production, sinh file SQL sửa (không tự apply). Xem [Undo từng dòng](/huong-dan/undo-tung-dong/) |
 
@@ -75,7 +78,7 @@ Bỏ `--env` được khi thư mục (hoặc thư mục cha trong cùng repo) c�
 | `embra secret import --file .env` | Đặt nhiều secret từ file `.env` một lần (tất cả hoặc không cái nào; `--dry-run` chỉ in tên) |
 | `embra secret list` | Liệt kê secret (không hiện giá trị) |
 | `embra secret unset KEY --version N` | Revoke một version của secret |
-| `embra logs` | Log của app (`--env`) hoặc của một build (`--build <op_id>`) |
+| `embra logs` | Log của app (`--env`) hoặc của một build (`--build <op_id>`). `--source app\|edge\|system`: chỉ một nguồn khi tìm (`app` do app in ra, `edge` là dòng request của edge) |
 | `embra metrics` | CPU, RAM, HTTP, Postgres kèm mốc deploy/migration |
 | `embra env size <project>/<env> [<size>]` | Xem size app và tài nguyên; thêm size (ví dụ `256MiB`) để đặt size app production, áp dụng ở lần deploy sau |
 
@@ -83,7 +86,7 @@ Bỏ `--env` được khi thư mục (hoặc thư mục cha trong cùng repo) c�
 
 | Lệnh | Việc |
 |---|---|
-| `embra export --env <project>/<env>` | Export bundle app + data để chạy ở nơi khác (Owner, Admin) |
+| `embra export --env <project>/<env>` | Export bundle app + data để chạy ở nơi khác (Owner, Admin). Mặc định bucket chỉ có danh sách object; `--include-objects` kèm nội dung object |
 | `embra env delete <project>/<env> --confirm <env-slug>` (thêm `--dry-run` để xem trước) | Xoá environment, không quay lại được (Owner, Admin) |
 | `embra workspace delete --confirm <workspace-name>` | Xoá cả workspace, không quay lại được (chỉ Owner) |
 
@@ -96,5 +99,6 @@ Export và xoá production cần người thật: làm trên web, hoặc trong 1
 | Lệnh | Việc |
 |---|---|
 | `embra version` (hoặc `embra --version`) | In version của embra |
+| `embra completion bash\|zsh\|fish\|powershell` | In script shell completion. `--env` và tham số `<project>/<env>` tự gợi ý từ API. `--no-descriptions` bỏ phần mô tả |
 | `embra commands` | In mọi lệnh, flag và exit code dạng JSON (cho AI agent) |
 | `--field <đường dẫn>` (cờ chung) | Chỉ in một giá trị trong JSON kết quả, ví dụ `--field url`. Xem [Exit code và JSON](/cli/exit-code-va-json/) |

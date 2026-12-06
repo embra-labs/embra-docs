@@ -12,7 +12,7 @@ Each project has one or more **environments**: each is a separate running copy o
 | Kind | How it is created | Deploys |
 |---|---|---|
 | `production` | Created with the app when you deploy from GitHub | **Always wait for an Owner or Admin to approve** |
-| `staging` | Created by hand, at most one (see below) | Go out on their own, unless a migration changes or deletes data |
+| `staging` | Created by hand | Go out on their own, unless a migration changes or deletes data |
 | Preview `pr<number>` | Created per pull request, on plans with previews | Like staging. See [Pull request previews](/en/huong-dan/deploy-tu-github/#pull-request-previews) |
 
 Default URL of each environment:
@@ -30,13 +30,11 @@ That is `<project-name>-<environment-name>-<last 6 characters of the workspace i
 | Approval | Every plan, even without migrations | Only when a migration changes or deletes data |
 | Postgres | Its own | Its own, production data is **not** copied |
 | Secrets, bucket, domains | Its own | Its own, set them again for staging |
-| RAM, CPU | The app size in the plan's resource pool | Half of the plan's RAM, CPU and IOPS (at least 256 MiB RAM, 0.25 vCPU), outside the pool |
-| Disk | Per plan | Same as production |
-| Price | Included in the plan | The Start plan has no staging. Other plans charge a monthly add-on, see the [pricing page](https://embra.cloud/bang-gia/) |
+| RAM, CPU | The app size in the workspace pool | Taken from the pool, app size as production |
+| Disk | From the pool | From the pool: a new Postgres takes 1.5 GB |
+| Price | Included in the pool price | No separate charge: it uses pool RAM. See [Plans, limits and invoices](/en/huong-dan/goi-gioi-han-va-hoa-don/#how-the-pool-is-split) |
 
 ## Creating staging
-
-Only the **Owner** can create staging when it is billed, and it must be a real person who signed in recently.
 
 1. Open the project → **"Tạo mới"** (create) → **"Environment mới"** (new environment).
 2. Enter **Tên environment** (environment name), for example `staging` (lowercase letters, digits, `-`).
@@ -48,11 +46,6 @@ Only the **Owner** can create staging when it is billed, and it must be a real p
 5. Open **Cài đặt → Secrets** and set the secrets for staging. See [Secrets](/en/huong-dan/secret/).
 
 From then on, every push to that branch builds and deploys staging.
-
-| If you see | Do this |
-|---|---|
-| `Gói … không có staging. …` or `Mỗi project có tối đa một staging. …` | Upgrade, or delete the old staging. The limit counts across the whole workspace. See [`QUOTA_EXCEEDED`](/en/loi/#quota_exceeded) |
-| `Workspace đang trong kỳ trả trước tới …` | Staging can't be added in the console during a prepaid term. Email hello@embra.cloud and the Embra team adds it for you |
 
 ## What a deploy plan is
 
@@ -99,7 +92,7 @@ Details: [Members and permissions](/en/workspace/phan-quyen/).
 1. Open the environment's **Tổng quan** (overview). The plan bar shows **"… thay đổi chờ áp dụng"** (changes waiting), or the **"Chờ bạn duyệt"** (waiting for your approval) section → click **"Xem và duyệt"** (review and approve).
 2. Read **Tác động** (impact: code, secrets, environment variables) and **Migration** (rehearsal result, **Thay đổi schema** (schema changes), **Dữ liệu có thể mất** (data that may be lost)).
 3. Check **Hạn duyệt** (approval deadline) under **Quyết định của bạn** (your decision).
-4. Production only: type the environment name in the **"Gõ … để chắc là bạn đang duyệt đúng chỗ"** box (type the name to confirm you are in the right place).
+4. Production only: type the environment name in the **"Gõ {environment} để xác nhận"** box (type the name to confirm; `{environment}` is the environment name).
 5. Data-loss warning: type `CONFIRM_MIGRATION` in the **"Gõ CONFIRM_MIGRATION để xác nhận rủi ro dữ liệu"** box.
 6. Click **"Duyệt và deploy"** (approve and deploy), or **"Từ chối"** (reject).
 

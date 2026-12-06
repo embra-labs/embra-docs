@@ -7,15 +7,9 @@ sidebar:
 
 Apps on Embra can't write to disk (only `/tmp`, lost on restart). Files your users upload, such as images, videos and documents, belong in an **Embra S3 bucket**: it lives on the same servers in Vietnam and speaks S3, so any S3 library works.
 
-## Which plans include a bucket
+## Bucket size
 
-Every plan includes **1 bucket per environment**:
-
-| Plan | Bucket size |
-|---|---|
-| Trial, Start | 1 GiB |
-| Build | 2 GiB |
-| Grow | 5 GiB |
+Each environment has **1 bucket**. Each bucket takes **512 MiB** from the pool's disk (trial: 1 GiB). If the pool has not enough free disk, the bucket cannot be created: increase the pool, see [Plans, limits and invoices](/en/huong-dan/goi-gioi-han-va-hoa-don/#how-the-pool-is-split).
 
 Writes beyond the size are refused. Buckets are backed up nightly, but can't be restored to an arbitrary point in time the way Postgres can.
 

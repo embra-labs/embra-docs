@@ -24,7 +24,7 @@ Mỗi lỗi gồm ba phần:
 | `contact_operator` | "Cần đội Embra kiểm tra trước khi tiếp tục." | `liên hệ người vận hành` | Đội Embra cần xem. Xem [Khi cần liên hệ](#khi-cần-liên-hệ) |
 | `none` | | `không cần làm gì thêm` | Không có lỗi |
 
-Khối **"Nội dung từ app — không do Embra viết"** dưới câu lỗi là chữ lấy từ app hoặc repo của bạn: cuối build log, response app trả cho health check, lỗi Postgres, DNS record Embra đọc được. Nguyên nhân thật thường nằm ở đây.
+Khối **"Nội dung từ app (không do Embra viết)"** dưới câu lỗi là chữ lấy từ app hoặc repo của bạn: cuối build log, response app trả cho health check, lỗi Postgres, DNS record Embra đọc được. Nguyên nhân thật thường nằm ở đây.
 
 ## Cách tìm mã
 
@@ -174,7 +174,7 @@ Embra gọi `GET` tới `health_path` mỗi 2 giây, cần **3 lần 2xx liên t
 **Cách sửa:**
 
 1. Mở **"Logs"**, đọc app log quanh giờ deploy fail. Crash khi start hiện rõ ở đây.
-2. Xem khối **"Nội dung từ app — không do Embra viết"**: response app trả ở lần health check cuối.
+2. Xem khối **"Nội dung từ app (không do Embra viết)"**: response app trả ở lần health check cuối.
 3. Sửa theo bảng trên, khai route health check trong `embra.toml`:
 
    ```toml
@@ -329,7 +329,7 @@ Embra không đọc được repo GitHub của environment này.
 
 **Cách sửa:**
 
-1. Mở **Cài đặt → "Source code"** → **"Cài / cập nhật quyền GitHub App"**.
+1. Mở **Cài đặt → "Source code"** → **"Quyền GitHub App"**.
 2. Cấp lại quyền cho repo trên GitHub.
 3. Kiểm tên repo và branch còn đúng. Branch đổi tên thì connect lại branch mới.
 4. Bấm **"Build lại"**.
@@ -348,7 +348,7 @@ Xem thêm [Deploy từ GitHub](/huong-dan/deploy-tu-github/#tạo-app-lần-đ�
 
 <!-- /reason-meta -->
 
-Một secret mà bản deploy cần đã bị thu hồi, hoặc chưa có version nào còn hiệu lực. Ví dụ: `Một secret của release đã bị thu hồi sau khi plan. Đặt version mới rồi plan lại.` hoặc `Secret <TÊN> chưa có version nào còn hiệu lực. …`
+Một secret mà bản deploy cần đã bị thu hồi hoặc xoá, hoặc chưa có version nào còn hiệu lực. Ví dụ: `Một secret của release đã bị thu hồi sau khi plan. Đặt version mới rồi plan lại.` hoặc `Secret <TÊN> chưa có version nào còn hiệu lực. …`
 
 1. Mở **Cài đặt → "Secrets"**, nhập giá trị mới, bấm **"Lưu secret"**.
 2. Bấm **"Build lại"** để tạo plan mới. Secret vào app ở lần build kế tiếp.
@@ -442,7 +442,7 @@ Một câu lệnh trong file migration thuộc loại Embra chưa chạy đượ
 | `CREATE INDEX CONCURRENTLY` chung file với câu khác | Tách ra file riêng, chỉ có đúng câu đó |
 | SQL viết cho database khác (MySQL, SQLite) hoặc cú pháp Postgres không parse được | Viết lại bằng SQL Postgres |
 
-Tìm câu lệnh theo số `#` (tính từ 1) trong file mà câu lỗi nêu; câu gốc nằm trong khối **"Nội dung từ app — không do Embra viết"**. File này chưa từng chạy nên sửa thẳng được, rồi commit và push lại.
+Tìm câu lệnh theo số `#` (tính từ 1) trong file mà câu lỗi nêu; câu gốc nằm trong khối **"Nội dung từ app (không do Embra viết)"**. File này chưa từng chạy nên sửa thẳng được, rồi commit và push lại.
 
 **Data an toàn?** Có. Embra từ chối từ bước lập plan. Riêng `SQL của migration đã thay đổi bảng nội bộ của Embra.` xảy ra lúc chạy, và Embra đã rollback câu lệnh đó.
 
@@ -463,7 +463,7 @@ Migration chạy lỗi:
 | `Diễn tập migration thất bại trên bản sao dữ liệu; chưa đụng production. …` | Trên bản sao data. Production chưa bị đụng |
 | `Migration lỗi trên production dù đã diễn tập thành công: production khác bản sao. Câu lệnh lỗi đã rollback.` | Trên production. Câu lệnh lỗi đã rollback |
 
-Lỗi Postgres (ví dụ `column "status" of relation "orders" contains null values`) nằm trong khối **"Nội dung từ app — không do Embra viết"**, kèm tên file và câu lệnh lỗi.
+Lỗi Postgres (ví dụ `column "status" of relation "orders" contains null values`) nằm trong khối **"Nội dung từ app (không do Embra viết)"**, kèm tên file và câu lệnh lỗi.
 
 **Nguyên nhân hay gặp:**
 
@@ -603,7 +603,7 @@ Embra chưa verify được domain. Cần **cả hai**: TXT record đúng, và d
 
 `Chưa xác minh được www.shop.vn: thiếu bản ghi TXT _embra-challenge.www.shop.vn = embra-verify=…; hostname chưa trỏ về Embra (cần CNAME tới …, hoặc A/AAAA tới IP của edge).`
 
-Giá trị DNS Embra đọc được nằm trong khối **"Nội dung từ app — không do Embra viết"**.
+Giá trị DNS Embra đọc được nằm trong khối **"Nội dung từ app (không do Embra viết)"**.
 
 | Nguyên nhân | Cách sửa |
 |---|---|
@@ -736,7 +736,7 @@ Account vẫn còn nhưng mọi workspace của nó đã bị xoá: tự xoá, h
 
 Trial chỉ có một lần mỗi account. Email hello@embra.cloud để mở workspace mới có gói trả phí. Data của workspace đã xoá không khôi phục được.
 
-Từ bản Embra có T254, login lại tự mở một workspace chưa có gói (xem [`PLAN_REQUIRED`](#plan_required)); mã này chỉ còn ở bản cũ.
+Hiện nay login lại tự mở một workspace chưa có gói (xem [`PLAN_REQUIRED`](#plan_required)); mã này chỉ còn ở bản cũ.
 
 **Retry?** Không. Login lại vẫn ra lỗi này cho tới khi có workspace mới.
 
@@ -984,7 +984,7 @@ Không rollback được về bản đã chọn vì đã có migration chạy sa
 - `Đã có N file migration áp lên environment sau release …. Rollback chỉ trả code, không tua dữ liệu: …`
 - `Đã có N migration áp lên database hiện tại sau lúc chuyển; database cũ không có chúng nên không rollback được.`
 
-Danh sách migration nằm trong khối **"Nội dung từ app — không do Embra viết"**.
+Danh sách migration nằm trong khối **"Nội dung từ app (không do Embra viết)"**.
 
 **Cách xử lý:**
 
@@ -1052,7 +1052,7 @@ Backup thiếu data (WAL) trước mốc đã chọn nên không dựng được
 
 <!-- /reason-meta -->
 
-Lần restore thử tự động gần nhất phát hiện backup thiếu một đoạn data. Console hiện **"Lần restore thử gần nhất thiếu dữ liệu — vùng khôi phục cần kiểm tra lại."** App và database đang chạy không bị ảnh hưởng, nhưng đừng dựa vào khoảng restore tới khi đội Embra kiểm tra. Email hello@embra.cloud.
+Lần restore thử tự động gần nhất phát hiện backup thiếu một đoạn data. Console hiện **"Lần restore thử gần nhất thiếu dữ liệu. Vùng khôi phục cần kiểm tra lại."** App và database đang chạy không bị ảnh hưởng, nhưng đừng dựa vào khoảng restore tới khi đội Embra kiểm tra. Email hello@embra.cloud.
 
 ### `BACKUP_DATA_CORRUPT`
 
@@ -1141,7 +1141,7 @@ Embra mất liên lạc lúc đang chạy migration trên production, nên khôn
 
 <!-- /reason-meta -->
 
-Environment bị chặn sau một sự cố chưa rõ kết quả ([`RECOVERY_REQUIRED`](#recovery_required) hoặc [`MIGRATION_UNKNOWN`](#migration_unknown)). Mọi thao tác thay đổi bị từ chối tới khi đội Embra kiểm tra xong, kể cả approve plan deploy hay import đang chờ. Plan vẫn giữ trạng thái chờ approve: gỡ chặn xong approve lại được (nếu chưa quá hạn). **"Từ chối"** plan thì vẫn làm được. Trang Tổng quan hiện **"Đội Embra cần kiểm tra trước khi bạn deploy tiếp"**, service hiện **"Chờ đội Embra kiểm tra"**.
+Environment bị chặn sau một sự cố chưa rõ kết quả ([`RECOVERY_REQUIRED`](#recovery_required) hoặc [`MIGRATION_UNKNOWN`](#migration_unknown)). Mọi thao tác thay đổi bị từ chối tới khi đội Embra kiểm tra xong, kể cả approve plan deploy hay import đang chờ. Plan vẫn giữ trạng thái chờ approve: gỡ chặn xong approve lại được (nếu chưa quá hạn). **"Từ chối"** plan thì vẫn làm được. Trang Tổng quan hiện **"Đội Embra cần kiểm tra trước khi bạn deploy tiếp"**.
 
 Câu lỗi: `Environment đang bị chặn sau một sự cố chưa rõ kết quả. Liên hệ đội Embra (hello@embra.cloud).`
 

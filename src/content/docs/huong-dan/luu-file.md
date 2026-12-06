@@ -7,15 +7,9 @@ sidebar:
 
 App trên Embra không ghi được ra disk (chỉ `/tmp`, mất khi restart). File user upload như ảnh, video, tài liệu thì lưu vào **bucket S3 của Embra**: nằm cùng server tại Việt Nam, dùng giao thức S3 nên thư viện S3 nào cũng dùng được.
 
-## Gói nào có bucket
+## Dung lượng bucket
 
-Mọi gói đều có **1 bucket cho mỗi environment**:
-
-| Gói | Dung lượng bucket |
-|---|---|
-| Dùng thử, Start | 1 GiB |
-| Build | 2 GiB |
-| Grow | 5 GiB |
+Mỗi environment có **1 bucket**. Mỗi bucket lấy **512 MiB** từ disk của pool (gói dùng thử: 1 GiB). Pool không đủ disk thì không tạo được bucket: tăng pool, xem [Gói, giới hạn và hoá đơn](/huong-dan/goi-gioi-han-va-hoa-don/#pool-chia-thế-nào).
 
 Ghi vượt dung lượng thì bị từ chối. Bucket được backup mỗi đêm, nhưng không restore về thời điểm tuỳ ý như Postgres.
 
