@@ -7,6 +7,8 @@ sidebar:
 
 Order: adapt the app → deploy the schema → import the data → point the domain. When you're done, the app runs on Embra with its own Postgres holding your existing data, and your domain points to Embra.
 
+Per old host, see the config mapping and how to get the dump: [From Railway](/en/chuyen-nha/tu-railway/), [From Render](/en/chuyen-nha/tu-render/), [From a VPS or Docker Compose](/en/chuyen-nha/tu-vps-docker-compose/).
+
 ## Check what needs to change
 
 | Item | Why | How |
@@ -15,7 +17,7 @@ Order: adapt the app → deploy the schema → import the data → point the dom
 | Health check | A new release only gets traffic after 3 `GET` requests in a row return 2xx | Set `[deploy] health_path` to a path that returns 2xx, not a redirect. [Health check](/en/huong-dan/chuan-bi-app/#health-check) |
 | Writing files | The filesystem is read-only; only `/tmp` is writable and it is lost on restart | Store user uploads in an S3 bucket. [File storage](/en/huong-dan/luu-file/) |
 | Database schema | The app's database user cannot change the schema | Put the schema in `migrations/NNNN_ten.sql` and drop the migrate command at startup. [Database and migrations](/en/huong-dan/database-va-migration/) |
-| Extensions, functions, triggers, views | Migrations containing these are refused | An app that depends on them cannot move as it is yet |
+| Extensions, functions, triggers, views | Migrations containing these are refused | Rewrite them, see [the section below](#database-with-extensions-triggers-functions-views) |
 | Env vars | The app reads each secret from an env var of the same name | Paste your `.env` file into Secrets (see below). [Secrets](/en/huong-dan/secret/) |
 | Start command, workers, cron | Embra reads them from `embra.toml` | `[deploy] start`, `[processes.<name>]`, `[cron.<name>]` (UTC). [Prepare your app](/en/huong-dan/chuan-bi-app/#embratoml) |
 
@@ -28,6 +30,25 @@ Order: adapt the app → deploy the schema → import the data → point the dom
 | VPS | Check whether the app writes logs, uploads or cache to disk: move those to `/tmp` or a bucket. A start command in pm2, systemd or Docker Compose becomes `[deploy] start` |
 
 Backups downloaded from your old provider are usually not in the format Embra accepts. Create the file with `pg_dump` in the import step.
+
+## Database with extensions, triggers, functions, views
+
+Migrations containing these are refused with [`MIGRATION_UNSUPPORTED`](/en/loi/#migration_unsupported), before the database is touched:
+
+- `CREATE EXTENSION` (no extension can be enabled).
+- `CREATE FUNCTION`, `CREATE PROCEDURE`, `DO`, triggers, views.
+- Statements that call a function outside the allowed list, for example `uuid_generate_v4()`. The list includes `now()`, `gen_random_uuid()`, `lower()`, `md5()` and the common string, number and date/time functions.
+
+The data import is not affected: a `--data-only` file holds row data only, no extensions or triggers. The problem is the schema you put in `migrations/`.
+
+| Old database uses | What to do |
+|---|---|
+| `uuid-ossp`: `DEFAULT uuid_generate_v4()` | Change it to `DEFAULT gen_random_uuid()` in `CREATE TABLE`. It is built into Postgres 13+, Embra runs Postgres 18 and accepts it. Adding a column with `DEFAULT gen_random_uuid()` to an existing table counts as a long table lock and needs approval in production |
+| Triggers (for example auto-updating `updated_at`) | Move the logic into app code |
+| Functions, views | Move them into app code or app queries |
+| Other extensions (`pgcrypto`, `pg_trgm`, PostGIS…) | Cannot move as they are yet. Email hello@embra.cloud with the extension name and the feature the app uses |
+
+Dump the old schema with `pg_dump --schema-only` to list what needs rewriting. That file is only for you to read; do not upload it.
 
 ## Put the app and schema on Embra
 
