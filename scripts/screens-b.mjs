@@ -1,9 +1,9 @@
 // Regenerates screenshots for the secret/storage/domain/staging/log pages from the dashboard's mock mode.
-// Run from an embra-dashboard checkout: VITE_MOCK=1 npx vite dev --port 5202 --strictPort
+// Run from an embra-dashboard checkout: VITE_MOCK=1 npx vite dev --port 5199 --strictPort
 // then: node <this file> <embra-docs>/src/assets/screens
 import { chromium } from 'playwright';
 const out = process.argv[2];
-const B = 'http://localhost:5202';
+const B = 'http://localhost:5199';
 const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2 });
 const step = async (name, fn) => {
@@ -24,7 +24,10 @@ await step('domain', async () => {
     }
   });
   await p.waitForTimeout(500);
-  await p.locator('.domain-card').first().screenshot({ path: out + '/domain-rieng-records.png' });
+  const r1 = await p.locator('.sc-row.domain').first().boundingBox();
+  const r2 = await p.locator('.dns-body').first().boundingBox();
+  const x = Math.min(r1.x, r2.x), y = Math.min(r1.y, r2.y);
+  await p.screenshot({ path: out + '/domain-rieng-records.png', clip: { x, y, width: Math.max(r1.x + r1.width, r2.x + r2.width) - x, height: Math.max(r1.y + r1.height, r2.y + r2.height) - y } });
 });
 await step('staging', async () => {
   await p.goto(B + '/p/prj_demo/e/env_prod?scenario=overview-ready');
@@ -33,6 +36,6 @@ await step('staging', async () => {
   await p.getByLabel('Tên environment').fill('staging');
   await p.waitForTimeout(600);
   const d = await p.getByRole('dialog').first().boundingBox();
-  await p.screenshot({ path: out + '/staging-create.png', clip: { x: d.x, y: d.y, width: d.width, height: 255 } });
+  await p.screenshot({ path: out + '/staging-create.png', clip: { x: d.x, y: d.y, width: d.width, height: 200 } });
 });
 await b.close();

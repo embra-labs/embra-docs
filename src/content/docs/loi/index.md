@@ -65,7 +65,7 @@ Câu bắt đầu bằng `embra.toml:` thì xem [`REPO_CONFIG_INVALID`](#repo_co
 | `railpack prepare lỗi: exit …` | Bước Railpack phân tích repo fail. Lý do nằm trong build log |
 | `git fetch lỗi: …`, `git checkout lỗi: …` | Embra không lấy được commit từ GitHub |
 | `không thấy Dockerfile.` | `embra.toml` đặt `builder = "dockerfile"` nhưng không có file ở path đó |
-| `root không tồn tại.`, `root không phải thư mục.`, `root trỏ ra ngoài repo.` | `root` trong `embra.toml` hoặc **Root directory** sai |
+| `root không tồn tại.`, `root không phải thư mục.`, `root trỏ ra ngoài repo.` | `root` trong `embra.toml` hoặc **Thư mục gốc** sai |
 | `Image build ra vượt giới hạn dung lượng của gói.` | Image lớn hơn dung lượng đĩa của gói |
 | `… file migration không hợp lệ.`, `migration trùng tên.`, `quá 100 file migration.`, `migration … vượt … byte.` | Thư mục migration có vấn đề. Xem [Viết migration](/huong-dan/database-va-migration/#viết-migration) |
 | `preview.seed không tồn tại.` | File khai ở `[preview] seed` không có trong repo |

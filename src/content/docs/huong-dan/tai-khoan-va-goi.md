@@ -61,6 +61,8 @@ Chỉ **Owner** chọn gói được, và chỉ trên browser.
 5. Bấm **"Xác nhận và lấy mã VietQR"**.
 6. Quét mã bằng app ngân hàng, hoặc chuyển khoản tay đúng **số tiền** và **nội dung chuyển khoản** hiển thị (có nút **"Chép"**).
 
+![Thẻ Gói pool: mức gợi ý Khởi đầu, Tăng trưởng, Lớn, chỉnh RAM và disk, từng dòng giá và Tổng](../../../assets/screens/tai-khoan-chon-goi.png)
+
 - Pool kích hoạt khi Embra nhận đủ tiền. Từ lúc đó workspace không còn hạn dùng thử, và app cùng data giữ nguyên.
 - Nếu lúc tiền về mà máy đã đầy, tiền nằm trong số dư và Embra tự thử lại. Xem [`CAPACITY_UNAVAILABLE`](/loi/#capacity_unavailable).
 - Nếu hệ thống chưa tự xác nhận được thanh toán, đội Embra xác nhận tay trong giờ làm việc.

@@ -65,7 +65,7 @@ If the sentence starts with `embra.toml:`, see [`REPO_CONFIG_INVALID`](#repo_con
 | `railpack prepare lỗi: exit …` | Railpack's repo analysis failed. The reason is in the build log |
 | `git fetch lỗi: …`, `git checkout lỗi: …` | Embra could not fetch the commit from GitHub |
 | `không thấy Dockerfile.` | `embra.toml` sets `builder = "dockerfile"` but there is no file at that path |
-| `root không tồn tại.`, `root không phải thư mục.`, `root trỏ ra ngoài repo.` | `root` in `embra.toml`, or the **Root directory**, is wrong |
+| `root không tồn tại.`, `root không phải thư mục.`, `root trỏ ra ngoài repo.` | `root` in `embra.toml`, or the **Thư mục gốc** (root directory), is wrong |
 | `Image build ra vượt giới hạn dung lượng của gói.` | The image is larger than your plan's disk space |
 | `… file migration không hợp lệ.`, `migration trùng tên.`, `quá 100 file migration.`, `migration … vượt … byte.` | Something is wrong in the migrations folder. See [Writing migrations](/en/huong-dan/database-va-migration/#writing-migrations) |
 | `preview.seed không tồn tại.` | The file set in `[preview] seed` is not in the repo |
