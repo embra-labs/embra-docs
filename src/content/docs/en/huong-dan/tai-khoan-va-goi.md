@@ -7,7 +7,7 @@ sidebar:
 
 ## Signing in
 
-Open the console and click **"Đăng nhập bằng GitHub"** (sign in with GitHub). On your first sign-in, Embra creates a **trial workspace** named after your GitHub account, with you as Owner.
+Open the console and click **"Đăng nhập bằng GitHub"** (sign in with GitHub). On your first sign-in, Embra creates a **trial workspace** named after your GitHub account, and you are its Owner.
 
 | Rule | Detail |
 |---|---|
@@ -18,9 +18,9 @@ Open the console and click **"Đăng nhập bằng GitHub"** (sign in with GitHu
 
 Seeing **"Chưa vào được Embra"** (you can't sign in yet)? Three possible reasons:
 
-- You signed in with a Google email nobody invited → ask an Owner to invite that exact email.
+- You signed in with a Google email nobody invited. Ask an Owner to invite that exact email.
 - Your GitHub account is younger than 30 days.
-- Today's trials are used up → try again tomorrow.
+- Today's trials are used up. Try again tomorrow.
 
 For help, email hello@embra.cloud.
 
@@ -34,21 +34,21 @@ For help, email hello@embra.cloud.
 | Postgres | 1 |
 | Custom domains, PR previews, cron | Not included |
 
-The **"Dùng thử · xoá sau N ngày"** banner (trial, deleted in N days) shows the time remaining.
+The **"Dùng thử · xoá sau N ngày"** banner (trial, deleted in N days) tells you how many days are left.
 
 :::caution[After 7 days everything is deleted]
-When the trial expires, every action is refused, including viewing. Then **the whole workspace is deleted**: app, database and backups. Without a chosen plan there is no grace period. If you chose a plan before the trial ended, Embra keeps the workspace **72 more hours** waiting for the transfer; the Owner still sees the transfer code and QR on the expired screen.
+When the trial expires, every action is refused, including viewing. After that **the whole workspace is deleted**, including the app, database and backups. If you haven't chosen a plan, there is no grace period. If you chose a plan before the trial ended, Embra keeps the workspace **72 more hours** while it waits for the transfer, and the Owner still sees the transfer code and QR on the expired screen.
 
-To keep your app, **choose a plan and pay before the trial ends**. Embra warns you 24 hours before. If you only want your data, export it under **Cài đặt → Dữ liệu → Export** (settings, data, export) before the deadline.
+To keep your app, **choose a plan and pay before the trial ends**. Embra warns you 24 hours before. If you only need your data, export it under **Cài đặt → Dữ liệu → Export** (settings, data, export) before the deadline.
 :::
 
 ## After your workspace is deleted
 
-If every workspace you had is deleted (you deleted it, or the trial ended and was cleaned up), the next sign-in opens a workspace with **"Chưa có gói"** (no plan), with you as Owner. There is no second trial.
+When every workspace you had is deleted (you deleted it, or the trial ended and was cleaned up), your next sign-in opens a workspace with **"Chưa có gói"** (no plan), and you are its Owner. Embra does not give a second trial.
 
 - A workspace with no plan cannot create projects, environments or forks: error [`PLAN_REQUIRED`](/en/loi/#plan_required).
-- Choose a plan and pay as below. Once the money arrives the plan is active and you can create a project.
-- Data of a deleted workspace cannot be restored.
+- Choose a plan and pay as described below. Once the money arrives the plan is active and you can create a project.
+- Data of a deleted workspace can't be restored.
 
 ## Choosing a plan and paying
 
@@ -61,9 +61,9 @@ Only the **Owner** can choose a plan, and only in the browser.
 5. Click **"Xác nhận và lấy mã VietQR"** (confirm and get the VietQR code).
 6. Scan the code with your banking app, or transfer by hand with exactly the **amount** and **transfer note** shown (each has a **"Chép"** copy button).
 
-- The pool takes effect when Embra receives the full amount. From then on the workspace has no trial deadline; app and data stay as they are.
-- Machine full when the money arrives: the money sits in your balance and Embra retries. See [`CAPACITY_UNAVAILABLE`](/en/loi/#capacity_unavailable).
-- If the payment is not confirmed automatically, the Embra team confirms it by hand during working hours.
+- The pool takes effect when Embra receives the full amount. From then on the workspace has no trial deadline, and the app and data stay as they are.
+- If the machine is full when the money arrives, the money sits in your balance and Embra retries. See [`CAPACITY_UNAVAILABLE`](/en/loi/#capacity_unavailable).
+- If the system can't confirm the payment automatically, the Embra team confirms it by hand during working hours.
 - Invoice status is under **"Hoá đơn"** (invoices): unpaid, reconciling, paid or overdue.
 - Admins can see billing but cannot choose a plan or pay. See [Members and permissions](/en/workspace/phan-quyen/).
 
@@ -71,7 +71,7 @@ Only the **Owner** can choose a plan, and only in the browser.
 
 Open **"Thanh toán"** (billing) → **"Pool của workspace"** (workspace pool) → **"Đổi pool"** (change pool), adjust RAM or disk, then click **"Tăng pool"** (increase pool) or **"Giảm pool"** (lower pool). The console shows the amount before you confirm.
 
-- **Increase:** pay the daily-prorated part from today to the end of the period. The pool grows when the money arrives; if your balance covers it, it grows at once.
-- **Lower:** applies immediately, the unused part goes to your balance.
+- **Increase:** you pay the daily-prorated part from today to the end of the period. The pool grows when the money arrives, and if your balance covers it, it grows at once.
+- **Lower:** applies immediately, and the unused part is added to your balance.
 
 Rules and worked amounts: [Increasing and lowering the pool](/en/huong-dan/goi-gioi-han-va-hoa-don/#increasing-and-lowering-the-pool). Full rules: [Terms, section 4](https://embra.cloud/terms/#goi) (Vietnamese).

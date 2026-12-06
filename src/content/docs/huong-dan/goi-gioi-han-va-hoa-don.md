@@ -5,7 +5,7 @@ sidebar:
   order: 13
 ---
 
-Mỗi workspace mua một **pool** RAM và disk, trả theo tháng bằng VND. App production, Postgres, staging, preview và bucket của workspace dùng chung pool đó. Giá là số tiền bạn chuyển: Embra chưa có pháp nhân nên không cộng VAT và chưa xuất hoá đơn VAT. Các bước mua: [Tài khoản, dùng thử và thanh toán](/huong-dan/tai-khoan-va-goi/#chọn-gói-và-thanh-toán).
+Mỗi workspace mua một **pool** RAM và disk, trả theo tháng bằng VND. App production, Postgres, staging, preview và bucket của workspace cùng dùng chung pool đó. Giá là đúng số tiền bạn chuyển, vì Embra chưa có pháp nhân nên không cộng VAT và chưa xuất hoá đơn VAT. Các bước mua: [Tài khoản, dùng thử và thanh toán](/huong-dan/tai-khoan-va-goi/#chọn-gói-và-thanh-toán).
 
 ## Giá
 
@@ -15,7 +15,7 @@ Mỗi workspace mua một **pool** RAM và disk, trả theo tháng bằng VND. A
 | **Tăng trưởng** | 2,5 GiB | 15 GB | 649.000đ |
 | **Lớn** | 6 GiB | 50 GB | Bán khi máy còn chỗ, email hello@embra.cloud |
 
-Giá trên đã gồm Bảo hiểm dữ liệu. Muốn cỡ khác thì tự chọn:
+Giá ở trên đã gồm Bảo hiểm dữ liệu. Nếu cần cỡ khác thì bạn tự chọn:
 
 | Dòng | Giá mỗi tháng | Quy tắc |
 |---|---|---|
@@ -34,9 +34,9 @@ Mỗi dòng làm tròn xuống 1.000đ. Bảng giá và máy tính: [embra.cloud
 | Postgres mới | 1,5 GB disk |
 | Mỗi bucket | 512 MiB disk |
 
-- Deploy không làm app chiếm thêm pool thì luôn được chấp nhận, kể cả hotfix hay rollback khi pool đang vượt.
-- Pool không đủ: giảm cỡ app khác ở **Cài đặt** → **"Tài nguyên"**, hoặc tăng pool.
-- Postgres đang chạy tăng được RAM và disk trong phần còn trống của pool, không restart: [Đổi cỡ database](/huong-dan/database/#đổi-cỡ-database). Chưa giảm được.
+- Deploy không làm app chiếm thêm pool thì luôn được chấp nhận, kể cả hotfix hay rollback lúc pool đang bị vượt.
+- Nếu pool không đủ, bạn giảm cỡ app khác ở **Cài đặt** → **"Tài nguyên"**, hoặc tăng pool.
+- Postgres đang chạy tăng được RAM và disk trong phần còn trống của pool mà không restart: [Đổi cỡ database](/huong-dan/database/#đổi-cỡ-database). Chưa giảm được.
 
 ## Giới hạn
 
@@ -48,9 +48,9 @@ Mỗi dòng làm tròn xuống 1.000đ. Bảng giá và máy tính: [embra.cloud
 | Preview theo PR | 1 | PR mới không có preview |
 | Dung lượng bucket | Phần disk đã cấp cho bucket | App ghi vượt nhận lỗi từ S3 |
 
-- Thao tác vượt giới hạn trên console, CLI hay API bị từ chối với [`QUOTA_EXCEEDED`](/loi/#quota_exceeded), message ghi rõ giới hạn nào. Embra từ chối trước khi làm, nên app và data đang chạy không bị ảnh hưởng.
-- Domain đếm chung mọi environment của workspace; `shop.vn` và `www.shop.vn` là hai domain.
-- Gói còn giới hạn **số database cho app production**. Vượt thì bị từ chối với `QUOTA_EXCEEDED`, message ghi con số.
+- Thao tác vượt giới hạn trên console, CLI hay API bị từ chối với [`QUOTA_EXCEEDED`](/loi/#quota_exceeded), và message ghi rõ giới hạn nào. Embra từ chối trước khi làm, nên app và data đang chạy không bị ảnh hưởng.
+- Domain được đếm chung cho mọi environment của workspace, và `shop.vn` với `www.shop.vn` là hai domain.
+- Gói còn giới hạn **số database cho app production**. Nếu vượt thì thao tác bị từ chối với `QUOTA_EXCEEDED`, và message ghi con số giới hạn.
 - Gói dùng thử: xem [Gói dùng thử](/huong-dan/tai-khoan-va-goi/#gói-dùng-thử).
 
 ## Hoá đơn được tính thế nào
@@ -63,7 +63,7 @@ Mỗi dòng làm tròn xuống 1.000đ. Bảng giá và máy tính: [embra.cloud
 | Trả trước | Gói pool chưa có trả trước 3, 6, 12 tháng |
 | Credit khuyến mãi | Trừ trước số dư, tối đa bằng phần pool, không trừ Bảo hiểm dữ liệu |
 
-Xem hoá đơn: menu tài khoản → **"Thanh toán"** → mục **"Hoá đơn"**. Mở **"Chi tiết"** để xem từng dòng.
+Để xem hoá đơn, mở menu tài khoản → **"Thanh toán"** → mục **"Hoá đơn"**, rồi mở **"Chi tiết"** để xem từng dòng.
 
 ### Ví dụ: tháng đầu gói Khởi đầu
 
@@ -91,7 +91,7 @@ Pool tăng khi 19.000đ về. Nếu cũng ngày 17/12 bạn giảm lại 256 MiB
 
 ## Tăng, giảm pool
 
-Chỉ **Owner** đổi được pool: **"Thanh toán"** → **"Pool của workspace"** → **"Đổi pool"**. Console báo số tiền trước khi bạn xác nhận.
+Chỉ **Owner** đổi được pool, ở **"Thanh toán"** → **"Pool của workspace"** → **"Đổi pool"**. Console báo số tiền trước khi bạn xác nhận.
 
 | | **"Tăng pool"** | **"Giảm pool"** |
 |---|---|---|
@@ -99,16 +99,16 @@ Chỉ **Owner** đổi được pool: **"Thanh toán"** → **"Pool của worksp
 | Tiền | Phần theo ngày từ hôm nay tới hết kỳ, làm tròn xuống 1.000đ | Phần chưa dùng từ ngày mai tới hết kỳ, làm tròn lên, vào số dư |
 | Bị từ chối khi | Máy không đủ chỗ ([`CAPACITY_UNAVAILABLE`](/loi/#capacity_unavailable)); tiền đã về thì nằm trong số dư | Pool mới nhỏ hơn cỡ đã cấp cho app và Postgres |
 
-- Tăng và giảm cùng lúc chưa làm được. Đổi lần lượt.
+- Embra chưa cho tăng và giảm cùng lúc, nên bạn đổi lần lượt từng việc.
 - Mã chuyển khoản của đơn tăng pool dùng được tới hết kỳ. Tiền về sau đó hoặc chưa đủ thì vào số dư, pool không đổi.
 - Hoá đơn quá hạn không chặn việc tăng hay giảm pool.
 - Dung lượng một Postgres đã tạo không giảm được.
 
 ## Thanh toán bằng cách nào
 
-Chỉ có **chuyển khoản ngân hàng qua VietQR**, không cần thẻ tín dụng. Mỗi hoá đơn có mã QR, số tiền và nội dung chuyển khoản.
+Embra chỉ nhận **chuyển khoản ngân hàng qua VietQR**, bạn không cần thẻ tín dụng. Mỗi hoá đơn có mã QR, số tiền và nội dung chuyển khoản.
 
-Chuyển dư, giảm pool hoặc xoá workspace giữa kỳ thì phần tiền đó thành **số dư**, tự trừ vào hoá đơn sau. Muốn nhận lại số dư bằng chuyển khoản: email hello@embra.cloud.
+Nếu bạn chuyển dư, giảm pool hoặc xoá workspace giữa kỳ thì phần tiền đó thành **số dư** và tự trừ vào hoá đơn sau. Muốn nhận lại số dư bằng chuyển khoản thì email hello@embra.cloud.
 
 ## Nếu chậm thanh toán
 
