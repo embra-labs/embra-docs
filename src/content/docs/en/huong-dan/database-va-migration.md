@@ -76,4 +76,4 @@ Production **always** needs an Owner or Admin to approve, even with no migration
 
 ## Backups and restore
 
-Moved to [Database](/en/huong-dan/database/#backups) and [Rollback and restoring backups](/en/huong-dan/rollback-va-khoi-phuc/#database-backups).
+Moved to [Database](/en/huong-dan/database/#backups) and [Backups and restore checks](/en/huong-dan/backup-va-kiem-khoi-phuc/#database-backups).

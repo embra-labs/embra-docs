@@ -59,6 +59,7 @@ export const sidebar = [
 		translations: { en: 'Incident recovery' },
 		items: [
 			'huong-dan/runbook-su-co',
+			'huong-dan/backup-va-kiem-khoi-phuc',
 			'huong-dan/rollback-va-khoi-phuc',
 			'huong-dan/undo-tung-dong',
 		],

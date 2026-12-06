@@ -76,4 +76,4 @@ Production **luôn** cần Owner hoặc Admin approve, kể cả không có migr
 
 ## Backup và khôi phục
 
-Đã chuyển sang [Database](/huong-dan/database/#backup) và [Rollback và khôi phục backup](/huong-dan/rollback-va-khoi-phuc/#backup-của-database).
+Đã chuyển sang [Database](/huong-dan/database/#backup) và [Backup và kiểm khôi phục](/huong-dan/backup-va-kiem-khoi-phuc/#backup-của-database).
