@@ -61,6 +61,8 @@ Only the **Owner** can choose a plan, and only in the browser.
 5. Click **"Xác nhận và lấy mã VietQR"** (confirm and get the VietQR code).
 6. Scan the code with your banking app, or transfer by hand with exactly the **amount** and **transfer note** shown (each has a **"Chép"** copy button).
 
+![The Gói pool card: Khởi đầu, Tăng trưởng and Lớn presets, RAM and disk steppers, each price line and the total](../../../../assets/screens/tai-khoan-chon-goi.png)
+
 - The pool takes effect when Embra receives the full amount. From then on the workspace has no trial deadline, and the app and data stay as they are.
 - If the machine is full when the money arrives, the money sits in your balance and Embra retries. See [`CAPACITY_UNAVAILABLE`](/en/loi/#capacity_unavailable).
 - If the system can't confirm the payment automatically, the Embra team confirms it by hand during working hours.
