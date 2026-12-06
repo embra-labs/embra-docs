@@ -61,7 +61,7 @@ Every plan with migrations is first **rehearsed on a copy of your data**. If the
 | Changes or deletes data | `DROP TABLE`, `DROP COLUMN`, renaming a table or column, `UPDATE`, `DELETE`, `INSERT` | Always, staging included |
 | Locks a table for long | `CREATE INDEX` (without `CONCURRENTLY`), `ALTER COLUMN TYPE`, `SET NOT NULL`, adding a foreign key | Production only |
 | Cannot run in a transaction | `CREATE INDEX CONCURRENTLY`: must be the only statement in its file | Production only |
-| **Not supported yet** | functions, procedures, triggers, views, `DO`, extensions, `CREATE SCHEMA`, `GRANT`/`REVOKE`, `BEGIN`/`COMMIT`, `COPY` | Refused |
+| **Not supported yet** | functions, procedures, triggers, views, `DO`, extensions, `CREATE SCHEMA` (except `CREATE SCHEMA IF NOT EXISTS public`), `GRANT`/`REVOKE`, `BEGIN`/`COMMIT`, `COPY` | Refused |
 
 Production **always** needs an Owner or Admin to approve, even with no migration. If a migration may lose data, the approver also types `CONFIRM_MIGRATION`.
 

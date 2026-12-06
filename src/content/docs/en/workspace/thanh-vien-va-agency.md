@@ -92,7 +92,7 @@ Only an Owner of the agency account, in the browser.
 
 ## Managing client workspaces
 
-**"Workspace của khách"** (Client workspaces) lists every workspace of the account with its plan and monthly price. A pool-plan workspace shows **"Pool {pool}"**.
+**"Workspace của khách"** (Client workspaces) lists every workspace of the account with its plan and monthly price. A pool-plan workspace shows **"Pool"** followed by its size.
 
 - Click **"Mở"** (Open) to switch to it.
 - **"Đổi pool"** (change pool; account Owner only, only on pool-plan rows): increase or lower that workspace's RAM and disk. Rules and amounts: [Increasing and lowering the pool](/en/huong-dan/goi-gioi-han-va-hoa-don/#increasing-and-lowering-the-pool).

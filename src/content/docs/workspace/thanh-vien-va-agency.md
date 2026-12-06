@@ -92,7 +92,7 @@ Chỉ Owner của tài khoản agency, trên browser.
 
 ## Quản lý workspace của khách
 
-Mục **"Workspace của khách"** liệt kê mọi workspace của tài khoản, kèm gói và giá mỗi tháng. Workspace gói pool ghi **"Pool {pool}"**.
+Mục **"Workspace của khách"** liệt kê mọi workspace của tài khoản, kèm gói và giá mỗi tháng. Workspace gói pool ghi **"Pool"** kèm cỡ pool.
 
 - Bấm **"Mở"** để chuyển sang workspace đó.
 - **"Đổi pool"** (chỉ Owner của tài khoản, chỉ ở dòng gói pool): tăng hoặc giảm RAM và disk của workspace đó. Quy tắc và số tiền: [Tăng, giảm pool](/huong-dan/goi-gioi-han-va-hoa-don/#tăng-giảm-pool).

@@ -122,7 +122,13 @@ Dải **"Lịch sử & khôi phục"** ở đầu trang vẽ các lần deploy t
 
 ## Thông báo khi app lỗi
 
-Embra chưa gửi email hay tin nhắn khi build, deploy hoặc app lỗi. Theo dõi trên console, hoặc dùng `embra wait` và `embra events` trong script.
+Embra gửi email cho owner, admin và developer của workspace (không gửi viewer, không gửi token) khi:
+
+- Một deploy production đang chờ duyệt. Người tạo plan không nhận email này.
+- Build hoặc deploy fail. Email có mã lỗi và link tới [Mã lỗi và cách sửa](/loi/).
+- App dừng hoặc restart liên tục. Tối đa một email mỗi environment trong 24 giờ.
+
+Email không chứa log hay nội dung từ app. Không muốn nhận thì bấm link huỷ đăng ký trong email. Chưa có tin nhắn Zalo, Slack hay webhook; trong script dùng `embra wait` và `embra events`.
 
 ## Dùng CLI
 

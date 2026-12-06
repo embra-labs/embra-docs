@@ -122,7 +122,13 @@ The **"Lịch sử & khôi phục"** (history & restore) rail at the top of the 
 
 ## Notifications when the app fails
 
-Embra doesn't send email or messages yet when a build, deploy or the app fails. Watch the console, or use `embra wait` and `embra events` in scripts.
+Embra emails the workspace's owners, admins and developers (never viewers, never tokens) when:
+
+- A production deploy is waiting for approval. The person who created the plan doesn't get this one.
+- A build or deploy fails. The email has the error code and a link to [Error codes and fixes](/en/loi/).
+- The app stopped or keeps restarting. At most one email per environment every 24 hours.
+
+Emails never contain logs or text from your app. To stop them, click the unsubscribe link in the email. There are no Zalo, Slack or webhook notifications yet; in scripts use `embra wait` and `embra events`.
 
 ## Using the CLI
 
