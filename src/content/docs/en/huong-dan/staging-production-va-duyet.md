@@ -42,7 +42,7 @@ That is `<project-name>-<environment-name>-<last 6 characters of the workspace i
 
    ![The Tạo environment dialog with Loại environment set to staging](../../../../assets/screens/staging-create.png)
 
-4. Open the new environment's **Cài đặt → Source code** (settings, source code) and pick the **Repository**. Under **"Advanced config"**, enter a **Branch** (for example `develop`) → **"Kết nối repo"** (connect repo).
+4. Open the new environment's **Cài đặt → Source code** (settings, source code) and pick the **Repository**. Under **"Nâng cao"** (advanced), enter a **Branch** (for example `develop`) → **"Kết nối repo"** (connect repo).
 5. Open **Cài đặt → Secrets** and set the secrets for staging. See [Secrets](/en/huong-dan/secret/).
 
 From then on, every push to that branch builds and deploys staging.

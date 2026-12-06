@@ -40,7 +40,7 @@ https://<tên-project>-<tên-environment>-<6 ký tự cuối mã workspace>.onem
 
    ![Hộp thoại Tạo environment với Loại environment là staging](../../../assets/screens/staging-create.png)
 
-4. Mở **Cài đặt → Source code** của environment mới, chọn **Repository**. Trong **"Advanced config"**, nhập **Branch** (ví dụ `develop`) → **"Kết nối repo"**.
+4. Mở **Cài đặt → Source code** của environment mới, chọn **Repository**. Trong **"Nâng cao"**, nhập **Branch** (ví dụ `develop`) → **"Kết nối repo"**.
 5. Mở **Cài đặt → Secrets**, đặt secret cho staging. Xem [Secret](/huong-dan/secret/).
 
 Từ giờ, mỗi lần push lên branch đó, Embra build và deploy staging.

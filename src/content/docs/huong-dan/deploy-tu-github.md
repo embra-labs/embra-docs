@@ -10,7 +10,7 @@ sidebar:
 1. Bấm **"＋ Tạo mới"** → **"Deploy từ GitHub"**.
 2. Bấm **"Kết nối GitHub ↗"**, cài Embra GitHub App cho account hoặc organization chứa repo. Bạn chọn repo nào thì Embra chỉ thấy repo đó.
 3. Chọn repo → **"Tiếp tục"**.
-4. Đặt **Tên app**: chữ thường, số, dấu `-`, bắt đầu bằng chữ cái. Monorepo hoặc không dùng branch mặc định thì mở **"Advanced config"** để chọn **Git branch** và **Root directory**.
+4. Đặt **Tên app**: chữ thường, số, dấu `-`, bắt đầu bằng chữ cái. Monorepo hoặc không dùng branch mặc định thì mở **"Cấu hình nâng cao"** để chọn **Git branch** và **Thư mục gốc**.
 5. Bấm **"Tạo và deploy"**. Embra tạo environment `production`, connect repo và branch bạn chọn, rồi bắt đầu build. Bạn theo dõi build ở trang Tổng quan.
 
 ![Hộp thoại Deploy từ GitHub, bước Config & deploy](../../../assets/screens/deploy-github-config.png)
