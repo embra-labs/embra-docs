@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-The config below comes from the `sample-astro-nest` repo (NestJS 12, Prisma 7). If Nest shares a repo with a frontend, see [Monorepo](/en/huong-dan/monorepo/).
+The config below comes from a sample app the Embra team has deployed (NestJS 12, Prisma 7). If Nest shares a repo with a frontend, see [Monorepo](/en/huong-dan/monorepo/).
 
 ## embra.toml
 

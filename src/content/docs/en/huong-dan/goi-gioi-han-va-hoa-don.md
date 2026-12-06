@@ -19,8 +19,8 @@ The prices above include the data insurance fee. If you need another size, choos
 
 | Line | Price per month | Rule |
 |---|---|---|
-| RAM | 20.000đ per 128 MiB | From 512 MiB, up to 6 GiB. 1 vCPU per GiB |
-| Disk | 10.000đ per GB | From 1 GB, up to 50 GB. 1 GB = 1 GiB |
+| RAM | 20.000đ per 128 MiB | From 512 MiB. 1 vCPU per GiB. Above 2,5 GiB it is sold only while the machine has room, so email hello@embra.cloud first |
+| Disk | 10.000đ per GB | From 1 GB. The console sells at most 50 GB per workspace; for more, email hello@embra.cloud. 1 GB = 1 GiB |
 | **Bảo hiểm dữ liệu** (Data insurance) | 99.000đ | Once per billing account, even with several pool workspaces. Charged only while at least one pool workspace is running |
 
 Each line is rounded down to 1.000đ. Price list and calculator: [embra.cloud/bang-gia](https://embra.cloud/bang-gia/) (Vietnamese).

@@ -19,8 +19,8 @@ Giá ở trên đã gồm Bảo hiểm dữ liệu. Nếu cần cỡ khác thì 
 
 | Dòng | Giá mỗi tháng | Quy tắc |
 |---|---|---|
-| RAM | 20.000đ mỗi 128 MiB | Từ 512 MiB, tối đa 6 GiB. 1 vCPU mỗi GiB |
-| Disk | 10.000đ mỗi GB | Từ 1 GB, tối đa 50 GB. 1 GB = 1 GiB |
+| RAM | 20.000đ mỗi 128 MiB | Từ 512 MiB. 1 vCPU mỗi GiB. Trên 2,5 GiB thì chỉ bán khi máy còn chỗ, nên email hello@embra.cloud trước |
+| Disk | 10.000đ mỗi GB | Từ 1 GB. Console bán tối đa 50 GB mỗi workspace; cần hơn thì email hello@embra.cloud. 1 GB = 1 GiB |
 | **Bảo hiểm dữ liệu** | 99.000đ | Một lần mỗi tài khoản thanh toán, dù có nhiều workspace gói pool. Chỉ tính khi còn ít nhất một workspace gói pool đang chạy |
 
 Mỗi dòng làm tròn xuống 1.000đ. Bảng giá và máy tính: [embra.cloud/bang-gia](https://embra.cloud/bang-gia/).
