@@ -17,21 +17,21 @@ sidebar:
 
 ## Health check
 
-Lúc deploy, bản mới chạy song song với bản cũ.
+Lúc deploy, bản mới chạy song song với bản cũ, và traffic chỉ chuyển sang khi bản mới tỏ ra khoẻ.
 
-1. Embra gọi `health_path` mỗi 2 giây. Cần **3 lần 2xx liên tiếp** trong thời gian khởi động (`startup_grace_seconds`, mặc định 60 giây).
-2. Đạt → traffic chuyển sang bản mới. Embra theo dõi thêm 30 giây; lỗi quá 2 lần thì tự trả traffic về bản cũ.
-3. Không đạt → deploy dừng với `HEALTHCHECK_FAILED`, bản cũ vẫn chạy.
+1. Embra gọi `health_path` mỗi 2 giây. Bản mới cần trả **3 lần 2xx liên tiếp** trong thời gian khởi động (`startup_grace_seconds`, mặc định 60 giây).
+2. Đạt thì traffic chuyển sang bản mới. Embra theo dõi thêm 30 giây. Nếu có hơn 2 lỗi trong lúc đó, Embra tự trả traffic về bản cũ.
+3. Không đạt thì deploy dừng với `HEALTHCHECK_FAILED` và bản cũ vẫn chạy tiếp.
 
-App khởi động chậm (ví dụ load cache lớn) thì tăng `startup_grace_seconds`, tối đa 300.
+App khởi động chậm, ví dụ phải load cache lớn trước khi nghe request, thì tăng `startup_grace_seconds` (tối đa 300) để Embra chờ lâu hơn.
 
 ## Embra build app thế nào
 
-- Có `Dockerfile` ở root repo (hoặc ở `root`) → Embra dùng nó. Không có → Embra dùng **Railpack** tự nhận diện và build (Node, Python, Go…).
-- Mỗi build tối đa 25 phút, chạy trong VM riêng.
-- **Build không nhận secret.** `[build] env` chỉ dùng lúc build, không vào app, không được chứa giá trị bí mật.
+- Repo có `Dockerfile` ở root (hoặc ở `root` nếu là monorepo) thì Embra build bằng nó. Không có thì Embra dùng **Railpack** để tự nhận diện ngôn ngữ và build (Node, Python, Go…).
+- Mỗi build chạy trong một VM riêng và dừng sau 25 phút.
+- **Build không nhận secret.** `[build] env` chỉ có hiệu lực lúc build và không vào app, nên đừng đặt giá trị bí mật ở đó.
 - Image phải nằm trong dung lượng đĩa của gói.
-- Image, package npm và Node được Embra cache sẵn nên các build sau nhanh hơn.
+- Embra cache sẵn image, package npm và Node, nên các build sau thường nhanh hơn lần đầu.
 
 <details>
 <summary>Lúc build, network đi được tới đâu</summary>
@@ -44,7 +44,7 @@ Build log báo `egress từ chối "<host>"` nghĩa là build cần một host c
 
 ## `embra.toml`
 
-File tuỳ chọn, đặt ở root repo. Không có thì Embra dùng mặc định. Field lạ hoặc sai kiểu đều báo lỗi.
+File này tuỳ chọn, đặt ở root repo. Không có thì Embra dùng giá trị mặc định. Field lạ hoặc sai kiểu đều báo lỗi, nên gõ sai tên field sẽ không bị bỏ qua âm thầm.
 
 ```toml
 # root = "apps/web"          # monorepo: thư mục chứa app, tính từ gốc repo
