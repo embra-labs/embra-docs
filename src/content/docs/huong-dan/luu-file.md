@@ -5,21 +5,21 @@ sidebar:
   order: 6
 ---
 
-App trên Embra không ghi được ra disk (chỉ `/tmp`, mất khi restart). File user upload như ảnh, video, tài liệu thì lưu vào **bucket S3 của Embra**: nằm cùng server tại Việt Nam, dùng giao thức S3 nên thư viện S3 nào cũng dùng được.
+App trên Embra không ghi file ra disk được, trừ `/tmp`, và `/tmp` mất sạch khi app restart. Vì vậy file người dùng upload như ảnh, video, tài liệu nên lưu vào **bucket S3 của Embra**. Bucket nằm cùng server tại Việt Nam và dùng giao thức S3, nên thư viện S3 nào cũng dùng được.
 
 ## Dung lượng bucket
 
-Mỗi environment có **1 bucket**. Mỗi bucket lấy **512 MiB** từ disk của pool (gói dùng thử: 1 GiB). Pool không đủ disk thì không tạo được bucket: tăng pool, xem [Gói, giới hạn và hoá đơn](/huong-dan/goi-gioi-han-va-hoa-don/#pool-chia-thế-nào).
+Mỗi environment có **1 bucket**. Mỗi bucket lấy **512 MiB** từ disk của pool (gói dùng thử: 1 GiB). Nếu pool không còn đủ disk thì không tạo được bucket. Khi đó bạn tăng pool, xem [Gói, giới hạn và hoá đơn](/huong-dan/goi-gioi-han-va-hoa-don/#pool-chia-thế-nào).
 
-Ghi vượt dung lượng thì bị từ chối. Bucket được backup mỗi đêm, nhưng không restore về thời điểm tuỳ ý như Postgres.
+Ghi vượt dung lượng thì bị từ chối. Bucket được backup mỗi đêm, nhưng khác Postgres, bạn không restore về một thời điểm tuỳ ý được.
 
 ## Tạo bucket
 
 1. Mở environment cần bucket → **"＋ Tạo mới"** → **"Bucket"** → **"Xác nhận tạo bucket"**.
-2. Bấm **"Deploy"** ở trang Tổng quan hoặc push code. App nhận các biến `S3_*` **từ lần deploy tiếp theo**. Production chờ approve như mọi lần deploy.
+2. Bấm **"Deploy"** ở trang Tổng quan hoặc push code. App chỉ nhận các biến `S3_*` **từ lần deploy tiếp theo**, nên bạn cần deploy một lần sau khi tạo bucket. Production chờ approve như mọi lần deploy.
 
-- Mỗi bucket có key riêng, chỉ có quyền trên đúng bucket đó.
-- Xoá environment thì bucket và mọi file trong đó bị xoá theo.
+- Mỗi bucket có key riêng, và key đó chỉ có quyền trên đúng bucket của nó.
+- Khi bạn xoá environment, bucket và mọi file trong đó bị xoá theo.
 
 ## Env var app nhận được
 
@@ -32,10 +32,10 @@ Ghi vượt dung lượng thì bị từ chối. Bucket được backup mỗi đ
 | `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | key riêng của bucket | |
 | `S3_FORCE_PATH_STYLE` | `true` | bắt buộc dùng path-style |
 
-Embra đặt các biến này: secret trùng tên bị ghi đè, dashboard không hiện giá trị key.
+Embra tự đặt các biến này, nên secret trùng tên sẽ bị ghi đè. Dashboard không hiện giá trị key.
 
 :::caution[Hai endpoint, hai việc]
-Browser **không** truy cập được `S3_ENDPOINT`. Link nào gửi cho browser (ảnh, file download) phải được ký bằng client dùng `S3_PUBLIC_ENDPOINT`.
+Browser **không** truy cập được `S3_ENDPOINT`. Link nào bạn gửi cho browser (ảnh, file download) phải được ký bằng client dùng `S3_PUBLIC_ENDPOINT`.
 :::
 
 ## Code mẫu: Node.js (AWS SDK v3)
@@ -98,8 +98,8 @@ url = s3_public.generate_presigned_url("get_object", Params={"Bucket": bucket, "
 | **File public không cần ký.** Mọi link là presigned URL có hạn | Backend tạo link khi render trang, như `fileUrl` ở trên |
 | **CDN riêng trước bucket** | — |
 
-Đang dùng S3 bên ngoài (Cloudflare R2, AWS S3…) và cần các tính năng trên thì cứ giữ:
+Nếu bạn đang dùng S3 bên ngoài (Cloudflare R2, AWS S3…) và cần các tính năng trên thì cứ giữ nguyên:
 
 - Đặt `S3_*` của provider đó làm [secret](/huong-dan/secret/).
-- **Không** tạo bucket Embra cho environment đó, vì bucket Embra ghi đè các biến này.
+- **Không** tạo bucket Embra cho environment đó, vì bucket Embra ghi đè các biến `S3_*` này.
 - Cho phép origin của app (`*.onembra.com`, domain riêng) trong CORS của bucket bên ngoài.

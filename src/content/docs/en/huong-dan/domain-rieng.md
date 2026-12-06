@@ -7,7 +7,7 @@ sidebar:
 
 A pool plan allows up to **5** custom domains (trial: none).
 
-Counted across all environments of the workspace. **Each name counts as one domain**: `shop.vn` and `www.shop.vn` are two domains.
+The 5 is counted across all environments of the workspace. **Each name counts as one domain**, so `shop.vn` and `www.shop.vn` are two domains.
 
 ## Steps
 
@@ -22,20 +22,20 @@ Counted across all environments of the workspace. **Each name counts as one doma
    **Root domain** (`shop.vn`, no `www`): use an **A** record to the IP Embra shows instead of the CNAME.
 
    ![Domain www.shop.vn waiting for DNS, with the TXT and CNAME records to add](../../../../assets/screens/domain-rieng-records.png)
-3. Wait for DNS to update (usually 5–30 minutes) → click **"Kiểm tra"** (check). If it doesn't pass yet, wait and check again.
-4. Once verified, HTTPS is issued automatically on the first request, usually within a minute.
+3. Wait for DNS to update, usually 5–30 minutes, then click **"Kiểm tra"** (check). If it doesn't pass yet, wait and check again.
+4. Once verified you have nothing more to do: HTTPS is issued automatically on the first request to the domain, usually within a minute.
 
 :::caution[Using Cloudflare?]
-Keep the cloud icon **grey (DNS only)** for these records. With the proxy on (orange cloud), Embra can neither verify the domain nor issue HTTPS.
+Keep the cloud icon **grey (DNS only)** for these records. If the proxy is on (orange cloud), Embra can't verify the domain or issue HTTPS.
 :::
 
 ## Keep the TXT record
 
-**Don't delete the TXT record after verification.** Embra re-checks it every 24 hours. If it is missing 3 times in a row, Embra stops serving that domain. Temporary network errors don't count.
+**Don't delete the TXT record after verification.** Embra re-checks this record every 24 hours. If it can't find the record 3 times in a row, Embra stops serving that domain. Temporary network errors don't count as a missing record.
 
 ## Notes
 
-- For both `shop.vn` and `www.shop.vn`, add both. Embra doesn't redirect between the two names yet; set a redirect at your domain provider.
+- To use both `shop.vn` and `www.shop.vn`, add both. Embra doesn't redirect between the two names yet, so set a redirect at your domain provider.
 - Wildcard domains (`*.shop.vn`) and uploading your own certificate are not supported yet.
 - A domain can only be attached to one app on Embra.
 - A domain that is never verified is dropped after 7 days.
