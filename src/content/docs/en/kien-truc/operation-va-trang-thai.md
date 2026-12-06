@@ -29,7 +29,7 @@ Every change (build, deploy, rollback, restore, import…) is an **operation** w
 | `recovery_required` | Cần đội Embra hỗ trợ (needs the Embra team) | Outcome unknown, environment blocked | `30` |
 | `migration_unknown` | Cần xác minh dữ liệu (data needs verification) | Lost contact while running a migration, environment blocked | `30` |
 
-- **Exit code** is what `embra wait` / `embra status` return when the operation is in that state. "—" means not final yet; the exit code then follows `reason_code` ([Exit codes and JSON](/en/cli/exit-code-va-json/)).
+- **Exit code** is what `embra wait` and `embra status` return when the operation is in that state. A "—" means the state is not final yet, so the exit code follows `reason_code` ([Exit codes and JSON](/en/cli/exit-code-va-json/)).
 - Final states (never change again): `healthy`, `succeeded`, `failed`, `rejected`, `cancelled`, `recovery_required`, `migration_unknown`. `ready` is **not** final.
 - `embra wait` stops at a final state or at `awaiting_approval`.
 
@@ -52,8 +52,8 @@ planned → rehearsing → awaiting_approval → ready → migrating → startin
 
 - No migrations: `rehearsing` and `migrating` are skipped. No approval needed (staging without data-loss migrations): `awaiting_approval` is skipped.
 - `ready` → `failed`: an error known before touching production (for example the pre-migration snapshot fails).
-- From `migrating` only `starting`, `failed` or `migration_unknown`. Once in `migrating` it can no longer be cancelled.
-- Failing after `migrating` (for example the health check): the migration **is applied**, old code runs on the new schema.
+- From `migrating` only `starting`, `failed` or `migration_unknown`. Once in `migrating` it can no longer be cancelled, because the migration has already started on production.
+- If it fails after `migrating` (for example at the health check), the migration **is still applied** and the old code keeps running, on the new schema.
 
 ## Other operations
 
@@ -73,4 +73,4 @@ On top of these tables, any non-final state can move to `recovery_required` (exc
 Both mean Embra **does not know** whether the last step finished. Embra deliberately does not retry: running a migration or a database switch twice when the first outcome is unknown can corrupt data.
 
 - The environment is blocked: every change returns [`ENVIRONMENT_BLOCKED`](/en/loi/#environment_blocked) until the Embra team has verified it.
-- Do not delete the environment or run SQL by hand. See [`RECOVERY_REQUIRED`](/en/loi/#recovery_required), [`MIGRATION_UNKNOWN`](/en/loi/#migration_unknown).
+- While it is blocked, do not delete the environment or run SQL by hand. See [`RECOVERY_REQUIRED`](/en/loi/#recovery_required), [`MIGRATION_UNKNOWN`](/en/loi/#migration_unknown).

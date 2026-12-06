@@ -33,13 +33,13 @@ Details: [Backups and restore checks](/en/huong-dan/backup-va-kiem-khoi-phuc/). 
 
 ## Do it yourself
 
-- Data you cannot lose: run an [export](/en/huong-dan/rollback-va-khoi-phuc/#exporting-data) regularly and keep the bundle elsewhere. Bundles are deleted from Embra after 24 hours.
-- Before a migration with `DROP` or `DELETE`: export before approving.
-- Apps that need more uptime than one server gives: don't rely on Embra alone.
+- If you cannot lose data, run an [export](/en/huong-dan/rollback-va-khoi-phuc/#exporting-data) regularly and keep the bundle elsewhere, because bundles are deleted from Embra after 24 hours.
+- Before a migration with `DROP` or `DELETE`, export before approving, because you can't restore to a point before a migration that has run.
+- If your app needs more uptime than one server gives, don't rely on Embra alone, because Embra has no HA or failover.
 
 ## When the outcome is unknown
 
-Embra does not retry an operation whose outcome is unknown: the environment is blocked until the Embra team verifies it ([`RECOVERY_REQUIRED`](/en/loi/#recovery_required)). How long depends on when the team handles it; Embra has not published a time commitment.
+Embra does not retry an operation whose outcome is unknown. The environment is blocked until the Embra team verifies it ([`RECOVERY_REQUIRED`](/en/loi/#recovery_required)). How long that takes depends on when the team handles it, and Embra has not published a time commitment.
 
 ## See also
 

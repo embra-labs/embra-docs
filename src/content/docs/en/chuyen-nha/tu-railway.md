@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-Map your Railway config to `embra.toml`, get a Postgres dump, then follow [Move an existing app](/en/huong-dan/chuyen-app-co-san/) for the remaining steps.
+This page maps your Railway config to `embra.toml` and shows how to get a Postgres dump. For the remaining steps, follow [Move an existing app](/en/huong-dan/chuyen-app-co-san/).
 
 ## Railway config → Embra
 
@@ -26,14 +26,14 @@ Map your Railway config to `embra.toml`, get a Postgres dump, then follow [Move 
 
 ### Pre-deploy command
 
-Embra does not run a command before start. If `preDeployCommand` runs migrations (`prisma migrate deploy`, `knex migrate`…), move the schema to `migrations/NNNN_ten.sql`: the app is not allowed to change the schema, migrations go through the migration gate. See [Prepare your app](/en/huong-dan/chuan-bi-app/) and [Run migrations safely](/en/huong-dan/migration-an-toan/).
+Embra does not run any command before start. If your `preDeployCommand` runs migrations (`prisma migrate deploy`, `knex migrate`…), move the schema to `migrations/NNNN_ten.sql`, because Embra does not let the app change the schema and every migration goes through the migration gate. See [Prepare your app](/en/huong-dan/chuan-bi-app/) and [Run migrations safely](/en/huong-dan/migration-an-toan/).
 
-Other commands (seed, cache warm-up): put them in app code at startup and make them safe to run repeatedly.
+For other commands (seed, cache warm-up), put them in app code at startup and make them safe to run repeatedly, because the app starts again after every deploy.
 
 ### Variables
 
-- Drop `DATABASE_URL` and reference variables that point to the Postgres service (like `${{Postgres.DATABASE_URL}}`): Embra sets `DATABASE_URL` itself when `database = true`.
-- `RAILWAY_*` variables are gone: check whether the app reads them.
+- Drop `DATABASE_URL` and reference variables that point to the Postgres service (like `${{Postgres.DATABASE_URL}}`), because Embra sets `DATABASE_URL` itself when `database = true`.
+- `RAILWAY_*` variables don't exist on Embra, so check whether the app reads them.
 
 ## Get a Postgres dump from Railway
 
@@ -44,8 +44,8 @@ Other commands (seed, cache warm-up): put them in app code at startup and make t
    pg_dump --data-only --no-owner --no-acl -n public -d "<DATABASE_PUBLIC_URL>" | gzip > data.sql.gz
    ```
 
-3. Import it as in [Import your Postgres data](/en/huong-dan/chuyen-app-co-san/#import-your-postgres-data). Turn Public Access off afterwards.
+3. Import it as in [Import your Postgres data](/en/huong-dan/chuyen-app-co-san/#import-your-postgres-data). Turn Public Access off once the import is done, so the TCP Proxy stops incurring charges.
 
 ## Next
 
-The remaining steps (schema, secrets, import, domain) are in [Move an existing app to Embra](/en/huong-dan/chuyen-app-co-san/). If your database uses extensions, triggers, functions or views, read [this section](/en/huong-dan/chuyen-app-co-san/#database-with-extensions-triggers-functions-views) first.
+The remaining steps (schema, secrets, import, domain) are in [Move an existing app to Embra](/en/huong-dan/chuyen-app-co-san/). If your database uses extensions, triggers, functions or views, read [this section](/en/huong-dan/chuyen-app-co-san/#database-with-extensions-triggers-functions-views) first, because migrations containing them are rejected.

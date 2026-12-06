@@ -45,12 +45,12 @@ Embra chia làm hai phần:
 - **Control plane**: nhận request từ console, CLI, GitHub webhook; kiểm quyền; ghi mọi thao tác thành một operation có state ([Operation và trạng thái](/kien-truc/operation-va-trang-thai/)).
 - **Host agent**: phần duy nhất đụng vào server (volume, container, network, Postgres, backup). Chỉ control plane gọi được agent; agent không nhận lệnh từ internet.
 
-Mọi thay đổi đi qua operation. Bước nào không chắc đã xong (ví dụ mất kết nối giữa lúc chạy migration), Embra dừng và chặn environment thay vì tự retry: [`RECOVERY_REQUIRED`](/loi/#recovery_required), [`MIGRATION_UNKNOWN`](/loi/#migration_unknown).
+Mọi thay đổi đi qua operation. Bước nào không chắc đã xong (ví dụ mất kết nối giữa lúc chạy migration), Embra dừng và chặn environment thay vì tự retry, vì chạy lại một bước chưa rõ kết quả có thể làm hỏng data: [`RECOVERY_REQUIRED`](/loi/#recovery_required), [`MIGRATION_UNKNOWN`](/loi/#migration_unknown).
 
 ## Migration và rehearsal
 
 - Rehearsal chạy migration trên một bản clone ZFS của database production, không đụng production.
-- Ngay trước khi chạy migration thật, Embra kiểm schema production còn đúng bản đã rehearsal ([`SCHEMA_DRIFT`](/loi/#schema_drift) nếu không), rồi chụp snapshot.
+- Ngay trước khi chạy migration thật, Embra kiểm schema production có còn đúng bản đã rehearsal không (nếu khác thì báo [`SCHEMA_DRIFT`](/loi/#schema_drift)), rồi chụp snapshot.
 - Code mới chỉ start sau khi migration xong.
 
 Chi tiết: [Database và migration](/huong-dan/database-va-migration/).

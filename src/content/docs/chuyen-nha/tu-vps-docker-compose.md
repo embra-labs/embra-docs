@@ -5,7 +5,7 @@ sidebar:
   order: 3
 ---
 
-Map `docker-compose.yml` (hoặc pm2, systemd) sang `embra.toml`, lấy dump Postgres, rồi theo [Chuyển app có sẵn](/huong-dan/chuyen-app-co-san/) cho các bước còn lại.
+Trang này đối chiếu `docker-compose.yml` (hoặc pm2, systemd) với `embra.toml` và hướng dẫn lấy dump Postgres. Các bước còn lại làm theo [Chuyển app có sẵn](/huong-dan/chuyen-app-co-san/).
 
 ## Compose, pm2, systemd → Embra
 
@@ -22,7 +22,7 @@ Map `docker-compose.yml` (hoặc pm2, systemd) sang `embra.toml`, lấy dump Pos
 | `volumes`, ghi file vào đĩa | Bucket S3 | Filesystem read-only, chỉ `/tmp` ghi được. [Lưu file](/huong-dan/luu-file/) |
 | Service `redis` | Không có tương ứng | Embra chỉ dựng Postgres (`database = true`) |
 
-Lệnh migration chạy lúc start (entrypoint script chạy `migrate`): bỏ khỏi `start`, chuyển schema sang `migrations/NNNN_ten.sql`. Xem [Chuẩn bị app](/huong-dan/chuan-bi-app/).
+Nếu entrypoint script chạy lệnh `migrate` lúc start, bỏ lệnh đó khỏi `start` và chuyển schema sang `migrations/NNNN_ten.sql`, vì app không tự đổi được schema trên Embra. Xem [Chuẩn bị app](/huong-dan/chuan-bi-app/).
 
 ## Lấy dump Postgres
 
@@ -38,8 +38,8 @@ Postgres cài trực tiếp trên VPS:
 pg_dump --data-only --no-owner --no-acl -n public -d "<DATABASE_URL>" | gzip > data.sql.gz
 ```
 
-Rồi import theo [Nhập dữ liệu Postgres](/huong-dan/chuyen-app-co-san/#nhập-dữ-liệu-postgres). Chạy lệnh trên **sau khi** dừng ghi ở app cũ.
+Chạy các lệnh trên **sau khi** dừng ghi ở app cũ, vì data ghi sau lúc dump sẽ không có trong file. Rồi import theo [Nhập dữ liệu Postgres](/huong-dan/chuyen-app-co-san/#nhập-dữ-liệu-postgres).
 
 ## Làm tiếp
 
-Các bước còn lại (schema, secret, import, domain) nằm ở [Chuyển app có sẵn sang Embra](/huong-dan/chuyen-app-co-san/). Database dùng extension, trigger, function hay view: đọc [phần này](/huong-dan/chuyen-app-co-san/#database-có-extension-trigger-function-view) trước.
+Các bước còn lại (schema, secret, import, domain) nằm ở [Chuyển app có sẵn sang Embra](/huong-dan/chuyen-app-co-san/). Nếu database dùng extension, trigger, function hay view, đọc [phần này](/huong-dan/chuyen-app-co-san/#database-có-extension-trigger-function-view) trước, vì migration có các lệnh đó bị từ chối.

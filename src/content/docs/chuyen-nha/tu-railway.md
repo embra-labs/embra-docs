@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-Map config Railway sang `embra.toml`, lấy dump Postgres, rồi theo [Chuyển app có sẵn](/huong-dan/chuyen-app-co-san/) cho các bước còn lại.
+Trang này đối chiếu config Railway với `embra.toml` và hướng dẫn lấy dump Postgres. Các bước còn lại làm theo [Chuyển app có sẵn](/huong-dan/chuyen-app-co-san/).
 
 ## Config Railway → Embra
 
@@ -26,14 +26,14 @@ Map config Railway sang `embra.toml`, lấy dump Postgres, rồi theo [Chuyển 
 
 ### Pre-deploy command
 
-Embra không chạy lệnh trước khi start. Nếu `preDeployCommand` chạy migration (`prisma migrate deploy`, `knex migrate`…), chuyển schema sang `migrations/NNNN_ten.sql`: Embra không cho app tự đổi schema, migration đi qua migration gate. Xem [Chuẩn bị app](/huong-dan/chuan-bi-app/) và [Chạy migration an toàn](/huong-dan/migration-an-toan/).
+Embra không chạy lệnh nào trước khi start. Nếu `preDeployCommand` của bạn chạy migration (`prisma migrate deploy`, `knex migrate`…), chuyển schema sang `migrations/NNNN_ten.sql`, vì Embra không cho app tự đổi schema và mọi migration đi qua migration gate. Xem [Chuẩn bị app](/huong-dan/chuan-bi-app/) và [Chạy migration an toàn](/huong-dan/migration-an-toan/).
 
-Lệnh khác (seed, warm cache): đưa vào code app lúc start, viết để chạy lại nhiều lần không hỏng.
+Với lệnh khác (seed, warm cache), đưa vào code app chạy lúc start và viết sao cho chạy lại nhiều lần không hỏng, vì app start lại sau mỗi lần deploy.
 
 ### Variables
 
-- Bỏ `DATABASE_URL` và biến reference tới service Postgres (kiểu `${{Postgres.DATABASE_URL}}`): Embra tự đặt `DATABASE_URL` khi `database = true`.
-- Biến `RAILWAY_*` không còn: kiểm app có đọc chúng không.
+- Bỏ `DATABASE_URL` và biến reference tới service Postgres (kiểu `${{Postgres.DATABASE_URL}}`), vì Embra tự đặt `DATABASE_URL` khi `database = true`.
+- Biến `RAILWAY_*` không còn trên Embra, nên kiểm xem app có đọc chúng không.
 
 ## Lấy dump Postgres từ Railway
 
@@ -44,8 +44,8 @@ Lệnh khác (seed, warm cache): đưa vào code app lúc start, viết để ch
    pg_dump --data-only --no-owner --no-acl -n public -d "<DATABASE_PUBLIC_URL>" | gzip > data.sql.gz
    ```
 
-3. Import theo [Nhập dữ liệu Postgres](/huong-dan/chuyen-app-co-san/#nhập-dữ-liệu-postgres). Xong thì tắt Public Access.
+3. Import theo [Nhập dữ liệu Postgres](/huong-dan/chuyen-app-co-san/#nhập-dữ-liệu-postgres). Import xong thì tắt Public Access để TCP Proxy không tiếp tục tính phí.
 
 ## Làm tiếp
 
-Các bước còn lại (schema, secret, import, domain) nằm ở [Chuyển app có sẵn sang Embra](/huong-dan/chuyen-app-co-san/). Database dùng extension, trigger, function hay view: đọc [phần này](/huong-dan/chuyen-app-co-san/#database-có-extension-trigger-function-view) trước.
+Các bước còn lại (schema, secret, import, domain) nằm ở [Chuyển app có sẵn sang Embra](/huong-dan/chuyen-app-co-san/). Nếu database dùng extension, trigger, function hay view, đọc [phần này](/huong-dan/chuyen-app-co-san/#database-có-extension-trigger-function-view) trước, vì migration có các lệnh đó bị từ chối.
