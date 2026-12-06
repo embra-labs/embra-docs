@@ -51,7 +51,7 @@ One person can belong to several workspaces, for example an agency developer wor
 2. Click **"Gỡ"** (Remove) on the person's row.
 3. Click **"Gỡ khỏi workspace"** (Remove from workspace) to confirm, or **"Giữ lại"** (Keep) to cancel.
 
-- Every session and token that person created is revoked at once, including CI tokens running in a pipeline. If a pipeline must keep running, someone who stays creates a new token before the removal.
+- When you remove someone, every session and token that person created is revoked at once, including CI tokens running in a pipeline. If a pipeline must keep running, ask someone who stays to create a new token before the removal.
 - The workspace must keep at least one Owner.
 
 ## What an agency account is
@@ -87,8 +87,8 @@ Only an Owner of the agency account, in the browser.
 
 - The workspace is on a paid plan at once, with no trial. You are its Owner.
 - It is billed by the day from today on the agency account's invoice.
-- The line under the account name shows how many workspaces you have out of the maximum. At the maximum the create button is disabled; email hello@embra.cloud for more.
-- While an invoice is overdue, you can't create new workspaces.
+- The line under the account name shows how many workspaces you have out of the maximum. When you reach the maximum the create button is disabled; to get more workspaces, email hello@embra.cloud.
+- While an invoice is overdue, you can't create new workspaces, so pay that invoice first.
 
 ## Managing client workspaces
 
@@ -100,7 +100,7 @@ Only an Owner of the agency account, in the browser.
 - **"Bạn chưa là thành viên"** (You are not a member): you have no role in that workspace, so you can't open it. The workspace Owner invites you like any other member.
 - To invite the client's people, follow [Inviting someone into the workspace](#inviting-someone-into-the-workspace). Recommended role split: [Agencies working for a business](/en/workspace/phan-quyen/#agencies-working-for-a-business).
 
-People in a client workspace do not see amounts. Their **"Thanh toán"** (Billing) page says "… thanh toán cho bạn" (… pays for you), meaning the agency account pays.
+People in a client workspace do not see amounts, because the agency account is the one that pays. Their **"Thanh toán"** (Billing) page only says "… thanh toán cho bạn" (… pays for you).
 
 ## Paying the consolidated invoice
 
@@ -128,7 +128,7 @@ Refunds on a prepaid term follow the [Terms, section 4](https://embra.cloud/term
 
 ## Handing a workspace over to the client
 
-The console has no handover button yet. To change who pays for a workspace (for example an agency handing it to the client), email hello@embra.cloud; the Embra team does it by hand. During a prepaid term, the paid term goes with the workspace.
+The console has no handover button yet, so to change who pays for a workspace (for example an agency handing it to the client), you email hello@embra.cloud and the Embra team does it by hand. If the workspace is in a prepaid term, the paid term goes with the workspace.
 
 To change the workspace Owner, follow [Agencies working for a business](/en/workspace/phan-quyen/#agencies-working-for-a-business).
 
