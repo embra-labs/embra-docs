@@ -93,7 +93,9 @@ Actions marked "Yes" in the Person column are only accepted when a real person s
 - A **web session** signed in with GitHub or Google **within the last 12 hours**. A web session lasts 7 days, but once the sign-in is older than 12 hours, Embra asks you to sign in again first.
 - Or a **CLI token from `embra login`**, within 12 hours of approving it in the browser. After 12 hours the token still works for everyday actions; for critical ones, run `embra login` again.
 
-**A machine token can never do these actions, whatever its scope.** Machine tokens: tokens from `embra token create`, `embra login --agent`, and the initial setup token. So a token leaked in a file, a CI log or an AI agent's machine can't approve production, delete production or export data.
+**A machine token can never do these actions, whatever its scope.** Machine tokens: tokens from `embra token create`, `embra login --agent`, and the initial setup token. So a machine token leaked in a file or a CI log can't approve production, delete production or export data.
+
+The token from `embra login` is a person token, not a machine token. If an AI agent can run commands on a machine where you ran `embra login`, the agent uses that token and can do these actions within those 12 hours. See [An agent running the CLI in your terminal](/en/huong-dan/ai-agent/#an-agent-running-the-cli-in-your-terminal).
 
 Actions marked "Web only" (choosing a plan, paying, managing members, approving a CLI login) can only be done in the browser.
 
