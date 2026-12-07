@@ -1,6 +1,6 @@
 ---
 title: MCP for AI agents
-description: Connect Claude Code, Codex or Cursor to Embra with `embra mcp`. The agent deploys to dev, reads logs and creates production plans; it cannot approve, delete or read secrets.
+description: Connect Claude Code, Codex or Cursor to Embra with `embra mcp`. The agent deploys to dev, reads logs and creates production plans; it cannot approve or delete.
 sidebar:
   order: 9
 ---
@@ -16,7 +16,7 @@ sidebar:
    embra login --agent
    ```
 
-   The browser opens **Đăng nhập CLI** (CLI sign-in). Type the 8-letter code shown in the terminal and approve `embra-mcp@<hostname>`. The `agent`-scope token is stored in `config.agent.json`, separate from your own token.
+   The browser opens **Đăng nhập CLI** (CLI sign-in). Type the 8-letter code shown in the terminal and approve `embra-mcp@<hostname>`. The `agent`-scope token is stored in its own file, `config.agent.json`. `embra mcp` only uses that file and never reads your token in `config.json`. An agent with a terminal can still type `embra …` with your token: see [An agent running the CLI in your terminal](/en/huong-dan/ai-agent/#an-agent-running-the-cli-in-your-terminal).
 3. Add the server to your client:
 
    | Client | Command | Tested |
@@ -34,6 +34,8 @@ Embra has no remote MCP yet (a URL to paste into Claude.ai or ChatGPT), so only 
 | Embra guarantees | Embra does not guarantee |
 |---|---|
 | An `agent` token cannot approve, delete, export, roll back, restore, set secrets or read the database URL. The server refuses, whatever the prompt says. | That the agent is immune to prompt injection. App logs are text anyone can write into. |
+| | That the agent can't read secrets. Code the agent deploys to `dev` runs with `dev`'s secrets and database, so anything it prints to the log, the agent can read. |
+| | That the agent doesn't have your permissions. An agent running `embra` in a terminal on a machine where you ran `embra login` uses your token and bypasses the limits here. |
 | Production only gets a plan that stops at waiting for approval. An Owner or Admin approves in the console. | That the agent never deploys broken code to `dev`. `dev` is where you try things. |
 | `embra_deploy_directory` uploads only the project directory and below, skipping `.env*`, `node_modules`, `.git` and files in `.gitignore`/`.embraignore`. | That your client asks you before every tool call. That depends on the client's settings. |
 | App text (logs, build output) comes back with every line prefixed by `│`, kept apart in `untrusted_text`, `untrusted_excerpt` or `lines[].text`. | |
@@ -52,7 +54,8 @@ What an `agent` token may do in detail: [Permissions](/en/workspace/phan-quyen/)
 | Production fork | `embra_fork` (waits for an Owner or Admin to approve), `embra_fork_status`, `embra_fork_access` (the fork's access key; every read is recorded) |
 
 - `environment_id` takes an ID (`env_…`) or `<project>/<env>`, such as `shop/dev`.
-- Tools that create an operation take `idempotency_key`. Without one, an identical call within 10 minutes returns the earlier operation instead of creating a duplicate.
+- Tools that create an operation take `idempotency_key`. To retry without creating a duplicate, pass a key (16–100 characters for `embra_deploy_directory`, 16–128 for other tools) and retry with the same key.
+- Without a key: `embra_deploy_directory` creates a new operation on every call. Other tools merge identical calls that fall in the same 10-minute clock window (:00–:09, :10–:19…), so a retry that lands in the next window still creates a new operation.
 - A production plan returns `approval_url`: the console link where you approve it.
 - Error results carry `docs_url`: a link to [Error codes and fixes](/en/loi/), the same link the CLI prints.
 

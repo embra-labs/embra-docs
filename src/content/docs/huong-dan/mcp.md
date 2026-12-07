@@ -1,6 +1,6 @@
 ---
 title: MCP cho AI agent
-description: Nối Claude Code, Codex hoặc Cursor với Embra qua `embra mcp`. Agent deploy lên dev, đọc log, tạo plan production; không approve, xoá hay đọc secret được.
+description: Nối Claude Code, Codex hoặc Cursor với Embra qua `embra mcp`. Agent deploy lên dev, đọc log, tạo plan production; không approve hay xoá được.
 sidebar:
   order: 9
 ---
@@ -16,7 +16,7 @@ sidebar:
    embra login --agent
    ```
 
-   Browser mở trang **Đăng nhập CLI**. Gõ mã 8 chữ in trong terminal, approve cho `embra-mcp@<tên máy>`. Token scope `agent` lưu ở `config.agent.json`, tách khỏi token của bạn.
+   Browser mở trang **Đăng nhập CLI**. Gõ mã 8 chữ in trong terminal, approve cho `embra-mcp@<tên máy>`. Token scope `agent` lưu ở file riêng `config.agent.json`. `embra mcp` chỉ dùng file này, không đọc token của bạn trong `config.json`. Agent có terminal thì vẫn gõ `embra …` bằng token của bạn được: xem [Agent chạy CLI trong terminal của bạn](/huong-dan/ai-agent/#agent-chạy-cli-trong-terminal-của-bạn).
 3. Thêm server vào client:
 
    | Client | Lệnh | Đã kiểm |
@@ -34,6 +34,8 @@ Embra chưa có MCP remote (URL dán vào Claude.ai hay ChatGPT), nên hiện ch
 | Embra đảm bảo | Embra không đảm bảo |
 |---|---|
 | Token `agent` không approve, xoá, export, rollback, restore, đặt secret hay đọc URL database được. Server từ chối, không phụ thuộc prompt. | Agent không bị prompt injection. Log app là text bất kỳ ai cũng ghi vào được. |
+| | Agent không đọc được secret. Code agent deploy lên `dev` chạy với secret và database của `dev`, nên in ra log là agent đọc được. |
+| | Agent không có quyền của bạn. Agent chạy `embra` trong terminal trên máy bạn đã `embra login` thì dùng token của bạn, không qua các chặn ở đây. |
 | Production chỉ tạo plan, dừng ở chờ approve. Owner hoặc Admin approve trên console. | Agent không deploy code lỗi lên `dev`. `dev` là chỗ để thử. |
 | `embra_deploy_directory` chỉ upload thư mục dự án trở xuống, bỏ `.env*`, `node_modules`, `.git` và file trong `.gitignore`/`.embraignore`. | Client hỏi bạn trước mỗi tool. Tuỳ cấu hình client. |
 | Text của app (log, build output) trả về với mỗi dòng có khung `│`, nằm riêng trong `untrusted_text`, `untrusted_excerpt` hoặc `lines[].text`. | |
@@ -52,7 +54,8 @@ Quyền chi tiết của token `agent`: [Phân quyền](/workspace/phan-quyen/).
 | Fork production | `embra_fork` (chờ Owner hoặc Admin approve), `embra_fork_status`, `embra_fork_access` (khoá truy cập fork, mỗi lần đọc đều được ghi lại) |
 
 - `environment_id` nhận ID (`env_…`) hoặc `<project>/<env>`, ví dụ `shop/dev`.
-- Tool tạo thao tác nhận `idempotency_key`. Không truyền thì gọi lại y hệt trong 10 phút trả về thao tác cũ, không tạo trùng.
+- Tool tạo thao tác nhận `idempotency_key`. Muốn gọi lại mà không tạo trùng, truyền key (16–100 ký tự cho `embra_deploy_directory`, 16–128 cho tool khác) và gọi lại với đúng key đó.
+- Không truyền key: `embra_deploy_directory` tạo thao tác mới mỗi lần gọi. Tool khác gộp các lần gọi y hệt nằm trong cùng một khung 10 phút tính theo đồng hồ (:00–:09, :10–:19…), nên lần gọi lại rơi sang khung sau vẫn tạo thao tác mới.
 - Plan production trả `approval_url`: link để bạn approve trên console.
 - Kết quả lỗi có `docs_url`: link tới [Mã lỗi và cách sửa](/loi/), cùng link CLI in ra.
 

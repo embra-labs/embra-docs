@@ -93,7 +93,9 @@ Việc ghi "Có" ở cột Người thật chỉ được chấp nhận khi có 
 - **Session web** login bằng GitHub hoặc Google **trong vòng 12 giờ**. Session web sống 7 ngày, nhưng lần login đã quá 12 giờ thì Embra bắt login lại rồi mới cho làm.
 - Hoặc **token CLI do `embra login` cấp**, trong 12 giờ kể từ lúc bạn approve trên browser. Sau 12 giờ token vẫn dùng được cho việc thường; muốn làm việc quan trọng thì chạy `embra login` lại.
 
-**Token máy không bao giờ làm được các việc này, dù scope là gì.** Token máy gồm: token tạo bằng `embra token create`, token `embra login --agent`, token cài đặt ban đầu. Nhờ vậy token bị lộ trong file, log CI hay máy của AI agent không thể approve production, xoá production hay export data.
+**Token máy không bao giờ làm được các việc này, dù scope là gì.** Token máy gồm: token tạo bằng `embra token create`, token `embra login --agent`, token cài đặt ban đầu. Nhờ vậy token máy bị lộ trong file hay log CI không thể approve production, xoá production hay export data.
+
+Token do `embra login` cấp là token người, không phải token máy. Nếu AI agent chạy được lệnh trên máy bạn đã `embra login`, agent dùng token này và làm được các việc trên trong 12 giờ đó. Xem [Agent chạy CLI trong terminal của bạn](/huong-dan/ai-agent/#agent-chạy-cli-trong-terminal-của-bạn).
 
 Việc ghi "Chỉ web" (chọn gói, thanh toán, quản lý thành viên, duyệt đăng nhập CLI) chỉ làm được trên browser.
 
