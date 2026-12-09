@@ -9,7 +9,7 @@ Apps on Embra can't write files to disk, except in `/tmp`, and `/tmp` is wiped o
 
 ## Bucket size
 
-Each environment has **1 bucket**. Each bucket takes **512 MiB** from the pool's disk (trial: 1 GiB). If the pool doesn't have enough free disk, the bucket can't be created. In that case increase the pool, see [Plans, limits and invoices](/en/huong-dan/goi-gioi-han-va-hoa-don/#how-the-pool-is-split).
+Each environment has **1 bucket**. Usage plan: buckets are billed 3.500đ per GB used, see [Plans, limits and invoices](/en/huong-dan/goi-gioi-han-va-hoa-don/#prices). Old pool plan: each bucket takes **512 MiB** from the pool's disk (trial: 1 GiB) and if the pool has no free disk the bucket can't be created, see [Plans, limits and invoices](/en/huong-dan/goi-gioi-han-va-hoa-don/#how-the-pool-is-split).
 
 Writes beyond the size are refused. Buckets are backed up nightly, but unlike Postgres you can't restore them to an arbitrary point in time.
 

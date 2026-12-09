@@ -7,6 +7,10 @@ sidebar:
 
 Only changes that are running in production, newest first.
 
+## 08/12/2026
+
+Usage pricing for new accounts: account fee, a fee per production database, real RAM use, disk, bucket and egress. 14-day trial; when it ends the workspace keeps running and switches to usage pricing, nothing is deleted. Top up by VietQR; the console shows **Dự kiến tháng này** (estimate this month). Owners set RAM and disk ceilings under **Tài nguyên** (Resources). Pool plans are no longer sold to new accounts; current customers keep their price until the paid period ends. [Plans, limits and invoices](/en/huong-dan/goi-gioi-han-va-hoa-don/)
+
 ## 27/11/2026
 
 A database with no new writes since the last backup: **"Mốc mới nhất"** (latest point) in the restore dialog is now the current time, not the time of the last backup. [Backups and restore checks](/en/huong-dan/backup-va-kiem-khoi-phuc/#restore-range)

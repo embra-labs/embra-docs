@@ -5,7 +5,7 @@ sidebar:
   order: 7
 ---
 
-A pool plan allows up to **5** custom domains (trial: none).
+Each workspace allows up to **5** custom domains (trial: none). A staging or preview environment with a verified custom domain is charged the database fee as production: [Plans, limits and invoices](/en/huong-dan/goi-gioi-han-va-hoa-don/#how-invoices-are-computed).
 
 The 5 is counted across all environments of the workspace. **Each name counts as one domain**, so `shop.vn` and `www.shop.vn` are two domains.
 

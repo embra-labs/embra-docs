@@ -7,6 +7,10 @@ sidebar:
 
 Chỉ liệt kê thay đổi đã chạy trên production, mới nhất trước.
 
+## 08/12/2026
+
+Giá theo usage cho tài khoản mới: phí tài khoản, phí mỗi database production, RAM dùng thật, disk, bucket và egress. Dùng thử 14 ngày; hết dùng thử workspace vẫn chạy và chuyển sang tính theo usage, không bị xoá. Nạp tiền bằng VietQR, console hiện **Dự kiến tháng này**. Owner đặt trần RAM và disk ở **Tài nguyên**. Gói pool không bán cho tài khoản mới; khách đang dùng giữ giá tới hết kỳ đã trả. [Gói, giới hạn và hoá đơn](/huong-dan/goi-gioi-han-va-hoa-don/)
+
 ## 27/11/2026
 
 Database không có ghi mới kể từ backup gần nhất: **Mốc mới nhất** trong hộp khôi phục là thời điểm hiện tại, không còn đứng ở lần backup cuối. [Backup và kiểm khôi phục](/huong-dan/backup-va-kiem-khoi-phuc/#khoảng-restore-được)

@@ -1,19 +1,19 @@
 ---
 title: Account, trial and payment
-description: Sign in, the 7-day trial, choose a pool plan, pay by VietQR.
+description: Sign in, the 14-day trial then usage pricing, top up by VietQR, the old pool plans.
 sidebar:
   order: 1
 ---
 
 ## Signing in
 
-Open the console and click **"Đăng nhập bằng GitHub"** (sign in with GitHub). On your first sign-in, Embra creates a **trial workspace** named after your GitHub account, and you are its Owner.
+Open the console and click **"Đăng nhập bằng GitHub"** (sign in with GitHub). On your first sign-in, Embra creates a 14-day **trial workspace**, and you are its Owner.
 
 | Rule | Detail |
 |---|---|
 | GitHub account age | At least **30 days**. Newer account: email your GitHub username to hello@embra.cloud to have it let in individually |
 | Trials | The number of new trials per day is limited |
-| **"Đăng nhập bằng Google"** (sign in with Google) | Only for people invited to an existing workspace. Google sign-in never creates a trial workspace |
+| **"Đăng nhập bằng Google"** (sign in with Google) | Only for people invited to an existing workspace. Google sign-in never creates a trial workspace. A Google account with no workspace left can open a new one, billed on usage from the start |
 | GitHub email with a pending invite | You go straight into that workspace and do **not** get a trial |
 
 Seeing **"Chưa vào được Embra"** (you can't sign in yet)? Three possible reasons:
@@ -28,29 +28,47 @@ For help, email hello@embra.cloud.
 
 | Item | Trial |
 |---|---|
-| Length | 7 days |
+| Length | 14 days |
 | How many | **Once per account** |
 | App | 1 project, 1 environment (production) |
 | Postgres | 1 |
 | Custom domains, PR previews, cron | Not included |
 
-The **"Dùng thử · xoá sau N ngày"** banner (trial, deleted in N days) tells you how many days are left.
+The **"Dùng thử tới DD/MM · sau đó tính theo usage"** banner (trial until DD/MM, then usage pricing) shows when the trial ends.
 
-:::caution[After 7 days everything is deleted]
-When the trial expires, every action is refused, including viewing. After that **the whole workspace is deleted**, including the app, database and backups. If you haven't chosen a plan, there is no grace period. If you chose a plan before the trial ended, Embra keeps the workspace **72 more hours** while it waits for the transfer, and the Owner still sees the transfer code and QR on the expired screen.
+After 14 days the workspace keeps running and switches to [usage pricing](/en/huong-dan/goi-gioi-han-va-hoa-don/). App and data stay as they are; Embra deletes nothing. The first billing cycle starts on the day the trial ends.
 
-To keep your app, **choose a plan and pay before the trial ends**. Embra warns you 24 hours before. If you only need your data, export it under **Cài đặt → Dữ liệu → Export** (settings, data, export) before the deadline.
-:::
+- Embra emails you 72 hours before: "Dùng thử của <workspace> hết ngày DD/MM — sau đó tính theo usage" (your trial ends on DD/MM, then usage pricing).
+- To avoid charges, delete the workspace before that date. If you only need your data, export it under **Cài đặt → Dữ liệu → Export** (settings, data, export).
+- A workspace created before 08/12/2026 still has a 7-day trial under [Terms, section 3](https://embra.cloud/terms/#dung-thu) (Vietnamese).
 
-## After your workspace is deleted
+## A new workspace after an old one ended
 
-When every workspace you had is deleted (you deleted it, or the trial ended and was cleaned up), your next sign-in opens a workspace with **"Chưa có gói"** (no plan), and you are its Owner. Embra does not give a second trial.
+If you had a workspace and it ended (you deleted it, or an old plan expired), a new workspace does not get a second trial. It starts directly on usage pricing and reuses your usage account if you have one. The billing cycle starts on the day you open it.
 
-- A workspace with no plan cannot create projects, environments or forks: error [`PLAN_REQUIRED`](/en/loi/#plan_required).
-- Choose a plan and pay as described below. Once the money arrives the plan is active and you can create a project.
 - Data of a deleted workspace can't be restored.
 
-## Choosing a plan and paying
+## Topping up with VietQR
+
+Only the **Owner** can top up, and only in the browser. Embra accepts bank transfer; you don't need a card.
+
+1. Open the account menu → **"Thanh toán"** (Billing).
+2. On the **"Dự kiến tháng này"** (estimate this month) card, click **"Nạp tiền"** (top up).
+3. Pick a quick amount **"Nạp {amount}"**, or type it in **"Số tiền (₫)"** (amount). The console states the range: 100.000 ₫ to 500.000.000 ₫.
+4. Click **"Tạo mã QR"** (create QR code).
+5. Scan the code with your banking app, or transfer by hand with exactly the **amount** and **transfer note** shown (each has a **"Chép"** copy button).
+6. Wait for the console to show **"Đã nhận tiền"** (money received), then click **"Đóng"** (close).
+
+- Embra usually confirms automatically in under a minute, and the money goes to your balance. If the system can't confirm automatically, the Embra team confirms by hand during working hours.
+- At the end of each cycle Embra deducts the invoice from your balance. When the balance is low or empty Embra emails you, and nothing stops mid-cycle. Details: [Plans, limits and invoices](/en/huong-dan/goi-gioi-han-va-hoa-don/#low-balance-and-late-payment).
+- To get unused balance back by bank transfer, email hello@embra.cloud.
+- Admins can see billing but cannot top up. See [Members and permissions](/en/workspace/phan-quyen/).
+
+## Old pool plans
+
+Workspaces already paying on a pool plan choose and change plans as below. Pool plans are not sold to new accounts.
+
+### Choosing a plan and paying
 
 Only the **Owner** can choose a plan, and only in the browser.
 
@@ -69,7 +87,8 @@ Only the **Owner** can choose a plan, and only in the browser.
 - Invoice status is under **"Hoá đơn"** (invoices): unpaid, reconciling, paid or overdue.
 - Admins can see billing but cannot choose a plan or pay. See [Members and permissions](/en/workspace/phan-quyen/).
 
-## Changing the pool after paying
+
+### Changing the pool after paying
 
 Open **"Thanh toán"** (billing) → **"Pool của workspace"** (workspace pool) → **"Đổi pool"** (change pool), adjust RAM or disk, then click **"Tăng pool"** (increase pool) or **"Giảm pool"** (lower pool). The console shows the amount before you confirm.
 

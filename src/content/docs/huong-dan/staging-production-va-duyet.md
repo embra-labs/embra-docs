@@ -28,9 +28,8 @@ https://<tên-project>-<tên-environment>-<6 ký tự cuối mã workspace>.onem
 | Approve | Mọi plan, kể cả không có migration | Chỉ khi migration đổi hoặc xoá data |
 | Postgres | Riêng | Riêng, **không** copy data production |
 | Secret, bucket, domain | Riêng | Riêng, đặt lại cho staging |
-| RAM, CPU | Cỡ app trong pool của workspace | Lấy từ pool, cỡ app như production |
-| Disk | Từ pool | Từ pool: Postgres mới lấy 1,5 GB |
-| Giá | Trong giá pool | Không tính riêng: dùng RAM của pool. Xem [Gói, giới hạn và hoá đơn](/huong-dan/goi-gioi-han-va-hoa-don/#pool-chia-thế-nào) |
+| RAM, CPU | Cỡ app theo trần RAM của workspace | Cỡ app như production |
+| Giá | Không có phí database | Staging không tính phí database (trừ khi có domain riêng đã xác minh). RAM, disk, egress vẫn tính theo usage. Xem [Gói, giới hạn và hoá đơn](/huong-dan/goi-gioi-han-va-hoa-don/#hoá-đơn-được-tính-thế-nào) |
 
 ## Tạo staging
 

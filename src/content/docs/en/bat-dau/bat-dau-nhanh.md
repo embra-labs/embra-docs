@@ -20,7 +20,7 @@ If you use your own repo, follow [Prepare your app](/en/huong-dan/chuan-bi-app/)
 
 1. Open the console and click **"Đăng nhập bằng GitHub"** (sign in with GitHub).
 
-Embra creates a 7-day trial workspace (1 project, 1 environment, 1 Postgres). The banner **"Dùng thử · xoá sau N ngày"** (trial, deleted after N days) shows at the top.
+Embra creates a 14-day trial workspace (1 project, 1 environment, 1 Postgres). The banner **"Dùng thử tới DD/MM · sau đó tính theo usage"** (trial until DD/MM, then usage pricing) shows at the top.
 
 If you see **"Chưa vào được Embra"** (cannot enter Embra yet): your GitHub account is under 30 days old, or today's trial slots are used up. See [Account, trial and payment](/en/huong-dan/tai-khoan-va-goi/#signing-in).
 
@@ -111,9 +111,9 @@ If you see:
 - Embra refuses with `ROLLBACK_INCOMPATIBLE`: it does not happen here because the change is code-only. It would happen if you rolled back to a release from before step 6 (from `0003` back to the release with only `0001` and `0002`). Fix it with a new commit, see [`ROLLBACK_INCOMPATIBLE`](/en/loi/#rollback_incompatible).
 - A second click does not go back further; it brings back the release you just left. See [Rolling back a second time](/en/huong-dan/rollback-va-khoi-phuc/#rolling-back-a-second-time).
 
-## 8. Keep the app after the 7-day trial
+## 8. After the 14-day trial
 
-Only the Owner can choose a plan and pay. Choose a pool plan before the 7 days end, or the workspace is deleted with the app, database and backups. Steps: [Choosing a plan and paying](/en/huong-dan/tai-khoan-va-goi/#choosing-a-plan-and-paying).
+When the trial ends the workspace keeps running and switches to usage pricing; data stays. The Owner tops up the balance by VietQR: [Topping up with VietQR](/en/huong-dan/tai-khoan-va-goi/#topping-up-with-vietqr). To avoid charges, delete the workspace before the trial ends.
 
 ## Using the CLI?
 

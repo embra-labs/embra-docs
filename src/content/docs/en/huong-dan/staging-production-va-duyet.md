@@ -30,9 +30,8 @@ That is `<project-name>-<environment-name>-<last 6 characters of the workspace i
 | Approval | Every plan, even without migrations | Only when a migration changes or deletes data |
 | Postgres | Its own | Its own, production data is **not** copied |
 | Secrets, bucket, domains | Its own | Its own, set them again for staging |
-| RAM, CPU | The app size in the workspace pool | Taken from the pool, app size as production |
-| Disk | From the pool | From the pool: a new Postgres takes 1.5 GB |
-| Price | Included in the pool price | No separate charge: it uses pool RAM. See [Plans, limits and invoices](/en/huong-dan/goi-gioi-han-va-hoa-don/#how-the-pool-is-split) |
+| RAM, CPU | App size within the workspace RAM ceiling | App size as production |
+| Price | No database fee | No database fee (unless it has a verified custom domain). RAM, disk and egress are still billed by usage. See [Plans, limits and invoices](/en/huong-dan/goi-gioi-han-va-hoa-don/#how-invoices-are-computed) |
 
 ## Creating staging
 
