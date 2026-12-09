@@ -713,7 +713,7 @@ Embra is not letting this account sign up or enter a workspace yet. The console 
 
 | Error sentence | What to do |
 |---|---|
-| `Email Google này chưa được mời vào workspace nào. …` | Ask an Owner to invite that exact email, or sign in with GitHub |
+| `Email Google này chưa được mời vào workspace nào. …` | Google sign-in is only for invited people. Ask an Owner to invite that exact email, or sign in with GitHub |
 | `Tài khoản GitHub phải được tạo ít nhất … ngày trước mới đăng ký dùng thử được.` | Email your GitHub username to hello@embra.cloud to have that account let in |
 | `Đợt dùng thử hôm nay đã đầy. …` | Try again tomorrow, or email hello@embra.cloud for an invitation |
 | `Đăng ký dùng thử đang đóng. …` | Email hello@embra.cloud for an invitation |

@@ -7,16 +7,18 @@ sidebar:
 
 ## Đăng nhập
 
-Vào console và bấm **"Đăng nhập bằng GitHub"** hoặc **"Đăng nhập bằng Google"**. Ở lần login đầu tiên, Embra tạo cho bạn một **workspace dùng thử** 14 ngày, và bạn là Owner của workspace đó.
+Vào console và bấm **"Đăng nhập bằng GitHub"**. Ở lần login đầu tiên, Embra tạo cho bạn một **workspace dùng thử** 14 ngày, và bạn là Owner của workspace đó.
 
 | Quy tắc | Chi tiết |
 |---|---|
 | Tuổi account GitHub | Ít nhất **30 ngày**. Account mới hơn: gửi username GitHub tới hello@embra.cloud để được mở riêng |
 | Lượt dùng thử | Số lượt dùng thử mới mỗi ngày có giới hạn |
+| **"Đăng nhập bằng Google"** | Chỉ cho người được mời vào workspace có sẵn. Google không tạo workspace dùng thử. Account Google đã có mà không còn workspace nào thì mở được workspace mới chạy thẳng theo usage |
 | Email GitHub đang có lời mời | Bạn vào thẳng workspace đó và **không** nhận gói dùng thử |
 
 Gặp **"Chưa vào được Embra"**? Có ba khả năng:
 
+- Bạn login Google bằng email chưa được mời. Nhờ Owner mời đúng email đó.
 - Account GitHub chưa đủ 30 ngày.
 - Hôm nay đã hết lượt dùng thử. Bạn thử lại vào hôm sau.
 
