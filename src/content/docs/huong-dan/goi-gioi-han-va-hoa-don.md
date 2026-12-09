@@ -31,7 +31,7 @@ Hoá đơn = phí tài khoản + database + RAM, cộng disk, bucket và egress 
 | Khoản | Cách tính |
 |---|---|
 | Database | Phí tháng chia theo giờ database tồn tại. Database chạy 10 ngày trong chu kỳ 30 ngày trả 10/30 của 79.000đ. Giờ lẻ tính tròn một giờ |
-| RAM | Mỗi ngày Embra đo RAM các service của bạn và lấy mức p95 của ngày đó. Tiền RAM = trung bình các ngày trong chu kỳ × 260.000đ mỗi GiB. Ngày thiếu số đo thì tính theo mức thấp hơn |
+| RAM | Mỗi ngày Embra đo RAM các service của bạn và lấy mức p95 của ngày đó. Tiền RAM = trung bình các ngày trong chu kỳ × 260.000đ mỗi GiB. Ngày đo được dưới 80% thời gian thì lấy mức thấp hơn giữa p95 của ngày đó và trung bình các ngày đo đủ. Workspace không có ngày nào đo đủ thì RAM của workspace đó tính 0đ |
 | Disk, bucket | Dung lượng đo thật × giá mỗi GB |
 | Egress | Phần vượt 1 TB trong tháng × 2.000đ mỗi GB |
 | Staging, preview, fork | Không có phí database, trừ khi environment có domain riêng đã xác minh: từ lúc xác minh, Embra tính như production theo giờ |

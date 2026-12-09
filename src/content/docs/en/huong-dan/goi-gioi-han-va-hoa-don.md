@@ -31,7 +31,7 @@ Invoice = account fee + databases + RAM, plus disk, bucket and egress if you use
 | Item | How it is computed |
 |---|---|
 | Database | The monthly fee split by the hours the database exists. A database that runs 10 days of a 30-day cycle pays 10/30 of 79.000đ. A partial hour counts as a full hour |
-| RAM | Each day Embra measures the RAM of your services and takes that day's p95. RAM cost = the average over the days of the cycle × 260.000đ per GiB. A day with missing samples counts at a lower level |
+| RAM | Each day Embra measures the RAM of your services and takes that day's p95. RAM cost = the average over the days of the cycle × 260.000đ per GiB. A day measured for less than 80% of its time counts at the lower of its own p95 and the average of the fully measured days. A workspace with no fully measured day pays 0đ for RAM |
 | Disk, bucket | Measured size × price per GB |
 | Egress | The part over 1 TB in the month × 2.000đ per GB |
 | Staging, preview, fork | No database fee, unless the environment has a verified custom domain: from verification, Embra charges it as production by the hour |
