@@ -111,7 +111,7 @@ Nếu thấy:
 
 ## 8. Sau 14 ngày dùng thử
 
-Hết dùng thử, workspace vẫn chạy và chuyển sang tính theo usage, data giữ nguyên. Owner nạp tiền vào số dư bằng VietQR: [Nạp tiền bằng VietQR](/huong-dan/tai-khoan-va-goi/#nạp-tiền-bằng-vietqr). Không muốn bị tính tiền thì xoá workspace trước ngày hết dùng thử.
+Đã nạp tiền ít nhất một lần thì hết dùng thử workspace vẫn chạy, chuyển sang tính theo usage, data giữ nguyên. Chưa từng nạp thì app tạm dừng, không tính tiền, data giữ 30 ngày rồi bị xoá: [Chưa từng nạp tiền](/huong-dan/tai-khoan-va-goi/#chưa-từng-nạp-tiền). Owner nạp tiền bằng VietQR: [Nạp tiền bằng VietQR](/huong-dan/tai-khoan-va-goi/#nạp-tiền-bằng-vietqr). Không muốn bị tính tiền thì xoá workspace trước ngày hết dùng thử.
 
 ## Dùng CLI?
 
