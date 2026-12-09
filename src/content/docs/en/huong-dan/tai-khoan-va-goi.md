@@ -36,15 +36,31 @@ For help, email hello@embra.cloud.
 
 The **"Dùng thử tới DD/MM · sau đó tính theo usage"** banner (trial until DD/MM, then usage pricing) shows when the trial ends.
 
-After 14 days the workspace keeps running and switches to [usage pricing](/en/huong-dan/goi-gioi-han-va-hoa-don/). App and data stay as they are; Embra deletes nothing. The first billing cycle starts on the day the trial ends.
+What happens after 14 days depends on whether you have ever topped up.
+
+### You topped up at least once
+
+The workspace keeps running and switches to [usage pricing](/en/huong-dan/goi-gioi-han-va-hoa-don/). App and data stay as they are; Embra deletes nothing. The first billing cycle starts on the day the trial ends.
 
 - Embra emails you 72 hours before: "Dùng thử của <workspace> hết ngày DD/MM — sau đó tính theo usage" (your trial ends on DD/MM, then usage pricing).
 - To avoid charges, delete the workspace before that date. If you only need your data, export it under **Cài đặt → Dữ liệu → Export** (settings, data, export).
+
+### You never topped up
+
+The workspace is paused. Embra charges nothing and issues no invoice.
+
+- Embra emails you at least 7 days before the pause. If the email could not be sent, the workspace is not paused.
+- While paused, the app stops and can't be reached from the Internet. The database and backups keep running, and data is kept for 30 days.
+- During those 30 days you can do three things: [top up](#topping-up-with-vietqr), export data, or delete the workspace.
+- Top up and the app runs again within about 10 minutes. Embra bills usage from the day you top up, not for the paused days.
+- If you haven't topped up after 30 days, Embra deletes the workspace and all its data.
 - A workspace created before 08/12/2026 still has a 7-day trial under [Terms, section 3](https://embra.cloud/terms/#dung-thu) (Vietnamese).
 
 ## A new workspace after an old one ended
 
 If you had a workspace and it ended (you deleted it, or an old plan expired), a new workspace does not get a second trial. It starts directly on usage pricing and reuses your usage account if you have one. The billing cycle starts on the day you open it.
+
+- If your old workspace was paused because the trial ended without a top-up, the new workspace is paused right away too, until you top up.
 
 - Data of a deleted workspace can't be restored.
 

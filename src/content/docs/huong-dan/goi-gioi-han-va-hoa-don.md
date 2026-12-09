@@ -38,7 +38,7 @@ Hoá đơn = phí tài khoản + database + RAM, cộng disk, bucket và egress 
 
 RAM, disk, egress và bucket tính cho mọi workspace, kể cả preview và fork.
 
-Chu kỳ bắt đầu từ ngày hết dùng thử. Nếu bạn đã từng có workspace và giờ mở workspace mới thì chu kỳ bắt đầu từ ngày mở. Để xem số đang phát sinh, mở **"Thanh toán"** và đọc thẻ **"Dự kiến tháng này"**. Đây là ước tính từ usage đã đo, hoá đơn thật theo usage cuối chu kỳ.
+Chu kỳ bắt đầu từ ngày hết dùng thử. Chưa từng nạp tiền thì hết dùng thử workspace bị tạm dừng, không tính tiền, và chu kỳ bắt đầu từ ngày bạn nạp: xem [Gói dùng thử](/huong-dan/tai-khoan-va-goi/#chưa-từng-nạp-tiền). Nếu bạn đã từng có workspace và giờ mở workspace mới thì chu kỳ bắt đầu từ ngày mở. Để xem số đang phát sinh, mở **"Thanh toán"** và đọc thẻ **"Dự kiến tháng này"**. Đây là ước tính từ usage đã đo, hoá đơn thật theo usage cuối chu kỳ.
 
 ### Ví dụ: app nhỏ
 
@@ -99,8 +99,8 @@ Hết số dư giữa chu kỳ thì Embra không dừng gì cả. Embra gửi em
 
 Hoá đơn cuối chu kỳ không đủ số dư để trừ thì thành hoá đơn quá hạn, và Embra áp dụng thang quá hạn trong [Điều khoản](https://embra.cloud/terms/#goi):
 
-- Chưa mua thêm hay tạo database production mới được cho tới khi trả xong.
-- App web có thể bị tạm ngưng, sau khi Embra báo trước qua email.
+- Chưa tạo database production mới, chưa tăng cỡ app hay database được cho tới khi trả xong. Giảm thì vẫn được.
+- Embra không tự động tạm ngưng. Nếu đội Embra tạm ngưng thì báo trước qua email; app dừng, database và backup vẫn chạy.
 - Database và backup không bao giờ bị dừng vì tiền.
 
 ## Gói cũ (pool)

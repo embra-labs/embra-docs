@@ -38,7 +38,7 @@ Invoice = account fee + databases + RAM, plus disk, bucket and egress if you use
 
 RAM, disk, egress and bucket count for every workspace, including previews and forks.
 
-The cycle starts on the day the trial ends. If you had a workspace before and open a new one, the cycle starts on the day you open it. To see what has accrued, open **"Thanh toán"** (Billing) and read the **"Dự kiến tháng này"** (estimate this month) card. It is an estimate from measured usage; the real invoice follows usage at the end of the cycle.
+The cycle starts on the day the trial ends. If you never topped up, the workspace is paused when the trial ends, nothing is billed, and the cycle starts on the day you top up: see [The trial](/en/huong-dan/tai-khoan-va-goi/#you-never-topped-up). If you had a workspace before and open a new one, the cycle starts on the day you open it. To see what has accrued, open **"Thanh toán"** (Billing) and read the **"Dự kiến tháng này"** (estimate this month) card. It is an estimate from measured usage; the real invoice follows usage at the end of the cycle.
 
 ### Example: small app
 
@@ -99,8 +99,8 @@ If the balance runs out mid-cycle, Embra stops nothing. Embra emails you when th
 
 If the end-of-cycle invoice is more than the balance, it becomes overdue and the overdue ladder in the [Terms](https://embra.cloud/terms/#goi) applies (Vietnamese):
 
-- No new purchases or new production databases until it is paid.
-- Web apps may be suspended, after notice by email.
+- No new production databases, and no raising app or database size, until it is paid. Lowering still works.
+- Embra doesn't suspend automatically. If the Embra team suspends, it emails you first; the app stops, the database and backups keep running.
 - Databases and backups never stop because of money.
 
 ## Old plans (pool)
