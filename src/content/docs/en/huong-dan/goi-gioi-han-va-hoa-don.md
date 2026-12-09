@@ -18,7 +18,7 @@ All prices are VND per month. 1 GB = 1 GiB.
 | RAM | 260.000đ / GiB | Real RAM use, not reserved RAM. See below |
 | Database disk | 8.000đ / GB | Measured database size |
 | Bucket | 3.500đ / GB | Bucket size |
-| Egress | First 1 TB free | Per account per month. Beyond 1 TB: 2.000đ / GB |
+| Egress | First 1 TB free | Per account per month. Beyond 1 TB: 200đ / GB |
 | Staging, preview, fork database | 0đ database fee | When the environment has no verified custom domain. With one, it is charged as production |
 | CPU | 0đ | Not charged |
 
@@ -33,7 +33,7 @@ Invoice = account fee + databases + RAM, plus disk, bucket and egress if you use
 | Database | The monthly fee split by the hours the database exists. A database that runs 10 days of a 30-day cycle pays 10/30 of 79.000đ. A partial hour counts as a full hour |
 | RAM | Each day Embra measures the RAM of your services and takes that day's p95. RAM cost = the average over the days of the cycle × 260.000đ per GiB. A day measured for less than 80% of its time counts at the lower of its own p95 and the average of the fully measured days. A workspace with no fully measured day pays 0đ for RAM |
 | Disk, bucket | Measured size × price per GB |
-| Egress | The part over 1 TB in the month × 2.000đ per GB |
+| Egress | The part over 1 TB in the month × 200đ per GB |
 | Staging, preview, fork | No database fee, unless the environment has a verified custom domain: from verification, Embra charges it as production by the hour |
 
 RAM, disk, egress and bucket count for every workspace, including previews and forks.

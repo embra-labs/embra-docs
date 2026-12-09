@@ -18,7 +18,7 @@ Mọi giá là VND mỗi tháng. 1 GB = 1 GiB.
 | RAM | 260.000đ / GiB | RAM dùng thật, không phải RAM đặt trước. Xem bên dưới |
 | Database disk | 8.000đ / GB | Dung lượng database đo thật |
 | Bucket | 3.500đ / GB | Dung lượng bucket |
-| Băng thông (egress) | 1 TB đầu miễn phí | Mỗi tài khoản mỗi tháng. Vượt 1 TB: 2.000đ / GB |
+| Băng thông (egress) | 1 TB đầu miễn phí | Mỗi tài khoản mỗi tháng. Vượt 1 TB: 200đ / GB |
 | Staging, preview, fork database | 0đ phí database | Khi environment không có domain riêng đã xác minh. Có thì tính như production |
 | CPU | 0đ | Không tính tiền |
 
@@ -33,7 +33,7 @@ Hoá đơn = phí tài khoản + database + RAM, cộng disk, bucket và egress 
 | Database | Phí tháng chia theo giờ database tồn tại. Database chạy 10 ngày trong chu kỳ 30 ngày trả 10/30 của 79.000đ. Giờ lẻ tính tròn một giờ |
 | RAM | Mỗi ngày Embra đo RAM các service của bạn và lấy mức p95 của ngày đó. Tiền RAM = trung bình các ngày trong chu kỳ × 260.000đ mỗi GiB. Ngày đo được dưới 80% thời gian thì lấy mức thấp hơn giữa p95 của ngày đó và trung bình các ngày đo đủ. Workspace không có ngày nào đo đủ thì RAM của workspace đó tính 0đ |
 | Disk, bucket | Dung lượng đo thật × giá mỗi GB |
-| Egress | Phần vượt 1 TB trong tháng × 2.000đ mỗi GB |
+| Egress | Phần vượt 1 TB trong tháng × 200đ mỗi GB |
 | Staging, preview, fork | Không có phí database, trừ khi environment có domain riêng đã xác minh: từ lúc xác minh, Embra tính như production theo giờ |
 
 RAM, disk, egress và bucket tính cho mọi workspace, kể cả preview và fork.
