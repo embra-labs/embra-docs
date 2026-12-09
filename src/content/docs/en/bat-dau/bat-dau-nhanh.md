@@ -113,7 +113,7 @@ If you see:
 
 ## 8. After the 14-day trial
 
-When the trial ends the workspace keeps running and switches to usage pricing; data stays. The Owner tops up the balance by VietQR: [Topping up with VietQR](/en/huong-dan/tai-khoan-va-goi/#topping-up-with-vietqr). To avoid charges, delete the workspace before the trial ends.
+If you have topped up at least once, the workspace keeps running when the trial ends and switches to usage pricing; data stays. If you never topped up, the app is paused, nothing is billed, and data is kept for 30 days, then deleted: [You never topped up](/en/huong-dan/tai-khoan-va-goi/#you-never-topped-up). The Owner tops up by VietQR: [Topping up with VietQR](/en/huong-dan/tai-khoan-va-goi/#topping-up-with-vietqr). To avoid charges, delete the workspace before the trial ends.
 
 ## Using the CLI?
 
