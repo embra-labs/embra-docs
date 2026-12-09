@@ -36,15 +36,31 @@ Cần giúp thì email hello@embra.cloud.
 
 Banner **"Dùng thử tới DD/MM · sau đó tính theo usage"** cho biết ngày hết dùng thử.
 
-Hết 14 ngày, workspace vẫn chạy và chuyển sang [giá theo usage](/huong-dan/goi-gioi-han-va-hoa-don/). App và data giữ nguyên, Embra không xoá gì. Chu kỳ thanh toán đầu tiên bắt đầu từ ngày hết dùng thử.
+Hết 14 ngày, chuyện gì xảy ra tuỳ việc bạn đã nạp tiền lần nào chưa.
+
+### Đã nạp tiền ít nhất một lần
+
+Workspace vẫn chạy và chuyển sang [giá theo usage](/huong-dan/goi-gioi-han-va-hoa-don/). App và data giữ nguyên, Embra không xoá gì. Chu kỳ thanh toán đầu tiên bắt đầu từ ngày hết dùng thử.
 
 - Embra gửi email 72 giờ trước: "Dùng thử của <workspace> hết ngày DD/MM — sau đó tính theo usage".
 - Không muốn bị tính tiền thì xoá workspace trước ngày đó. Cần lấy data thì export ở **Cài đặt → Dữ liệu → Export**.
+
+### Chưa từng nạp tiền
+
+Workspace bị tạm dừng. Embra không tính tiền và không lập hoá đơn.
+
+- Embra gửi email ít nhất 7 ngày trước ngày tạm dừng. Email chưa gửi được thì workspace chưa bị tạm dừng.
+- Khi tạm dừng: app dừng và không truy cập được từ Internet. Database và backup vẫn chạy, data giữ 30 ngày.
+- Trong 30 ngày đó bạn chỉ làm được ba việc: [nạp tiền](#nạp-tiền-bằng-vietqr), export data, hoặc xoá workspace.
+- Nạp tiền thì app chạy lại trong khoảng 10 phút. Embra tính theo usage từ ngày nạp, không tính những ngày bị tạm dừng.
+- Hết 30 ngày mà chưa nạp thì Embra xoá workspace và toàn bộ data.
 - Workspace tạo trước 08/12/2026 vẫn dùng thử 7 ngày theo [Điều khoản, mục 3](https://embra.cloud/terms/#dung-thu).
 
 ## Workspace mới sau khi workspace cũ kết thúc
 
 Bạn đã từng có workspace và nó đã kết thúc (bạn tự xoá, hoặc gói cũ hết hạn) thì lần mở workspace mới Embra không cho dùng thử lần hai. Workspace mới chạy thẳng theo usage, và dùng lại tài khoản usage cũ của bạn nếu có. Chu kỳ thanh toán bắt đầu từ ngày bạn mở workspace.
+
+- Workspace cũ bị tạm dừng vì hết dùng thử mà chưa nạp tiền: workspace mới cũng bị tạm dừng ngay, cho tới khi bạn nạp tiền.
 
 - Data của workspace đã xoá không khôi phục lại được.
 
