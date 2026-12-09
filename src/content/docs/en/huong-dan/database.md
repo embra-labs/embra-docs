@@ -22,7 +22,7 @@ On the first build with this line, Embra sets up a dedicated Postgres for the en
 | Connection string | Env var **`DATABASE_URL`**. Don't set it yourself |
 | Network | Only the app in the same environment can connect; not exposed to the internet |
 | App permissions | Only **read/write data** (SELECT, INSERT, UPDATE, DELETE), no creating or altering tables. The schema only changes through migrations |
-| Size, RAM | Taken from the workspace pool. A new Postgres gets 1.5 GB of disk. It can grow later: [Resizing a database](#resizing-a-database) |
+| Size, RAM | Usage plan: disk billed as measured, RAM billed by real use. Old pool plan: taken from the pool, a new Postgres gets 1.5 GB of disk. It can grow later: [Resizing a database](#resizing-a-database) |
 | Extensions | Not supported yet (`CREATE EXTENSION`) |
 
 :::note
@@ -31,14 +31,14 @@ If you later remove `database = true` from `embra.toml`, the existing database i
 
 ## Resizing a database
 
-This is for pool-plan workspaces, on production or staging environments. You need the resize permission (Owner, Admin or Developer); other roles don't see the button.
+This is for usage-plan and pool-plan workspaces, on production or staging environments. You need the resize permission (Owner, Admin or Developer); other roles don't see the button.
 
 1. Open the database's panel → the **"Cỡ database"** (database size) card.
 2. Click **"Đổi cỡ…"** (resize).
 3. Increase **RAM** (128 MiB per step) and/or **Disk** (1 GB per step). The dialog shows the pool's **"RAM còn trống"** and **"Disk còn trống"** (free RAM, free disk).
 4. Click **"Đổi cỡ"**.
 
-- You can only grow it, and only within the free part of the pool. If the pool is full, increase the pool first, see [Increasing and lowering the pool](/en/huong-dan/goi-gioi-han-va-hoa-don/#increasing-and-lowering-the-pool).
+- You can only grow it. Usage plan: up to the 2 GiB RAM and 50 GB disk ceilings ([RAM and disk ceilings](/en/huong-dan/goi-gioi-han-va-hoa-don/#ram-and-disk-ceilings)). Old pool plan: within the free part of the pool; if it is full, increase the pool first, see [Increasing and lowering the pool](/en/huong-dan/goi-gioi-han-va-hoa-don/#increasing-and-lowering-the-pool).
 - Resizing does not restart Postgres (the dialog says **"Khởi động lại"** (restart): **Không** (none)).
 - `shared_buffers` is applied only at the next Postgres start. Until then the extra RAM is available, but `shared_buffers` still has its old value.
 - Embra **cannot shrink a database yet**, neither RAM nor disk.

@@ -684,7 +684,7 @@ What you just did would go over a limit of your plan or of the server, so Embra 
 
 <!-- /reason-meta -->
 
-Your 7-day trial has ended. The console shows **"Dùng thử đã hết hạn"** (trial expired).
+Your trial has ended (7 days for workspaces created before 08/12/2026; a new workspace has a 14-day trial and then switches to usage pricing, without this error). The console shows **"Dùng thử đã hết hạn"** (trial expired).
 
 Sentence: `Gói dùng thử đã hết hạn: mọi request tới workspace này bị từ chối và dữ liệu sắp bị xoá. Dữ liệu cần lấy phải export trước hạn.`
 
@@ -713,7 +713,7 @@ Embra is not letting this account sign up or enter a workspace yet. The console 
 
 | Error sentence | What to do |
 |---|---|
-| `Email Google này chưa được mời vào workspace nào. …` | Google sign-in is only for invited people. Ask an Owner to invite that exact email, or sign in with GitHub |
+| `Email Google này chưa được mời vào workspace nào. …` | Ask an Owner to invite that exact email, or sign in with GitHub |
 | `Tài khoản GitHub phải được tạo ít nhất … ngày trước mới đăng ký dùng thử được.` | Email your GitHub username to hello@embra.cloud to have that account let in |
 | `Đợt dùng thử hôm nay đã đầy. …` | Try again tomorrow, or email hello@embra.cloud for an invitation |
 | `Đăng ký dùng thử đang đóng. …` | Email hello@embra.cloud for an invitation |

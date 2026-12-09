@@ -5,7 +5,7 @@ sidebar:
   order: 7
 ---
 
-Gói pool cho tối đa **5** domain riêng (gói dùng thử: không có).
+Mỗi workspace có tối đa **5** domain riêng (gói dùng thử: không có). Environment staging hay preview có domain riêng đã xác minh thì tính phí database như production: [Gói, giới hạn và hoá đơn](/huong-dan/goi-gioi-han-va-hoa-don/#hoá-đơn-được-tính-thế-nào).
 
 Con số 5 tính chung cho mọi environment của workspace. **Mỗi tên tính là một domain**, ví dụ `shop.vn` và `www.shop.vn` là hai domain.
 

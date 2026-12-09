@@ -1,31 +1,119 @@
 ---
 title: Plans, limits and invoices
-description: Pool plans (Khởi đầu, Tăng trưởng, custom RAM and disk), the data insurance fee, limits and what happens when you exceed them, how VND invoices are computed with examples, pool changes, late payment.
+description: Usage pricing (account fee, databases, real RAM use, disk, bucket, egress), how VND invoices are computed with examples, limits and what happens when you exceed them, RAM and disk ceilings, late payment, the old pool plans.
 sidebar:
   order: 13
 ---
 
-Each workspace buys a **pool** of RAM and disk, paid monthly in VND. The workspace's production apps, Postgres, staging, previews and buckets all share that pool. The price is exactly the amount you transfer: Embra has no legal entity yet, so no VAT is added and no VAT invoice is issued. Steps to buy: [Account, trial and payment](/en/huong-dan/tai-khoan-va-goi/#choosing-a-plan-and-paying).
+Embra bills what you use, in VND. You top up your balance first, and at the end of each cycle Embra deducts the invoice from it. The price is exactly the amount you transfer: Embra has no legal entity yet, so no VAT is added and no VAT invoice is issued. How to top up: [Account, trial and payment](/en/huong-dan/tai-khoan-va-goi/#topping-up-with-vietqr).
 
 ## Prices
 
-| Suggested size | RAM | Disk | Per month |
-|---|---|---|---|
-| **Khởi đầu** (Starter) | 768 MiB | 3 GB | 249.000đ |
-| **Tăng trưởng** (Growth) | 2.5 GiB | 15 GB | 649.000đ |
-| **Lớn** (Large) | 6 GiB | 50 GB | Sold when the machine has room, email hello@embra.cloud |
+All prices are VND per month. 1 GB = 1 GiB.
 
-The prices above include the data insurance fee. If you need another size, choose your own:
-
-| Line | Price per month | Rule |
+| Item | Price | How it is counted |
 |---|---|---|
-| RAM | 20.000đ per 128 MiB | From 512 MiB. 1 vCPU per GiB. Above 2,5 GiB it is sold only while the machine has room, so email hello@embra.cloud first |
-| Disk | 10.000đ per GB | From 1 GB. The console sells at most 50 GB per workspace; for more, email hello@embra.cloud. 1 GB = 1 GiB |
-| **Bảo hiểm dữ liệu** (Data insurance) | 99.000đ | Once per billing account, even with several pool workspaces. Charged only while at least one pool workspace is running |
+| Account fee | 49.000đ | Once per account, however many workspaces |
+| Production database | 79.000đ | Each database, for databases 1 to 3. From the 4th: 49.000đ. Prorated by the hours the database exists |
+| RAM | 260.000đ / GiB | Real RAM use, not reserved RAM. See below |
+| Database disk | 8.000đ / GB | Measured database size |
+| Bucket | 3.500đ / GB | Bucket size |
+| Egress | First 1 TB free | Per account per month. Beyond 1 TB: 2.000đ / GB |
+| Staging, preview, fork database | 0đ database fee | When the environment has no verified custom domain. With one, it is charged as production |
+| CPU | 0đ | Not charged |
 
-Each line is rounded down to 1.000đ. Price list and calculator: [embra.cloud/bang-gia](https://embra.cloud/bang-gia/) (Vietnamese).
+Source price list: [embra.cloud/bang-gia](https://embra.cloud/bang-gia/) (Vietnamese).
 
-## How the pool is split
+## How invoices are computed
+
+Invoice = account fee + databases + RAM, plus disk, bucket and egress if you use them.
+
+| Item | How it is computed |
+|---|---|
+| Database | The monthly fee split by the hours the database exists. A database that runs 10 days of a 30-day cycle pays 10/30 of 79.000đ. A partial hour counts as a full hour |
+| RAM | Each day Embra measures the RAM of your services and takes that day's p95. RAM cost = the average over the days of the cycle × 260.000đ per GiB. A day with missing samples counts at a lower level |
+| Disk, bucket | Measured size × price per GB |
+| Egress | The part over 1 TB in the month × 2.000đ per GB |
+| Staging, preview, fork | No database fee, unless the environment has a verified custom domain: from verification, Embra charges it as production by the hour |
+
+RAM, disk, egress and bucket count for every workspace, including previews and forks.
+
+The cycle starts on the day the trial ends. A returning user who opens a new workspace starts the cycle on the day they open it. To see what has accrued, open **"Thanh toán"** (Billing) and read the **"Dự kiến tháng này"** (estimate this month) card. It is an estimate from measured usage; the real invoice follows usage at the end of the cycle.
+
+### Example: small app
+
+1 database running the whole month, real RAM use 0,15 GiB, database 0,5 GB, egress under 1 TB.
+
+| Line | Calculation | Amount |
+|---|---|---|
+| Account fee | | 49.000đ |
+| Database | 1 × 79.000đ | 79.000đ |
+| RAM | 0,15 × 260.000đ | 39.000đ |
+| Disk | 0,5 × 8.000đ | 4.000đ |
+| **Total** | | **171.000đ** |
+
+### Example: agency with 10 projects
+
+10 databases running the whole month, real RAM use 1,5 GiB, database size 10 GB, no buckets, egress under 1 TB.
+
+| Line | Calculation | Amount |
+|---|---|---|
+| Account fee | | 49.000đ |
+| Database | 3 × 79.000đ + 7 × 49.000đ | 580.000đ |
+| RAM | 1,5 × 260.000đ | 390.000đ |
+| Disk | 10 × 8.000đ | 80.000đ |
+| **Total** | | **1.099.000đ** |
+
+Both examples come from the price list, with no promo credit. The real invoice follows measured usage.
+
+## Limits
+
+| Item | Max | When exceeded |
+|---|---|---|
+| Workers | 2 | No deploy plan can be created |
+| Cron | 5 | No deploy plan can be created |
+| Custom domains | 5 | Adding a domain is refused |
+| PR previews | 1 | New PRs get no preview |
+
+- Console, CLI or API actions over the limits above are refused with [`QUOTA_EXCEEDED`](/en/loi/#quota_exceeded), and the message names which limit it hit. Embra refuses before doing anything, so running apps and data are not affected.
+- Domains are counted across all environments of the workspace, and `shop.vn` and `www.shop.vn` are two domains.
+- The trial has its own limits: see [The trial](/en/huong-dan/tai-khoan-va-goi/#the-trial).
+
+## RAM and disk ceilings
+
+A ceiling is the most you allow, not a price. You still pay measured usage, so a high ceiling costs nothing extra while the app doesn't use it. Set it under **Cài đặt** (Settings) → **"Tài nguyên"** (Resources).
+
+| Item | Ceiling | Can change |
+|---|---|---|
+| RAM per app service | 128 MiB to 2 GiB, in 64 MiB steps | Up and down. New production apps start at 512 MiB |
+| Postgres RAM | Up to 2 GiB | Increase only, no restart |
+| Postgres disk | Up to 50 GB | Increase only, no restart |
+
+- If the machine is full the request is refused with [`CAPACITY_UNAVAILABLE`](/en/loi/#capacity_unavailable).
+- Setting an app ceiling below what the app currently uses can get it OOM-killed. The console warns you before you confirm.
+- A running Postgres cannot shrink RAM or disk yet: [Resizing a database](/en/huong-dan/database/#resizing-a-database).
+
+## Low balance and late payment
+
+When the balance runs out, nothing stops mid-cycle. Embra emails you when the balance is low and when it is empty, so you can top up before the invoice is deducted.
+
+If the end-of-cycle invoice is more than the balance, it becomes overdue and the overdue ladder in the [Terms](https://embra.cloud/terms/#goi) applies (Vietnamese):
+
+- No new purchases or new production databases until it is paid.
+- Web apps may be suspended, after notice by email.
+- Databases and backups never stop because of money.
+
+## Old plans (pool)
+
+Workspaces on a pool, Start, Build or Grow plan keep the price they paid until the end of the paid period. These plans are not sold to new accounts. Full rules: [Terms, section 4](https://embra.cloud/terms/#goi) (Vietnamese). A summary:
+
+| Item | Pool plan |
+|---|---|
+| Suggested sizes | **Khởi đầu** (Starter) 768 MiB RAM + 3 GB disk, 249.000đ per month. **Tăng trưởng** (Growth) 2,5 GiB + 15 GB, 649.000đ per month. Includes the data insurance fee |
+| Custom | RAM 20.000đ per 128 MiB (from 512 MiB), disk 10.000đ per GB (from 1 GB, max 50 GB). **Bảo hiểm dữ liệu** (Data insurance) 99.000đ, once per billing account. Each line rounded down to 1.000đ |
+| 14 days overdue | Embra may suspend the workspace after at least 3 working days' notice by email |
+
+### How the pool is split
 
 | Part | Taken from the pool |
 |---|---|
@@ -36,85 +124,20 @@ Each line is rounded down to 1.000đ. Price list and calculator: [embra.cloud/ba
 
 - A deploy that does not make an app take more of the pool is always accepted, including a hotfix or rollback while the pool is over its limit.
 - If the pool is too small, lower another app's size in **Cài đặt** (Settings) → **"Tài nguyên"** (Resources), or increase the pool.
-- A running Postgres can grow RAM and disk within the free part of the pool without a restart: [Resizing a database](/en/huong-dan/database/#resizing-a-database). It cannot shrink yet.
 
-## Limits
-
-| Item | Max | When exceeded |
-|---|---|---|
-| Workers | 2 | No deploy plan can be created |
-| Cron | 5 | No deploy plan can be created |
-| Custom domains | 5 | Adding a domain is refused |
-| PR previews | 1 | New PRs get no preview |
-| Bucket size | The disk given to the bucket | The app gets an S3 error when writing over it |
-
-- Console, CLI or API actions over the limits above are refused with [`QUOTA_EXCEEDED`](/en/loi/#quota_exceeded), and the message names which limit it hit. Embra refuses before doing anything, so running apps and data are not affected.
-- Domains are counted across all environments of the workspace, and `shop.vn` and `www.shop.vn` are two domains.
-- Plans still limit the **number of databases for production apps**. If you go over, the action is refused with `QUOTA_EXCEEDED`, and the message gives the limit.
-- Trial plan: see [The trial](/en/huong-dan/tai-khoan-va-goi/#the-trial).
-
-## How invoices are computed
-
-| Rule | Detail |
-|---|---|
-| Lines | RAM, disk, data insurance, one line each. Total = sum of the lines |
-| Billing period | Starts on the day the pool takes effect (the day the money arrives), repeats on that day every month |
-| Monthly payment | Invoice created on the first day of the period, due in 7 days |
-| Prepaying | Pool plans have no 3, 6 or 12-month prepay yet |
-| Promo credit | Taken off first, up to the pool part, never off the data insurance fee |
-
-To see invoices, open the account menu → **"Thanh toán"** (Billing) → **"Hoá đơn"** (Invoices), then open **"Chi tiết"** (Details) to see each line.
-
-### Example: first month of Khởi đầu
-
-| Line | Calculation | Amount |
-|---|---|---|
-| RAM 768 MiB | 6 × 20.000đ | 120.000đ |
-| Disk 3 GB | 3 × 10.000đ | 30.000đ |
-| Data insurance | | 99.000đ |
-| **Total** | | **249.000đ** |
-
-The pool takes effect when 249.000đ reaches Embra's account. From then on the workspace has no trial deadline; app and data stay as they are.
-
-### Example: increasing the pool mid-period
-
-Period 01/12–31/12/2026 (31 days). On 17/12, the Owner adds 256 MiB RAM (2 × 20.000đ = 40.000đ per month).
-
-| Step | Calculation | Result |
-|---|---|---|
-| Days left, counting today | 17/12 through 31/12 | 15 days |
-| Prorated | 40.000 × 15 / 31 | 19.354đ |
-| **Pay now** | rounded down to 1.000đ | **19.000đ** |
-| Remainder | | 354đ, added to the next period's invoice |
-
-The pool grows when the 19.000đ arrives. If you lower it by 256 MiB again the same day, the unused part counts from tomorrow: 40.000 × 14 / 31, rounded up to 18.065đ into your balance.
-
-## Increasing and lowering the pool
+### Increasing and lowering the pool
 
 Only the **Owner** can change the pool, under **"Thanh toán"** (Billing) → **"Pool của workspace"** (Workspace pool) → **"Đổi pool"** (Change pool). The console shows the amount before you confirm.
 
 | | **"Tăng pool"** (Increase pool) | **"Giảm pool"** (Lower pool) |
 |---|---|---|
 | Takes effect | Once fully paid. Balance is used first | Immediately |
-| Money | Daily-prorated part from today to the end of the period, rounded down to 1.000đ | Unused part from tomorrow to the end of the period, rounded up, into your balance |
+| Money | Daily-prorated part from today to the end of the period, rounded down to 1.000đ. In a 31-day period, adding 256 MiB RAM (40.000đ per month) on day 17 costs 19.000đ | Unused part from tomorrow to the end of the period, rounded up, into your balance |
 | Refused when | The machine has no room ([`CAPACITY_UNAVAILABLE`](/en/loi/#capacity_unavailable)); money that already arrived goes to your balance | The new pool is smaller than the size given to apps and Postgres |
 
 - Embra can't increase and lower at the same time, so change one thing after the other.
 - The transfer code of an increase order works until the end of the period. Money arriving later or not enough goes to your balance; the pool does not change.
 - An overdue invoice does not block increasing or lowering the pool.
-- The size of an existing Postgres cannot shrink.
-
-## How to pay
-
-Embra only accepts **bank transfer via VietQR**, and you don't need a credit card. Each invoice has a QR code, the amount and the transfer note.
-
-If you overpay, lower the pool or delete the workspace mid-period, that money becomes **credit** (balance) and is taken off the next invoice automatically. To get credit back by bank transfer, email hello@embra.cloud.
-
-## If you pay late
-
-:::caution[Suspension after 14 days overdue]
-If an invoice is 14 days overdue, Embra may suspend the workspace after at least 3 working days' notice by email. While suspended: apps stop, the workspace is read-only and cannot be exported; data and backups are kept. The workspace reopens once Embra receives the full amount. Details in the [Terms, sections 4 and 7](https://embra.cloud/terms/#goi) (Vietnamese).
-:::
 
 ## See also
 

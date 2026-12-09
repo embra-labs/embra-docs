@@ -18,7 +18,7 @@ Repo của bạn thì làm theo [Chuẩn bị app](/huong-dan/chuan-bi-app/) tha
 
 1. Mở console, bấm **"Đăng nhập bằng GitHub"**.
 
-Embra tạo workspace dùng thử 7 ngày (1 project, 1 environment, 1 Postgres). Banner **"Dùng thử · xoá sau N ngày"** hiện ở đầu trang.
+Embra tạo workspace dùng thử 14 ngày (1 project, 1 environment, 1 Postgres). Banner **"Dùng thử tới DD/MM · sau đó tính theo usage"** hiện ở đầu trang.
 
 Nếu thấy **"Chưa vào được Embra"**: account GitHub chưa đủ 30 ngày, hoặc hôm nay đã hết lượt dùng thử. Xem [Tài khoản, dùng thử và thanh toán](/huong-dan/tai-khoan-va-goi/#đăng-nhập).
 
@@ -109,9 +109,9 @@ Nếu thấy:
 - Embra từ chối với `ROLLBACK_INCOMPATIBLE`: lần này không xảy ra vì thay đổi chỉ có code. Nó xảy ra nếu bạn rollback về bản trước bước 6 (từ `0003` về bản chỉ có `0001`, `0002`). Cách sửa là commit mới, xem [`ROLLBACK_INCOMPATIBLE`](/loi/#rollback_incompatible).
 - Bấm lần hai không lùi thêm mà đưa bản vừa rời trở lại. Xem [Rollback và khôi phục backup](/huong-dan/rollback-va-khoi-phuc/#bấm-rollback-lần-thứ-hai).
 
-## 8. Giữ app sau 7 ngày dùng thử
+## 8. Sau 14 ngày dùng thử
 
-Chỉ Owner chọn gói và thanh toán được. Chọn gói pool trước khi hết 7 ngày, nếu không workspace bị xoá cùng app, database và backup. Các bước: [Chọn gói và thanh toán](/huong-dan/tai-khoan-va-goi/#chọn-gói-và-thanh-toán).
+Hết dùng thử, workspace vẫn chạy và chuyển sang tính theo usage, data giữ nguyên. Owner nạp tiền vào số dư bằng VietQR: [Nạp tiền bằng VietQR](/huong-dan/tai-khoan-va-goi/#nạp-tiền-bằng-vietqr). Không muốn bị tính tiền thì xoá workspace trước ngày hết dùng thử.
 
 ## Dùng CLI?
 

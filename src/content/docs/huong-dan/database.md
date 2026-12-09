@@ -22,7 +22,7 @@ database = true
 | Connection string | Env var **`DATABASE_URL`**. Đừng tự đặt biến này |
 | Network | Chỉ app trong cùng environment kết nối được, không mở ra internet |
 | Quyền của app | Chỉ **đọc/ghi data** (SELECT, INSERT, UPDATE, DELETE), không tạo hay sửa bảng. Schema chỉ đổi qua migration |
-| Dung lượng, RAM | Lấy từ pool của workspace. Postgres mới có 1,5 GB disk. Tăng sau được: [Đổi cỡ database](#đổi-cỡ-database) |
+| Dung lượng, RAM | Gói usage: trả theo disk đo thật, RAM tính theo dùng thật. Gói pool cũ: lấy từ pool, Postgres mới có 1,5 GB disk. Tăng sau được: [Đổi cỡ database](#đổi-cỡ-database) |
 | Extension | Chưa hỗ trợ (`CREATE EXTENSION`) |
 
 :::note
@@ -31,14 +31,14 @@ Sau này nếu bạn bỏ `database = true` khỏi `embra.toml`, database đang 
 
 ## Đổi cỡ database
 
-Tính năng này dành cho workspace gói pool, ở environment production hoặc staging. Bạn cần quyền đổi cỡ (Owner, Admin hoặc Developer), vai trò khác không thấy nút.
+Tính năng này dành cho workspace gói usage và gói pool, ở environment production hoặc staging. Bạn cần quyền đổi cỡ (Owner, Admin hoặc Developer), vai trò khác không thấy nút.
 
 1. Mở panel của database → khung **"Cỡ database"**.
 2. Bấm **"Đổi cỡ…"**.
 3. Tăng **RAM** (mỗi bước 128 MiB) và/hoặc **Disk** (mỗi bước 1 GB). Hộp thoại hiện **"RAM còn trống"** và **"Disk còn trống"** của pool.
 4. Bấm **"Đổi cỡ"**.
 
-- Bạn chỉ tăng được, và chỉ trong phần còn trống của pool. Nếu pool đã đầy thì tăng pool trước: [Tăng, giảm pool](/huong-dan/goi-gioi-han-va-hoa-don/#tăng-giảm-pool).
+- Bạn chỉ tăng được. Gói usage: tới trần RAM 2 GiB và disk 50 GB ([Trần RAM và disk](/huong-dan/goi-gioi-han-va-hoa-don/#trần-ram-và-disk)). Gói pool cũ: trong phần còn trống của pool, pool đầy thì tăng pool trước ([Tăng, giảm pool](/huong-dan/goi-gioi-han-va-hoa-don/#tăng-giảm-pool)).
 - Đổi cỡ không khởi động lại Postgres (hộp thoại ghi **"Khởi động lại"**: **Không**).
 - `shared_buffers` chỉ áp ở lần Postgres khởi động kế tiếp. Trước đó RAM cấp thêm đã có, nhưng `shared_buffers` vẫn giữ giá trị cũ.
 - Embra **chưa giảm cỡ được**, cả RAM lẫn disk.

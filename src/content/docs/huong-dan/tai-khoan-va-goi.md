@@ -1,24 +1,22 @@
 ---
 title: Tài khoản, dùng thử và thanh toán
-description: Login, gói dùng thử 7 ngày, chọn gói trả phí, thanh toán bằng VietQR.
+description: Login, dùng thử 14 ngày rồi tính theo usage, nạp tiền bằng VietQR, gói pool cũ.
 sidebar:
   order: 1
 ---
 
 ## Đăng nhập
 
-Vào console và bấm **"Đăng nhập bằng GitHub"**. Ở lần login đầu tiên, Embra tạo cho bạn một **workspace dùng thử** mang tên account GitHub, và bạn là Owner của workspace đó.
+Vào console và bấm **"Đăng nhập bằng GitHub"** hoặc **"Đăng nhập bằng Google"**. Ở lần login đầu tiên, Embra tạo cho bạn một **workspace dùng thử** 14 ngày, và bạn là Owner của workspace đó.
 
 | Quy tắc | Chi tiết |
 |---|---|
 | Tuổi account GitHub | Ít nhất **30 ngày**. Account mới hơn: gửi username GitHub tới hello@embra.cloud để được mở riêng |
 | Lượt dùng thử | Số lượt dùng thử mới mỗi ngày có giới hạn |
-| **"Đăng nhập bằng Google"** | Chỉ cho người được mời vào workspace có sẵn. Google không tạo workspace dùng thử |
 | Email GitHub đang có lời mời | Bạn vào thẳng workspace đó và **không** nhận gói dùng thử |
 
 Gặp **"Chưa vào được Embra"**? Có ba khả năng:
 
-- Bạn login Google bằng email chưa được mời. Nhờ Owner mời đúng email đó.
 - Account GitHub chưa đủ 30 ngày.
 - Hôm nay đã hết lượt dùng thử. Bạn thử lại vào hôm sau.
 
@@ -28,29 +26,47 @@ Cần giúp thì email hello@embra.cloud.
 
 | Mục | Dùng thử |
 |---|---|
-| Thời hạn | 7 ngày |
+| Thời hạn | 14 ngày |
 | Số lần | **Một lần mỗi account** |
 | App | 1 project, 1 environment (production) |
 | Postgres | 1 |
 | Domain riêng, preview theo PR, cron | Không có |
 
-Banner **"Dùng thử · xoá sau N ngày"** cho bạn biết còn bao nhiêu ngày.
+Banner **"Dùng thử tới DD/MM · sau đó tính theo usage"** cho biết ngày hết dùng thử.
 
-:::caution[Hết 7 ngày là xoá]
-Khi hết hạn, mọi thao tác bị chặn, kể cả xem. Sau đó **toàn bộ workspace bị xoá**, gồm app, database và backup. Nếu bạn chưa chọn gói thì không có thời gian ân hạn. Nếu bạn đã chọn gói trước khi hết hạn thì Embra giữ workspace thêm **72 giờ** để chờ tiền về, và Owner vẫn thấy mã chuyển khoản và QR trên màn hình hết hạn.
+Hết 14 ngày, workspace vẫn chạy và chuyển sang [giá theo usage](/huong-dan/goi-gioi-han-va-hoa-don/). App và data giữ nguyên, Embra không xoá gì. Chu kỳ thanh toán đầu tiên bắt đầu từ ngày hết dùng thử.
 
-Muốn giữ app thì **chọn gói và chuyển khoản trước khi hết hạn**. Embra gửi cảnh báo 24 giờ trước. Nếu bạn chỉ cần lấy data thì export ở **Cài đặt → Dữ liệu → Export** trước thời hạn.
-:::
+- Embra gửi email 72 giờ trước: "Dùng thử của <workspace> hết ngày DD/MM — sau đó tính theo usage".
+- Không muốn bị tính tiền thì xoá workspace trước ngày đó. Cần lấy data thì export ở **Cài đặt → Dữ liệu → Export**.
+- Workspace tạo trước 08/12/2026 vẫn dùng thử 7 ngày theo [Điều khoản, mục 3](https://embra.cloud/terms/#dung-thu).
 
-## Sau khi workspace bị xoá
+## Workspace mới sau khi workspace cũ kết thúc
 
-Khi mọi workspace của bạn đã bị xoá (bạn tự xoá, hoặc dùng thử hết hạn và bị dọn), lần login sau Embra mở cho bạn một workspace **"Chưa có gói"** và bạn là Owner. Embra không cho dùng thử lần hai.
+Bạn đã từng có workspace và nó đã kết thúc (bạn tự xoá, hoặc gói cũ hết hạn) thì lần mở workspace mới Embra không cho dùng thử lần hai. Workspace mới chạy thẳng theo usage, và dùng lại tài khoản usage cũ của bạn nếu có. Chu kỳ thanh toán bắt đầu từ ngày bạn mở workspace.
 
-- Workspace "Chưa có gói" không tạo được project, environment hay fork: lỗi [`PLAN_REQUIRED`](/loi/#plan_required).
-- Bạn chọn gói và chuyển khoản như hướng dẫn bên dưới. Khi tiền về, gói có hiệu lực và bạn tạo project được ngay.
 - Data của workspace đã xoá không khôi phục lại được.
 
-## Chọn gói và thanh toán
+## Nạp tiền bằng VietQR
+
+Chỉ **Owner** nạp được, và chỉ trên browser. Embra nhận chuyển khoản ngân hàng, không cần thẻ.
+
+1. Mở menu tài khoản → **"Thanh toán"**.
+2. Ở thẻ **"Dự kiến tháng này"**, bấm **"Nạp tiền"**.
+3. Chọn nhanh một mức **"Nạp {số tiền}"**, hoặc nhập vào ô **"Số tiền (₫)"**. Console ghi giới hạn: từ 100.000 ₫ đến 500.000.000 ₫.
+4. Bấm **"Tạo mã QR"**.
+5. Quét mã bằng app ngân hàng, hoặc chuyển khoản tay đúng **số tiền** và **nội dung chuyển khoản** hiển thị (có nút **"Chép"**).
+6. Chờ console hiện **"Đã nhận tiền"**, rồi bấm **"Đóng"**.
+
+- Thường dưới một phút Embra tự xác nhận, tiền vào số dư. Nếu hệ thống chưa tự xác nhận được thì đội Embra xác nhận tay trong giờ làm việc.
+- Cuối mỗi chu kỳ, Embra trừ hoá đơn vào số dư. Số dư thấp hoặc hết thì Embra gửi email, và không dừng gì giữa chu kỳ. Chi tiết: [Gói, giới hạn và hoá đơn](/huong-dan/goi-gioi-han-va-hoa-don/#nếu-số-dư-thấp-hoặc-chậm-thanh-toán).
+- Muốn nhận lại số dư chưa dùng bằng chuyển khoản thì email hello@embra.cloud.
+- Admin xem được billing nhưng không nạp tiền được. Xem [Thành viên và phân quyền](/workspace/phan-quyen/).
+
+## Gói pool cũ
+
+Workspace đang trả phí theo gói pool chọn và đổi gói như sau. Gói pool không bán cho tài khoản mới.
+
+### Chọn gói và thanh toán
 
 Chỉ **Owner** chọn gói được, và chỉ trên browser.
 
@@ -69,7 +85,8 @@ Chỉ **Owner** chọn gói được, và chỉ trên browser.
 - Trạng thái hoá đơn ở mục **"Hoá đơn"**: Chưa thanh toán, Đang đối soát, Đã thanh toán hoặc Quá hạn.
 - Admin xem được billing nhưng không chọn gói hay thanh toán được. Xem [Thành viên và phân quyền](/workspace/phan-quyen/).
 
-## Đổi pool khi đã trả phí
+
+### Đổi pool khi đã trả phí
 
 Mở **"Thanh toán"** → **"Pool của workspace"** → **"Đổi pool"**, chỉnh RAM hoặc disk, rồi bấm **"Tăng pool"** hoặc **"Giảm pool"**. Console ghi số tiền trước khi bạn xác nhận.
 

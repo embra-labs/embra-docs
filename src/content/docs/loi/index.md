@@ -684,7 +684,7 @@ Việc bạn vừa làm sẽ vượt giới hạn của gói hoặc của server
 
 <!-- /reason-meta -->
 
-Gói dùng thử đã hết 7 ngày. Console hiện **"Dùng thử đã hết hạn"**.
+Gói dùng thử đã hết hạn (7 ngày với workspace tạo trước 08/12/2026; workspace mới dùng thử 14 ngày rồi chuyển sang tính theo usage, không hiện lỗi này). Console hiện **"Dùng thử đã hết hạn"**.
 
 Câu lỗi: `Gói dùng thử đã hết hạn: mọi request tới workspace này bị từ chối và dữ liệu sắp bị xoá. Dữ liệu cần lấy phải export trước hạn.`
 
@@ -713,7 +713,7 @@ Embra chưa cho account này đăng ký hoặc vào workspace. Console hiện **
 
 | Câu lỗi | Cách xử lý |
 |---|---|
-| `Email Google này chưa được mời vào workspace nào. …` | Login Google chỉ dành cho người được mời. Nhờ Owner mời đúng email đó, hoặc login bằng GitHub |
+| `Email Google này chưa được mời vào workspace nào. …` | Nhờ Owner mời đúng email đó, hoặc login bằng GitHub |
 | `Tài khoản GitHub phải được tạo ít nhất … ngày trước mới đăng ký dùng thử được.` | Gửi username GitHub tới hello@embra.cloud để được mở riêng |
 | `Đợt dùng thử hôm nay đã đầy. …` | Thử lại hôm sau, hoặc email hello@embra.cloud để được mời |
 | `Đăng ký dùng thử đang đóng. …` | Email hello@embra.cloud để được mời |

@@ -9,7 +9,7 @@ App trên Embra không ghi file ra disk được, trừ `/tmp`, và `/tmp` mất
 
 ## Dung lượng bucket
 
-Mỗi environment có **1 bucket**. Mỗi bucket lấy **512 MiB** từ disk của pool (gói dùng thử: 1 GiB). Nếu pool không còn đủ disk thì không tạo được bucket. Khi đó bạn tăng pool, xem [Gói, giới hạn và hoá đơn](/huong-dan/goi-gioi-han-va-hoa-don/#pool-chia-thế-nào).
+Mỗi environment có **1 bucket**. Gói usage tính bucket 3.500đ mỗi GB dùng thật: [Gói, giới hạn và hoá đơn](/huong-dan/goi-gioi-han-va-hoa-don/#giá). Gói pool cũ: mỗi bucket lấy **512 MiB** từ disk của pool (gói dùng thử: 1 GiB), pool hết disk thì không tạo được bucket ([Pool chia thế nào](/huong-dan/goi-gioi-han-va-hoa-don/#pool-chia-thế-nào)).
 
 Ghi vượt dung lượng thì bị từ chối. Bucket được backup mỗi đêm, nhưng khác Postgres, bạn không restore về một thời điểm tuỳ ý được.
 
