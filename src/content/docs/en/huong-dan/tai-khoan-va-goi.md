@@ -13,7 +13,7 @@ Open the console and click **"Đăng nhập bằng GitHub"** (sign in with GitHu
 |---|---|
 | GitHub account age | At least **30 days**. Newer account: email your GitHub username to hello@embra.cloud to have it let in individually |
 | Trials | The number of new trials per day is limited |
-| **"Đăng nhập bằng Google"** (sign in with Google) | Only for people invited to an existing workspace. Google sign-in never creates a trial workspace. A Google account that already exists but has no workspace left can open a new one, which starts directly on usage pricing |
+| **"Đăng nhập bằng Google"** (sign in with Google) | Only for people invited to an existing workspace. Google sign-in never creates a trial workspace. A Google account with no workspace left can open a new one, billed on usage from the start |
 | GitHub email with a pending invite | You go straight into that workspace and do **not** get a trial |
 
 Seeing **"Chưa vào được Embra"** (you can't sign in yet)? Three possible reasons:

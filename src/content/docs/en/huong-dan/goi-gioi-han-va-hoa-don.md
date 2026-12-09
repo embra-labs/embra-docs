@@ -38,7 +38,7 @@ Invoice = account fee + databases + RAM, plus disk, bucket and egress if you use
 
 RAM, disk, egress and bucket count for every workspace, including previews and forks.
 
-The cycle starts on the day the trial ends. A returning user who opens a new workspace starts the cycle on the day they open it. To see what has accrued, open **"Thanh toán"** (Billing) and read the **"Dự kiến tháng này"** (estimate this month) card. It is an estimate from measured usage; the real invoice follows usage at the end of the cycle.
+The cycle starts on the day the trial ends. If you had a workspace before and open a new one, the cycle starts on the day you open it. To see what has accrued, open **"Thanh toán"** (Billing) and read the **"Dự kiến tháng này"** (estimate this month) card. It is an estimate from measured usage; the real invoice follows usage at the end of the cycle.
 
 ### Example: small app
 
@@ -95,7 +95,7 @@ A ceiling is the most you allow, not a price. You still pay measured usage, so a
 
 ## Low balance and late payment
 
-When the balance runs out, nothing stops mid-cycle. Embra emails you when the balance is low and when it is empty, so you can top up before the invoice is deducted.
+If the balance runs out mid-cycle, Embra stops nothing. Embra emails you when the balance is low and when it is empty, so you have time to top up before the invoice is deducted.
 
 If the end-of-cycle invoice is more than the balance, it becomes overdue and the overdue ladder in the [Terms](https://embra.cloud/terms/#goi) applies (Vietnamese):
 

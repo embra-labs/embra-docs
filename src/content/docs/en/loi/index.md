@@ -684,7 +684,7 @@ What you just did would go over a limit of your plan or of the server, so Embra 
 
 <!-- /reason-meta -->
 
-Your trial has ended (7 days for workspaces created before 08/12/2026; a new workspace has a 14-day trial and then switches to usage pricing, without this error). The console shows **"Dùng thử đã hết hạn"** (trial expired).
+Your 7-day trial has ended. Only workspaces created before 08/12/2026 get this error; a new workspace switches to usage pricing after its 14-day trial and is not blocked. The console shows **"Dùng thử đã hết hạn"** (trial expired).
 
 Sentence: `Gói dùng thử đã hết hạn: mọi request tới workspace này bị từ chối và dữ liệu sắp bị xoá. Dữ liệu cần lấy phải export trước hạn.`
 

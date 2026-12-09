@@ -38,7 +38,7 @@ Hoá đơn = phí tài khoản + database + RAM, cộng disk, bucket và egress 
 
 RAM, disk, egress và bucket tính cho mọi workspace, kể cả preview và fork.
 
-Chu kỳ bắt đầu từ ngày hết dùng thử. Người dùng quay lại mở workspace mới thì chu kỳ bắt đầu từ ngày mở. Để xem số đang phát sinh, mở **"Thanh toán"** và đọc thẻ **"Dự kiến tháng này"**. Đây là ước tính từ usage đã đo, hoá đơn thật theo usage cuối chu kỳ.
+Chu kỳ bắt đầu từ ngày hết dùng thử. Nếu bạn đã từng có workspace và giờ mở workspace mới thì chu kỳ bắt đầu từ ngày mở. Để xem số đang phát sinh, mở **"Thanh toán"** và đọc thẻ **"Dự kiến tháng này"**. Đây là ước tính từ usage đã đo, hoá đơn thật theo usage cuối chu kỳ.
 
 ### Ví dụ: app nhỏ
 
@@ -95,7 +95,7 @@ Trần là mức tối đa bạn cho phép, không phải giá. Bạn vẫn tr�
 
 ## Nếu số dư thấp hoặc chậm thanh toán
 
-Hết số dư thì không có gì dừng giữa chu kỳ. Embra gửi email khi số dư thấp và khi hết, nên bạn nạp thêm kịp trước ngày trừ hoá đơn.
+Hết số dư giữa chu kỳ thì Embra không dừng gì cả. Embra gửi email khi số dư thấp và khi hết, để bạn kịp nạp thêm trước ngày trừ hoá đơn.
 
 Hoá đơn cuối chu kỳ không đủ số dư để trừ thì thành hoá đơn quá hạn, và Embra áp dụng thang quá hạn trong [Điều khoản](https://embra.cloud/terms/#goi):
 
