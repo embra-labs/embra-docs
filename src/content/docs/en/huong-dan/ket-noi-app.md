@@ -66,7 +66,7 @@ Steps on the console:
 <summary>Tokens, lifetime and a granter whose role changes</summary>
 
 - An access token lasts 1 hour; a refresh token lasts 30 days and rotates on every use. The client refreshes by itself; you don't see it. The connection has no lifetime of its own: it lives until you revoke it.
-- An app never has more rights than its granter's current role. If the granter is demoted to Viewer the app can only read; if they're removed from the workspace the app loses access on the next request.
+- An app never has more rights than its granter's current role. If the granter is demoted to Viewer, an app with any write scope (**Build**, **Deploy**, **Fork**) stops working entirely; only an app with just **Đọc** (Read) can still read. If they're removed from the workspace the app loses access on the next request.
 - What the app does (builds, plans) shows in **Hoạt động** with "qua `<app name>`" (via).
 
 </details>
@@ -88,7 +88,7 @@ An app that calls these gets `FORBIDDEN_SCOPE`: "Ứng dụng đã kết nối k
 |---|---|
 | The consent page says "Yêu cầu hết hạn hoặc đã dùng" (request expired or already used) | A connection request lives 10 minutes and works once. Start the connection again from the client |
 | "Ứng dụng chưa được cấp quyền `embra:build`…" ([`FORBIDDEN_SCOPE`](/en/loi/#forbidden_scope)) | The app lacks the scope for the tool it just called. Revoke, connect again and tick that scope |
-| The app reports 401 | The connection was revoked (or its granter left the workspace). Connect again |
+| The app reports 401 | The connection was revoked, its granter left the workspace, or its granter was demoted to Viewer while the app has a write scope. Connect again (a Viewer can only grant **Đọc**) |
 | An app's production plan stops at waiting for approval | By design. An Owner or Admin approves on the web: [Staging, production and approval](/en/huong-dan/staging-production-va-duyet/) |
 
 ## See also

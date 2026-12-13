@@ -66,7 +66,7 @@ Các bước trên console:
 <summary>Token, hạn và người cấp bị đổi role</summary>
 
 - Access token sống 1 giờ, refresh token 30 ngày và xoay vòng mỗi lần dùng. Client tự làm mới; bạn không thấy bước này. Kết nối không có hạn riêng: nó sống tới khi bạn thu hồi.
-- Quyền thật của app không vượt quá role hiện tại của người cấp. Người cấp bị hạ xuống Viewer thì app chỉ còn đọc; bị gỡ khỏi workspace thì app mất quyền ở request kế tiếp.
+- Quyền thật của app không vượt quá role hiện tại của người cấp. Người cấp bị hạ xuống Viewer thì app có bất kỳ quyền ghi nào (**Build**, **Deploy**, **Fork**) ngừng hoạt động hẳn; chỉ app chỉ có quyền **Đọc** còn đọc được. Bị gỡ khỏi workspace thì app mất quyền ở request kế tiếp.
 - Việc app làm (build, plan) hiện trong **Hoạt động** kèm "qua `<tên app>`".
 
 </details>
@@ -88,7 +88,7 @@ App gọi vào các việc này nhận `FORBIDDEN_SCOPE`: "Ứng dụng đã k�
 |---|---|
 | Trang đồng ý báo "Yêu cầu hết hạn hoặc đã dùng" | Yêu cầu kết nối sống 10 phút và dùng một lần. Bắt đầu kết nối lại từ client |
 | "Ứng dụng chưa được cấp quyền `embra:build`…" ([`FORBIDDEN_SCOPE`](/loi/#forbidden_scope)) | App thiếu quyền cho tool vừa gọi. Thu hồi, kết nối lại và tích quyền đó |
-| App báo 401 | Kết nối đã bị thu hồi (hoặc người cấp đã rời workspace). Kết nối lại |
+| App báo 401 | Kết nối đã bị thu hồi, người cấp đã rời workspace, hoặc người cấp bị hạ xuống Viewer trong khi app có quyền ghi. Kết nối lại (người cấp là Viewer chỉ cấp được **Đọc**) |
 | Plan production của app dừng ở chờ duyệt | Đúng thiết kế. Owner hoặc Admin duyệt trên web: [Staging, production và duyệt](/huong-dan/staging-production-va-duyet/) |
 
 ## Xem thêm

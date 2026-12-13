@@ -104,7 +104,7 @@ Claude Code, Cursor and Codex can run terminal commands. When the agent types `e
 | `embra login` token | Actions |
 |---|---|
 | Refused (`HUMAN_REQUIRED`) | Approve, export, create tokens, delete the workspace, turn on auto-deploy, buy staging. On **production**: delete an environment, roll back, import a database, set or delete secrets, domains, pause, change the GitHub source, get `db url` |
-| Still allowed | Build, deploy `dev` and staging, create production plans (they always wait, reason **Đề xuất qua token**, proposed via token), read logs and metrics, secrets and the rest on staging and preview |
+| Still allowed | Build, deploy `dev` and staging, create production plans (they wait, unless the owner turned on auto-deploy; reason **Đề xuất qua token**, proposed via token), read logs and metrics, secrets and the rest on staging and preview |
 
 When refused, the CLI also prints a line `làm trên web console: <URL>` (do it on the web console). An agent that gets `HUMAN_REQUIRED` stops and tells you.
 

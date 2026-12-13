@@ -20,7 +20,7 @@ Run `embra <command> --help` to see every flag. Add `--json` for machine-readabl
 | `embra logout` | Revoke the token on the server, then remove it from the config. If the revoke fails it still removes it locally and prints a warning with the console link |
 | `embra workspace show` | Show the workspace and the token's permissions |
 | `embra workspace rename <new name>` | Rename the workspace (owner only). The ID, app addresses and tokens stay the same |
-| `embra token create --scope <dev\|viewer\|agent\|ci> --name <name> --ttl <ttl>` | Create a token (printed once). `--ttl` is required, at most `90d`. Web only: with an `embra login` token the command is refused (`HUMAN_REQUIRED`) |
+| `embra token create --scope <dev\|viewer\|agent\|ci> --name <name> --ttl <ttl>` | Create a token (printed once). `--ttl` is required, at most `90d`. Customers can't create one yet: the command is refused with an `embra login` token (`HUMAN_REQUIRED`) and the console has no create-token button. Only `embra login --agent` issues a token |
 | `embra token list` / `revoke <token_id>` | List or revoke tokens |
 | `embra members list` | List members and invitations (Owner, Admin). Inviting, changing roles and removing: on the web |
 

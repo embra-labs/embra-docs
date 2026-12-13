@@ -686,9 +686,11 @@ Việc bạn vừa làm sẽ vượt giới hạn của gói hoặc của server
 
 Thao tác này làm tăng chi phí cố định của tài khoản, và dự báo hoá đơn chu kỳ sau thao tác vượt trần chi tiêu chủ tài khoản đã đặt, nên Embra từ chối trước khi làm. Câu lỗi ghi dự báo và trần, ví dụ "Thao tác này đưa dự báo hoá đơn chu kỳ lên … đ, vượt trần chi tiêu … đ của tài khoản."
 
+Câu lỗi có hai dạng. Dạng thứ hai nói phần phí cố định của chu kỳ kế tiếp (phí tài khoản và database, không bị cắt khi chạm trần) đã vượt trần: "Phí cố định mỗi chu kỳ … sau thao tác này là … đ, vượt trần chi tiêu … đ của tài khoản."
+
 Hay gặp khi tạo database production, tăng RAM của app, hoặc đổi cỡ database. Token và agent cũng bị chặn như người, vì trần là của chủ tài khoản.
 
-Cách xử lý: chủ tài khoản nâng trần ở trang **Thanh toán** trên console rồi làm lại. Trần mới có hiệu lực từ 00:00 hôm sau, nên làm lại vào ngày hôm sau. Nâng hoặc bỏ trần chỉ làm trên web; hạ trần thì token nào của chủ tài khoản cũng làm được.
+Cách xử lý: console chưa có chỗ nâng trần, dù câu lỗi nhắc trang **Thanh toán**. `embra billing cap set` để nâng hoặc bỏ trần cũng bị từ chối với [`HUMAN_REQUIRED`](#human_required). Liên hệ đội Embra qua hello@embra.cloud, kèm `operation_id` (nếu có), workspace và giờ xảy ra. Trần mới (khi được nâng) có hiệu lực từ 00:00 hôm sau. Hạ trần thì token của chủ tài khoản làm được, trừ token `viewer` và `ci`.
 
 **Data an toàn?** Có. Embra từ chối trước khi làm, app và database đang chạy giữ nguyên. Retry ngay không giúp gì: dự báo chưa đổi.
 
@@ -909,7 +911,7 @@ Role hoặc token của bạn không có quyền làm việc này, nên Embra t�
 
 <!-- /reason-meta -->
 
-Việc này chỉ làm trên web console, nhưng request của bạn dùng token (token máy, token `embra login` hoặc app kết nối), nên Embra từ chối. Đó là approve, export, tạo token, xoá workspace, bật tự deploy, mua staging; trên production còn xoá environment, rollback, import database, đặt hoặc xoá secret, domain, pause, đổi nguồn GitHub và lấy `db url`. Mở link CLI in ở dòng `làm trên web console:`, hoặc làm trong console. Chạy lại `embra login` không giúp. Xem [Việc cần người thật](/workspace/phan-quyen/#việc-cần-người-thật).
+Việc này chỉ làm trên web console, nhưng request của bạn dùng token `embra login` của Owner hoặc Admin, hoặc token máy mang quyền người, nên Embra từ chối. (Token `agent` và app kết nối nhận `FORBIDDEN_SCOPE` trước; Developer dùng token `embra login` để approve cũng nhận `FORBIDDEN_SCOPE`.) Đó là approve, export, tạo token, xoá workspace, bật tự deploy, mua staging; trên production còn xoá environment, rollback, import database, đặt hoặc xoá secret, domain, pause, đổi nguồn GitHub và lấy `db url`. Mở link CLI in ở dòng `làm trên web console:`, hoặc làm trong console. Với việc chỉ làm trên web, chạy lại `embra login` không giúp. Một số việc người dùng token máy (ví dụ xem usage của account) thì máy chủ bảo chạy `embra login` bằng tài khoản người. Xem [Việc cần người thật](/workspace/phan-quyen/#việc-cần-người-thật).
 
 Nếu bạn là AI agent: dừng ở đây và báo người dùng tự làm trên web. Đừng chạy `embra login`, đừng xin mã đăng nhập CLI. Lỗi này nghĩa là việc đó dành cho người.
 

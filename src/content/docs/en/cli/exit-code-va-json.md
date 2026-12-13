@@ -84,7 +84,7 @@ The CLI never sends a token to an `http://` API on another machine (only `https:
 
 ## CI example
 
-A `ci` token can only read and run migration rehearsals; it cannot build or deploy ([Members and permissions](/en/workspace/phan-quyen/)). The natural CI job: run a rehearsal on every pull request to catch broken migrations before merge. Pass the token via `EMBRA_TOKEN`.
+A `ci` token can only read and run migration rehearsals; it cannot build or deploy ([Members and permissions](/en/workspace/phan-quyen/)). The natural CI job: run a rehearsal on every pull request to catch broken migrations before merge. Customers can't create a `ci` token themselves yet (see [`embra token create`](/en/cli/lenh/)); once you have one, pass it via `EMBRA_TOKEN`.
 
 ```sh
 #!/usr/bin/env bash

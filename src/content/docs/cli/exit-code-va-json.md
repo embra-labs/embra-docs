@@ -83,7 +83,7 @@ CLI không gửi token tới API `http://` trên máy khác (chỉ `https://`, h
 
 ## Ví dụ CI
 
-Token `ci` chỉ đọc và chạy rehearsal migration, không build, không deploy ([Thành viên và phân quyền](/workspace/phan-quyen/)). Việc hợp nhất cho CI: chạy rehearsal mỗi pull request để bắt migration lỗi trước khi merge. Đặt token qua `EMBRA_TOKEN`.
+Token `ci` chỉ đọc và chạy rehearsal migration, không build, không deploy ([Thành viên và phân quyền](/workspace/phan-quyen/)). Việc hợp nhất cho CI: chạy rehearsal mỗi pull request để bắt migration lỗi trước khi merge. Hiện khách chưa tự tạo được token `ci` (xem [`embra token create`](/cli/lenh/)); khi có token thì đặt qua `EMBRA_TOKEN`.
 
 ```sh
 #!/usr/bin/env bash

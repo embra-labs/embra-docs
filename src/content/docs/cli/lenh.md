@@ -20,7 +20,7 @@ Chạy `embra <lệnh> --help` để xem đủ flag. Thêm `--json` để lấy 
 | `embra logout` | Thu hồi token ở máy chủ rồi xoá khỏi config. Thu hồi không được thì vẫn xoá trên máy và in cảnh báo kèm link console |
 | `embra workspace show` | Xem workspace và permission của token |
 | `embra workspace rename <tên mới>` | Đổi tên workspace (chỉ owner). ID, địa chỉ app và token giữ nguyên |
-| `embra token create --scope <dev\|viewer\|agent\|ci> --name <name> --ttl <ttl>` | Tạo token (in một lần). `--ttl` bắt buộc, tối đa `90d`. Chỉ web: bằng token `embra login` lệnh bị từ chối (`HUMAN_REQUIRED`) |
+| `embra token create --scope <dev\|viewer\|agent\|ci> --name <name> --ttl <ttl>` | Tạo token (in một lần). `--ttl` bắt buộc, tối đa `90d`. Khách chưa tự tạo được: lệnh bị từ chối với token `embra login` (`HUMAN_REQUIRED`) và console chưa có nút tạo token. Chỉ `embra login --agent` cấp được token |
 | `embra token list` / `revoke <token_id>` | Liệt kê, thu hồi token |
 | `embra members list` | Liệt kê thành viên và lời mời (Owner, Admin). Mời, đổi role, gỡ: làm trên web |
 

@@ -42,7 +42,7 @@ Trong CLI và API, role Developer tên là `dev`.
 | Xem **tên** secret (không bao giờ thấy giá trị) | ✓ | ✓ | ✓ | | ✓ | | |
 | Đặt, thu hồi secret | ✓ | ✓ | ✓ | | | | Production: chỉ web |
 | Xem URL database (có mật khẩu) | ✓ | ✓ | ✓ | | | | Production: chỉ web |
-| Tạo project, environment, database, bucket | ✓ | ✓ | ✓ | | | | |
+| Tạo project, environment, database, bucket | ✓ | ✓ | ✓ | | | | Staging tính tiền: chỉ Owner, chỉ web |
 | Nối hoặc đổi repo GitHub của environment | ✓ | ✓ | ✓ | | | | Production: chỉ web |
 | Build, upload thư mục (`embra up`) | ✓ | ✓ | ✓ | | ✓ | | |
 | Diễn tập migration | ✓ | ✓ | ✓ | | ✓ | ✓ | |
@@ -85,7 +85,7 @@ Trong CLI và API, role Developer tên là `dev`.
 |---|---|
 | Deploy production | **Mặc định mọi plan chờ Owner hoặc Admin approve, kể cả không có migration.** Plan chờ có hạn (mặc định 24 giờ), quá hạn phải tạo plan mới. Ngoại lệ do owner bật: [Cho agent tự deploy code](#cho-agent-tự-deploy-code) |
 | Deploy staging, preview | Chạy ngay, trừ khi migration thuộc loại cần người xem: khi đó plan cũng chờ approve |
-| Plan tạo qua token (CLI, token máy, app kết nối) | **Luôn chờ approve**, lý do ghi **Đề xuất qua token**. Chỉ đi thẳng được khi owner bật công tắc tự deploy cho agent và plan đủ điều kiện |
+| Plan tạo qua token (CLI, token máy, app kết nối) | **Luôn chờ approve**, lý do ghi **Đề xuất qua token**, **AI agent đề xuất** (token `agent`, app kết nối có quyền ghi) hoặc **Token máy**. Chỉ đi thẳng được khi owner bật công tắc tự deploy cho agent và plan đủ điều kiện |
 | Developer, AI agent | **Tạo** được plan production, không bao giờ **approve** được |
 | Restore về một thời điểm | Hai bước: Developer trở lên đề xuất → Embra restore ra database mới → Owner hoặc Admin xem rồi approve mới chuyển sang |
 | Rollback code | **Không cần approve**, vì chỉ chạy lại code đã được approve và từng chạy ở environment đó. Production thì chỉ làm trên web. Embra từ chối nếu không an toàn (migration đã đi tiếp, secret đã bị thu hồi) |
@@ -111,8 +111,8 @@ Bốn kênh vào Embra, và việc mỗi kênh làm được:
 
 Ô trống = bị từ chối. Staging, preview và fork vẫn làm được bằng token theo role.
 
-- **Token `embra login` là token của bạn, nhưng process nào trên máy bạn cũng đọc được**, kể cả AI agent. Vì vậy từ 09/12/2026 Embra chặn nó ở mọi việc trong bảng trên giống token máy. Việc bị chặn trả [`HUMAN_REQUIRED`](/loi/#human_required); CLI in thêm dòng `làm trên web console: <URL>`. Xem [Agent chạy CLI trong terminal của bạn](/huong-dan/ai-agent/#agent-chạy-cli-trong-terminal-của-bạn).
-- **Token máy** gồm token tạo bằng `embra token create`, token `embra login --agent` và token cài đặt ban đầu. Token máy bị lộ trong file hay log CI cũng không approve, xoá production hay export data được.
+- **Token `embra login` là token của bạn, nhưng process nào trên máy bạn cũng đọc được**, kể cả AI agent. Vì vậy từ 09/12/2026 Embra chặn nó ở mọi việc trong bảng trên giống token máy. Owner hoặc Admin chạy việc bị chặn bằng token này nhận [`HUMAN_REQUIRED`](/loi/#human_required) và CLI in thêm dòng `làm trên web console: <URL>`; Developer nhận `FORBIDDEN_SCOPE` vì role không đủ. Xem [Agent chạy CLI trong terminal của bạn](/huong-dan/ai-agent/#agent-chạy-cli-trong-terminal-của-bạn).
+- **Token máy** gồm token `embra login --agent` (scope `agent`), token tạo bằng `embra token create` và token cài đặt ban đầu. Khách chưa tự tạo được token máy kiểu `ci` (xem [Token](#token)). Token máy bị lộ trong file hay log CI cũng không approve, xoá production hay export data được.
 - **App OAuth** chỉ gọi được một danh sách thao tác cố định (đọc, build, plan, rehearsal, fork). Thao tác ngoài danh sách bị từ chối: [Kết nối Claude.ai, Claude Code, Cursor… qua MCP remote](/huong-dan/ket-noi-app/).
 
 ## Cho agent tự deploy code
@@ -149,8 +149,9 @@ Plan không bị từ chối. Nó chờ approve, và trang plan ghi lý do:
 
 | Lý do hiện trên console | Mã | Nghĩa | Làm gì |
 |---|---|---|---|
-| Đề xuất qua token | `proposed_by_token` | Plan đến từ token CLI. Hiện kèm các lý do khác bên dưới | Approve trên web |
-| Token máy | `machine_token` | Plan đến từ token máy | Approve trên web |
+| AI agent đề xuất | `proposed_by_agent` | Plan đến từ token `agent` (`embra login --agent`, `embra mcp`) hoặc app kết nối có quyền ghi | Approve trên web |
+| Đề xuất qua token | `proposed_by_token` | Plan đến từ token `embra login` của Owner, Admin hoặc Developer | Approve trên web |
+| Token máy | `machine_token` | Plan đến từ token máy mang quyền người (không phải `agent`) | Approve trên web |
 | Chưa bật tự deploy | `token_auto_deploy_off` | Owner chưa bật công tắc | Approve, hoặc owner bật công tắc |
 | Không build từ git | `token_not_git_build` | Không phải build của commit đầu nhánh đang theo dõi (upload thư mục, commit chọn tay, env đổi nhánh giữa chừng) | Push lên nhánh theo dõi rồi build lại, hoặc approve |
 | Quá 6 lần/giờ | `token_auto_deploy_rate` | Đã có 6 lần tự deploy ở environment này trong 60 phút | Chờ lần cũ nhất ra khỏi cửa sổ 60 phút, hoặc approve |
@@ -163,7 +164,7 @@ Plan không bị từ chối. Nó chờ approve, và trang plan ghi lý do:
 - Mọi owner nhận một **email** ngay: project, environment, commit (7 ký tự), link GitHub so sánh với bản đang chạy trước đó, token hoặc app đề xuất, giờ, nút **Mở environment**. Đây là email bảo mật, không tắt được.
 - Operation ghi "Tự deploy qua token hoặc ứng dụng đã kết nối", và danh sách deploy hiện **Tự deploy · qua `<tên>`**. Mỗi lần đổi công tắc, **Hoạt động** ghi một dòng.
 - Bản chạy sai thì rollback một lần bấm trên console: [Rollback](/huong-dan/rollback-va-khoi-phuc/).
-- Agent không tự approve plan của mình, không tạo token, không bật công tắc được: các việc đó bị từ chối `HUMAN_REQUIRED` (token) hoặc `FORBIDDEN_SCOPE` (app).
+- Agent không tự approve plan của mình, không tạo token, không bật công tắc được. Token `agent` và app kết nối nhận `FORBIDDEN_SCOPE` (role không đủ, không có link); chỉ token `embra login` của Owner hoặc Admin nhận `HUMAN_REQUIRED` kèm link console.
 
 :::caution[Tự deploy không kiểm code làm gì]
 Code mới vẫn xoá hoặc làm lộ dữ liệu được, vì app có quyền đọc và ghi database của chính nó (role runtime có SELECT, INSERT, UPDATE, DELETE). Migration luôn chờ bạn, nhưng một câu `DELETE` trong code app thì không. Lưới đỡ là email, rollback code và [restore database](/huong-dan/rollback-va-khoi-phuc/) về một thời điểm trước, không phải bước duyệt.
@@ -175,18 +176,18 @@ Ví dụ minh hoạ, không phải ca có thật. Project `shop`, environment `s
 
 | Ngày | Chuyện gì | Kết quả |
 |---|---|---|
-| 14/12/2026 09:10 | Công tắc tắt. Agent (token `agent`) chạy `embra build` cho commit mới nhất của `main`, chỉ sửa một file `.ts` | Plan chờ. Lý do: **Chưa bật tự deploy** và **Đề xuất qua token**. Owner approve trên web |
-| 14/12/2026 14:00 | Owner bật **Cho agent tự deploy code**. 14:20 agent build commit mới nhất của `main`, vẫn chỉ sửa code | Plan chạy ngay. Owner nhận email "Agent vừa tự deploy `3f9a1c2` lên shop/production" kèm link so sánh commit |
+| 14/12/2026 09:10 | Công tắc tắt. Agent (token `agent`) chạy `embra build` cho commit mới nhất của `main`, chỉ sửa một file `.ts` | Plan chờ. Lý do: **Chưa bật tự deploy** và **AI agent đề xuất**. Owner approve trên web |
+| 14/12/2026 14:00 | Owner bật **Cho agent tự deploy code**. 14:20 agent build commit mới nhất của `main`, vẫn chỉ sửa code | Plan chạy ngay. Owner nhận email "Agent vừa tự deploy `3f9a1c2` lên shop (production)" kèm link so sánh commit |
 | 14/12/2026 14:50 | Agent thêm `migrations/0007_orders_index.sql` rồi build | Plan có migration: rehearsal trên bản copy data, rồi chờ approve như mọi migration |
 | 14/12/2026 15:10 | Agent chạy `embra up --prod` trong thư mục local, code chưa commit | Plan chờ, lý do **Không build từ git**: code đến từ thư mục trên máy, không phải commit owner xem được trên GitHub |
 | 14/12/2026 16:05 | Agent đã tự deploy 6 lần từ 15:20 đến 16:00, mỗi lần một commit nhỏ. Lần thứ 7 | Plan chờ, lý do **Quá 6 lần/giờ**. Khi lần tự deploy lúc 15:20 ra khỏi cửa sổ 60 phút (sau 16:20), lần sau lại tự chạy được |
-| 14/12/2026 16:10 | Agent chạy `embra approve` cho plan của chính nó, rồi `embra token create`, rồi gọi API bật công tắc | Cả ba bị từ chối `HUMAN_REQUIRED`, CLI in link console. App OAuth gọi các việc này nhận `FORBIDDEN_SCOPE` |
+| 14/12/2026 16:10 | Agent (token `agent`) chạy `embra approve` cho plan của chính nó, rồi `embra token create`, rồi gọi API bật công tắc | Cả ba bị từ chối `FORBIDDEN_SCOPE`, không có link (token `agent` không đủ quyền). Cùng lệnh đó bằng token `embra login` của Owner bị `HUMAN_REQUIRED` kèm link console. App OAuth nhận `FORBIDDEN_SCOPE` |
 
 <details>
 <summary>Trường hợp biên</summary>
 
 - **Push GitHub không đi qua token.** Agent push lên `main` thì plan theo công tắc **Tự deploy khi chỉ đổi code**, không theo **Cho agent tự deploy code**. Công tắc cũ tắt thì plan chờ; bật thì plan chạy nếu chỉ đổi code.
-- **Token CI.** Công tắc **Cho agent tự deploy code** bật thì token máy của CI cũng đủ điều kiện: một token CI build được đầu nhánh theo dõi sẽ lên production dù **Tự deploy khi chỉ đổi code** tắt.
+- **Token máy mang quyền người.** Công tắc **Cho agent tự deploy code** bật thì token máy (không phải `ci`, token `ci` không build hay tạo plan được) cũng đủ điều kiện: một token máy build được đầu nhánh theo dõi sẽ lên production dù **Tự deploy khi chỉ đổi code** tắt.
 - **Commit chọn tay.** Build với một commit do người gọi chỉ định không được tính là build nhánh theo dõi, vì commit đó có thể nằm ngoài nhánh (fork chẳng hạn). Plan chờ.
 - **Token thu hồi hoặc hết hạn lúc đang build.** Build chạy lâu hơn request tạo nó, nên Embra kiểm lại token và quyền của người tạo khi tạo plan. Token đã thu hồi, hết hạn, hoặc người tạo đã bị hạ dưới Developer hay bị gỡ thì plan chờ.
 - **Đổi nhánh theo dõi giữa chừng.** Environment bị nối sang nhánh hoặc repo khác trong lúc build chạy thì plan chờ.
@@ -201,7 +202,7 @@ Ví dụ minh hoạ, không phải ca có thật. Project `shop`, environment `s
 |---|---|---|---|
 | `embra login` | Token người | Đúng role của bạn | Mặc định 30 ngày |
 | `embra login --agent` | Token máy | `agent`, cho `embra mcp` | Mặc định 7 ngày |
-| `embra token create --scope … --name … --ttl …` | Token máy | `dev`, `viewer`, `agent` hoặc `ci` | **Bắt buộc ghi**, từ 1 phút tới 90 ngày. Chỉ làm được trên web (xem dưới) |
+| `embra token create --scope … --name … --ttl …` | Token máy | `dev`, `viewer`, `agent` hoặc `ci` | **Bắt buộc ghi**, từ 1 phút tới 90 ngày. Khách chưa tự tạo được (xem dưới) |
 | Kết nối app OAuth | Token app | Không vượt role của người cấp | Access token 1 giờ, refresh token 30 ngày; kết nối sống tới khi bạn thu hồi: [Kết nối app](/huong-dan/ket-noi-app/) |
 
 - **Mọi token đều có hạn.** Không tạo được token owner hay admin qua API hay CLI.
@@ -213,7 +214,7 @@ Ví dụ minh hoạ, không phải ca có thật. Project `shop`, environment `s
   | Hạ xuống viewer | Token `agent` và `ci` họ tạo **ngừng hoạt động** |
   | Gỡ khỏi workspace | **Mọi** session và token họ tạo bị thu hồi ngay, kể cả token CI đang dùng trong pipeline |
 
-- Tạo token là việc chỉ làm trên web: `embra token create` chạy bằng token `embra login` bị từ chối (`HUMAN_REQUIRED`), và console chưa có nút tạo token. Pipeline CI không tự tạo thêm token được.
+- Khách chưa tự tạo được token máy hay token `ci`: `embra token create` bị từ chối với token `embra login` (`HUMAN_REQUIRED`) và console chưa có nút tạo token. Chỉ `embra login --agent` cấp được token (scope `agent`).
 - `embra token list`: xem loại token, người tạo, lần dùng gần nhất, hạn. `embra token revoke <id>`: thu hồi.
 - `embra logout` thu hồi token đang dùng ở máy chủ rồi mới xoá khỏi máy. Nếu thu hồi không được, CLI vẫn xoá token trên máy và in cảnh báo kèm link console để bạn thu hồi tay.
 - Trên web: **Cài đặt → "Token & thiết bị"** liệt kê token còn hiệu lực (loại, vai trò, hạn, lần dùng gần nhất) và có nút **"Thu hồi"**. Owner và Admin thấy mọi token, vai trò khác chỉ thấy token của mình. Owner thu hồi được mọi token; Admin thu hồi được mọi token trừ token của Owner (dòng đó ghi **"Chỉ owner"**); vai trò khác chỉ thu hồi token của mình. Trang này chưa tạo được token.
@@ -272,7 +273,7 @@ Mục **Hoạt động** hiện **tên người** kèm role (ví dụ "lan (Deve
 | Mã | Nghĩa | Làm gì |
 |---|---|---|
 | `FORBIDDEN_SCOPE` | Role hoặc token không có quyền làm việc này | Nhờ Owner hoặc Admin |
-| `HUMAN_REQUIRED` | Việc chỉ làm trên web console, mà bạn đang dùng token (CLI, máy) | Làm trên web console, CLI in link |
+| `HUMAN_REQUIRED` | Việc chỉ làm trên web console, mà bạn đang dùng token `embra login` của Owner hoặc Admin, hoặc token máy mang quyền người | Làm trên web console, CLI in link |
 | `REAUTH_REQUIRED` | Lần login web đã quá 12 giờ | Đăng nhập lại trên web |
 | `FORBIDDEN_SCOPE` (app kết nối) | App không có quyền cho thao tác này | Kết nối lại và tích quyền, hoặc làm trên web |
 | `LAST_OWNER` | Thay đổi này làm workspace không còn owner | Nâng người khác lên owner trước |

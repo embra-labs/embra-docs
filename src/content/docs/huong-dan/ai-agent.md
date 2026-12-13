@@ -104,7 +104,7 @@ Claude Code, Cursor, Codex chạy được lệnh trong terminal. Khi agent gõ 
 | Token `embra login` | Việc |
 |---|---|
 | Bị từ chối (`HUMAN_REQUIRED`) | Approve, export, tạo token, xoá workspace, bật tự deploy, mua staging. Trên **production**: xoá environment, rollback, import database, đặt hoặc xoá secret, domain, pause, đổi nguồn GitHub, lấy `db url` |
-| Vẫn làm được | Build, deploy `dev` và staging, tạo plan production (luôn chờ duyệt, lý do **Đề xuất qua token**), đọc log và metrics, secret và việc khác trên staging, preview |
+| Vẫn làm được | Build, deploy `dev` và staging, tạo plan production (chờ duyệt, trừ khi owner bật tự deploy; lý do **Đề xuất qua token**), đọc log và metrics, secret và việc khác trên staging, preview |
 
 Khi bị từ chối, CLI in thêm dòng `làm trên web console: <URL>`. Agent gặp `HUMAN_REQUIRED` thì dừng và báo bạn.
 

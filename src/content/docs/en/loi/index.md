@@ -686,9 +686,11 @@ What you just did would go over a limit of your plan or of the server, so Embra 
 
 This action raises the account's fixed cost, and the forecast bill for the cycle after it is above the spend cap the account owner set, so Embra refused before doing it. The error states the forecast and the cap, for example "Thao tác này đưa dự báo hoá đơn chu kỳ lên … đ, vượt trần chi tiêu … đ của tài khoản." (this action takes the cycle's forecast bill to … đ, above the account's cap of … đ).
 
+The error has two forms. The second says the fixed part of the next cycle (account fee and databases, which a cap never cuts) is above the cap: "Phí cố định mỗi chu kỳ … sau thao tác này là … đ, vượt trần chi tiêu … đ của tài khoản."
+
 Common when creating a production database, raising an app's RAM, or changing a database's size. Tokens and agents are blocked the same as people, because the cap belongs to the account owner.
 
-Fix: the account owner raises the cap on the **Thanh toán** (Billing) page of the console, then you try again. The new cap takes effect at 00:00 the next day, so retry the day after. Raising or removing the cap is web only; lowering it works with any token of the account owner.
+Fix: the console has no place to raise the cap yet, even though the error mentions the **Thanh toán** (Billing) page. `embra billing cap set` to raise or remove the cap is refused with [`HUMAN_REQUIRED`](#human_required) too. Contact the Embra team at hello@embra.cloud with the `operation_id` (if any), the workspace and the time. A raised cap takes effect at 00:00 the next day. Lowering the cap works with a token of the account owner, except `viewer` and `ci` tokens.
 
 **Data safe?** Yes. Embra refused before doing anything, and the running app and database are untouched. Retrying right away doesn't help: the forecast hasn't changed.
 
@@ -909,7 +911,7 @@ Your role or token does not allow this, so Embra refused. Ask an Owner or Admin 
 
 <!-- /reason-meta -->
 
-This is web-console only, but your request uses a token (a machine token, an `embra login` token or a connected app), so Embra refused. That covers approving, exporting, creating tokens, deleting the workspace, turning on auto-deploy and buying staging; on production also deleting an environment, rolling back, importing a database, setting or deleting secrets, domains, pause, changing the GitHub source and getting `db url`. Open the link the CLI prints on the `làm trên web console:` line (do it on the web console), or do it in the console. Running `embra login` again doesn't help. See [Actions that need a real person](/en/workspace/phan-quyen/#actions-that-need-a-real-person).
+This is web-console only, but your request uses an Owner's or Admin's `embra login` token, or a machine token with a person's role, so Embra refused. (An `agent` token and a connected app get `FORBIDDEN_SCOPE` first; a Developer approving with an `embra login` token also gets `FORBIDDEN_SCOPE`.) That covers approving, exporting, creating tokens, deleting the workspace, turning on auto-deploy and buying staging; on production also deleting an environment, rolling back, importing a database, setting or deleting secrets, domains, pause, changing the GitHub source and getting `db url`. Open the link the CLI prints on the `làm trên web console:` line (do it on the web console), or do it in the console. For web-only actions, running `embra login` again doesn't help. For a few actions a machine token is told to run `embra login` with a personal account (an account's usage, for example). See [Actions that need a real person](/en/workspace/phan-quyen/#actions-that-need-a-real-person).
 
 If you are an AI agent: stop here and tell the user to do it on the web. Don't run `embra login` and don't ask for a CLI sign-in code. This error means the action is for a person.
 
