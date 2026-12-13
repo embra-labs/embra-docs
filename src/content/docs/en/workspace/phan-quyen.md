@@ -1,16 +1,16 @@
 ---
 title: Members and permissions
-description: Workspace roles, who can do what, which actions need a real person, tokens and invites.
+description: Workspace roles, what each channel (web, CLI, machine token, OAuth app) can do, production is web only, the switch for agent auto-deploy, tokens and invites.
 sidebar:
   order: 1
 ---
 
-Every person in a workspace has a **role**. Besides people, there are **machine tokens** for AI agents and CI. Roles, invites and the activity history are on **every plan**.
+Every person in a workspace has a **role**. Besides people there are **tokens** for the CLI, AI agents and CI, and **apps connected through OAuth** (Claude.ai…). Roles, invites and the activity history are on **every plan**.
 
 Three principles:
 
-- **Production always needs an Owner or Admin to approve.**
-- **Anything that can't be undone needs a real person.** Machine tokens can't do it, not even a token with owner scope.
+- **By default, production needs an Owner or Admin to approve.** An owner can let an environment deploy by itself when only code changes: see [Let an agent deploy code on its own](#let-an-agent-deploy-code-on-its-own).
+- **Anything that can't be undone is done on the web console only.** CLI tokens, machine tokens and connected apps can't do it, even with owner scope.
 - **Every token expires, and no token is ever stronger than the person who created it.**
 
 ## Roles
@@ -31,42 +31,45 @@ In the CLI and the API, the Developer role is called `dev`.
 
 ## Permission matrix
 
-✓ = allowed. **Person** column: *Yes* = on the web or within 12 hours of `embra login`; *Web only* = only in the browser. See [Actions that need a real person](#actions-that-need-a-real-person).
+✓ = allowed. **Channel** column: empty = any channel, by role; *Web only* = only on the console, signed in within 12 hours; *Production: web only* = tokens can still do it on staging and preview, not on production. See [Actions that need a real person](#actions-that-need-a-real-person).
 
 <div class="matrix">
 
-| Action | Owner | Admin | Dev | Viewer | Agent | CI | Person |
+| Action | Owner | Admin | Dev | Viewer | Agent | CI | Channel |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|---|
 | See workspace, projects, environments, operations, activity | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | |
 | See logs and metrics | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | |
 | See secret **names** (values are never shown) | ✓ | ✓ | ✓ | | ✓ | | |
-| Set, revoke secrets | ✓ | ✓ | ✓ | | | | |
-| See the database URL (includes the password) | ✓ | ✓ | ✓ | | | | |
+| Set, revoke secrets | ✓ | ✓ | ✓ | | | | Production: web only |
+| See the database URL (includes the password) | ✓ | ✓ | ✓ | | | | Production: web only |
 | Create projects, environments, databases, buckets | ✓ | ✓ | ✓ | | | | |
-| Connect a GitHub repo | ✓ | ✓ | ✓ | | | | |
+| Connect or change an environment's GitHub repo | ✓ | ✓ | ✓ | | | | Production: web only |
 | Build, upload a directory (`embra up`) | ✓ | ✓ | ✓ | | ✓ | | |
 | Rehearse migrations | ✓ | ✓ | ✓ | | ✓ | ✓ | |
 | Create a deploy plan | ✓ | ✓ | ✓ | | ✓ | | |
-| **Approve a production deploy** | ✓ | ✓ | | | | | Yes |
-| **Approve switching to a restored database** | ✓ | ✓ | | | | | Yes |
+| **Approve a production deploy** | ✓ | ✓ | | | | | Web only |
+| **Approve switching to a restored database** | ✓ | ✓ | | | | | Web only |
 | Propose a point-in-time restore | ✓ | ✓ | ✓ | | | | |
 | Verify backups | ✓ | ✓ | ✓ | | ✓ | | |
 | Cancel an operation that hasn't started | ✓ | ✓ | ✓ | | | | |
-| Roll code back to an earlier release | ✓ | ✓ | ✓ | | | | |
-| Roll back onto an earlier database | ✓ | ✓ | | | | | |
-| Pause, resume an environment | ✓ | ✓ | ✓ | | | | |
-| Add, verify, remove domains | ✓ | ✓ | ✓ | | | | |
+| Roll code back to an earlier release | ✓ | ✓ | ✓ | | | | Production: web only |
+| Roll back onto an earlier database | ✓ | ✓ | | | | | Web only |
+| Pause, resume an environment | ✓ | ✓ | ✓ | | | | Production: web only |
+| Add, verify, remove domains | ✓ | ✓ | ✓ | | | | Production: web only |
+| Import data from a dump file | ✓ | ✓ | ✓ | | | | Production: web only |
 | Delete a staging or preview environment | ✓ | ✓ | | | | | |
-| **Delete a production environment** | ✓ | ✓ | | | | | Yes |
-| **Export app and data** | ✓ | ✓ | | | | | Yes |
-| **Delete the workspace** | ✓ | | | | | | Yes |
+| **Delete a production environment** | ✓ | ✓ | | | | | Web only |
+| **Export app and data** | ✓ | ✓ | | | | | Web only |
+| **Delete the workspace** | ✓ | | | | | | Web only |
 | See billing | ✓ | ✓ | | | | | |
 | **Choose a plan, pay** | ✓ | | | | | | Web only |
 | See members and invites | ✓ | ✓ | | | | | |
 | **Invite, change roles, remove members** | ✓ | ✓ ¹ | | | | | Web only |
-| **Create tokens** | ✓ | ✓ | ✓ ² | | | | Yes |
+| **Create tokens** | ✓ | ✓ | ✓ ² | | | | Web only |
 | See, revoke tokens | ✓ all | ✓ ³ | own | | | | |
 | **Approve a CLI login** (`embra login`) | ✓ | ✓ | ✓ | ✓ ⁴ | | | Web only |
+| **Connect, revoke apps** (OAuth) | ✓ all | ✓ all | own | own ⁵ | | | Web only |
+| **Turn on auto-deploy for a production environment** (either switch) | ✓ | | | | | | Web only |
 
 </div>
 
@@ -74,30 +77,123 @@ In the CLI and the API, the Developer role is called `dev`.
 2. Nobody can create a token stronger than their own role. A developer can create `dev`, `viewer`, `agent` and `ci` tokens.
 3. An admin sees and revokes every token except an owner's.
 4. A viewer who approves `embra login` gets a viewer token. Viewers can't hand out agent tokens.
+5. A viewer can only grant an app the **Đọc** (Read) scope.
 
 ## Production always needs approval
 
 | Action | Rule |
 |---|---|
-| Production deploy | **Every plan waits for an Owner or Admin to approve, even with no migration.** A pending plan expires (24 hours by default); after that, create a new plan |
+| Production deploy | **By default every plan waits for an Owner or Admin to approve, even with no migration.** A pending plan expires (24 hours by default); after that, create a new plan. The exception an owner can turn on: [Let an agent deploy code on its own](#let-an-agent-deploy-code-on-its-own) |
 | Staging, preview deploy | Runs straight away, unless a migration is classified as needing a person to look: then the plan waits for approval too |
+| A plan created through a token (CLI, machine token, connected app) | **Always waits for approval**, with the reason **Đề xuất qua token** (proposed via token). It only goes straight through when an owner turned on the agent auto-deploy switch and the plan meets the conditions |
 | Developers, AI agents | Can **create** a production plan, never **approve** one |
 | Point-in-time restore | Two steps: a developer or above proposes → Embra restores into a new database → an Owner or Admin reviews and approves before the switch |
-| Code rollback | **No approval needed**, because it only reruns code that was already approved and run in that environment. Embra refuses an unsafe rollback (migrations moved on, a secret was revoked) |
+| Code rollback | **No approval needed**, because it only reruns code that was already approved and run in that environment. On production, web only. Embra refuses an unsafe rollback (migrations moved on, a secret was revoked) |
 | Rollback to an earlier database (after a restore) | Loses data written since the switch, so only Owners and Admins can do it |
 
 ## Actions that need a real person
 
-Actions marked "Yes" in the Person column are only accepted when a real person signed in recently:
+Actions marked **Web only** or **Production: web only** are only accepted when you are signed in on the console with GitHub or Google **within the last 12 hours**. A web session lasts 7 days, but once the sign-in is older than 12 hours, Embra asks you to sign in again first ([`REAUTH_REQUIRED`](/en/loi/#reauth_required)).
 
-- A **web session** signed in with GitHub or Google **within the last 12 hours**. A web session lasts 7 days, but once the sign-in is older than 12 hours, Embra asks you to sign in again first.
-- Or a **CLI token from `embra login`**, within 12 hours of approving it in the browser. After 12 hours the token still works for everyday actions; for critical ones, run `embra login` again.
+Four channels reach Embra, and what each can do:
 
-**A machine token can never do these actions, whatever its scope.** Machine tokens: tokens from `embra token create`, `embra login --agent`, and the initial setup token. So a machine token leaked in a file or a CI log can't approve production, delete production or export data.
+| Action | Web console | CLI `embra login` | Machine token | OAuth app |
+|---|:-:|:-:|:-:|:-:|
+| See status, logs, metrics | ✓ | ✓ | ✓ | ✓ (**Đọc**, Read) |
+| Build, deploy `dev`, staging, preview | ✓ | ✓ | ✓ (`agent`) | Build from the connected repo (**Build**); no directory upload |
+| Create a production plan (waits for approval) | ✓ | ✓ | ✓ (`agent`) | ✓ (**Deploy**) |
+| **Approve** a production plan | ✓ Owner, Admin | | | |
+| A production plan that runs without approval | ✓ if **Tự deploy khi chỉ đổi code** (deploy when only code changes) is on | Only when an owner turned on **Cho agent tự deploy code** | Only when an owner turned on **Cho agent tự deploy code** | Also needs the **Tự deploy lên production** scope |
+| Change production directly: secrets, domains, pause, rollback, data import, change repo, delete environment, database URL | ✓ by role | | | |
+| Export, delete the workspace, create tokens, choose a plan, buy | ✓ by role | | | |
+| Turn on either auto-deploy switch | ✓ Owner | | | |
+| Connect, revoke apps | ✓ | | | |
 
-The token from `embra login` is a person token, not a machine token. If an AI agent can run commands on a machine where you ran `embra login`, the agent uses that token and can do these actions within those 12 hours. See [An agent running the CLI in your terminal](/en/huong-dan/ai-agent/#an-agent-running-the-cli-in-your-terminal).
+An empty cell means refused. Staging, preview and forks can still be managed with tokens, by role.
 
-Actions marked "Web only" (choosing a plan, paying, managing members, approving a CLI login) can only be done in the browser.
+- **The `embra login` token is yours, but any process on your machine can read it**, an AI agent included. So since 09/12/2026 Embra blocks it for everything in the table above, like a machine token. A blocked action returns [`HUMAN_REQUIRED`](/en/loi/#human_required), and the CLI prints a line `làm trên web console: <URL>` (do it on the web console). See [An agent running the CLI in your terminal](/en/huong-dan/ai-agent/#an-agent-running-the-cli-in-your-terminal).
+- **Machine tokens**: tokens from `embra token create`, `embra login --agent` and the initial setup token. A machine token leaked in a file or a CI log still can't approve, delete production or export data.
+- **OAuth apps** can only call a fixed list of operations (read, build, plan, rehearsal, fork). Anything outside the list is refused: [Connect Claude.ai, Claude Code, Cursor… through remote MCP](/en/huong-dan/ket-noi-app/).
+
+## Let an agent deploy code on its own
+
+A production plan created through a token waits for your approval by default. An owner can turn this on per production environment so an agent deploys code that meets the conditions, without waiting.
+
+The switch is under **Cài đặt › Duyệt deploy** (Settings › Deploy approval), in the **Agent** card, the **Cho agent tự deploy code** (let agents deploy code) box. Only an owner can turn it on, only on the web, only on a production environment. It is off by default on every environment.
+
+Next to it sits the older switch **Tự deploy khi chỉ đổi code**. They are independent: turning one on does not turn on the other:
+
+| Switch | Applies to plans from |
+|---|---|
+| **Tự deploy khi chỉ đổi code** | A web session and a git push to the tracked branch. A plan through a token always waits |
+| **Cho agent tự deploy code** | A CLI token, a machine token and an OAuth app (with the **Tự deploy lên production** scope) |
+
+### Conditions
+
+A plan through a token runs by itself only when **all** of these hold. If one fails, the plan waits for approval as usual:
+
+| # | Condition |
+|---|---|
+| 1 | The environment is production and **Cho agent tự deploy code** is on |
+| 2 | The environment already has a release running. The first deploy always waits |
+| 3 | No new migration, meaning no schema change. A plan with a migration goes through rehearsal, then waits |
+| 4 | Only the image changed. A changed port, health check, size, env var, secret or process makes it wait |
+| 5 | The plan comes from a git build of the head commit of the branch the environment tracks, built by Embra. A directory upload (`embra up`) doesn't count; neither does a commit picked by hand |
+| 6 | The token isn't expired or revoked, and its creator is still in the workspace with a role that may deploy (Owner, Admin, Developer) |
+| 7 | Fewer than 6 auto-deploys through tokens on this environment in the last 60 minutes |
+| 8 | OAuth app: the granter ticked **Tự deploy lên production** (`embra:deploy:auto`) when connecting. An app connected before this scope existed doesn't have it |
+
+### When a condition fails
+
+The plan isn't rejected. It waits for approval, and the plan page shows the reason:
+
+| Reason shown on the console | Code | Meaning | What to do |
+|---|---|---|---|
+| Đề xuất qua token (proposed via token) | `proposed_by_token` | The plan came from a CLI token. Shown together with the other reasons below | Approve on the web |
+| Token máy (machine token) | `machine_token` | The plan came from a machine token | Approve on the web |
+| Chưa bật tự deploy (auto-deploy off) | `token_auto_deploy_off` | The owner hasn't turned the switch on | Approve, or the owner turns the switch on |
+| Không build từ git (not a git build) | `token_not_git_build` | Not a build of the head commit of the tracked branch (directory upload, hand-picked commit, environment re-pointed mid-build) | Push to the tracked branch and build again, or approve |
+| Quá 6 lần/giờ (over 6 per hour) | `token_auto_deploy_rate` | 6 auto-deploys already on this environment in 60 minutes | Wait for the oldest one to leave the 60-minute window, or approve |
+| App thiếu quyền auto (app lacks auto-deploy) | `oauth_scope_missing_auto` | The app wasn't granted **Tự deploy lên production** | Connect the app again and tick that scope, or approve |
+| Deploy đầu tiên (first deploy) | `first_deploy` | The environment has no release running | Approve on the web |
+| Manifest đổi (manifest changed) | `manifest_changed` | Something other than the image changed | Review the change, then approve |
+
+### When a plan runs by itself
+
+- Every owner gets an **email** right away: project, environment, commit (7 characters), a GitHub link comparing it with the release that ran before, the token or app that proposed it, the time, and a **Mở environment** (open environment) button. It is a security email and can't be turned off.
+- The operation records "Tự deploy qua token hoặc ứng dụng đã kết nối" (auto-deployed through a token or connected app), and the deploy list shows **Tự deploy · qua `<name>`** (auto-deployed via). Every time the switch changes, **Hoạt động** (Activity) gets a line.
+- If the release is bad, roll back with one click on the console: [Rollback](/en/huong-dan/rollback-va-khoi-phuc/).
+- An agent can't approve its own plan, create a token or turn the switch on: those are refused with `HUMAN_REQUIRED` (token) or `FORBIDDEN_SCOPE` (app).
+
+:::caution[Auto-deploy doesn't check what the code does]
+New code can still delete or leak data, because the app has read and write access to its own database (the runtime role has SELECT, INSERT, UPDATE, DELETE). Migrations always wait for you, but a `DELETE` in app code doesn't. The safety net is the email, a code rollback and [restoring the database](/en/huong-dan/rollback-va-khoi-phuc/) to an earlier point, not an approval step.
+:::
+
+### Examples
+
+Illustrative examples, not real cases. Project `shop`, environment `shop/production` already has a release running, tracked branch `main`.
+
+| Date | What happens | Result |
+|---|---|---|
+| 14/12/2026 09:10 | Switch off. An agent (`agent` token) runs `embra build` for the latest commit on `main`, which only edits one `.ts` file | The plan waits. Reasons: **Chưa bật tự deploy** and **Đề xuất qua token**. The owner approves on the web |
+| 14/12/2026 14:00 | The owner turns on **Cho agent tự deploy code**. At 14:20 the agent builds the latest commit on `main`, again code only | The plan runs at once. The owner gets the email "Agent vừa tự deploy `3f9a1c2` lên shop/production" (the agent just auto-deployed) with a commit comparison link |
+| 14/12/2026 14:50 | The agent adds `migrations/0007_orders_index.sql` and builds | The plan has a migration: rehearsal on a copy of the data, then it waits for approval like any migration |
+| 14/12/2026 15:10 | The agent runs `embra up --prod` from a local directory, code not committed | The plan waits, reason **Không build từ git**: the code came from a folder on a machine, not a commit the owner can review on GitHub |
+| 14/12/2026 16:05 | The agent has auto-deployed 6 times between 15:20 and 16:00, one small commit each. The 7th | The plan waits, reason **Quá 6 lần/giờ**. When the 15:20 auto-deploy leaves the 60-minute window (after 16:20), the next one can run by itself again |
+| 14/12/2026 16:10 | The agent runs `embra approve` on its own plan, then `embra token create`, then calls the API to turn the switch on | All three are refused with `HUMAN_REQUIRED`, and the CLI prints the console link. An OAuth app making these calls gets `FORBIDDEN_SCOPE` |
+
+<details>
+<summary>Edge cases</summary>
+
+- **A GitHub push doesn't go through a token.** When an agent pushes to `main`, the plan follows the **Tự deploy khi chỉ đổi code** switch, not **Cho agent tự deploy code**. With the old switch off the plan waits; with it on, the plan runs if only code changed.
+- **CI tokens.** With **Cho agent tự deploy code** on, a CI machine token qualifies too: a CI token that builds the head of the tracked branch reaches production even when **Tự deploy khi chỉ đổi code** is off.
+- **Hand-picked commit.** A build of a commit the caller named isn't counted as a build of the tracked branch, because that commit may sit outside the branch (a fork, for example). The plan waits.
+- **Token revoked or expired mid-build.** A build outlives the request that started it, so Embra checks the token and its creator's role again when it creates the plan. A revoked or expired token, or a creator who was demoted below Developer or removed, makes the plan wait.
+- **Tracked branch changed mid-build.** If the environment is re-pointed to another branch or repo while the build runs, the plan waits.
+- **Counting 6.** Per environment, sliding 60-minute window, across every token and app of that environment.
+- **Turning the switch off.** Every later plan through a token waits again. A plan that already ran isn't pulled back.
+
+</details>
 
 ## Tokens
 
@@ -105,7 +201,8 @@ Actions marked "Web only" (choosing a plan, paying, managing members, approving 
 |---|---|---|---|
 | `embra login` | Person token | Your role | 30 days by default |
 | `embra login --agent` | Machine token | `agent`, for `embra mcp` | 7 days by default |
-| `embra token create --scope … --name … --ttl …` | Machine token | `dev`, `viewer`, `agent` or `ci` | **Required**, 1 minute to 90 days |
+| `embra token create --scope … --name … --ttl …` | Machine token | `dev`, `viewer`, `agent` or `ci` | **Required**, 1 minute to 90 days. Web only (see below) |
+| Connecting an OAuth app | App token | Never above the granter's role | Access token 1 hour, refresh token 30 days; the connection lives until you revoke it: [Connect an app](/en/huong-dan/ket-noi-app/) |
 
 - **Every token expires.** Owner and admin tokens can't be created through the API or CLI.
 - **A token is never stronger than its creator.** On every request, Embra recomputes its rights from the creator's *current* role:
@@ -116,9 +213,10 @@ Actions marked "Web only" (choosing a plan, paying, managing members, approving 
   | Demoted to viewer | The `agent` and `ci` tokens they created **stop working** |
   | Removed from the workspace | **All** their sessions and tokens are revoked at once, including CI tokens a pipeline is using |
 
-- Creating a token needs a real person too: a CI pipeline can't mint more tokens.
+- Creating a token is web only: `embra token create` run with an `embra login` token is refused (`HUMAN_REQUIRED`), and the console has no create-token button yet. A CI pipeline can't mint more tokens.
 - `embra token list`: each token's kind, creator, last use and expiry. `embra token revoke <id>`: revoke one.
-- On the web: **Cài đặt → "Token & thiết bị"** (Settings → Tokens & devices) lists active tokens (kind, role, expiry, last use) with a **"Thu hồi"** (revoke) button. Owners and Admins see every token; other roles see only their own. An Owner can revoke any token; an Admin can revoke any token except an Owner's (that row shows **"Chỉ owner"**, owner only); other roles can revoke only their own. This page cannot create tokens; create them with the CLI.
+- `embra logout` revokes the token it uses on the server before removing it from the machine. If the revoke fails, the CLI still removes the local token and prints a warning with the console link so you can revoke it by hand.
+- On the web: **Cài đặt → "Token & thiết bị"** (Settings → Tokens & devices) lists active tokens (kind, role, expiry, last use) with a **"Thu hồi"** (revoke) button. Owners and Admins see every token; other roles see only their own. An Owner can revoke any token; an Admin can revoke any token except an Owner's (that row shows **"Chỉ owner"**, owner only); other roles can revoke only their own. This page cannot create tokens.
 
 ## Inviting members
 
@@ -164,7 +262,7 @@ Tokens belong to whoever created them, so removing the agency stops every token 
 ## Not yet available
 
 - **No per-environment permissions.** A developer can still set secrets and domains, see the database URL, pause, and roll back code on production. Only approving deploys is locked.
-- **No tokens limited to one project or environment.** A token works across the whole workspace.
+- **CLI and machine tokens can't be limited to one project or environment**; they work across the whole workspace. Only apps connected through OAuth can be pinned to one project.
 - **No two-person approval.** An admin who creates a production plan can approve it themselves.
 - **No "Guest: view and approve" role.**
 - No SSO.
@@ -174,6 +272,7 @@ Tokens belong to whoever created them, so removing the agency stops every token 
 | Code | Meaning | What to do |
 |---|---|---|
 | `FORBIDDEN_SCOPE` | Your role or token isn't allowed to do this | Ask an Owner or Admin |
-| `HUMAN_REQUIRED` | This needs a real person, and you're using a machine token | Do it on the web, or run `embra login` and retry |
-| `REAUTH_REQUIRED` | Your sign-in is older than 12 hours | Sign in again on the web, or run `embra login` again |
+| `HUMAN_REQUIRED` | This is web-console only, and you're using a token (CLI, machine) | Do it on the web console; the CLI prints the link |
+| `REAUTH_REQUIRED` | Your web sign-in is older than 12 hours | Sign in again on the web |
+| `FORBIDDEN_SCOPE` (connected app) | The app has no scope for this action | Connect again and tick the scope, or do it on the web |
 | `LAST_OWNER` | This change would leave the workspace with no owner | Promote someone else to owner first |

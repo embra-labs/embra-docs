@@ -50,14 +50,14 @@ Chọn cách theo việc đã xảy ra:
 
 | Đã xảy ra | Data ghi sau đó cần giữ? | Dùng |
 |---|---|---|
-| Một lệnh `UPDATE` ghi sai nhiều dòng | Có | [Undo từng dòng](/huong-dan/undo-tung-dong/) (CLI, cần [`embra login`](/cli/cai-dat/)) |
+| Một lệnh `UPDATE` ghi sai nhiều dòng | Có | Chưa tự làm được: [undo từng dòng](/huong-dan/undo-tung-dong/) đang tắt. Email hello@embra.cloud kèm `operation_id` |
 | `DELETE`, `DROP TABLE`, hoặc hỏng diện rộng | Không | [Restore về một mốc](/huong-dan/rollback-va-khoi-phuc/#khôi-phục-database-về-một-mốc-thời-gian) |
-| `DELETE` | Có | Chưa tự làm được: undo chỉ đếm dòng bị xoá. Email hello@embra.cloud |
-| Có migration chạy sau mốc cần về | | Restore bị chặn ([`MIGRATION_AFTER_RESTORE_POINT`](/loi/#migration_after_restore_point)); undo vẫn chạy |
+| `DELETE` | Có | Chưa tự làm được. Email hello@embra.cloud |
+| Có migration chạy sau mốc cần về | | Restore bị chặn ([`MIGRATION_AFTER_RESTORE_POINT`](/loi/#migration_after_restore_point)) |
 
 - Tìm mốc: lấy giây chẵn ngay trước lúc lệnh lỗi **bắt đầu**. Để biết lệnh đó chạy lúc nào, xem mốc deploy, migration, cron trong `embra events --env <project>/<env>` và log.
 - Mốc phải nằm trong `embra db restore-points`.
-- **Kiểm lại:** undo: `embra db undo run <session_id>` cho `incident_update` về 0. Restore: số dòng ước tính trên trang operation đúng như bạn chờ, rồi mới **"Chuyển sang bản này"**.
+- **Kiểm lại:** số dòng ước tính trên trang operation đúng như bạn chờ, rồi mới **"Chuyển sang bản này"**.
 
 ## Console hiện "Cần xác minh dữ liệu"
 

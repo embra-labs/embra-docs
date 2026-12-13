@@ -7,6 +7,18 @@ sidebar:
 
 Chỉ liệt kê thay đổi đã chạy trên production, mới nhất trước.
 
+## 12/12/2026
+
+Owner bật được cho agent tự deploy code lên production. Công tắc **Cho agent tự deploy code** nằm ở **Cài đặt › Duyệt deploy**, mặc định tắt. Plan qua token chỉ tự chạy khi build từ nhánh git đang theo dõi, chỉ đổi code, không có migration và chưa quá 6 lần/giờ; mỗi lần owner nhận email. [Cho agent tự deploy code](/workspace/phan-quyen/#cho-agent-tự-deploy-code)
+
+## 10/12/2026
+
+MCP remote: Claude.ai, Claude Code và các client MCP khác kết nối bằng URL `https://mcp.embra.cloud/mcp`, không cần cài CLI. Bạn chọn quyền trên console, xem và thu hồi ở **Cài đặt › Ứng dụng đã kết nối**. App không approve hay xoá được. Đã kiểm với Claude Code và Claude.ai; client khác chưa kiểm. [Kết nối app qua MCP remote](/huong-dan/ket-noi-app/)
+
+## 09/12/2026
+
+Token `embra login` không còn approve, export, tạo token, xoá workspace hay bật tự deploy; trên production cũng không xoá environment, rollback, import database, sửa secret, domain, pause, đổi nguồn GitHub hay lấy `db url`. Những việc này chỉ làm trên web console; CLI in link. `embra logout` thu hồi token ở máy chủ. Undo từng dòng tắt. [Thành viên và phân quyền](/workspace/phan-quyen/#việc-cần-người-thật)
+
 ## 08/12/2026
 
 Giá theo usage cho tài khoản mới: phí tài khoản, phí mỗi database production, RAM dùng thật, disk, bucket và egress. Dùng thử 14 ngày; hết dùng thử workspace vẫn chạy và chuyển sang tính theo usage, không bị xoá. Nạp tiền bằng VietQR, console hiện **Dự kiến tháng này**. Owner đặt trần RAM và disk ở **Tài nguyên**. Gói pool không bán cho tài khoản mới; khách đang dùng giữ giá tới hết kỳ đã trả. [Gói, giới hạn và hoá đơn](/huong-dan/goi-gioi-han-va-hoa-don/)

@@ -5,7 +5,7 @@ sidebar:
   order: 8
 ---
 
-AI agent (Claude Code, Cursor, GitHub Copilot, ChatGPT…) làm tốt nhất phần **chuẩn bị repo**: port, health check, `embra.toml`, migration, Dockerfile. Bạn push lên GitHub, Embra build và deploy như bình thường. Những việc cần quyền, như đặt secret và approve production, bạn vẫn làm trên web. Agent dùng token `agent` thì không làm được những việc này. Nhưng nếu agent chạy được lệnh `embra` trên máy bạn đã `embra login`, nó có quyền như bạn: xem [Agent chạy CLI trong terminal của bạn](#agent-chạy-cli-trong-terminal-của-bạn).
+AI agent (Claude Code, Cursor, GitHub Copilot, ChatGPT…) làm tốt nhất phần **chuẩn bị repo**: port, health check, `embra.toml`, migration, Dockerfile. Bạn push lên GitHub, Embra build và deploy như bình thường. Những việc cần quyền, như đặt secret production và approve production, bạn làm trên web: token `agent`, token `embra login` và app kết nối đều không làm được. Agent chạy được lệnh `embra` trên máy bạn đã `embra login` vẫn dùng token của bạn cho phần còn lại: xem [Agent chạy CLI trong terminal của bạn](#agent-chạy-cli-trong-terminal-của-bạn). Muốn nối Claude.ai hoặc client không chạy trên máy bạn: [Kết nối app qua MCP remote](/huong-dan/ket-noi-app/).
 
 ## Cho agent đọc docs
 
@@ -43,7 +43,7 @@ App này deploy lên Embra. Docs: https://docs.embra.cloud/llms.txt
 
 ## Việc agent không làm
 - Không ghi giá trị secret vào code, `embra.toml` hay commit. Khi cần secret mới, liệt kê tên biến trong mô tả PR để người có quyền đặt trên web (Cài đặt → Secrets).
-- Không duyệt, xoá hay export trên Embra. Production luôn chờ Owner hoặc Admin duyệt.
+- Không duyệt, xoá hay export trên Embra. Production chờ Owner hoặc Admin duyệt, trừ khi owner đã bật cho agent tự deploy.
 - Không chạy `embra approve`, `embra export`, `embra token create`, `embra login` (trừ khi người dùng bảo), không xin mã đăng nhập CLI. Gặp `HUMAN_REQUIRED` hoặc `REAUTH_REQUIRED`: dừng, báo người dùng tự làm trên web.
 
 ## Lệnh của dự án
@@ -89,19 +89,33 @@ Token `agent` không đọc secret qua API, nhưng agent deploy được lên `d
 
 Token `agent`: bạn (người thật) chạy `embra login --agent` một lần và approve trên browser. Token lưu ở file riêng `config.agent.json`. Token của bạn vẫn ở `config.json` trên cùng máy, xem mục dưới. Chưa có CLI: [Cài đặt CLI](/cli/cai-dat/).
 
-Cài và dùng MCP với Claude Code, Codex, Cursor: [MCP cho AI agent](/huong-dan/mcp/).
+Cài và dùng MCP với Claude Code, Codex, Cursor: [MCP cho AI agent](/huong-dan/mcp/). Không muốn cài CLI, hoặc dùng Claude.ai: [Kết nối app qua MCP remote](/huong-dan/ket-noi-app/).
+
+## Cho agent tự deploy code lên production
+
+Mặc định plan production qua token chờ bạn approve. Owner bật **Cài đặt › Duyệt deploy › Cho agent tự deploy code** (chỉ owner, chỉ trên web) thì agent tự deploy được bản build từ nhánh git đang theo dõi, nếu bản đó chỉ đổi code, không có migration, không phải deploy đầu và chưa quá 6 lần trong 60 phút. Mỗi lần owner nhận email. Điều kiện đầy đủ, lý do chờ và ví dụ: [Cho agent tự deploy code](/workspace/phan-quyen/#cho-agent-tự-deploy-code).
+
+Code mới vẫn xoá hoặc làm lộ dữ liệu được qua quyền database của chính app. Lưới đỡ là email, rollback và restore database, không phải bước duyệt.
 
 ## Agent chạy CLI trong terminal của bạn
 
-Claude Code, Cursor, Codex chạy được lệnh trong terminal. Khi agent gõ `embra …` (không qua `embra mcp`), CLI dùng token trong `config.json`, tức token bạn nhận khi chạy `embra login`. Embra không biết lệnh đó do bạn hay agent gõ, nên agent làm được mọi việc bạn làm được.
+Claude Code, Cursor, Codex chạy được lệnh trong terminal. Khi agent gõ `embra …` (không qua `embra mcp`), CLI dùng token trong `config.json`, tức token bạn nhận khi chạy `embra login`. Embra không biết lệnh do bạn hay agent gõ, nên từ 09/12/2026 token này bị chặn các việc không quay lại được, giống token máy. Những việc đó chỉ làm trên web console.
 
-Trong 12 giờ sau lần `embra login`, token của bạn được tính là [người thật](/workspace/phan-quyen/#việc-cần-người-thật). Trong khoảng đó agent có thể approve production (lấy `binding` từ `embra status --json` rồi chạy `embra approve`), export data, hoặc tạo token mới hạn 90 ngày để giữ quyền sau khi hết 12 giờ. Ngoài 12 giờ, agent vẫn rollback, đặt secret, đọc URL database được nếu vai trò của bạn cho phép.
+| Token `embra login` | Việc |
+|---|---|
+| Bị từ chối (`HUMAN_REQUIRED`) | Approve, export, tạo token, xoá workspace, bật tự deploy, mua staging. Trên **production**: xoá environment, rollback, import database, đặt hoặc xoá secret, domain, pause, đổi nguồn GitHub, lấy `db url` |
+| Vẫn làm được | Build, deploy `dev` và staging, tạo plan production (luôn chờ duyệt, lý do **Đề xuất qua token**), đọc log và metrics, secret và việc khác trên staging, preview |
+
+Khi bị từ chối, CLI in thêm dòng `làm trên web console: <URL>`. Agent gặp `HUMAN_REQUIRED` thì dừng và báo bạn.
+
+Agent vẫn có phần quyền còn lại của bạn. Code nó deploy lên `dev` hay staging chạy với secret và database của environment đó, nên đọc được chúng. Và nếu bạn [bật cho agent tự deploy code](#cho-agent-tự-deploy-code-lên-production), plan qua token đủ điều kiện lên production không chờ bạn.
+
+`embra logout` thu hồi token ở máy chủ rồi mới xoá khỏi máy. Thu hồi không được thì CLI vẫn xoá token trên máy và in cảnh báo kèm link console; vào **Cài đặt → "Token & thiết bị"**, bấm **"Thu hồi"**.
 
 CLI có nhận ra nó đang chạy trong agent (biến `CLAUDECODE` hoặc `EMBRA_AGENT`), nhưng hiện chỉ dùng để in JSON, chưa chặn lệnh nào.
 
 Muốn agent chỉ có quyền `agent`:
 
 - Cho agent dùng `embra mcp`. `embra mcp` chỉ nhận token `agent` hoặc `viewer`, kể cả khi `config.json` có token của bạn.
-- Trên máy agent chạy, đừng `embra login` bằng tài khoản của bạn, chỉ `embra login --agent`. Đã login rồi thì chạy `embra logout`. Lệnh này chỉ xoá token khỏi máy, token vẫn còn hạn; muốn thu hồi hẳn, vào **Cài đặt → "Token & thiết bị"** bấm **"Thu hồi"**.
-- Approve production trên web, không qua CLI trên máy có agent.
+- Trên máy agent chạy, đừng `embra login` bằng tài khoản của bạn, chỉ `embra login --agent`. Đã login rồi thì chạy `embra logout`.
 - Không đặt `EMBRA_TOKEN` bằng token của bạn trong shell agent dùng.

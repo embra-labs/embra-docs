@@ -50,14 +50,14 @@ Pick by what happened:
 
 | What happened | Must data written afterwards stay? | Use |
 |---|---|---|
-| One `UPDATE` wrote many rows wrong | Yes | [Row-level undo](/en/huong-dan/undo-tung-dong/) (CLI, needs [`embra login`](/en/cli/cai-dat/)) |
+| One `UPDATE` wrote many rows wrong | Yes | Not self-service yet: [row-level undo](/en/huong-dan/undo-tung-dong/) is turned off. Email hello@embra.cloud with the `operation_id` |
 | `DELETE`, `DROP TABLE`, or widespread damage | No | [Restore to a point in time](/en/huong-dan/rollback-va-khoi-phuc/#restoring-the-database-to-a-point-in-time) |
-| `DELETE` | Yes | Not self-service yet: undo only counts deleted rows. Email hello@embra.cloud |
-| A migration ran after the point you need | | Restore is refused ([`MIGRATION_AFTER_RESTORE_POINT`](/en/loi/#migration_after_restore_point)); undo still works |
+| `DELETE` | Yes | Not self-service yet. Email hello@embra.cloud |
+| A migration ran after the point you need | | Restore is refused ([`MIGRATION_AFTER_RESTORE_POINT`](/en/loi/#migration_after_restore_point)) |
 
 - Finding the point: take the whole second just before the bad statement **started**. To work out when it ran, look at the deploy, migration and cron markers in `embra events --env <project>/<env>` and the logs.
 - The point must be inside `embra db restore-points`.
-- **Verify:** undo: `embra db undo run <session_id>` shows `incident_update` at 0. Restore: the estimated row counts on the operation page match what you expect before you click **"Chuyển sang bản này"** (switch).
+- **Verify:** the estimated row counts on the operation page match what you expect before you click **"Chuyển sang bản này"** (switch).
 
 ## Console shows "Cần xác minh dữ liệu"
 

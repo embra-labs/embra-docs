@@ -17,10 +17,10 @@ Chạy `embra <lệnh> --help` để xem đủ flag. Thêm `--json` để lấy 
 | `embra login --profile <tên>` | Login vào một profile riêng (mỗi workspace một token, ví dụ workspace của từng khách). Chuyển workspace trên web trước khi approve |
 | `embra profile list` / `use <tên>` / `remove <tên>` | Xem, chuyển, xoá profile trên máy. Một lệnh với profile khác: `embra --profile <tên> …` hoặc `EMBRA_PROFILE` |
 | `embra login --with-token < token.txt` | Login bằng token có sẵn (CI, không có terminal). Không có terminal mà thiếu cờ này thì CLI báo lỗi ngay |
-| `embra logout` | Xoá token khỏi config |
+| `embra logout` | Thu hồi token ở máy chủ rồi xoá khỏi config. Thu hồi không được thì vẫn xoá trên máy và in cảnh báo kèm link console |
 | `embra workspace show` | Xem workspace và permission của token |
 | `embra workspace rename <tên mới>` | Đổi tên workspace (chỉ owner). ID, địa chỉ app và token giữ nguyên |
-| `embra token create --scope <dev\|viewer\|agent\|ci> --name <name> --ttl <ttl>` | Tạo token (in một lần). `--ttl` bắt buộc, tối đa `90d` |
+| `embra token create --scope <dev\|viewer\|agent\|ci> --name <name> --ttl <ttl>` | Tạo token (in một lần). `--ttl` bắt buộc, tối đa `90d`. Chỉ web: bằng token `embra login` lệnh bị từ chối (`HUMAN_REQUIRED`) |
 | `embra token list` / `revoke <token_id>` | Liệt kê, thu hồi token |
 | `embra members list` | Liệt kê thành viên và lời mời (Owner, Admin). Mời, đổi role, gỡ: làm trên web |
 
@@ -30,9 +30,9 @@ Chạy `embra <lệnh> --help` để xem đủ flag. Thêm `--json` để lấy 
 |---|---|
 | `embra project create <slug>` / `list` | Tạo / liệt kê project |
 | `embra env create <project> <slug> --kind <production\|staging>` / `list <project>` | Tạo / liệt kê environment. `--kind` bắt buộc |
-| `embra env pause <project>/<env>` / `resume <project>/<env>` | Tạm dừng app (không xoá data, backup giữ nguyên) / chạy lại đúng release đang active, bật cả database nếu đang dừng |
+| `embra env pause <project>/<env>` / `resume <project>/<env>` | Tạm dừng app (không xoá data, backup giữ nguyên) / chạy lại đúng release đang active, bật cả database nếu đang dừng. Production: chỉ web |
 | `embra github connect` | Connect GitHub |
-| `embra source set` | Connect environment với repo + branch qua GitHub App đã cài |
+| `embra source set` | Connect environment với repo + branch qua GitHub App đã cài. Production: chỉ web |
 | `embra link <project>/<env>` / `embra unlink` | Gắn thư mục với một environment (ghi `.embra/link.json`, `embra up` cũng ghi) / gỡ |
 
 Bỏ `--env` được khi thư mục (hoặc thư mục cha trong cùng repo) có `.embra/link.json`, hoặc khi đặt `EMBRA_ENV=<project>/<env>`. Thứ tự: `--env` > `EMBRA_ENV` > `link.json`. Lệnh xoá hoặc ghi đè data (`rollback`, `db restore`, `db import`, `db start`/`stop`, `env pause`/`resume`, `export`, `secret unset`, `env delete`) luôn cần `--env` ghi rõ.
@@ -42,13 +42,13 @@ Bỏ `--env` được khi thư mục (hoặc thư mục cha trong cùng repo) c�
 | Lệnh | Việc |
 |---|---|
 | `embra up [directory]` | Upload thư mục, build và deploy lên environment `dev` (`--detach`: thoát ngay khi build đã tạo) |
-| `embra up --prod` | Tạo plan production chờ chủ workspace duyệt, không bao giờ tự duyệt |
+| `embra up --prod` | Tạo plan production từ thư mục local, chờ chủ workspace duyệt trên web, không bao giờ tự duyệt |
 | `embra up --database` | Dựng Postgres cho environment trước khi build (chỉ Owner, Developer) |
 | `embra build` | Build từ repo đã connect; build xong tự tạo plan deploy |
 | `embra deploy` | Tạo plan deploy từ `embra.json` và image pin theo digest |
-| `embra approve <op_id> --binding <sha256:…>` | Owner hoặc Admin approve plan đã xem |
+| `embra approve <op_id> --binding <sha256:…>` | Chỉ in link: approve chỉ làm được trên web console. Token, kể cả token `embra login`, bị từ chối (`HUMAN_REQUIRED`) |
 | `embra cancel <op_id>` | Huỷ operation chưa chạy |
-| `embra rollback [--to <release_id>]` | Trả code về release trước, hoặc một release cũ hơn. Xem [Rollback](/huong-dan/rollback-va-khoi-phuc/) |
+| `embra rollback [--to <release_id>]` | Trả code về release trước, hoặc một release cũ hơn. Production: chỉ web. Xem [Rollback](/huong-dan/rollback-va-khoi-phuc/) |
 | `embra plan` | Chạy thử migration trên bản copy của data, không deploy |
 | `embra status [op_id]` / `embra wait <op_id>` | Xem status / chờ operation tới trạng thái cuối |
 | `embra operation get <op_id>` | Xem status một operation |
@@ -62,22 +62,22 @@ Bỏ `--env` được khi thư mục (hoặc thư mục cha trong cùng repo) c�
 | Lệnh | Việc |
 |---|---|
 | `embra db create` | Dựng Postgres riêng cho environment |
-| `embra db url --role runtime` | In connection string role runtime (chứa mật khẩu). `--role` bắt buộc, chỉ hỗ trợ `runtime` |
+| `embra db url --role runtime` | In connection string role runtime (chứa mật khẩu). `--role` bắt buộc, chỉ hỗ trợ `runtime`. Production: chỉ web |
 | `embra db verify` | Kiểm tra backup restore được |
 | `embra db stop` / `db start` | Dừng database (app phải đang tạm dừng; data và backup giữ nguyên) / bật lại; app vẫn dừng tới `embra env resume` |
 | `embra db restore-points` | Khoảng thời gian restore được (PITR) |
 | `embra db restore --to <mốc>` | Restore về một mốc thời gian; chờ Owner hoặc Admin approve rồi mới chuyển. `--dry-run`: chỉ kiểm mốc `--to` có trong khoảng restore được, không gửi gì |
-| `embra db import --env <project>/<env> <file>` | Import data từ file `pg_dump --data-only` (gzip được). Bảng đích phải trống; production chờ Owner hoặc Admin approve. Xem [Chuyển app có sẵn](/huong-dan/chuyen-app-co-san/) |
-| `embra db undo start` / `run` / `fix` … | Undo từng dòng: dựng bản copy về một mốc, so với production, sinh file SQL sửa (không tự apply). Xem [Undo từng dòng](/huong-dan/undo-tung-dong/) |
+| `embra db import --env <project>/<env> <file>` | Import data từ file `pg_dump --data-only` (gzip được). Bảng đích phải trống; production: import chỉ làm trên web, rồi chờ Owner hoặc Admin approve. Xem [Chuyển app có sẵn](/huong-dan/chuyen-app-co-san/) |
+| `embra db undo start` / `run` / `fix` … | Đang tắt: lệnh bị từ chối với token `embra login`. Xem [Undo từng dòng](/huong-dan/undo-tung-dong/) |
 
 ## Secret, log, metrics, size app
 
 | Lệnh | Việc |
 |---|---|
-| `embra secret set KEY` | Đặt secret, giá trị đọc từ stdin |
-| `embra secret import --file .env` | Đặt nhiều secret từ file `.env` một lần (tất cả hoặc không cái nào; `--dry-run` chỉ in tên) |
+| `embra secret set KEY` | Đặt secret, giá trị đọc từ stdin. Production: chỉ web |
+| `embra secret import --file .env` | Đặt nhiều secret từ file `.env` một lần (tất cả hoặc không cái nào; `--dry-run` chỉ in tên). Production: chỉ web |
 | `embra secret list` | Liệt kê secret (không hiện giá trị) |
-| `embra secret unset KEY --version N` | Revoke một version của secret |
+| `embra secret unset KEY --version N` | Revoke một version của secret. Production: chỉ web |
 | `embra logs` | Log của app (`--env`) hoặc của một build (`--build <op_id>`). `--source app\|edge\|system`: chỉ một nguồn khi tìm (`app` do app in ra, `edge` là dòng request của edge) |
 | `embra metrics` | CPU, RAM, HTTP, Postgres kèm mốc deploy/migration |
 | `embra env size <project>/<env> [<size>]` | Xem size app và tài nguyên; thêm size (ví dụ `256MiB`) để đặt size app production, áp dụng ở lần deploy sau |
@@ -86,13 +86,13 @@ Bỏ `--env` được khi thư mục (hoặc thư mục cha trong cùng repo) c�
 
 | Lệnh | Việc |
 |---|---|
-| `embra export --env <project>/<env>` | Export bundle app + data để chạy ở nơi khác (Owner, Admin). Mặc định bucket chỉ có danh sách object; `--include-objects` kèm nội dung object |
-| `embra env delete <project>/<env> --confirm <env-slug>` (thêm `--dry-run` để xem trước) | Xoá environment, không quay lại được (Owner, Admin) |
-| `embra workspace delete --confirm <workspace-name>` | Xoá cả workspace, không quay lại được (chỉ Owner) |
+| `embra export --env <project>/<env>` | Export bundle app + data để chạy ở nơi khác (Owner, Admin). Mặc định bucket chỉ có danh sách object; `--include-objects` kèm nội dung object. Chỉ web |
+| `embra env delete <project>/<env> --confirm <env-slug>` (thêm `--dry-run` để xem trước) | Xoá environment, không quay lại được (Owner, Admin). Production: chỉ web |
+| `embra workspace delete --confirm <workspace-name>` | Xoá cả workspace, không quay lại được (chỉ Owner). Chỉ web |
 
 `embra rollback`, `embra db restore` và `embra env delete` nhận `--dry-run`: CLI chỉ đọc và in việc sẽ làm (`dry_run: true`), không gửi gì. Quyền và migration vẫn do máy chủ kiểm khi chạy thật.
 
-Export và xoá production cần người thật: làm trên web, hoặc trong 12 giờ sau `embra login`. Xem [Thành viên và phân quyền](/workspace/phan-quyen/#việc-cần-người-thật).
+Các lệnh ghi "chỉ web" làm trên web console: token `embra login` và token máy bị từ chối với [`HUMAN_REQUIRED`](/loi/#human_required), CLI in dòng `làm trên web console: <URL>` và exit `10`. Staging và preview vẫn làm bằng CLI. Xem [Thành viên và phân quyền](/workspace/phan-quyen/#việc-cần-người-thật).
 
 ## Khác
 

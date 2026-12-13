@@ -29,8 +29,8 @@ When the build finishes, Embra does not run the new version straight away. It ma
 
 | Rule | Detail |
 |---|---|
-| Who can approve | Owner and Admin only. Production always waits for approval, even with no migration. Developers and AI agents cannot approve |
-| Real person | A web session signed in within the last 12 hours. See [Actions that need a real person](/en/workspace/phan-quyen/#actions-that-need-a-real-person) |
+| Who can approve | Owner and Admin only. Production waits for approval by default, even with no migration. Developers and AI agents cannot approve |
+| Real person | A web session signed in within the last 12 hours; the CLI and tokens can't approve. See [Actions that need a real person](/en/workspace/phan-quyen/#actions-that-need-a-real-person) |
 | Expiry | A pending plan expires after 24 hours |
 | New build | Cancels the older plan, so you never approve a stale version by mistake |
 
@@ -45,7 +45,7 @@ https://<app-name>-production-<workspace code>.onembra.com
 - When you push to the linked branch, Embra builds that commit. Pushes to other branches and new tags don't build.
 - If you push again while a build is running, the new build cancels the old one in the same environment.
 - To rebuild the latest commit without pushing, click **"Deploy"** on the overview page. While a plan is waiting for approval the button reads **"Build lại"** (rebuild).
-- Production waits for approval after each build. Staging and previews deploy on their own, unless a migration changes data.
+- Production waits for approval after each build, unless an owner turned on auto-deploy: [Let an agent deploy code on its own](/en/workspace/phan-quyen/#let-an-agent-deploy-code-on-its-own). Staging and previews deploy on their own, unless a migration changes data.
 
 ## Pull request previews
 

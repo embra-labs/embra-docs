@@ -28,7 +28,7 @@ Không dùng JSON (terminal): kết quả ra stdout, lỗi ra stderr.
 Cần đúng một giá trị, ví dụ trong `$(…)`: thêm `--field <đường dẫn>`. CLI chỉ in giá trị của trường đó (lấy ở object cuối), lỗi ra stderr với exit khác 0:
 
 ```bash
-DATABASE_URL=$(embra db url --env shop/prod --role runtime --field url)
+DATABASE_URL=$(embra db url --env shop/dev --role runtime --field url)
 PROJECT_ID=$(embra project list --field items.0.id)
 ```
 

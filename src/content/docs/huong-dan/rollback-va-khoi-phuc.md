@@ -10,7 +10,7 @@ sidebar:
 | Bạn gặp | Dùng | Đụng tới data? | Cần approve? |
 |---|---|---|---|
 | Bản mới lỗi, data vẫn đúng | Rollback | Không | Không |
-| Một lệnh `UPDATE` ghi sai, data ghi sau đó cần giữ | [Undo từng dòng](/huong-dan/undo-tung-dong/) | Chỉ các dòng bị sửa sai, qua migration gate | Owner hoặc Admin |
+| Một lệnh `UPDATE` ghi sai, data ghi sau đó cần giữ | [Undo từng dòng](/huong-dan/undo-tung-dong/): đang tắt | Chỉ các dòng bị sửa sai, qua migration gate | Owner hoặc Admin |
 | Data bị xoá hoặc ghi sai diện rộng | Restore backup | Có: data ghi sau mốc chọn bị mất | Owner hoặc Admin |
 | Mang app + data đi nơi khác | Export | Không | Chỉ Owner, Admin tạo được |
 
@@ -28,7 +28,7 @@ Rollback chạy lại bản deploy **ngay trước** bản đang chạy: khởi 
 
 ![Dải Lịch sử & khôi phục với nút Quay về bản trước và Khôi phục dữ liệu…](../../../assets/screens/rollback-rail.png)
 
-Web chỉ lùi đúng một bản. Muốn về bản cũ hơn thì dùng CLI:
+Web chỉ lùi đúng một bản. Rollback production chỉ làm trên web: CLI bị từ chối với token `embra login` ([`HUMAN_REQUIRED`](/loi/#human_required)). Về bản cũ hơn thì dùng CLI, trên staging và preview:
 
 ```sh
 embra rollback --env <project>/<env> --to <release_id>
@@ -136,13 +136,12 @@ Export tạo một bundle gồm image, manifest, file `pg_dump` và danh sách o
 
 ## Dùng CLI
 
-Lệnh tương ứng ([cài CLI](/cli/cai-dat/)):
+Lệnh tương ứng ([cài CLI](/cli/cai-dat/)). `embra rollback` chỉ chạy trên staging và preview, `embra export` chỉ làm trên web; `embra db restore` vẫn tạo được bản khôi phục cho production:
 
 ```sh
 embra rollback --env <project>/<env> [--to <release_id>]
 embra db restore-points --env <project>/<env>
 embra db restore --env <project>/<env> --to 2026-11-01T08:30:00+07:00
-embra export --env <project>/<env>
 ```
 
 `embra db restore` chỉ tạo bản khôi phục. Bước chuyển vẫn cần Owner hoặc Admin approve, nên sau lệnh này bạn vào console (hoặc nhờ Owner hoặc Admin) để chuyển.

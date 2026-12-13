@@ -28,7 +28,7 @@ Without JSON (a terminal): results go to stdout, errors to stderr.
 Need exactly one value, e.g. inside `$(…)`: add `--field <path>`. The CLI prints only that field's value (from the last object); errors go to stderr with a non-zero exit:
 
 ```bash
-DATABASE_URL=$(embra db url --env shop/prod --role runtime --field url)
+DATABASE_URL=$(embra db url --env shop/dev --role runtime --field url)
 PROJECT_ID=$(embra project list --field items.0.id)
 ```
 

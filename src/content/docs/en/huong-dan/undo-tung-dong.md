@@ -3,6 +3,10 @@ title: Row-level undo
 description: Fix exactly the rows a bad UPDATE overwrote and keep data written afterwards. Embra generates SQL fix files; you deploy them through the migration gate.
 ---
 
+:::caution[Undo is turned off]
+Since 09/12/2026, `embra db undo` is refused with an `embra login` token ([`HUMAN_REQUIRED`](/en/loi/#human_required)): undo only exists in the CLI, and Embra moved the actions that change or fetch data to the web. The console has no undo screen, so customers can't run undo today. This page stays to describe how undo works. For a data incident: [Rollback and recovery](/en/huong-dan/rollback-va-khoi-phuc/), or email hello@embra.cloud.
+:::
+
 Say a bad `UPDATE` overwrote data, and the app kept writing good data afterwards. Restoring to before the bad statement would also lose that good data. In that case use `embra db undo`: it gives back only the rows the incident transaction changed, instead of rewinding the whole database like a [restore](/en/huong-dan/rollback-va-khoi-phuc/#restoring-the-database-to-a-point-in-time).
 
 ## Undo or restore?
@@ -20,7 +24,7 @@ Say a bad `UPDATE` overwrote data, and the app kept writing good data afterwards
 
 | Item | Limit |
 |---|---|
-| Who | Owner or Admin, in person: `embra login` within 12 hours ([install the CLI](/en/cli/cai-dat/)). `dev`/`viewer`/`agent`/`ci` tokens can't |
+| Who | Owner or Admin. No channel can run it today: `embra login` and machine tokens are refused, and the console has no undo screen |
 | Tables per session | 1–10 (`schema.table`, no schema means `public`) |
 | Table without a primary key | Refused: rows can't be matched across two points in time |
 | `--where` filters | Up to 20; ops `=` `<>` `<` `<=` `>` `>=` `is_null` `not_null` |

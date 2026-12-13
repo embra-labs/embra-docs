@@ -5,7 +5,7 @@ sidebar:
   order: 9
 ---
 
-`embra mcp` là MCP server (stdio) nằm trong CLI. Agent gọi Embra trực tiếp: deploy thư mục dự án lên environment `dev`, đọc build log, tìm log app, tạo plan production chờ bạn approve.
+`embra mcp` là MCP server (stdio) nằm trong CLI, chạy trên máy bạn. Client chạy ngoài máy bạn (Claude.ai) hoặc không muốn cài CLI thì dùng MCP remote: [Kết nối Claude.ai, Claude Code, Cursor… qua MCP remote](/huong-dan/ket-noi-app/). Agent gọi Embra trực tiếp: deploy thư mục dự án lên environment `dev`, đọc build log, tìm log app, tạo plan production chờ bạn approve.
 
 ## Cài đặt
 
@@ -27,16 +27,14 @@ sidebar:
 
 4. Kiểm tra: bảo agent "gọi tool embra_workspace". Kết quả có `token_scope` là `agent` (hoặc `viewer` nếu dùng [chỉ đọc](#chỉ-đọc-và-giới-hạn-tool)).
 
-Embra chưa có MCP remote (URL dán vào Claude.ai hay ChatGPT), nên hiện chỉ dùng được với client chạy trên máy bạn.
-
 ## Giới hạn
 
 | Embra đảm bảo | Embra không đảm bảo |
 |---|---|
 | Token `agent` không approve, xoá, export, rollback, restore, đặt secret hay đọc URL database được. Server từ chối, không phụ thuộc prompt. | Agent không bị prompt injection. Log app là text bất kỳ ai cũng ghi vào được. |
 | | Agent không đọc được secret. Code agent deploy lên `dev` chạy với secret và database của `dev`, nên in ra log là agent đọc được. |
-| | Agent không có quyền của bạn. Agent chạy `embra` trong terminal trên máy bạn đã `embra login` thì dùng token của bạn, không qua các chặn ở đây. |
-| Production chỉ tạo plan, dừng ở chờ approve. Owner hoặc Admin approve trên console. | Agent không deploy code lỗi lên `dev`. `dev` là chỗ để thử. |
+| | Agent không có quyền của bạn. Agent chạy `embra` trong terminal trên máy bạn đã `embra login` thì dùng token của bạn, không qua các chặn ở đây. Token đó vẫn deploy lên `dev` và tạo plan production được; approve, export, đổi secret production thì bị chặn như token máy. Xem [Agent chạy CLI trong terminal của bạn](/huong-dan/ai-agent/#agent-chạy-cli-trong-terminal-của-bạn). |
+| Production chỉ tạo plan, dừng ở chờ approve. Owner hoặc Admin approve trên console, không approve được bằng CLI hay token. Ngoại lệ do owner bật: [Cho agent tự deploy code](/workspace/phan-quyen/#cho-agent-tự-deploy-code). | Agent không deploy code lỗi lên `dev`. `dev` là chỗ để thử. |
 | `embra_deploy_directory` chỉ upload thư mục dự án trở xuống, bỏ `.env*`, `node_modules`, `.git` và file trong `.gitignore`/`.embraignore`. | Client hỏi bạn trước mỗi tool. Tuỳ cấu hình client. |
 | Text của app (log, build output) trả về với mỗi dòng có khung `│`, nằm riêng trong `untrusted_text`, `untrusted_excerpt` hoặc `lines[].text`. | |
 
@@ -99,6 +97,7 @@ Nếu `embra mcp` không khởi động, client chỉ báo server lỗi; dòng l
 
 ## Xem thêm
 
+- [Kết nối Claude.ai, Claude Code, Cursor… qua MCP remote](/huong-dan/ket-noi-app/): URL `https://mcp.embra.cloud/mcp`, không cần CLI.
 - [Dùng Embra với AI agent](/huong-dan/ai-agent/): chuẩn bị repo, mẫu `AGENTS.md`.
 - [Staging, production và duyệt](/huong-dan/staging-production-va-duyet/): approve plan production.
 - [Mã lỗi và cách sửa](/loi/)

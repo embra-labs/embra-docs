@@ -28,6 +28,7 @@ export const sidebar = [
 			'chuyen-nha/tu-vps-docker-compose',
 			'huong-dan/ai-agent',
 			'huong-dan/mcp',
+			'huong-dan/ket-noi-app',
 		],
 	},
 	{

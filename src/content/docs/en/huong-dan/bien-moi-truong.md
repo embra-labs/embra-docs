@@ -124,6 +124,7 @@ Saving several secrets at once is all-or-nothing: if one line is rejected, none 
 
 - `embra secret set <TEN>`: reads the value from stdin. `embra secret list`: names only.
 - `embra secret import --env <project>/<env> --file .env`: set many secrets at once (all-or-nothing; `--dry-run` lists names only).
+- **Production** secrets are set and revoked on the web only: `set`, `import` and `unset` with a CLI token are refused ([`HUMAN_REQUIRED`](/en/loi/#human_required)). Staging and preview work from the CLI.
 - `embra deploy` (prebuilt image) reads the `env` field of `embra.json`: at most 4 KiB per value, 64 KiB total. These are kept on later builds from GitHub; a secret with the same name wins.
 
 Install: [Install the CLI](/en/cli/cai-dat/). See [CLI commands](/en/cli/lenh/).
