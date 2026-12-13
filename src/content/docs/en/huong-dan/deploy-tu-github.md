@@ -46,6 +46,7 @@ https://<app-name>-production-<workspace code>.onembra.com
 - If you push again while a build is running, the new build cancels the old one in the same environment.
 - To rebuild the latest commit without pushing, click **"Deploy"** on the overview page. While a plan is waiting for approval the button reads **"Build lại"** (rebuild).
 - Production waits for approval after each build, unless an owner turned on **Tự deploy khi chỉ đổi code** (an environment setting, for pushes and web sessions). The **Cho agent tự deploy code** switch only covers plans through a token, not pushes: [Let an agent deploy code on its own](/en/huong-dan/agent-tu-deploy/). Staging and previews deploy on their own, unless a migration changes data.
+- To trigger a build from GitHub Actions with a token: [CI example](/en/cli/exit-code-va-json/#ci-example).
 
 ## Pull request previews
 

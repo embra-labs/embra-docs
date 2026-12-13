@@ -65,7 +65,7 @@ In the CLI and the API, the Developer role is called `dev`.
 | **Choose a plan, pay** | ✓ | | | | | | Web only |
 | See members and invites | ✓ | ✓ | | | | | |
 | **Invite, change roles, remove members** | ✓ | ✓ ¹ | | | | | Web only |
-| **Create tokens** | ✓ | ✓ | ✓ ² | | | | Not yet: [see Tokens](#tokens) |
+| **Create tokens** | ✓ | ✓ | ✓ ² | | | | Web only: [see Tokens](#tokens) |
 | See, revoke tokens | ✓ all | ✓ ³ | own | | | | |
 | **Approve a CLI login** (`embra login`) | ✓ | ✓ | ✓ | ✓ ⁴ | | | Web only |
 | **Connect, revoke apps** (OAuth) | ✓ all | ✓ all | own | own ⁵ | | | Web only |
@@ -112,7 +112,7 @@ Four channels reach Embra, and what each can do:
 An empty cell means refused. Staging, preview and forks can still be managed with tokens, by role.
 
 - **The `embra login` token is yours, but any process on your machine can read it**, an AI agent included. So since 09/12/2026 Embra blocks it for everything in the table above, like a machine token. An Owner or Admin who runs a blocked action with this token gets [`HUMAN_REQUIRED`](/en/loi/#human_required), and the CLI prints a line `làm trên web console: <URL>` (do it on the web console). See [An agent running the CLI in your terminal](/en/huong-dan/ai-agent/#an-agent-running-the-cli-in-your-terminal). A Developer gets `FORBIDDEN_SCOPE` instead, because the role isn't enough.
-- **Machine tokens**: the `embra login --agent` token (`agent` scope), tokens from `embra token create` and the initial setup token. Customers can't create `ci`-style machine tokens themselves yet (see [Tokens](#tokens)). A machine token leaked in a file or a CI log still can't approve, delete production or export data.
+- **Machine tokens**: the `embra login --agent` token (`agent` scope), tokens from `embra token create` and the initial setup token. `ci` and `agent` tokens are created on the web ([Tokens](#tokens)). A machine token leaked in a file or a CI log still can't approve, delete production or export data.
 - **OAuth apps** can only call a fixed list of operations (read, build, plan, rehearsal, fork). Anything outside the list is refused: [Connect Claude.ai, Claude Code, Cursor… through remote MCP](/en/huong-dan/ket-noi-app/).
 
 ## Let an agent deploy code on its own
@@ -125,7 +125,7 @@ The owner can turn this on per production environment so plans from a token or a
 |---|---|---|---|
 | `embra login` | Person token | Your role | 30 days by default |
 | `embra login --agent` | Machine token | `agent`, for `embra mcp` | 7 days by default |
-| `embra token create --scope … --name … --ttl …` | Machine token | `dev`, `viewer`, `agent` or `ci` | **Required**, 1 minute to 90 days. Customers can't create one yet (see below) |
+| `embra token create --scope … --name … --ttl …` | Machine token | `dev`, `viewer`, `agent` or `ci` | **Required**, 1 minute to 90 days. Only works with a token other than `embra login` (for example one made on the web); an `embra login` token gets `HUMAN_REQUIRED` |
 | Connecting an OAuth app | App token | Never above the granter's role | Access token 1 hour, refresh token 30 days; the connection lives until you revoke it: [Connect an app](/en/huong-dan/ket-noi-app/) |
 
 - **Every token expires.** Owner and admin tokens can't be created through the API or CLI.
@@ -137,10 +137,29 @@ The owner can turn this on per production environment so plans from a token or a
   | Demoted to viewer | The `agent` and `ci` tokens they created **stop working** |
   | Removed from the workspace | **All** their sessions and tokens are revoked at once, including CI tokens a pipeline is using |
 
-- Creating a token is web only, and customers can't do it yet: `embra token create` is refused with an `embra login` token (`HUMAN_REQUIRED`) and the console has no create-token button. Only `embra login --agent` issues a token (`agent` scope).
+- Creating a token is web only. `embra token create` is refused with an `embra login` token (`HUMAN_REQUIRED`), so your own CLI can't create tokens. `embra login --agent` still issues an `agent`-scope token.
 - `embra token list`: each token's kind, creator, last use and expiry. `embra token revoke <id>`: revoke one.
 - `embra logout` revokes the token it uses on the server before removing it from the machine. If the revoke fails, the CLI still removes the local token and prints a warning with the console link so you can revoke it by hand.
-- On the web: **Cài đặt → "Token & thiết bị"** (Settings → Tokens & devices) lists active tokens (kind, role, expiry, last use) with a **"Thu hồi"** (revoke) button. Owners and Admins see every token; other roles see only their own. An Owner can revoke any token; an Admin can revoke any token except an Owner's (that row shows **"Chỉ owner"**, owner only); other roles can revoke only their own. This page cannot create tokens.
+- On the web: **Cài đặt → "Token & thiết bị"** (Settings → Tokens & devices) lists active tokens (kind, role, expiry, last use) with a **"Thu hồi"** (revoke) button. Owners and Admins see every token; other roles see only their own. An Owner can revoke any token; an Admin can revoke any token except an Owner's (that row shows **"Chỉ owner"**, owner only); other roles can revoke only their own. The **Tạo token** button is on the same page: see [Create a token on the web](#create-a-token-on-the-web).
+
+### Create a token on the web
+
+Owners, Admins and Developers can create tokens; Viewers don't see the button.
+
+1. Go to **Cài đặt → "Token & thiết bị"** (Settings → Tokens & devices) and click **Tạo token** (create token).
+2. Enter a **Tên** (name, up to 64 characters), pick a **Vai trò** (role) and a **Hạn** (expiry: 7, 30 or 90 days, default 30), then click **Tạo**.
+3. Click **Sao chép** (copy) and store the token in your secret store (for example a GitHub repository secret). **The token is shown once**: after you close the dialog with **Xong** (done) you can't see it again; if you lose it, create a new one.
+4. The token appears in the list; click **Thu hồi** (revoke) when you stop using it.
+
+You need a web session signed in within the last 12 hours; otherwise you get [`REAUTH_REQUIRED`](/en/loi/#reauth_required). Sign in again and retry.
+
+| **Vai trò** to pick | Use for | Creator needs |
+|---|---|---|
+| **CI** | A CI job that only runs migration rehearsals (`embra plan`) | Developer or above |
+| **AI agent** | A job or agent that builds and deploys (`embra build`, `embra deploy`). Production plans still wait for your approval unless an owner turned on [auto-deploy](/en/huong-dan/agent-tu-deploy/) | Developer or above |
+| **Developer**, **Chỉ xem** (view only) | Scripts that run with that role's rights | Your role equal to or above the chosen one |
+
+A `ci` token can't build or create plans. CI job example: [CI example](/en/cli/exit-code-va-json/#ci-example).
 
 ## Inviting members
 

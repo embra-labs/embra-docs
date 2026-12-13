@@ -83,7 +83,30 @@ CLI không gửi token tới API `http://` trên máy khác (chỉ `https://`, h
 
 ## Ví dụ CI
 
-Token `ci` chỉ đọc và chạy rehearsal migration, không build, không deploy ([Thành viên và phân quyền](/workspace/phan-quyen/)). Việc hợp nhất cho CI: chạy rehearsal mỗi pull request để bắt migration lỗi trước khi merge. Hiện khách chưa tự tạo được token `ci` (xem [`embra token create`](/cli/lenh/)); khi có token thì đặt qua `EMBRA_TOKEN`.
+Token `ci` chỉ đọc và chạy rehearsal migration, không build, không deploy ([Thành viên và phân quyền](/workspace/phan-quyen/)). Việc hợp nhất cho CI: chạy rehearsal mỗi pull request để bắt migration lỗi trước khi merge. Tạo token trên web ([các bước](/workspace/phan-quyen/#tạo-token-trên-web)) rồi đặt qua `EMBRA_TOKEN`.
+
+GitHub Actions: lưu token ở **Settings → Secrets and variables → Actions** của repo với tên `EMBRA_TOKEN`.
+
+```yaml
+name: migration-rehearsal
+on: pull_request
+jobs:
+  rehearsal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -fsSL https://console.embra.cloud/install.sh | sh
+      - run: echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - run: embra plan --env shop/production --wait --json
+        env:
+          EMBRA_TOKEN: ${{ secrets.EMBRA_TOKEN }}
+```
+
+Exit `0` là rehearsal đạt, job xanh; khác `0` thì job đỏ, xem bảng exit code ở trên. Job chạy `embra plan` bằng token `ci` (role **CI**).
+
+Muốn CI build rồi deploy thì dùng token role **AI agent**: `embra build --env shop/staging --wait` (build từ repo đã connect, `--wait` chờ tới khi build và deploy xong). Staging xong thì exit `0`; environment production chờ approve thì exit `20`. Điều kiện để production tự chạy: [Cho agent tự deploy code](/huong-dan/agent-tu-deploy/). Push lên branch đã connect đã tự build sẵn ([Auto build khi push](/huong-dan/deploy-tu-github/#auto-build-khi-push)); chỉ thêm bước này khi bạn muốn CI quyết định lúc build.
+
+Script bash đầy đủ hơn, có retry khi exit `75`:
 
 ```sh
 #!/usr/bin/env bash

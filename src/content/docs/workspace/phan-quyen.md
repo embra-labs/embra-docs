@@ -65,7 +65,7 @@ Trong CLI và API, role Developer tên là `dev`.
 | **Chọn gói, thanh toán** | ✓ | | | | | | Chỉ web |
 | Xem thành viên và lời mời | ✓ | ✓ | | | | | |
 | **Mời, đổi vai trò, gỡ thành viên** | ✓ | ✓ ¹ | | | | | Chỉ web |
-| **Tạo token** | ✓ | ✓ | ✓ ² | | | | Chưa có: [xem Token](#token) |
+| **Tạo token** | ✓ | ✓ | ✓ ² | | | | Chỉ web: [xem Token](#token) |
 | Xem, thu hồi token | ✓ tất cả | ✓ ³ | của mình | | | | |
 | **Duyệt đăng nhập CLI** (`embra login`) | ✓ | ✓ | ✓ | ✓ ⁴ | | | Chỉ web |
 | **Kết nối, thu hồi ứng dụng** (OAuth) | ✓ tất cả | ✓ tất cả | của mình | của mình ⁵ | | | Chỉ web |
@@ -112,7 +112,7 @@ Bốn kênh vào Embra, và việc mỗi kênh làm được:
 Ô trống = bị từ chối. Staging, preview và fork vẫn làm được bằng token theo role.
 
 - **Token `embra login` là token của bạn, nhưng process nào trên máy bạn cũng đọc được**, kể cả AI agent. Vì vậy từ 09/12/2026 Embra chặn nó ở mọi việc trong bảng trên giống token máy. Owner hoặc Admin chạy việc bị chặn bằng token này nhận [`HUMAN_REQUIRED`](/loi/#human_required) và CLI in thêm dòng `làm trên web console: <URL>`; Developer nhận `FORBIDDEN_SCOPE` vì role không đủ. Xem [Agent chạy CLI trong terminal của bạn](/huong-dan/ai-agent/#agent-chạy-cli-trong-terminal-của-bạn).
-- **Token máy** gồm token `embra login --agent` (scope `agent`), token tạo bằng `embra token create` và token cài đặt ban đầu. Khách chưa tự tạo được token máy kiểu `ci` (xem [Token](#token)). Token máy bị lộ trong file hay log CI cũng không approve, xoá production hay export data được.
+- **Token máy** gồm token `embra login --agent` (scope `agent`), token tạo bằng `embra token create` và token cài đặt ban đầu. Token `ci` và `agent` tạo trên web ([Token](#token)). Token máy bị lộ trong file hay log CI cũng không approve, xoá production hay export data được.
 - **App OAuth** chỉ gọi được một danh sách thao tác cố định (đọc, build, plan, rehearsal, fork). Thao tác ngoài danh sách bị từ chối: [Kết nối Claude.ai, Claude Code, Cursor… qua MCP remote](/huong-dan/ket-noi-app/).
 
 ## Cho agent tự deploy code
@@ -125,7 +125,7 @@ Owner bật được cho từng environment production để plan qua token ho�
 |---|---|---|---|
 | `embra login` | Token người | Đúng role của bạn | Mặc định 30 ngày |
 | `embra login --agent` | Token máy | `agent`, cho `embra mcp` | Mặc định 7 ngày |
-| `embra token create --scope … --name … --ttl …` | Token máy | `dev`, `viewer`, `agent` hoặc `ci` | **Bắt buộc ghi**, từ 1 phút tới 90 ngày. Khách chưa tự tạo được (xem dưới) |
+| `embra token create --scope … --name … --ttl …` | Token máy | `dev`, `viewer`, `agent` hoặc `ci` | **Bắt buộc ghi**, từ 1 phút tới 90 ngày. Chỉ chạy được với token ngoài `embra login` (ví dụ token tạo trên web); token `embra login` bị `HUMAN_REQUIRED` |
 | Kết nối app OAuth | Token app | Không vượt role của người cấp | Access token 1 giờ, refresh token 30 ngày; kết nối sống tới khi bạn thu hồi: [Kết nối app](/huong-dan/ket-noi-app/) |
 
 - **Mọi token đều có hạn.** Không tạo được token owner hay admin qua API hay CLI.
@@ -137,10 +137,29 @@ Owner bật được cho từng environment production để plan qua token ho�
   | Hạ xuống viewer | Token `agent` và `ci` họ tạo **ngừng hoạt động** |
   | Gỡ khỏi workspace | **Mọi** session và token họ tạo bị thu hồi ngay, kể cả token CI đang dùng trong pipeline |
 
-- Khách chưa tự tạo được token máy hay token `ci`: `embra token create` bị từ chối với token `embra login` (`HUMAN_REQUIRED`) và console chưa có nút tạo token. Chỉ `embra login --agent` cấp được token (scope `agent`).
+- Tạo token chỉ làm trên web. `embra token create` bị từ chối với token `embra login` (`HUMAN_REQUIRED`), nên CLI của bạn không tự tạo token được. `embra login --agent` vẫn cấp token scope `agent`.
 - `embra token list`: xem loại token, người tạo, lần dùng gần nhất, hạn. `embra token revoke <id>`: thu hồi.
 - `embra logout` thu hồi token đang dùng ở máy chủ rồi mới xoá khỏi máy. Nếu thu hồi không được, CLI vẫn xoá token trên máy và in cảnh báo kèm link console để bạn thu hồi tay.
-- Trên web: **Cài đặt → "Token & thiết bị"** liệt kê token còn hiệu lực (loại, vai trò, hạn, lần dùng gần nhất) và có nút **"Thu hồi"**. Owner và Admin thấy mọi token, vai trò khác chỉ thấy token của mình. Owner thu hồi được mọi token; Admin thu hồi được mọi token trừ token của Owner (dòng đó ghi **"Chỉ owner"**); vai trò khác chỉ thu hồi token của mình. Trang này chưa tạo được token.
+- Trên web: **Cài đặt → "Token & thiết bị"** liệt kê token còn hiệu lực (loại, vai trò, hạn, lần dùng gần nhất) và có nút **"Thu hồi"**. Owner và Admin thấy mọi token, vai trò khác chỉ thấy token của mình. Owner thu hồi được mọi token; Admin thu hồi được mọi token trừ token của Owner (dòng đó ghi **"Chỉ owner"**); vai trò khác chỉ thu hồi token của mình. Nút **Tạo token** ở cùng trang: xem [Tạo token trên web](#tạo-token-trên-web).
+
+### Tạo token trên web
+
+Owner, Admin và Developer tạo được token; Viewer không thấy nút.
+
+1. Vào **Cài đặt → "Token & thiết bị"**, bấm **Tạo token**.
+2. Nhập **Tên** (tối đa 64 ký tự), chọn **Vai trò** và **Hạn** (7, 30 hoặc 90 ngày, mặc định 30), bấm **Tạo**.
+3. Bấm **Sao chép** và lưu token vào nơi cất secret (ví dụ GitHub repository secret). **Token chỉ hiện một lần**: đóng hộp thoại bằng **Xong** là không xem lại được, mất thì tạo token mới.
+4. Token hiện trong danh sách; bấm **Thu hồi** khi không dùng nữa.
+
+Cần phiên web đăng nhập trong 12 giờ gần nhất; quá hạn thì bị [`REAUTH_REQUIRED`](/loi/#reauth_required), đăng nhập lại rồi tạo lại.
+
+| Chọn **Vai trò** | Dùng cho | Người tạo cần |
+|---|---|---|
+| **CI** | Job CI chỉ chạy rehearsal migration (`embra plan`) | Developer trở lên |
+| **AI agent** | Job hay agent cần build và deploy (`embra build`, `embra deploy`). Plan production vẫn chờ bạn approve, trừ khi owner bật [tự deploy](/huong-dan/agent-tu-deploy/) | Developer trở lên |
+| **Developer**, **Chỉ xem** | Script chạy với quyền của role đó | Role của bạn bằng hoặc cao hơn role chọn |
+
+Token `ci` không build và không tạo plan được. Ví dụ job CI: [Ví dụ CI](/cli/exit-code-va-json/#ví-dụ-ci).
 
 ## Mời thành viên
 
