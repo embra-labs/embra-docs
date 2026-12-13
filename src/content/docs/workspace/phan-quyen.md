@@ -65,7 +65,7 @@ Trong CLI và API, role Developer tên là `dev`.
 | **Chọn gói, thanh toán** | ✓ | | | | | | Chỉ web |
 | Xem thành viên và lời mời | ✓ | ✓ | | | | | |
 | **Mời, đổi vai trò, gỡ thành viên** | ✓ | ✓ ¹ | | | | | Chỉ web |
-| **Tạo token** | ✓ | ✓ | ✓ ² | | | | Chỉ web |
+| **Tạo token** | ✓ | ✓ | ✓ ² | | | | Chưa có: [xem Token](#token) |
 | Xem, thu hồi token | ✓ tất cả | ✓ ³ | của mình | | | | |
 | **Duyệt đăng nhập CLI** (`embra login`) | ✓ | ✓ | ✓ | ✓ ⁴ | | | Chỉ web |
 | **Kết nối, thu hồi ứng dụng** (OAuth) | ✓ tất cả | ✓ tất cả | của mình | của mình ⁵ | | | Chỉ web |

@@ -65,7 +65,7 @@ In the CLI and the API, the Developer role is called `dev`.
 | **Choose a plan, pay** | ✓ | | | | | | Web only |
 | See members and invites | ✓ | ✓ | | | | | |
 | **Invite, change roles, remove members** | ✓ | ✓ ¹ | | | | | Web only |
-| **Create tokens** | ✓ | ✓ | ✓ ² | | | | Web only |
+| **Create tokens** | ✓ | ✓ | ✓ ² | | | | Not yet: [see Tokens](#tokens) |
 | See, revoke tokens | ✓ all | ✓ ³ | own | | | | |
 | **Approve a CLI login** (`embra login`) | ✓ | ✓ | ✓ | ✓ ⁴ | | | Web only |
 | **Connect, revoke apps** (OAuth) | ✓ all | ✓ all | own | own ⁵ | | | Web only |
