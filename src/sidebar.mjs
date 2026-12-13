@@ -29,6 +29,7 @@ export const sidebar = [
 			'huong-dan/ai-agent',
 			'huong-dan/mcp',
 			'huong-dan/ket-noi-app',
+			'huong-dan/agent-tu-deploy',
 		],
 	},
 	{

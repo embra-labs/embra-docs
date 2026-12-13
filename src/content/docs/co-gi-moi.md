@@ -9,7 +9,7 @@ Chỉ liệt kê thay đổi đã chạy trên production, mới nhất trước
 
 ## 12/12/2026
 
-Owner bật được cho agent tự deploy code lên production. Công tắc **Cho agent tự deploy code** nằm ở **Cài đặt › Duyệt deploy**, mặc định tắt. Plan qua token chỉ tự chạy khi build từ nhánh git đang theo dõi, chỉ đổi code, không có migration và chưa quá 6 lần/giờ; mỗi lần owner nhận email. [Cho agent tự deploy code](/workspace/phan-quyen/#cho-agent-tự-deploy-code)
+Owner bật được cho agent tự deploy code lên production. Công tắc **Cho agent tự deploy code** nằm ở **Cài đặt › Duyệt deploy**, mặc định tắt. Plan qua token chỉ tự chạy khi build từ nhánh git đang theo dõi, chỉ đổi code, không có migration và chưa quá 6 lần/giờ; mỗi lần owner nhận email. [Cho agent tự deploy code](/huong-dan/agent-tu-deploy/)
 
 ## 10/12/2026
 

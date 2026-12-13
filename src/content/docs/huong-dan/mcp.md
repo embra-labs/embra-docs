@@ -34,7 +34,7 @@ sidebar:
 | Token `agent` không approve, xoá, export, rollback, restore, đặt secret hay đọc URL database được. Server từ chối, không phụ thuộc prompt. | Agent không bị prompt injection. Log app là text bất kỳ ai cũng ghi vào được. |
 | | Agent không đọc được secret. Code agent deploy lên `dev` chạy với secret và database của `dev`, nên in ra log là agent đọc được. |
 | | Agent không có quyền của bạn. Agent chạy `embra` trong terminal trên máy bạn đã `embra login` thì dùng token của bạn, không qua các chặn ở đây. Token đó vẫn deploy lên `dev` và tạo plan production được; approve, export, đổi secret production thì bị chặn như token máy. Xem [Agent chạy CLI trong terminal của bạn](/huong-dan/ai-agent/#agent-chạy-cli-trong-terminal-của-bạn). |
-| Production chỉ tạo plan, dừng ở chờ approve. Owner hoặc Admin approve trên console, không approve được bằng CLI hay token. Ngoại lệ do owner bật: [Cho agent tự deploy code](/workspace/phan-quyen/#cho-agent-tự-deploy-code). | Agent không deploy code lỗi lên `dev`. `dev` là chỗ để thử. |
+| Production chỉ tạo plan, dừng ở chờ approve. Owner hoặc Admin approve trên console, không approve được bằng CLI hay token. Ngoại lệ do owner bật: [Cho agent tự deploy code](/huong-dan/agent-tu-deploy/). | Agent không deploy code lỗi lên `dev`. `dev` là chỗ để thử. |
 | `embra_deploy_directory` chỉ upload thư mục dự án trở xuống, bỏ `.env*`, `node_modules`, `.git` và file trong `.gitignore`/`.embraignore`. | Client hỏi bạn trước mỗi tool. Tuỳ cấu hình client. |
 | Text của app (log, build output) trả về với mỗi dòng có khung `│`, nằm riêng trong `untrusted_text`, `untrusted_excerpt` hoặc `lines[].text`. | |
 

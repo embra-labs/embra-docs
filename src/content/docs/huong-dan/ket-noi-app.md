@@ -14,7 +14,7 @@ URL của server: `https://mcp.embra.cloud/mcp` (streamable HTTP). Đăng nhập
 | Embra đảm bảo | Embra không đảm bảo |
 |---|---|
 | App chỉ gọi được đọc, build từ repo đã nối, tạo plan, rehearsal và fork. Approve, export, restore, xoá, tạo token, domain, billing, thành viên không có quyền nào mở được. Server từ chối, không phụ thuộc prompt. | Agent không bị prompt injection. Log app là text bất kỳ ai cũng ghi vào được. |
-| Plan production tạo qua app dừng ở chờ duyệt, trừ khi owner [bật cho agent tự deploy](/workspace/phan-quyen/#cho-agent-tự-deploy-code) và bạn cấp quyền **Tự deploy lên production**. | Client hỏi bạn trước mỗi tool. Tuỳ cấu hình client. |
+| Plan production tạo qua app dừng ở chờ duyệt, trừ khi owner [bật cho agent tự deploy](/huong-dan/agent-tu-deploy/) và bạn cấp quyền **Tự deploy lên production**. | Client hỏi bạn trước mỗi tool. Tuỳ cấu hình client. |
 | Thu hồi trên console có hiệu lực ở request kế tiếp của app. | |
 
 ## Kết nối
@@ -45,7 +45,7 @@ Các bước trên console:
 | **Đọc** (luôn bật) | `embra:read` | Xem workspace, project, environment, operation, log, metrics, build log, ước tính, đọc docs | `embra_workspace`, `embra_projects`, `embra_environments`, `embra_environment`, `embra_operation`, `embra_wait`, `embra_get_url`, `embra_search_logs`, `embra_get_metrics`, `embra_get_build_log`, `embra_estimate`, `embra_docs_*`, `embra_explain_reason` |
 | **Build** | `embra:build` | Build từ repo GitHub đã nối | `embra_build` |
 | **Deploy** | `embra:deploy` | Tạo plan và chạy thử migration. Plan production vẫn chờ bạn duyệt | `embra_plan`, `embra_rehearse` |
-| **Tự deploy lên production** | `embra:deploy:auto` | Gồm **Deploy**. Một mình nó không mở tool nào: plan của app chỉ bỏ qua bước duyệt khi owner đã bật công tắc ở environment, và vẫn phải đủ [điều kiện](/workspace/phan-quyen/#cho-agent-tự-deploy-code). Mặc định không tích | (như **Deploy**) |
+| **Tự deploy lên production** | `embra:deploy:auto` | Gồm **Deploy**. Một mình nó không mở tool nào: plan của app chỉ bỏ qua bước duyệt khi owner đã bật công tắc ở environment, và vẫn phải đủ [điều kiện](/huong-dan/agent-tu-deploy/). Mặc định không tích | (như **Deploy**) |
 | **Fork** | `embra:fork` | Xin fork production (Owner hoặc Admin duyệt), xem fork, đọc khoá truy cập fork | `embra_fork`, `embra_fork_status`, `embra_fork_access` |
 
 - Role của bạn không cấp được quyền nào thì ô đó bị khoá, kèm "Role của bạn trong workspace này không cấp được quyền này."

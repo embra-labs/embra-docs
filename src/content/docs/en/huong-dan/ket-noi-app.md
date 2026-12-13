@@ -14,7 +14,7 @@ Server URL: `https://mcp.embra.cloud/mcp` (streamable HTTP). The OAuth sign-in h
 | Embra guarantees | Embra does not guarantee |
 |---|---|
 | An app can only read, build from the connected repo, create plans, rehearse and fork. Approve, export, restore, delete, create tokens, domains, billing and members have no scope that opens them. The server refuses, whatever the prompt says. | That the agent is immune to prompt injection. App logs are text anyone can write into. |
-| A production plan created through an app stops at waiting for approval, unless an owner [turned on agent auto-deploy](/en/workspace/phan-quyen/#let-an-agent-deploy-code-on-its-own) and you granted **Tự deploy lên production** (auto-deploy to production). | That your client asks you before every tool call. That depends on the client's settings. |
+| A production plan created through an app stops at waiting for approval, unless an owner [turned on agent auto-deploy](/en/huong-dan/agent-tu-deploy/) and you granted **Tự deploy lên production** (auto-deploy to production). | That your client asks you before every tool call. That depends on the client's settings. |
 | Revoking on the console takes effect on the app's next request. | |
 
 ## Connect
@@ -45,7 +45,7 @@ Steps on the console:
 | **Đọc** (Read, always on) | `embra:read` | See workspace, projects, environments, operations, logs, metrics, build logs, estimates; read docs | `embra_workspace`, `embra_projects`, `embra_environments`, `embra_environment`, `embra_operation`, `embra_wait`, `embra_get_url`, `embra_search_logs`, `embra_get_metrics`, `embra_get_build_log`, `embra_estimate`, `embra_docs_*`, `embra_explain_reason` |
 | **Build** | `embra:build` | Build from the connected GitHub repo | `embra_build` |
 | **Deploy** | `embra:deploy` | Create plans and rehearse migrations. A production plan still waits for you | `embra_plan`, `embra_rehearse` |
-| **Tự deploy lên production** (Auto-deploy to production) | `embra:deploy:auto` | Includes **Deploy**. Alone it opens no tool: the app's plans skip approval only when an owner turned on the switch on the environment, and the plan still has to meet the [conditions](/en/workspace/phan-quyen/#let-an-agent-deploy-code-on-its-own). Not ticked by default | (same as **Deploy**) |
+| **Tự deploy lên production** (Auto-deploy to production) | `embra:deploy:auto` | Includes **Deploy**. Alone it opens no tool: the app's plans skip approval only when an owner turned on the switch on the environment, and the plan still has to meet the [conditions](/en/huong-dan/agent-tu-deploy/). Not ticked by default | (same as **Deploy**) |
 | **Fork** | `embra:fork` | Ask for a production fork (an Owner or Admin approves), see forks, read a fork's access key | `embra_fork`, `embra_fork_status`, `embra_fork_access` |
 
 - A scope your role can't grant is locked, with "Role của bạn trong workspace này không cấp được quyền này." (your role in this workspace can't grant this).

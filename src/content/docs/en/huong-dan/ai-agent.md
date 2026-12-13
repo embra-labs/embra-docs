@@ -93,7 +93,7 @@ Set up MCP in Claude Code, Codex or Cursor: [MCP for AI agents](/en/huong-dan/mc
 
 ## Let an agent deploy code to production on its own
 
-By default a production plan through a token waits for your approval. When an owner turns on **Cài đặt › Duyệt deploy › Cho agent tự deploy code** (Settings › Deploy approval › let agents deploy code; owner only, web only), an agent can deploy a build of the tracked git branch by itself, if it only changes code, has no migration, isn't the first deploy and isn't over 6 in 60 minutes. The owner gets an email each time. Full conditions, wait reasons and examples: [Let an agent deploy code on its own](/en/workspace/phan-quyen/#let-an-agent-deploy-code-on-its-own).
+By default a production plan through a token waits for your approval. When an owner turns on **Cài đặt › Duyệt deploy › Cho agent tự deploy code** (Settings › Deploy approval › let agents deploy code; owner only, web only), an agent can deploy a build of the tracked git branch by itself, if it only changes code, has no migration, isn't the first deploy and isn't over 6 in 60 minutes. The owner gets an email each time. Full conditions, wait reasons and examples: [Let an agent deploy code on its own](/en/huong-dan/agent-tu-deploy/).
 
 New code can still delete or leak data through the app's own database access. The safety net is the email, rollback and database restore, not an approval step.
 

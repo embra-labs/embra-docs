@@ -93,7 +93,7 @@ Cài và dùng MCP với Claude Code, Codex, Cursor: [MCP cho AI agent](/huong-d
 
 ## Cho agent tự deploy code lên production
 
-Mặc định plan production qua token chờ bạn approve. Owner bật **Cài đặt › Duyệt deploy › Cho agent tự deploy code** (chỉ owner, chỉ trên web) thì agent tự deploy được bản build từ nhánh git đang theo dõi, nếu bản đó chỉ đổi code, không có migration, không phải deploy đầu và chưa quá 6 lần trong 60 phút. Mỗi lần owner nhận email. Điều kiện đầy đủ, lý do chờ và ví dụ: [Cho agent tự deploy code](/workspace/phan-quyen/#cho-agent-tự-deploy-code).
+Mặc định plan production qua token chờ bạn approve. Owner bật **Cài đặt › Duyệt deploy › Cho agent tự deploy code** (chỉ owner, chỉ trên web) thì agent tự deploy được bản build từ nhánh git đang theo dõi, nếu bản đó chỉ đổi code, không có migration, không phải deploy đầu và chưa quá 6 lần trong 60 phút. Mỗi lần owner nhận email. Điều kiện đầy đủ, lý do chờ và ví dụ: [Cho agent tự deploy code](/huong-dan/agent-tu-deploy/).
 
 Code mới vẫn xoá hoặc làm lộ dữ liệu được qua quyền database của chính app. Lưới đỡ là email, rollback và restore database, không phải bước duyệt.
 

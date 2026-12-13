@@ -9,7 +9,7 @@ Only changes that are running in production, newest first.
 
 ## 12/12/2026
 
-An owner can let agents deploy code to production on their own. The **Cho agent tự deploy code** (let agents deploy code) switch is under **Cài đặt › Duyệt deploy** (Settings › Deploy approval) and is off by default. A plan through a token only runs by itself when it builds the tracked git branch, changes only code, has no migration and isn't over 6 an hour; the owner gets an email each time. [Let an agent deploy code on its own](/en/workspace/phan-quyen/#let-an-agent-deploy-code-on-its-own)
+An owner can let agents deploy code to production on their own. The **Cho agent tự deploy code** (let agents deploy code) switch is under **Cài đặt › Duyệt deploy** (Settings › Deploy approval) and is off by default. A plan through a token only runs by itself when it builds the tracked git branch, changes only code, has no migration and isn't over 6 an hour; the owner gets an email each time. [Let an agent deploy code on its own](/en/huong-dan/agent-tu-deploy/)
 
 ## 10/12/2026
 
