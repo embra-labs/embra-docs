@@ -1,5 +1,5 @@
 {
-	"source": "embra c0e4652 api/reasons.go",
+	"source": "embra c2ea37a api/reasons.go",
 	"reasons": [
 		{
 			"code": "OK",
@@ -335,6 +335,21 @@
 			}
 		},
 		{
+			"code": "SPEND_CAP_EXCEEDED",
+			"http": 422,
+			"retryable": false,
+			"next_action": "owner_review",
+			"exit": 10,
+			"docs": {
+				"vi": "https://docs.embra.cloud/loi/#spend_cap_exceeded",
+				"en": "https://docs.embra.cloud/en/loi/#spend_cap_exceeded"
+			},
+			"next_step": {
+				"vi": "Owner hoặc Admin xem trên web",
+				"en": "Owner or Admin reviews on the web"
+			}
+		},
+		{
 			"code": "POOL_IOPS_BUDGET_EXCEEDED",
 			"http": 422,
 			"retryable": false,
@@ -623,30 +638,30 @@
 			"code": "HUMAN_REQUIRED",
 			"http": 403,
 			"retryable": false,
-			"next_action": "fix_input",
+			"next_action": "owner_review",
 			"exit": 10,
 			"docs": {
 				"vi": "https://docs.embra.cloud/loi/#human_required",
 				"en": "https://docs.embra.cloud/en/loi/#human_required"
 			},
 			"next_step": {
-				"vi": "Sửa theo mục này rồi làm lại",
-				"en": "Fix as described here, then retry"
+				"vi": "Owner hoặc Admin xem trên web",
+				"en": "Owner or Admin reviews on the web"
 			}
 		},
 		{
 			"code": "REAUTH_REQUIRED",
 			"http": 403,
 			"retryable": false,
-			"next_action": "fix_input",
+			"next_action": "owner_review",
 			"exit": 10,
 			"docs": {
 				"vi": "https://docs.embra.cloud/loi/#reauth_required",
 				"en": "https://docs.embra.cloud/en/loi/#reauth_required"
 			},
 			"next_step": {
-				"vi": "Sửa theo mục này rồi làm lại",
-				"en": "Fix as described here, then retry"
+				"vi": "Owner hoặc Admin xem trên web",
+				"en": "Owner or Admin reviews on the web"
 			}
 		},
 		{

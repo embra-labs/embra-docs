@@ -10,7 +10,7 @@ sidebar:
 | You have | Use | Touches data? | Needs approval? |
 |---|---|---|---|
 | A broken release, data is fine | Rollback | No | No |
-| One bad `UPDATE`, and data written after it must stay | [Row-level undo](/en/huong-dan/undo-tung-dong/) | Only the wrongly changed rows, through the migration gate | Owner or Admin |
+| One bad `UPDATE`, and data written after it must stay | [Row-level undo](/en/huong-dan/undo-tung-dong/): turned off | Only the wrongly changed rows, through the migration gate | Owner or Admin |
 | Data deleted or written wrong at large | Restore a backup | Yes: data written after the chosen point is lost | Owner or Admin |
 | Moving the app + data elsewhere | Export | No | Only Owner or Admin can create one |
 
@@ -28,7 +28,7 @@ A rollback reruns the deploy **right before** the running one: start, health che
 
 ![The Lịch sử & khôi phục rail with the Quay về bản trước and Khôi phục dữ liệu… buttons](../../../../assets/screens/rollback-rail.png)
 
-The web only goes back exactly one version. To go further back, use the CLI:
+The web only goes back exactly one version. Rolling back production is web only: the CLI is refused with an `embra login` token ([`HUMAN_REQUIRED`](/en/loi/#human_required)). To go further back, use the CLI on staging and preview:
 
 ```sh
 embra rollback --env <project>/<env> --to <release_id>
@@ -138,13 +138,12 @@ An export builds a bundle with the image, manifest, a `pg_dump` and the list of 
 
 ## Using the CLI
 
-The matching commands ([install the CLI](/en/cli/cai-dat/)):
+The matching commands ([install the CLI](/en/cli/cai-dat/)). `embra rollback` only runs on staging and preview, and export is web only; `embra db restore` can still create a restored copy for production:
 
 ```sh
 embra rollback --env <project>/<env> [--to <release_id>]
 embra db restore-points --env <project>/<env>
 embra db restore --env <project>/<env> --to 2026-11-01T08:30:00+07:00
-embra export --env <project>/<env>
 ```
 
 `embra db restore` only creates the restored copy. The switch still needs an Owner or Admin to approve, so after this command you go to the console (or ask an Owner or Admin) to switch.

@@ -19,7 +19,7 @@ Mọi thay đổi schema đi qua migration gate. Embra rehearsal trên bản cop
 
 ## Cần có
 
-- Một **Owner** hoặc **Admin** để approve, trên web (session login trong 12 giờ) hoặc bằng CLI trong 12 giờ sau `embra login`. Developer tạo plan được nhưng không approve được.
+- Một **Owner** hoặc **Admin** để approve, trên web (session login trong 12 giờ). CLI không approve được. Developer tạo plan được nhưng không approve được.
 - Thư mục migration khai đúng chỗ, tuỳ cách bạn deploy:
 
 | Cách deploy | Khai ở |
@@ -38,7 +38,7 @@ embra db restore-points --env <project>/<env>
 - Kiểm mục **Backup** ở đầu trang environment đang là **"Restore thử đạt"**, tức backup gần nhất restore được.
 - Ghi lại **Mốc mới nhất**, là mốc cuối cùng bạn còn restore về được trước khi migration chạy.
 
-Migration có `DROP`, `DELETE`, `UPDATE` hay đổi tên thì **export trước** (**Cài đặt** → **Dữ liệu** → **Export**, hoặc `embra export --env <project>/<env>`). Sau khi migration chạy, export là đường duy nhất để lấy lại data cũ.
+Migration có `DROP`, `DELETE`, `UPDATE` hay đổi tên thì **export trước** (**Cài đặt** → **Dữ liệu** → **Export** trên web). Sau khi migration chạy, export là đường duy nhất để lấy lại data cũ.
 
 Embra chưa có lệnh kiểm schema drift riêng. Embra tự kiểm ngay trước khi chạy migration, ở bước `verify_schema` bên dưới.
 

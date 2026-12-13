@@ -122,7 +122,7 @@ embra login
 embra up
 ```
 
-`embra up` chạy trong thư mục app. Rehearsal migration từ máy bạn: `embra plan`. Rollback: `embra rollback`. Danh sách lệnh và exit code: [Lệnh CLI](/cli/lenh/).
+`embra up` chạy trong thư mục app. Rehearsal migration từ máy bạn: `embra plan`. Rollback staging: `embra rollback`; rollback production làm trên web. Danh sách lệnh và exit code: [Lệnh CLI](/cli/lenh/).
 
 ## Gặp lỗi
 

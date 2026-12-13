@@ -19,7 +19,7 @@ Every schema change goes through the migration gate. Embra rehearses on a copy o
 
 ## You need
 
-- An **Owner** or **Admin** to approve, on the web (session signed in within 12 hours) or with the CLI within 12 hours of `embra login`. A Developer can create plans but can't approve them.
+- An **Owner** or **Admin** to approve, on the web (session signed in within 12 hours). The CLI can't approve. A Developer can create plans but can't approve them.
 - The migrations folder declared in the right place, depending on how you deploy:
 
 | How you deploy | Declared in |
@@ -38,7 +38,7 @@ embra db restore-points --env <project>/<env>
 - Check that the **Backup** item at the top of the environment page reads **"Restore thử đạt"** (test restore passed), meaning the latest backup could be restored.
 - Note the **Mốc mới nhất** (latest point), the last moment you can still restore to before the migration runs.
 
-If the migration has `DROP`, `DELETE`, `UPDATE` or a rename, **export first** (**Cài đặt** → **Dữ liệu** → **Export**, or `embra export --env <project>/<env>`). After the migration has run, the export is the only way to get the old data back.
+If the migration has `DROP`, `DELETE`, `UPDATE` or a rename, **export first** (**Cài đặt** → **Dữ liệu** → **Export** on the web). After the migration has run, the export is the only way to get the old data back.
 
 Embra has no standalone schema drift check yet. It checks automatically right before running the migration, in the `verify_schema` step below.
 

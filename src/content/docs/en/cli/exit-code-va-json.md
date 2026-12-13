@@ -28,7 +28,7 @@ Without JSON (a terminal): results go to stdout, errors to stderr.
 Need exactly one value, e.g. inside `$(…)`: add `--field <path>`. The CLI prints only that field's value (from the last object); errors go to stderr with a non-zero exit:
 
 ```bash
-DATABASE_URL=$(embra db url --env shop/prod --role runtime --field url)
+DATABASE_URL=$(embra db url --env shop/dev --role runtime --field url)
 PROJECT_ID=$(embra project list --field items.0.id)
 ```
 
@@ -84,7 +84,7 @@ The CLI never sends a token to an `http://` API on another machine (only `https:
 
 ## CI example
 
-A `ci` token can only read and run migration rehearsals; it cannot build or deploy ([Members and permissions](/en/workspace/phan-quyen/)). The natural CI job: run a rehearsal on every pull request to catch broken migrations before merge. Pass the token via `EMBRA_TOKEN`.
+A `ci` token can only read and run migration rehearsals; it cannot build or deploy ([Members and permissions](/en/workspace/phan-quyen/)). The natural CI job: run a rehearsal on every pull request to catch broken migrations before merge. Customers can't create a `ci` token themselves yet (see [`embra token create`](/en/cli/lenh/)); once you have one, pass it via `EMBRA_TOKEN`.
 
 ```sh
 #!/usr/bin/env bash

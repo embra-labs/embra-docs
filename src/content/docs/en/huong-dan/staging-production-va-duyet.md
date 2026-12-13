@@ -82,7 +82,8 @@ A plan with migrations is **rehearsed on a copy of the data** before it reaches 
 
 - **Only Owners and Admins** can approve. Developers, Viewers and AI agents can't, but Developers and agents can still **create** plans for an Owner or Admin to review.
 - The approver must be a **real person**, meaning a web session signed in within the last 12 hours. After 12 hours, sign in again and then approve ([`REAUTH_REQUIRED`](/en/loi/#reauth_required)).
-- Machine tokens (CI, agent) can never approve ([`HUMAN_REQUIRED`](/en/loi/#human_required)), so a CI pipeline stops at creating the plan.
+- No token can ever approve ([`HUMAN_REQUIRED`](/en/loi/#human_required)): machine tokens (CI, agent), `embra login` tokens and connected apps. `embra approve` only prints the console link. An agent stops at creating the plan, and that plan waits, with the reason **AI agent đề xuất** (proposed by agent: an `agent` token or a connected app), **Đề xuất qua token** (an `embra login` token) or **Token máy** (machine token).
+- The exception an owner turns on: a plan through a token runs by itself when it only changes code, comes from the tracked git branch, has no migration and isn't over 6 an hour. See [Let an agent deploy code on its own](/en/huong-dan/agent-tu-deploy/).
 
 Details: [Members and permissions](/en/workspace/phan-quyen/).
 

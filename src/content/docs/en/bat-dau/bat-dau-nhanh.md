@@ -124,7 +124,7 @@ embra login
 embra up
 ```
 
-Run `embra up` in the app directory. Rehearse migrations from your machine with `embra plan`. Roll back with `embra rollback`. Commands and exit codes: [CLI commands](/en/cli/lenh/).
+Run `embra up` in the app directory. Rehearse migrations from your machine with `embra plan`. Roll back staging with `embra rollback`; rolling back production is done on the web. Commands and exit codes: [CLI commands](/en/cli/lenh/).
 
 ## If something goes wrong
 

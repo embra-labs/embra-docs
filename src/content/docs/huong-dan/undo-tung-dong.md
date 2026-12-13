@@ -3,6 +3,10 @@ title: Undo từng dòng
 description: Sửa đúng các dòng bị một lệnh UPDATE sai ghi đè, giữ nguyên data ghi sau đó. Embra sinh file SQL sửa, bạn deploy qua migration gate.
 ---
 
+:::caution[Undo đang tắt]
+Từ 09/12/2026, `embra db undo` bị từ chối với token `embra login` ([`HUMAN_REQUIRED`](/loi/#human_required)): undo chỉ có trên CLI, và Embra đã chuyển các việc đổi hoặc lấy data sang web. Console chưa có màn undo, nên hiện khách không chạy undo được. Trang này giữ lại để mô tả cách undo hoạt động. Sự cố data: [Rollback và khôi phục](/huong-dan/rollback-va-khoi-phuc/), hoặc email hello@embra.cloud.
+:::
+
 Giả sử một lệnh `UPDATE` sai ghi đè data, và sau đó app vẫn ghi tiếp data đúng. Restore về trước lệnh sai sẽ làm mất luôn phần data đúng này. Với trường hợp đó, dùng `embra db undo`: lệnh chỉ trả lại các dòng do giao dịch sự cố sửa, không tua cả database như [restore](/huong-dan/rollback-va-khoi-phuc/#khôi-phục-database-về-một-mốc-thời-gian).
 
 ## Undo hay restore?
@@ -20,7 +24,7 @@ Giả sử một lệnh `UPDATE` sai ghi đè data, và sau đó app vẫn ghi t
 
 | Mục | Giới hạn |
 |---|---|
-| Ai làm được | Owner hoặc Admin, người thật: `embra login` trong 12 giờ ([cài CLI](/cli/cai-dat/)). Token `dev`/`viewer`/`agent`/`ci` không dùng được |
+| Ai làm được | Owner hoặc Admin. Hiện chưa có kênh nào chạy được: token `embra login` và token máy bị từ chối, console không có màn undo |
 | Bảng mỗi phiên | 1–10 bảng (`schema.bảng`, không ghi schema là `public`) |
 | Bảng không có primary key | Bị từ chối: không ghép được dòng giữa hai thời điểm |
 | Filter `--where` | Tối đa 20; op `=` `<>` `<` `<=` `>` `>=` `is_null` `not_null` |

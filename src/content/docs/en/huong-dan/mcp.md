@@ -5,7 +5,7 @@ sidebar:
   order: 9
 ---
 
-`embra mcp` is an MCP server (stdio) built into the CLI. The agent calls Embra directly: it deploys the project directory to the `dev` environment, reads build logs, searches app logs and creates production plans that wait for your approval.
+`embra mcp` is an MCP server (stdio) built into the CLI, running on your machine. For a client that runs off your machine (Claude.ai), or if you'd rather not install the CLI, use remote MCP: [Connect Claude.ai, Claude Code, Cursor… through remote MCP](/en/huong-dan/ket-noi-app/). The agent calls Embra directly: it deploys the project directory to the `dev` environment, reads build logs, searches app logs and creates production plans that wait for your approval.
 
 ## Set up
 
@@ -27,16 +27,14 @@ sidebar:
 
 4. Check: ask the agent to "call the embra_workspace tool". The result has `token_scope` set to `agent` (or `viewer` with [read-only](#read-only-and-fewer-tools)).
 
-Embra has no remote MCP yet (a URL to paste into Claude.ai or ChatGPT), so only clients running on your machine work today.
-
 ## Limits
 
 | Embra guarantees | Embra does not guarantee |
 |---|---|
 | An `agent` token cannot approve, delete, export, roll back, restore, set secrets or read the database URL. The server refuses, whatever the prompt says. | That the agent is immune to prompt injection. App logs are text anyone can write into. |
 | | That the agent can't read secrets. Code the agent deploys to `dev` runs with `dev`'s secrets and database, so anything it prints to the log, the agent can read. |
-| | That the agent doesn't have your permissions. An agent running `embra` in a terminal on a machine where you ran `embra login` uses your token and bypasses the limits here. |
-| Production only gets a plan that stops at waiting for approval. An Owner or Admin approves in the console. | That the agent never deploys broken code to `dev`. `dev` is where you try things. |
+| | That the agent doesn't have your permissions. An agent running `embra` in a terminal on a machine where you ran `embra login` uses your token and bypasses the limits here. That token can still deploy to `dev` and create production plans; approving, exporting and changing production secrets are blocked, as for a machine token. See [An agent running the CLI in your terminal](/en/huong-dan/ai-agent/#an-agent-running-the-cli-in-your-terminal). |
+| Production only gets a plan that stops at waiting for approval. An Owner or Admin approves in the console, not with the CLI or a token. The exception an owner turns on: [Let an agent deploy code on its own](/en/huong-dan/agent-tu-deploy/). | That the agent never deploys broken code to `dev`. `dev` is where you try things. |
 | `embra_deploy_directory` uploads only the project directory and below, skipping `.env*`, `node_modules`, `.git` and files in `.gitignore`/`.embraignore`. | That your client asks you before every tool call. That depends on the client's settings. |
 | App text (logs, build output) comes back with every line prefixed by `│`, kept apart in `untrusted_text`, `untrusted_excerpt` or `lines[].text`. | |
 
@@ -99,6 +97,7 @@ If `embra mcp` does not start, the client only reports a server error; the detai
 
 ## See also
 
+- [Connect Claude.ai, Claude Code, Cursor… through remote MCP](/en/huong-dan/ket-noi-app/): the URL `https://mcp.embra.cloud/mcp`, no CLI needed.
 - [Using Embra with an AI agent](/en/huong-dan/ai-agent/): preparing the repo, an `AGENTS.md` template.
 - [Staging, production and approval](/en/huong-dan/staging-production-va-duyet/): approving a production plan.
 - [Error codes and fixes](/en/loi/)

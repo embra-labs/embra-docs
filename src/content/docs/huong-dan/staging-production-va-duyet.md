@@ -78,7 +78,8 @@ Plan có migration được **rehearsal trên bản copy data** trước khi t�
 
 - **Chỉ Owner và Admin** approve được. Developer, Viewer và AI agent thì không, nhưng Developer và agent vẫn **tạo** được plan để Owner hoặc Admin duyệt.
 - Người approve phải là **người thật**, tức session web login trong vòng 12 giờ. Quá 12 giờ thì login lại rồi approve ([`REAUTH_REQUIRED`](/loi/#reauth_required)).
-- Machine token (CI, agent) không bao giờ approve được ([`HUMAN_REQUIRED`](/loi/#human_required)), nên pipeline CI chỉ dừng ở bước tạo plan.
+- Token không bao giờ approve được ([`HUMAN_REQUIRED`](/loi/#human_required)): token máy (CI, agent), token `embra login` và app kết nối. `embra approve` chỉ in link console. Agent chỉ dừng ở bước tạo plan; plan đó chờ, lý do **AI agent đề xuất** (token `agent`, app kết nối), **Đề xuất qua token** (token `embra login`) hoặc **Token máy**.
+- Ngoại lệ do owner bật: plan qua token tự chạy khi chỉ đổi code, từ nhánh git đang theo dõi, không migration, không quá 6 lần/giờ. Xem [Cho agent tự deploy code](/huong-dan/agent-tu-deploy/).
 
 Chi tiết: [Thành viên và phân quyền](/workspace/phan-quyen/).
 
