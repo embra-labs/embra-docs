@@ -7,6 +7,10 @@ sidebar:
 
 Only changes that are running in production, newest first.
 
+## 13/12/2026
+
+Create tokens on the web: **Cài đặt › Token & thiết bị** (Settings › Tokens & devices), the **Tạo token** button, pick a role (**CI**, **AI agent**, **Developer**, **Chỉ xem**) and an expiry of 7, 30 or 90 days. The token is shown once; you need a web sign-in from the last 12 hours. [Create a token on the web](/en/workspace/phan-quyen/#create-a-token-on-the-web)
+
 ## 12/12/2026
 
 An owner can let agents deploy code to production on their own. The **Cho agent tự deploy code** (let agents deploy code) switch is under **Cài đặt › Duyệt deploy** (Settings › Deploy approval) and is off by default. A plan through a token only runs by itself when it builds the tracked git branch, changes only code, has no migration and isn't over 6 an hour; the owner gets an email each time. [Let an agent deploy code on its own](/en/huong-dan/agent-tu-deploy/)

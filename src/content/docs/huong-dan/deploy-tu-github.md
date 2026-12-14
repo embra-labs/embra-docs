@@ -46,6 +46,7 @@ https://<tên-app>-production-<mã workspace>.onembra.com
 - Push thêm khi build trước còn đang chạy thì build mới huỷ build cũ của cùng environment.
 - Muốn build lại commit mới nhất mà không cần push, bấm **"Deploy"** ở trang Tổng quan. Khi đang có plan chờ duyệt, nút này đổi thành **"Build lại"**.
 - Production chờ approve sau mỗi build, trừ khi owner bật **Tự deploy khi chỉ đổi code** (setting của environment, áp cho push và phiên web). Công tắc **Cho agent tự deploy code** chỉ áp cho plan qua token, không áp cho push: [Cho agent tự deploy code](/huong-dan/agent-tu-deploy/). Staging và preview tự deploy, trừ khi migration đổi data.
+- Muốn gọi build từ GitHub Actions bằng token: [Ví dụ CI](/cli/exit-code-va-json/#ví-dụ-ci).
 
 ## Preview theo pull request
 

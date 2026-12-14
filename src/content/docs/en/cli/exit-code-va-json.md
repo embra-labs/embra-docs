@@ -84,7 +84,30 @@ The CLI never sends a token to an `http://` API on another machine (only `https:
 
 ## CI example
 
-A `ci` token can only read and run migration rehearsals; it cannot build or deploy ([Members and permissions](/en/workspace/phan-quyen/)). The natural CI job: run a rehearsal on every pull request to catch broken migrations before merge. Customers can't create a `ci` token themselves yet (see [`embra token create`](/en/cli/lenh/)); once you have one, pass it via `EMBRA_TOKEN`.
+A `ci` token can only read and run migration rehearsals; it cannot build or deploy ([Members and permissions](/en/workspace/phan-quyen/)). The natural CI job: run a rehearsal on every pull request to catch broken migrations before merge. Create the token on the web ([steps](/en/workspace/phan-quyen/#create-a-token-on-the-web)) and pass it via `EMBRA_TOKEN`.
+
+GitHub Actions: store the token under **Settings → Secrets and variables → Actions** in your repo as `EMBRA_TOKEN`.
+
+```yaml
+name: migration-rehearsal
+on: pull_request
+jobs:
+  rehearsal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -fsSL https://console.embra.cloud/install.sh | sh
+      - run: echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - run: embra plan --env shop/production --wait --json
+        env:
+          EMBRA_TOKEN: ${{ secrets.EMBRA_TOKEN }}
+```
+
+Exit `0` means the rehearsal passed and the job is green; anything else fails the job, see the exit code table above. This job runs `embra plan` with a `ci` token (role **CI**).
+
+To build and deploy from CI, use a token with the **AI agent** role: `embra build --env shop/staging --wait` (builds from the connected repo; `--wait` waits until the build and deploy finish). Staging finishing gives exit `0`; a production environment waiting for approval gives exit `20`. What lets production run by itself: [Let an agent deploy code on its own](/en/huong-dan/agent-tu-deploy/). A push to the connected branch already builds ([Building on push](/en/huong-dan/deploy-tu-github/#building-on-push)); add this step only if you want CI to decide when to build.
+
+A fuller bash script with a retry on exit `75`:
 
 ```sh
 #!/usr/bin/env bash
