@@ -42,7 +42,7 @@ sha256sum -c --ignore-missing checksums.txt
 | `--version VER` | `EMBRA_VERSION` | Cài một version cụ thể |
 | `--require-signature` | `EMBRA_REQUIRE_SIGNATURE=1` | Lỗi nếu không kiểm được chữ ký |
 
-Ví dụ: `curl -fsSL https://console.embra.cloud/install.sh | sh -s -- --dir /usr/local/bin --version 0.1.1`.
+Ví dụ: `curl -fsSL https://console.embra.cloud/install.sh | sh -s -- --dir /usr/local/bin`. Không có `--version` thì cài bản mới nhất.
 
 ## Bước tiếp theo
 

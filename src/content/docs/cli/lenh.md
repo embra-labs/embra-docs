@@ -23,6 +23,9 @@ Chạy `embra <lệnh> --help` để xem đủ flag. Thêm `--json` để lấy 
 | `embra token create --scope <dev\|viewer\|agent\|ci> --name <name> --ttl <ttl>` | Tạo token (in một lần). `--ttl` bắt buộc, tối đa `90d`. Khách chưa tự tạo được: lệnh bị từ chối với token `embra login` (`HUMAN_REQUIRED`) và console chưa có nút tạo token. Chỉ `embra login --agent` cấp được token |
 | `embra token list` / `revoke <token_id>` | Liệt kê, thu hồi token |
 | `embra members list` | Liệt kê thành viên và lời mời (Owner, Admin). Mời, đổi role, gỡ: làm trên web |
+| `embra mcp` | Chạy server MCP qua stdio cho AI agent, dùng token `agent` hoặc token chỉ đọc (`embra login --agent [--read-only]`). Xem [Kết nối agent qua MCP](/huong-dan/mcp/) |
+| `embra billing estimate` / `topup` | Ước tính chu kỳ hiện tại; chỉ đường tới trang nạp tiền (nạp trên trình duyệt). Từ CLI 0.1.4 |
+| `embra billing cap show` / `set <vnd\|none> --account <ba_…>` | Xem, đặt [trần chi tiêu](/loi/#spend_cap_exceeded). Hạ trần: token nào của owner cũng làm được; nâng hoặc bỏ trần chỉ làm trên web. Từ CLI 0.1.4 |
 
 ## Project và environment
 

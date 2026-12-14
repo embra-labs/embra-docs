@@ -839,7 +839,7 @@ Máy chủ đang hết chỗ cho phần bạn muốn thêm: tạo workspace, env
 2. Xem thay đổi code, config, data.
 3. Gõ tên environment → **"Duyệt và deploy"**.
 
-Developer và AI agent tạo được plan nhưng không approve được. Plan chờ quá 24 giờ thì hết hạn. Approve chỉ làm trên web console, khi bạn vừa login: xem [Việc cần người thật](/workspace/phan-quyen/#việc-cần-người-thật). Trang plan ghi lý do chờ (ví dụ **Đề xuất qua token**): [Khi điều kiện không đủ](/workspace/phan-quyen/#khi-điều-kiện-không-đủ).
+Developer và AI agent tạo được plan nhưng không approve được. Plan chờ quá 24 giờ thì hết hạn. Approve chỉ làm trên web console, khi bạn vừa login: xem [Việc cần người thật](/workspace/phan-quyen/#việc-cần-người-thật). Trang plan ghi lý do chờ (ví dụ **Đề xuất qua token**): [Production luôn cần duyệt](/workspace/phan-quyen/#production-luôn-cần-duyệt).
 
 **Data an toàn?** Có. Chưa chạy gì tới khi được approve. App đang chạy vẫn chạy.
 

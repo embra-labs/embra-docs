@@ -42,7 +42,7 @@ sha256sum -c --ignore-missing checksums.txt
 | `--version VER` | `EMBRA_VERSION` | Install a specific version |
 | `--require-signature` | `EMBRA_REQUIRE_SIGNATURE=1` | Fail if the signature cannot be checked |
 
-Example: `curl -fsSL https://console.embra.cloud/install.sh | sh -s -- --dir /usr/local/bin --version 0.1.1`.
+Example: `curl -fsSL https://console.embra.cloud/install.sh | sh -s -- --dir /usr/local/bin`. Without `--version` it installs the latest release.
 
 ## Next steps
 
