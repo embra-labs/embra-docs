@@ -23,6 +23,9 @@ Run `embra <command> --help` to see every flag. Add `--json` for machine-readabl
 | `embra token create --scope <dev\|viewer\|agent\|ci> --name <name> --ttl <ttl>` | Create a token (printed once). `--ttl` is required, at most `90d`. Creating a token is web only ([Tokens](/en/workspace/phan-quyen/#create-a-token-on-the-web)): the command is refused with an `embra login` token (`HUMAN_REQUIRED`) |
 | `embra token list` / `revoke <token_id>` | List or revoke tokens |
 | `embra members list` | List members and invitations (Owner, Admin). Inviting, changing roles and removing: on the web |
+| `embra mcp` | Run the MCP server over stdio for an AI agent, using an `agent` token or a read-only token (`embra login --agent [--read-only]`). See [Connect an agent over MCP](/en/huong-dan/mcp/) |
+| `embra billing estimate` / `topup` | Estimate the current cycle; point to the top-up page (top up in the browser). From CLI 0.1.4 |
+| `embra billing cap show` / `set <vnd\|none> --account <ba_…>` | Show or set the [spend cap](/en/loi/#spend_cap_exceeded). Lowering: any owner token; raising or removing: web only. From CLI 0.1.4 |
 
 ## Projects and environments
 

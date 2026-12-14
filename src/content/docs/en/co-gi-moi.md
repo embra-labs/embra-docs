@@ -15,6 +15,10 @@ Create tokens on the web: **Cài đặt › Token & thiết bị** (Settings ›
 
 An owner can let agents deploy code to production on their own. The **Cho agent tự deploy code** (let agents deploy code) switch is under **Cài đặt › Duyệt deploy** (Settings › Deploy approval) and is off by default. A plan through a token only runs by itself when it builds the tracked git branch, changes only code, has no migration and isn't over 6 an hour; the owner gets an email each time. [Let an agent deploy code on its own](/en/huong-dan/agent-tu-deploy/)
 
+## 11/12/2026
+
+Usage-priced accounts have a **spend cap**. The default is 1.5 times the monthly forecast, at least 200,000đ, rounded up to 10,000đ. A cycle's invoice never goes above the cap: the excess is dropped in the order egress, bucket, DB disk, RAM; the account fee and database fees are never cut. Creating another database is refused with [`SPEND_CAP_EXCEEDED`](/en/loi/#spend_cap_exceeded) when the forecast would go over the cap. Lowering the cap applies at once; raising or removing it applies from 00:00 the next day, and the console has no place for it yet. Egress is not throttled when the cap is reached.
+
 ## 10/12/2026
 
 Remote MCP: Claude.ai, Claude Code and other MCP clients connect with the URL `https://mcp.embra.cloud/mcp`, no CLI needed. You pick the scopes on the console, and see and revoke apps under **Cài đặt › Ứng dụng đã kết nối** (Settings › Connected apps). An app can't approve or delete. Tested with Claude Code and Claude.ai; other clients not tested. [Connect an app through remote MCP](/en/huong-dan/ket-noi-app/)
@@ -25,7 +29,7 @@ An `embra login` token can no longer approve, export, create tokens, delete the 
 
 ## 08/12/2026
 
-Usage pricing for new accounts: account fee, a fee per production database, real RAM use, disk, bucket and egress. 14-day trial; when it ends the workspace keeps running and switches to usage pricing, nothing is deleted. Top up by VietQR; the console shows **Dự kiến tháng này** (estimate this month). Owners set RAM and disk ceilings under **Tài nguyên** (Resources). Pool plans are no longer sold to new accounts; current customers keep their price until the paid period ends. [Plans, limits and invoices](/en/huong-dan/goi-gioi-han-va-hoa-don/)
+Usage pricing for new accounts: account fee, a fee per production database, real RAM use, disk, bucket and egress. 14-day trial; when it ends, usage pricing starts if you have topped up. If you never topped up, the workspace is paused, data is kept for 30 days, then deleted. Top up by VietQR; the console shows **Dự kiến tháng này** (estimate this month). Owners set RAM and disk ceilings under **Tài nguyên** (Resources). Pool plans are no longer sold to new accounts; current customers keep their price until the paid period ends. [Plans, limits and invoices](/en/huong-dan/goi-gioi-han-va-hoa-don/)
 
 ## 27/11/2026
 

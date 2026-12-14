@@ -839,7 +839,7 @@ This is not an error: the plan is waiting for an Owner or Admin to approve. Prod
 2. Review the code, config and data changes.
 3. Type the environment name → **"Duyệt và deploy"** (approve and deploy).
 
-Developers and AI agents can create plans but cannot approve them. A pending plan expires after 24 hours. Approving is done on the web console only, when you signed in recently: see [Actions that need a real person](/en/workspace/phan-quyen/#actions-that-need-a-real-person). The plan page shows why it waits (for example **Đề xuất qua token**, proposed via token): [When a condition fails](/en/workspace/phan-quyen/#when-a-condition-fails).
+Developers and AI agents can create plans but cannot approve them. A pending plan expires after 24 hours. Approving is done on the web console only, when you signed in recently: see [Actions that need a real person](/en/workspace/phan-quyen/#actions-that-need-a-real-person). The plan page shows why it waits (for example **Đề xuất qua token**, proposed via token): [Production always needs approval](/en/workspace/phan-quyen/#production-always-needs-approval).
 
 **Data safe?** Yes. Nothing runs until it is approved. The running app keeps running.
 

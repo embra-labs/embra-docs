@@ -15,6 +15,10 @@ Tạo token trên web: **Cài đặt › Token & thiết bị**, nút **Tạo to
 
 Owner bật được cho agent tự deploy code lên production. Công tắc **Cho agent tự deploy code** nằm ở **Cài đặt › Duyệt deploy**, mặc định tắt. Plan qua token chỉ tự chạy khi build từ nhánh git đang theo dõi, chỉ đổi code, không có migration và chưa quá 6 lần/giờ; mỗi lần owner nhận email. [Cho agent tự deploy code](/huong-dan/agent-tu-deploy/)
 
+## 11/12/2026
+
+Tài khoản tính theo usage có **trần chi tiêu**. Mặc định là 1,5 lần dự báo tháng, tối thiểu 200.000đ, làm tròn lên 10.000đ. Hoá đơn của chu kỳ không vượt trần: phần vượt bị bỏ, theo thứ tự egress, bucket, DB disk, RAM; phí tài khoản và phí database không bị cắt. Thao tác tạo thêm database mà dự báo vượt trần bị từ chối với [`SPEND_CAP_EXCEEDED`](/loi/#spend_cap_exceeded). Hạ trần có hiệu lực ngay; nâng hoặc bỏ trần có hiệu lực từ 00:00 hôm sau và console chưa có chỗ làm việc này. Egress chưa bị bóp khi chạm trần.
+
 ## 10/12/2026
 
 MCP remote: Claude.ai, Claude Code và các client MCP khác kết nối bằng URL `https://mcp.embra.cloud/mcp`, không cần cài CLI. Bạn chọn quyền trên console, xem và thu hồi ở **Cài đặt › Ứng dụng đã kết nối**. App không approve hay xoá được. Đã kiểm với Claude Code và Claude.ai; client khác chưa kiểm. [Kết nối app qua MCP remote](/huong-dan/ket-noi-app/)
@@ -25,7 +29,7 @@ Token `embra login` không còn approve, export, tạo token, xoá workspace hay
 
 ## 08/12/2026
 
-Giá theo usage cho tài khoản mới: phí tài khoản, phí mỗi database production, RAM dùng thật, disk, bucket và egress. Dùng thử 14 ngày; hết dùng thử workspace vẫn chạy và chuyển sang tính theo usage, không bị xoá. Nạp tiền bằng VietQR, console hiện **Dự kiến tháng này**. Owner đặt trần RAM và disk ở **Tài nguyên**. Gói pool không bán cho tài khoản mới; khách đang dùng giữ giá tới hết kỳ đã trả. [Gói, giới hạn và hoá đơn](/huong-dan/goi-gioi-han-va-hoa-don/)
+Giá theo usage cho tài khoản mới: phí tài khoản, phí mỗi database production, RAM dùng thật, disk, bucket và egress. Dùng thử 14 ngày; hết dùng thử thì tính theo usage nếu bạn đã nạp tiền. Chưa từng nạp tiền thì workspace bị tạm dừng, data giữ 30 ngày rồi xoá. Nạp tiền bằng VietQR, console hiện **Dự kiến tháng này**. Owner đặt trần RAM và disk ở **Tài nguyên**. Gói pool không bán cho tài khoản mới; khách đang dùng giữ giá tới hết kỳ đã trả. [Gói, giới hạn và hoá đơn](/huong-dan/goi-gioi-han-va-hoa-don/)
 
 ## 27/11/2026
 
