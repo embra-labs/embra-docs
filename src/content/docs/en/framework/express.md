@@ -34,9 +34,12 @@ app.get('/healthz', async (_req, res) => {
 });
 
 const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 5 });
+pool.on('error', (err) => console.error('Postgres:', err.message));
 const port = Number(process.env.PORT || 3000);
 app.listen(port, '0.0.0.0');
 ```
+
+Keep the `pool.on('error', …)` line: without it, Node.js exits the whole app when Postgres drops an idle connection, for example on a restart.
 
 Embra sets `DATABASE_URL` itself when `database = true`. The health check must return 2xx and must not redirect: [Health check](/en/huong-dan/chuan-bi-app/#health-check).
 
