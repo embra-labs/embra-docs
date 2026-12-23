@@ -16,7 +16,7 @@ Nếu bạn muốn dùng luôn repo của mình thì làm theo [Chuẩn bị app
 
 ## 1. Đăng nhập
 
-1. Mở console, bấm **"Đăng nhập bằng GitHub"**.
+1. Mở [console](https://console.embra.cloud/), bấm **"Đăng nhập bằng GitHub"**.
 
 Đăng nhập xong thì Embra tạo cho bạn một workspace dùng thử 14 ngày (1 project, 1 environment, 1 Postgres). Banner **"Dùng thử tới DD/MM · sau đó tính theo usage"** hiện ở đầu trang.
 
@@ -48,7 +48,7 @@ Embra tạo environment `production` và Postgres rồi bắt đầu build, bạ
 
 ## 4. Duyệt bản đầu tiên
 
-Production lúc nào cũng phải chờ Owner hoặc Admin duyệt, kể cả bản đầu tiên. Nhờ vậy mà người duyệt xem trước được Embra sắp làm gì với app và database.
+Production mặc định chờ Owner hoặc Admin duyệt, còn bản đầu tiên thì lúc nào cũng phải duyệt. Nhờ vậy mà người duyệt xem trước được Embra sắp làm gì với app và database.
 
 1. Bấm **"Xem và duyệt"**.
 2. Đọc các thay đổi. Phần **Migration** liệt kê `0001_init.sql` và `0002_notes_pinned.sql`.

@@ -18,7 +18,7 @@ If you use your own repo, follow [Prepare your app](/en/huong-dan/chuan-bi-app/)
 
 ## 1. Sign in
 
-1. Open the console and click **"Đăng nhập bằng GitHub"** (sign in with GitHub).
+1. Open the [console](https://console.embra.cloud/) and click **"Đăng nhập bằng GitHub"** (sign in with GitHub).
 
 Embra creates a 14-day trial workspace (1 project, 1 environment, 1 Postgres). The banner **"Dùng thử tới DD/MM · sau đó tính theo usage"** (trial until DD/MM, then usage pricing) shows at the top.
 
@@ -50,7 +50,7 @@ Embra creates the `production` environment and Postgres, then builds. The overvi
 
 ## 4. Approve the first release
 
-Production always waits for an Owner or Admin to approve, including the first release. The approver sees what Embra is about to do to the app and the database.
+Production waits for an Owner or Admin to approve by default, and the first release always needs approval. The approver sees what Embra is about to do to the app and the database.
 
 1. Click **"Xem và duyệt"** (review and approve).
 2. Read the changes. The **Migration** section lists `0001_init.sql` and `0002_notes_pinned.sql`.

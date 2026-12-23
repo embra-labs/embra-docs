@@ -11,7 +11,7 @@ Mỗi project có một hoặc nhiều **environment**. Mỗi environment là m�
 
 | Loại | Tạo thế nào | Deploy |
 |---|---|---|
-| `production` | Tự có khi tạo app từ GitHub | **Luôn chờ Owner hoặc Admin approve** |
+| `production` | Tự có khi tạo app từ GitHub | **Mặc định chờ Owner hoặc Admin approve** |
 | `staging` | Tạo tay | Tự deploy, trừ khi migration đổi hoặc xoá data |
 | Preview `pr<số>` | Tự tạo theo pull request, ở gói có preview | Như staging. Xem [Preview theo pull request](/huong-dan/deploy-tu-github/#preview-theo-pull-request) |
 
