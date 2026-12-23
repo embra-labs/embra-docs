@@ -5,13 +5,13 @@ sidebar:
   order: 1
 ---
 
-Embra is a hosting platform for Vietnam. You connect a GitHub repo, Embra builds it in a microVM and deploys the app with its own Postgres. Your data always has a way back thanks to continuous backup and point-in-time restore, described in the table below.
+Embra is a hosting platform for Vietnam. You connect a GitHub repo, Embra builds it in a microVM and deploys the app with its own Postgres. The database is backed up continuously and can be restored to a point in time, as described in the table below.
 
 ## What Embra does
 
 | Feature | Detail |
 |---|---|
-| Build + deploy from git | The GitHub App receives pushes, builds with Railpack or your Dockerfile in a microVM, produces an image pinned by digest, then makes a plan with an estimated price. Production deploys always need an Owner or Admin to approve |
+| Build + deploy from git | The GitHub App receives pushes, builds with Railpack or your Dockerfile in a microVM, produces an image pinned by digest, then makes a plan with an estimated price. Production deploys need an Owner or Admin to approve by default; the Owner can [turn on auto-deploy](/en/huong-dan/agent-tu-deploy/) for code-only changes |
 | Migrations behind a gate | Migrations are classified and rehearsed on a clone before they run for real. If the outcome is unclear, Embra stops and waits for a person instead of retrying |
 | Dedicated Postgres per environment | Continuous backup (WAL) + a full backup every 7 days on a separate disk. Paid plans get a test restore every day on an isolated copy, with the measured recovery time (RTO). Copied off-server (object storage in Hanoi). Point-in-time restore (PITR) goes into a new database; an Owner or Admin approves before the switch |
 | Other resources | Workers, cron, an object storage bucket, custom domains with automatic HTTPS, preview environments per PR, pause / resume, full export of the app and data |

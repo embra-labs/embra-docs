@@ -11,7 +11,7 @@ Each project has one or more **environments**. Each environment is a separate ru
 
 | Kind | How it is created | Deploys |
 |---|---|---|
-| `production` | Created with the app when you deploy from GitHub | **Always wait for an Owner or Admin to approve** |
+| `production` | Created with the app when you deploy from GitHub | **Wait for an Owner or Admin to approve by default** |
 | `staging` | Created by hand | Go out on their own, unless a migration changes or deletes data |
 | Preview `pr<number>` | Created per pull request, on plans with previews | Like staging. See [Pull request previews](/en/huong-dan/deploy-tu-github/#pull-request-previews) |
 

@@ -7,7 +7,7 @@ sidebar:
 
 ## Signing in
 
-Open the console and click **"Đăng nhập bằng GitHub"** (sign in with GitHub). On your first sign-in, Embra creates a 14-day **trial workspace**, and you are its Owner.
+Open the [console](https://console.embra.cloud/) and click **"Đăng nhập bằng GitHub"** (sign in with GitHub). On your first sign-in, Embra creates a 14-day **trial workspace**, and you are its Owner.
 
 | Rule | Detail |
 |---|---|
