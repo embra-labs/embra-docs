@@ -39,6 +39,12 @@ Two registers, chosen by page type:
 - **Readable** for quickstart/tutorial steps, how-to prose, concept pages, the "what it means / common causes / fix" text of `/loi/` entries, and the `framework/`, `chuyen-nha/` pages. Each point says three things where they apply: **what happens**, **why** (one clause), **what you do next**. Prefer a concrete example over a formula. Full sentences, natural Vietnamese order, like a developer explaining to a colleague who is new to Embra. Roughly 1.5× the terse version, not more.
 - **Terse** for reference: price/limit tables, CLI flag tables, generated `/loi/` metadata rows, config key tables. Table cells stay short.
 
+**Connecting words (founder 23/12).** On `bat-dau/` and `chuyen-nha/` prose, keep the words that show how ideas relate: "thì", "nên", "vì", "còn", "nếu… thì", "lỡ". Clipped sentences placed side by side read like notes and make the reader join them up. Don't put "thì" in every sentence either: read it aloud and cut what drags. Click steps, commands, tables, limits, CLI and permission pages stay short.
+
+| Clipped | Connected |
+|---|---|
+| Máy có `git`, để sửa repo ở bước 6 và 7. Embra tự build, bạn không cần cài Node. | Máy có sẵn `git`, vì tới bước 6 và 7 bạn sẽ sửa repo. Còn Node thì không cần cài, vì Embra tự build cho bạn. |
+
 Examples (terse → readable):
 
 | Terse | Readable |

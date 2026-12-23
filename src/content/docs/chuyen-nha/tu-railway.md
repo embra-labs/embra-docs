@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-Trang này đối chiếu config Railway với `embra.toml` và hướng dẫn lấy dump Postgres. Các bước còn lại làm theo [Chuyển app có sẵn](/huong-dan/chuyen-app-co-san/).
+Trang này chỉ bạn đổi config Railway sang `embra.toml`, rồi lấy dump Postgres ra. Mấy bước còn lại chuyển từ đâu qua cũng giống nhau, nên bạn làm theo [Chuyển app có sẵn](/huong-dan/chuyen-app-co-san/).
 
 ## Config Railway → Embra
 
@@ -26,26 +26,26 @@ Trang này đối chiếu config Railway với `embra.toml` và hướng dẫn l
 
 ### Pre-deploy command
 
-Embra không chạy lệnh nào trước khi start. Nếu `preDeployCommand` của bạn chạy migration (`prisma migrate deploy`, `knex migrate`…), chuyển schema sang `migrations/NNNN_ten.sql`, vì Embra không cho app tự đổi schema và mọi migration đi qua migration gate. Xem [Chuẩn bị app](/huong-dan/chuan-bi-app/) và [Chạy migration an toàn](/huong-dan/migration-an-toan/).
+Embra không chạy lệnh nào trước khi start. Nếu `preDeployCommand` của bạn đang chạy migration (`prisma migrate deploy`, `knex migrate`…) thì bạn chuyển schema sang `migrations/NNNN_ten.sql`, vì Embra không cho app tự đổi schema, migration nào cũng phải đi qua migration gate. Xem thêm ở [Chuẩn bị app](/huong-dan/chuan-bi-app/) và [Chạy migration an toàn](/huong-dan/migration-an-toan/).
 
-Với lệnh khác (seed, warm cache), đưa vào code app chạy lúc start và viết sao cho chạy lại nhiều lần không hỏng, vì app start lại sau mỗi lần deploy.
+Còn mấy lệnh khác (seed, warm cache) thì bạn đưa vào code app để chạy lúc start. Nhớ viết sao cho chạy lại nhiều lần cũng không hỏng, vì mỗi lần deploy là app start lại.
 
 ### Variables
 
-- Bỏ `DATABASE_URL` và biến reference tới service Postgres (kiểu `${{Postgres.DATABASE_URL}}`), vì Embra tự đặt `DATABASE_URL` khi `database = true`.
-- Biến `RAILWAY_*` không còn trên Embra, nên kiểm xem app có đọc chúng không.
+- `DATABASE_URL` và biến reference tới service Postgres (kiểu `${{Postgres.DATABASE_URL}}`) thì bạn bỏ đi, vì có `database = true` là Embra tự đặt `DATABASE_URL` rồi.
+- Biến `RAILWAY_*` sang Embra không còn nữa, nên bạn kiểm xem app có đang đọc biến nào không.
 
 ## Lấy dump Postgres từ Railway
 
-1. Mở service Postgres → **Settings → Networking** → thêm **Public Access**. Railway tạo TCP Proxy và biến `DATABASE_PUBLIC_URL`; TCP Proxy tính phí Network Egress.
+1. Mở service Postgres → **Settings → Networking** → thêm **Public Access**. Railway sẽ tạo TCP Proxy và biến `DATABASE_PUBLIC_URL`. TCP Proxy này có tính phí Network Egress.
 2. Chạy trên máy của bạn, thay `<DATABASE_PUBLIC_URL>` bằng giá trị biến đó:
 
    ```sh
    pg_dump --data-only --no-owner --no-acl -n public -d "<DATABASE_PUBLIC_URL>" | gzip > data.sql.gz
    ```
 
-3. Import theo [Nhập dữ liệu Postgres](/huong-dan/chuyen-app-co-san/#nhập-dữ-liệu-postgres). Import xong thì tắt Public Access để TCP Proxy không tiếp tục tính phí.
+3. Import theo [Nhập dữ liệu Postgres](/huong-dan/chuyen-app-co-san/#nhập-dữ-liệu-postgres). Import xong thì bạn nhớ tắt Public Access, không thì TCP Proxy vẫn tính phí tiếp.
 
 ## Làm tiếp
 
-Các bước còn lại (schema, secret, import, domain) nằm ở [Chuyển app có sẵn sang Embra](/huong-dan/chuyen-app-co-san/). Nếu database dùng extension, trigger, function hay view, đọc [phần này](/huong-dan/chuyen-app-co-san/#database-có-extension-trigger-function-view) trước, vì migration có các lệnh đó bị từ chối.
+Các bước còn lại (schema, secret, import, domain) nằm ở [Chuyển app có sẵn sang Embra](/huong-dan/chuyen-app-co-san/). Nếu database của bạn có dùng extension, trigger, function hay view thì nên đọc [phần này](/huong-dan/chuyen-app-co-san/#database-có-extension-trigger-function-view) trước, vì migration có mấy lệnh đó sẽ bị từ chối.
