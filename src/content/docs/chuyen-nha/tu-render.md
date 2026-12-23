@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-Trang này đối chiếu `render.yaml` với `embra.toml` và hướng dẫn lấy dump Postgres. Các bước còn lại làm theo [Chuyển app có sẵn](/huong-dan/chuyen-app-co-san/).
+Trang này chỉ bạn đổi `render.yaml` sang `embra.toml`, rồi lấy dump Postgres ra. Mấy bước còn lại chuyển từ đâu qua cũng giống nhau, nên bạn làm theo [Chuyển app có sẵn](/huong-dan/chuyen-app-co-san/).
 
 ## Blueprint Render → Embra
 
@@ -27,15 +27,15 @@ Trang này đối chiếu `render.yaml` với `embra.toml` và hướng dẫn l�
 
 ### Pre-deploy command
 
-Embra không chạy lệnh nào giữa build và start. Nếu `preDeployCommand` của bạn chạy migration, chuyển schema sang `migrations/NNNN_ten.sql`, vì app không được tự đổi schema và mọi migration đi qua migration gate. Xem [Chuẩn bị app](/huong-dan/chuan-bi-app/) và [Chạy migration an toàn](/huong-dan/migration-an-toan/).
+Embra không chạy lệnh nào giữa build và start. Nếu `preDeployCommand` của bạn đang chạy migration thì bạn chuyển schema sang `migrations/NNNN_ten.sql`, vì trên Embra app không được tự đổi schema, migration nào cũng phải đi qua migration gate. Xem thêm ở [Chuẩn bị app](/huong-dan/chuan-bi-app/) và [Chạy migration an toàn](/huong-dan/migration-an-toan/).
 
-Với lệnh khác (seed, warm cache), đưa vào code app chạy lúc start và viết sao cho chạy lại nhiều lần không hỏng, vì app start lại sau mỗi lần deploy.
+Còn mấy lệnh khác (seed, warm cache) thì bạn đưa vào code app để chạy lúc start. Nhớ viết sao cho chạy lại nhiều lần cũng không hỏng, vì mỗi lần deploy là app start lại.
 
 ### Env vars
 
-- Bỏ `fromDatabase` (connection string của Render Postgres), vì Embra tự đặt `DATABASE_URL`.
-- Với `generateValue: true` và `sync: false`, giá trị nằm trong dashboard Render chứ không nằm trong `render.yaml`. Nếu app cần giữ giá trị cũ (session, dữ liệu mã hoá), copy giá trị đang chạy từ dashboard sang Secrets.
-- Biến `RENDER_*` không còn trên Embra, nên kiểm xem app có đọc chúng không.
+- `fromDatabase` (connection string của Render Postgres) thì bạn bỏ đi, vì Embra tự đặt `DATABASE_URL` rồi.
+- Biến nào có `generateValue: true` hoặc `sync: false` thì giá trị nằm trong dashboard Render chứ không nằm trong `render.yaml`. Nếu app cần giữ giá trị cũ (session, dữ liệu mã hoá) thì bạn copy giá trị đang chạy từ dashboard sang Secrets.
+- Biến `RENDER_*` sang Embra không còn nữa, nên bạn kiểm xem app có đang đọc biến nào không.
 
 ## Lấy dump Postgres từ Render
 
@@ -48,8 +48,8 @@ Với lệnh khác (seed, warm cache), đưa vào code app chạy lúc start và
 
 3. Import theo [Nhập dữ liệu Postgres](/huong-dan/chuyen-app-co-san/#nhập-dữ-liệu-postgres).
 
-File export từ trang **Recovery** của Render (`.dir.tar.gz`, định dạng directory) và dump không có `--data-only` không import được, vì Embra chỉ nhận SQL thuần data-only.
+Bạn đừng dùng file export từ trang **Recovery** của Render (`.dir.tar.gz`, định dạng directory) hay dump thiếu `--data-only`, vì Embra chỉ nhận SQL thuần data-only nên hai loại đó không import được.
 
 ## Làm tiếp
 
-Các bước còn lại (schema, secret, import, domain) nằm ở [Chuyển app có sẵn sang Embra](/huong-dan/chuyen-app-co-san/). Nếu database dùng extension, trigger, function hay view, đọc [phần này](/huong-dan/chuyen-app-co-san/#database-có-extension-trigger-function-view) trước, vì migration có các lệnh đó bị từ chối.
+Các bước còn lại (schema, secret, import, domain) nằm ở [Chuyển app có sẵn sang Embra](/huong-dan/chuyen-app-co-san/). Nếu database của bạn có dùng extension, trigger, function hay view thì nên đọc [phần này](/huong-dan/chuyen-app-co-san/#database-có-extension-trigger-function-view) trước, vì migration có mấy lệnh đó sẽ bị từ chối.

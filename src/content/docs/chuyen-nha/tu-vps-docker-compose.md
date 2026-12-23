@@ -5,7 +5,7 @@ sidebar:
   order: 3
 ---
 
-Trang này đối chiếu `docker-compose.yml` (hoặc pm2, systemd) với `embra.toml` và hướng dẫn lấy dump Postgres. Các bước còn lại làm theo [Chuyển app có sẵn](/huong-dan/chuyen-app-co-san/).
+Trang này chỉ bạn đổi `docker-compose.yml` (hoặc pm2, systemd) sang `embra.toml`, rồi lấy dump Postgres ra. Mấy bước còn lại chuyển từ đâu qua cũng giống nhau, nên bạn làm theo [Chuyển app có sẵn](/huong-dan/chuyen-app-co-san/).
 
 ## Compose, pm2, systemd → Embra
 
@@ -22,24 +22,24 @@ Trang này đối chiếu `docker-compose.yml` (hoặc pm2, systemd) với `embr
 | `volumes`, ghi file vào đĩa | Bucket S3 | Filesystem read-only, chỉ `/tmp` ghi được. [Lưu file](/huong-dan/luu-file/) |
 | Service `redis` | Không có tương ứng | Embra chỉ dựng Postgres (`database = true`) |
 
-Nếu entrypoint script chạy lệnh `migrate` lúc start, bỏ lệnh đó khỏi `start` và chuyển schema sang `migrations/NNNN_ten.sql`, vì app không tự đổi được schema trên Embra. Xem [Chuẩn bị app](/huong-dan/chuan-bi-app/).
+Nếu entrypoint script của bạn đang chạy lệnh `migrate` lúc start thì bạn bỏ lệnh đó khỏi `start` rồi chuyển schema sang `migrations/NNNN_ten.sql`, vì trên Embra app không tự đổi được schema. Xem thêm ở [Chuẩn bị app](/huong-dan/chuan-bi-app/).
 
 ## Lấy dump Postgres
 
-Postgres trong Compose:
+Nếu Postgres chạy trong Compose:
 
 ```sh
 docker compose exec -T <db-service> pg_dump --data-only --no-owner --no-acl -n public -U <db-user> <db-name> | gzip > data.sql.gz
 ```
 
-Postgres cài trực tiếp trên VPS:
+Còn nếu Postgres cài thẳng trên VPS:
 
 ```sh
 pg_dump --data-only --no-owner --no-acl -n public -d "<DATABASE_URL>" | gzip > data.sql.gz
 ```
 
-Chạy các lệnh trên **sau khi** dừng ghi ở app cũ, vì data ghi sau lúc dump sẽ không có trong file. Rồi import theo [Nhập dữ liệu Postgres](/huong-dan/chuyen-app-co-san/#nhập-dữ-liệu-postgres).
+Nhớ là phải dừng ghi ở app cũ **rồi mới** chạy lệnh dump, vì data nào ghi sau lúc dump thì sẽ không có trong file. Dump xong thì bạn import theo [Nhập dữ liệu Postgres](/huong-dan/chuyen-app-co-san/#nhập-dữ-liệu-postgres).
 
 ## Làm tiếp
 
-Các bước còn lại (schema, secret, import, domain) nằm ở [Chuyển app có sẵn sang Embra](/huong-dan/chuyen-app-co-san/). Nếu database dùng extension, trigger, function hay view, đọc [phần này](/huong-dan/chuyen-app-co-san/#database-có-extension-trigger-function-view) trước, vì migration có các lệnh đó bị từ chối.
+Các bước còn lại (schema, secret, import, domain) nằm ở [Chuyển app có sẵn sang Embra](/huong-dan/chuyen-app-co-san/). Nếu database của bạn có dùng extension, trigger, function hay view thì nên đọc [phần này](/huong-dan/chuyen-app-co-san/#database-có-extension-trigger-function-view) trước, vì migration có mấy lệnh đó sẽ bị từ chối.
