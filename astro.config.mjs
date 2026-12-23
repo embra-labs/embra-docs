@@ -3,6 +3,22 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import { sidebar } from './src/sidebar.mjs';
 
+// Ties the docs to the same organization @id declared on embra.cloud.
+const siteGraph = {
+	'@context': 'https://schema.org',
+	'@type': 'WebSite',
+	'@id': 'https://docs.embra.cloud/#website',
+	url: 'https://docs.embra.cloud/',
+	name: 'Embra Docs',
+	inLanguage: ['vi', 'en'],
+	publisher: {
+		'@type': 'Organization',
+		'@id': 'https://embra.cloud/#org',
+		name: 'Embra Cloud',
+		url: 'https://embra.cloud/',
+	},
+};
+
 export default defineConfig({
 	site: 'https://docs.embra.cloud',
 	integrations: [
@@ -20,6 +36,7 @@ export default defineConfig({
 				{ tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
 				{ tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
 				{ tag: 'meta', attrs: { name: 'twitter:image', content: 'https://embra.cloud/og-beta-launch.png' } },
+				{ tag: 'script', attrs: { type: 'application/ld+json' }, content: JSON.stringify(siteGraph) },
 			],
 			defaultLocale: 'root',
 			locales: {
