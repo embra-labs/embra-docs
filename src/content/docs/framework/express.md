@@ -34,9 +34,12 @@ app.get('/healthz', async (_req, res) => {
 });
 
 const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 5 });
+pool.on('error', (err) => console.error('Postgres:', err.message));
 const port = Number(process.env.PORT || 3000);
 app.listen(port, '0.0.0.0');
 ```
+
+Giữ dòng `pool.on('error', …)`: Postgres ngắt một kết nối đang rảnh (ví dụ lúc restart) mà không có dòng này thì Node.js tắt cả app.
 
 Embra tự đặt `DATABASE_URL` khi `database = true`. Health check phải trả 2xx và không được redirect: [Health check](/huong-dan/chuan-bi-app/#health-check).
 
