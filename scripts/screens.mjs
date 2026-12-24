@@ -9,12 +9,11 @@ const p = await b.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleF
 await p.goto(B + '/?scenario=onboarding');
 await p.getByRole('button', { name: 'Deploy từ GitHub', exact: true }).click();
 await p.getByRole('combobox', { name: 'Repository', exact: true }).selectOption('51');
-await p.getByRole('button', { name: 'Tiếp tục', exact: true }).click();
-await p.getByLabel('Tên app').fill('cua-hang');
-await p.getByText('Cấu hình nâng cao', { exact: true }).first().click();
+await p.getByLabel('Tên', { exact: true }).fill('cua-hang');
+await p.getByText('Nâng cao', { exact: true }).first().click();
 await p.waitForTimeout(400);
 await p.getByRole('dialog').first().screenshot({ path: out + '/deploy-github-config.png' });
-await p.getByRole('button', { name: 'Tạo và deploy' }).click();
+await p.getByRole('dialog').getByRole('button', { name: 'Deploy', exact: true }).click();
 await p.getByRole('region', { name: 'Thay đổi chờ áp dụng' }).waitFor();
 await p.waitForTimeout(600);
 await p.screenshot({ path: out + '/deploy-github-plan.png', clip: { x: 250, y: 0, width: 1030, height: 330 } });
