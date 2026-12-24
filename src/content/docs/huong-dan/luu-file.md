@@ -15,7 +15,7 @@ Ghi vượt dung lượng thì bị từ chối. File trong bucket chưa có bac
 
 ## Tạo bucket
 
-1. Mở environment cần bucket → **"＋ Tạo mới"** → **"Bucket"** → **"Xác nhận tạo bucket"**.
+1. Mở environment cần bucket → **"＋ Tạo mới"** → **"Bucket"** → **"Tạo"**.
 2. Bấm **"Deploy"** ở trang Tổng quan hoặc push code. App chỉ nhận các biến `S3_*` **từ lần deploy tiếp theo**, nên bạn cần deploy một lần sau khi tạo bucket. Production chờ approve như mọi lần deploy.
 
 - Mỗi bucket có key riêng, và key đó chỉ có quyền trên đúng bucket của nó.

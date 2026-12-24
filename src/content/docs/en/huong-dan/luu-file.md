@@ -15,7 +15,7 @@ Writes beyond the size are refused. Bucket files have no backup yet, and a serio
 
 ## Create a bucket
 
-1. Open the environment → **"＋ Tạo mới"** (create) → **"Bucket"** → **"Xác nhận tạo bucket"** (confirm).
+1. Open the environment → **"＋ Tạo mới"** (create) → **"Bucket"** → **"Tạo"** (create).
 2. Click **"Deploy"** on the overview page or push code. The app only receives the `S3_*` variables **from the next deploy**, so you need to deploy once after creating the bucket. Production waits for approval as usual.
 
 - Each bucket has its own key, and that key can only access its own bucket.
