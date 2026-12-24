@@ -25,7 +25,7 @@ Dải đầu trang environment có một nhãn tóm tắt, kèm ba mục: **Heal
 | Nhãn | Nghĩa |
 |---|---|
 | **"Mọi thứ ổn"** | Health check đạt, bản mới nhất nhận toàn bộ traffic, backup đã restore thử thành công (nếu có database) |
-| **"Đang chạy, còn mục chưa xác nhận"** | Health check đạt, nhưng còn mục chưa xác nhận, ví dụ backup chưa restore thử lần nào |
+| **"Chưa xác nhận đủ"** | Health check đạt, nhưng còn mục chưa xác nhận, ví dụ backup chưa restore thử lần nào |
 | **"Cần bạn xem"** | Đang chuyển traffic sang bản mới, lần restore thử backup gần nhất fail, hoặc kho backup thiếu dữ liệu |
 | **"Có sự cố"** | App không qua health check, thao tác gần nhất fail, hoặc environment bị chặn |
 | **"Chưa xác nhận"** | Chưa lấy được trạng thái mới, hoặc chưa có kết quả health check |

@@ -25,7 +25,7 @@ The band at the top of the environment page has one summary label, plus three it
 | Label | Meaning |
 |---|---|
 | **"Mọi thứ ổn"** (all good) | Health check passing, the latest version has all traffic, the backup passed a restore test (if there is a database) |
-| **"Đang chạy, còn mục chưa xác nhận"** (running, not all confirmed) | Health check passing, but something is not confirmed yet, for example the backup has never been restore-tested |
+| **"Chưa xác nhận đủ"** (partly confirmed) | Health check passing, but something is not confirmed yet, for example the backup has never been restore-tested |
 | **"Cần bạn xem"** (needs a look) | Traffic is switching to a new version, the latest backup restore test failed, or the backup is missing data |
 | **"Có sự cố"** (problem) | The app is failing its health check, the latest operation failed, or the environment is blocked |
 | **"Chưa xác nhận"** (not confirmed) | Fresh status could not be read, or there is no health check result yet |
