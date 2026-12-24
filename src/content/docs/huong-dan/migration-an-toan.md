@@ -80,7 +80,7 @@ Plan gắn với đúng nội dung bạn đã xem. Nếu có build mới, enviro
 
 | Bước | State | Nếu hỏng |
 |---|---|---|
-| `verify_schema`: schema production còn đúng bản đã rehearsal | `ready` | Plan huỷ, chưa áp gì: [`SCHEMA_DRIFT`](/loi/#schema_drift) |
+| `verify_schema`: schema production còn đúng bản lúc rehearsal | `ready` | Plan huỷ, chưa áp gì: [`SCHEMA_DRIFT`](/loi/#schema_drift) |
 | `pre_snapshot`: snapshot database | `ready` | Operation `failed`, chưa áp gì |
 | `migrate`: áp từng file | `migrating` | File lỗi rollback, code cũ vẫn chạy: [`MIGRATION_LOCK_TIMEOUT`](/loi/#migration_lock_timeout), [`MIGRATION_REHEARSAL_FAILED`](/loi/#migration_rehearsal_failed). Mất kết nối giữa chừng: [`MIGRATION_UNKNOWN`](/loi/#migration_unknown) |
 | `verify_after`: so schema sau migration với kết quả rehearsal | `migrating` | Khác dự đoán: event `migration_diverged`, deploy vẫn tiếp tục |

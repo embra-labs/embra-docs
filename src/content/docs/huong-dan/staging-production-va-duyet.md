@@ -111,7 +111,7 @@ Sau khi bạn approve và migration đã chạy, không restore database về m�
 | Loại plan | Hạn duyệt |
 |---|---|
 | **Plan production** | Hết hạn sau **24 giờ** kể từ lúc tạo |
-| **Plan có migration** (cả staging) | Phụ thuộc kết quả rehearsal, dùng được **24 giờ**. Quá hạn thì không approve được, build lại để rehearsal lại |
+| **Plan có migration** (cả staging) | Phụ thuộc kết quả rehearsal, dùng được **24 giờ**. Quá hạn thì không approve được, build lại để chạy rehearsal lại |
 
 Rollback code không cần approve. Xem [Rollback](/huong-dan/deploy-tu-github/#rollback).
 
