@@ -35,11 +35,11 @@ In the repo, `embra.toml` declares port 3000, health check `/healthz`, the `migr
 
 ## 3. First deploy
 
-1. Click **"＋ Tạo mới"** (create) → **"Deploy từ GitHub"**.
+1. Click **"Deploy từ GitHub"**. If you already have a project, click **"＋ Tạo mới"** (create) → **"Project từ GitHub"** (project from GitHub).
 2. Click **"Kết nối GitHub ↗"** (connect GitHub), install the Embra GitHub App on your account and select the repo you just forked.
-3. Back in the console, pick the repo → **"Tiếp tục"** (continue).
-4. Enter **Tên app** (app name): lowercase letters, digits and `-`, starting with a letter. Leave **Git branch** and **Thư mục gốc** (root directory) as they are, under **"Cấu hình nâng cao"** (advanced config).
-5. Click **"Tạo và deploy"** (create and deploy).
+3. Back in the console, pick the repo.
+4. Enter **Tên** (name): lowercase letters, digits and `-`, starting with a letter. Leave **Branch** and **Thư mục gốc** (root directory) as they are, under **"Nâng cao"** (advanced).
+5. Click **"Deploy"**.
 
 Embra creates the `production` environment and Postgres, then builds. The overview page shows build progress. When the build ends, a bar **"… thay đổi chờ áp dụng"** (changes waiting to apply) appears: nothing is on production yet, Embra is waiting for you to approve.
 

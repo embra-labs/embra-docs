@@ -12,11 +12,11 @@ For who can invite whom and what each role can do, see [Members and permissions]
 An Owner or Admin does this in the browser. The CLI can only list members (`embra members list`).
 
 1. Open **Cài đặt** (Settings) → **"Thành viên"** (Members).
-2. In **"Mời người vào"** (Invite someone), enter the **Email**.
+2. In **"Mời thêm người"** (Invite someone), enter the **Email**.
 3. Choose a **Vai trò** (Role): Admin, Developer or Viewer. An Admin can only invite Developer and Viewer.
 4. Click **"Mời"** (Invite). The console says "Đã gửi lời mời. Lời mời còn hạn 14 ngày." (Invite sent. It is valid for 14 days.)
 
-![The Members section: member list and the Mời người vào form](../../../../assets/screens/thanh-vien-moi.png)
+![The Members section: member list and the Mời thêm người form](../../../../assets/screens/thanh-vien-moi.png)
 
 The invite shows in the list as **"Chờ đăng nhập · hết hạn …"** (Waiting to sign in · expires …). To cancel it, click **"Thu hồi"** (Revoke) on that row.
 

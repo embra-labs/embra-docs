@@ -8,28 +8,25 @@ const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2 });
 const settle = () => p.waitForTimeout(600);
 
-// Rollback: the "Lịch sử & khôi phục" rail on a live environment.
+// Rollback: the "Lịch sử & restore" rail on a live environment.
 await p.goto(B + '/p/prj_demo/e/env_prod?scenario=live');
-const rail = p.getByRole('region', { name: /Lịch sử & khôi phục/ }).first();
+const rail = p.getByRole('region', { name: /Lịch sử & restore/ }).first();
 await rail.waitFor();
 await settle();
 await rail.screenshot({ path: out + '/rollback-rail.png' });
 
-// Restore: the "Khôi phục dữ liệu…" dialog with the restorable window.
+// Restore: the "Restore dữ liệu…" dialog with the restorable window.
 // The mock restore window is fixed in October 2026; pin the clock inside it so the dialog reads like a real restore.
 await p.clock.setFixedTime(new Date('2026-10-11T09:00:00Z'));
 await p.goto(B + '/p/prj_demo/e/env_prod?scenario=recovery');
-await p.getByRole('button', { name: /Khôi phục dữ liệu/ }).first().click();
-await p.getByLabel(/Mốc khôi phục/).fill('2026-10-10T10:00');
+await p.getByRole('button', { name: /Restore dữ liệu/ }).first().click();
+await p.getByLabel(/Mốc restore/).fill('2026-10-10T10:00');
 await p.getByRole('dialog').first().getByRole('heading').first().click();
 await settle();
 await p.getByRole('dialog').first().screenshot({ path: out + '/rollback-restore.png' });
 
-// Billing: the pool plan checkout (sold to new workspaces since 17/11).
-await p.goto(B + '/billing?billing=pool-only');
-await p.getByRole('heading', { name: 'Gói pool', exact: true }).waitFor();
-await settle();
-await p.locator('section').filter({ has: p.getByRole('heading', { name: 'Gói pool', exact: true }) }).last().screenshot({ path: out + '/tai-khoan-chon-goi.png' });
+// tai-khoan-chon-goi.png is not regenerated: the mock quotes the test config (Bảo hiểm dữ liệu 49.000đ, plus a
+// promo credit line), while the docs sell the pool at 99.000đ. Capturing it would publish wrong prices.
 
 // Members: invite form and member list.
 await p.goto(B + '/p/prj_demo/e/env_prod?view=settings&section=members');

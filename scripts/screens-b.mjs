@@ -32,10 +32,12 @@ await step('domain', async () => {
 await step('staging', async () => {
   await p.goto(B + '/p/prj_demo/e/env_prod?scenario=overview-ready');
   await p.getByRole('button', { name: 'Tạo mới' }).first().click();
-  await p.getByRole('button', { name: 'Environment mới' }).click();
+  await p.getByRole('button', { name: 'Environment', exact: true }).click();
   await p.getByLabel('Tên environment').fill('staging');
   await p.waitForTimeout(600);
   const d = await p.getByRole('dialog').first().boundingBox();
-  await p.screenshot({ path: out + '/staging-create.png', clip: { x: d.x, y: d.y, width: d.width, height: 200 } });
+  // Stop below the environment type choice: the rows under it quote a mock price.
+  const kind = await p.getByRole('group', { name: 'Loại environment' }).boundingBox();
+  await p.screenshot({ path: out + '/staging-create.png', clip: { x: d.x, y: d.y, width: d.width, height: kind.y + kind.height + 8 - d.y } });
 });
 await b.close();

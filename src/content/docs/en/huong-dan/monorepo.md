@@ -108,7 +108,7 @@ Prisma adds the line `CREATE SCHEMA IF NOT EXISTS "public";` to its SQL, and the
 
 ## A repo with several apps
 
-Set `root` in `embra.toml`, or fill in **Thư mục gốc** (root directory) under **"Cấu hình nâng cao"** (advanced config) when creating the app. Embra builds the `root` directory, and `migrations` and `Dockerfile` are relative to `root`. The build context is only the contents of `root`, so files outside `root` are not there at build time.
+Set `root` in `embra.toml`, or fill in **Thư mục gốc** (root directory) under **"Nâng cao"** (advanced) when creating the app. Embra builds the `root` directory, and `migrations` and `Dockerfile` are relative to `root`. The build context is only the contents of `root`, so files outside `root` are not there at build time.
 
 <details>
 <summary>Versions tried with the sample</summary>

@@ -33,11 +33,11 @@ https://<tên-project>-<tên-environment>-<6 ký tự cuối mã workspace>.onem
 
 ## Tạo staging
 
-1. Mở project → **"Tạo mới"** → **"Environment mới"**.
+1. Mở project → **"Tạo mới"** → **"Environment"**.
 2. Nhập **Tên environment**, ví dụ `staging` (chữ thường, số, dấu `-`).
-3. Ở **Loại environment**, chọn `staging` → **"Xác nhận tạo environment"**.
+3. Chọn loại `staging` → **"Tạo"**.
 
-   ![Hộp thoại Tạo environment với Loại environment là staging](../../../assets/screens/staging-create.png)
+   ![Hộp thoại Tạo environment đang chọn loại staging](../../../assets/screens/staging-create.png)
 
 4. Mở **Cài đặt → Source code** của environment mới, chọn **Repository**. Trong **"Nâng cao"**, nhập **Branch** (ví dụ `develop`) → **"Kết nối repo"**.
 5. Mở **Cài đặt → Secrets**, đặt secret cho staging. Xem [Secret](/huong-dan/secret/).
