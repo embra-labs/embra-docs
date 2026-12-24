@@ -130,4 +130,4 @@ Prisma tự thêm dòng `CREATE SCHEMA IF NOT EXISTS "public";` vào SQL, và ga
 ## Xem thêm
 
 - Từng framework: [NestJS](/framework/nestjs/), [Astro](/framework/astro/)
-- [Chuẩn bị app](/huong-dan/chuan-bi-app/), [Biến môi trường](/huong-dan/bien-moi-truong/)
+- [Chuẩn bị app](/huong-dan/chuan-bi-app/), [Env var](/huong-dan/bien-moi-truong/)

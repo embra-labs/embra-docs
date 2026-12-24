@@ -52,7 +52,7 @@ Bỏ `--env` được khi thư mục (hoặc thư mục cha trong cùng repo) c�
 | `embra approve <op_id> --binding <sha256:…>` | Chỉ in link: approve chỉ làm được trên web console. Token, kể cả token `embra login`, bị từ chối (`HUMAN_REQUIRED`) |
 | `embra cancel <op_id>` | Huỷ operation chưa chạy |
 | `embra rollback [--to <release_id>]` | Trả code về release trước, hoặc một release cũ hơn. Production: chỉ web. Xem [Rollback](/huong-dan/rollback-va-khoi-phuc/) |
-| `embra plan` | Chạy thử migration trên bản copy của data, không deploy |
+| `embra plan` | Chạy rehearsal migration trên snapshot, không deploy |
 | `embra status [op_id]` / `embra wait <op_id>` | Xem status / chờ operation tới trạng thái cuối |
 | `embra operation get <op_id>` | Xem status một operation |
 | `embra events` | 20 event mới nhất của workspace (`--limit`, `--since <seq>`, `--follow` để theo dõi tiếp) |

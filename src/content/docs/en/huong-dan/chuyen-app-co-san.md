@@ -15,7 +15,7 @@ Per old host, see the config mapping and how to get the dump: [From Railway](/en
 |---|---|---|
 | Port and address | If the app listens only on `127.0.0.1`, Embra cannot reach it | Listen on `0.0.0.0` on the port in `PORT` (3000 by default). [Prepare your app](/en/huong-dan/chuan-bi-app/) |
 | Health check | A new release only gets traffic after 3 `GET` requests in a row return 2xx | Set `[deploy] health_path` to a path that returns 2xx, not a redirect. [Health check](/en/huong-dan/chuan-bi-app/#health-check) |
-| Writing files | The filesystem is read-only; only `/tmp` is writable and it is lost on restart | Store user uploads in an S3 bucket. [File storage](/en/huong-dan/luu-file/) |
+| Writing files | The filesystem is read-only; only `/tmp` is writable and it is lost on restart | Store user uploads in an S3 bucket. [Bucket](/en/huong-dan/luu-file/) |
 | Database schema | The app's database user cannot change the schema | Put the schema in `migrations/NNNN_ten.sql` and drop the migrate command at startup. [Database and migrations](/en/huong-dan/database-va-migration/) |
 | Extensions, functions, triggers, views | Migrations containing these are refused | Rewrite them, see [the section below](#database-with-extensions-triggers-functions-views) |
 | Env vars | The app reads each secret from an env var of the same name | Paste your `.env` file into Secrets (see below). [Secrets](/en/huong-dan/secret/) |
@@ -129,6 +129,6 @@ An unverified domain is kept only 7 days, so don't add it too early. Details and
 - [Prepare your app](/en/huong-dan/chuan-bi-app/)
 - [Database and migrations](/en/huong-dan/database-va-migration/)
 - [Secrets](/en/huong-dan/secret/)
-- [File storage (S3 bucket)](/en/huong-dan/luu-file/)
+- [Bucket (S3)](/en/huong-dan/luu-file/)
 - [Custom domains](/en/huong-dan/domain-rieng/)
 - [Error codes](/en/loi/)

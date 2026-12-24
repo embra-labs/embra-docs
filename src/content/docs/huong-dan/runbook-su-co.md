@@ -20,7 +20,7 @@ embra status --env <project>/<env>
 | | |
 |---|---|
 | **Nguyên nhân** | Bản mới qua health check nhưng lỗi ở route khác |
-| **Xử lý** | Không có migration trong bản đó: bấm **"Quay về bản trước"** ([Rollback](/huong-dan/rollback-va-khoi-phuc/#rollback-về-bản-trước)). Có migration: rollback bị chặn ([`ROLLBACK_INCOMPATIBLE`](/loi/#rollback_incompatible)), sửa code rồi push |
+| **Xử lý** | Không có migration trong bản đó: bấm **"Rollback"** ([Rollback](/huong-dan/rollback-va-khoi-phuc/#rollback-về-bản-trước)). Có migration: rollback bị chặn ([`ROLLBACK_INCOMPATIBLE`](/loi/#rollback_incompatible)), sửa code rồi push |
 | **Kiểm lại** | `embra metrics --env <project>/<env>`: error rate về mức trước mốc deploy; `embra logs --env <project>/<env>` hết lỗi |
 
 ## Deploy không lên, bản cũ vẫn chạy
@@ -51,7 +51,7 @@ Chọn cách theo việc đã xảy ra:
 | Đã xảy ra | Data ghi sau đó cần giữ? | Dùng |
 |---|---|---|
 | Một lệnh `UPDATE` ghi sai nhiều dòng | Có | Chưa tự làm được: [undo từng dòng](/huong-dan/undo-tung-dong/) đang tắt. Email hello@embra.cloud kèm `operation_id` |
-| `DELETE`, `DROP TABLE`, hoặc hỏng diện rộng | Không | [Restore về một mốc](/huong-dan/rollback-va-khoi-phuc/#khôi-phục-database-về-một-mốc-thời-gian) |
+| `DELETE`, `DROP TABLE`, hoặc hỏng diện rộng | Không | [Restore về một mốc](/huong-dan/rollback-va-khoi-phuc/#restore-database-về-một-mốc-thời-gian) |
 | `DELETE` | Có | Chưa tự làm được. Email hello@embra.cloud |
 | Có migration chạy sau mốc cần về | | Restore bị chặn ([`MIGRATION_AFTER_RESTORE_POINT`](/loi/#migration_after_restore_point)) |
 
@@ -77,11 +77,11 @@ Chọn cách theo việc đã xảy ra:
 | **Xử lý** | Bấm **"Liên hệ hỗ trợ"**. Ghi rõ app có đang lỗi với người dùng không |
 | **Kiểm lại** | Như trên |
 
-## Backup: "Restore thử thất bại", "Restore thử thiếu dữ liệu" hoặc "Kho backup thiếu dữ liệu"
+## Backup: "Restore thử fail", "Restore thử thiếu dữ liệu" hoặc "Kho backup thiếu dữ liệu"
 
 | | |
 |---|---|
-| **Nguyên nhân** | Không dựng lại được database từ backup, WAL thiếu một đoạn ([`BACKUP_WAL_GAP`](/loi/#backup_wal_gap)), hoặc backup hay bản copy ngoài server thiếu file |
+| **Nguyên nhân** | Không dựng lại được database từ backup, WAL thiếu một đoạn ([`BACKUP_WAL_GAP`](/loi/#backup_wal_gap)), hoặc backup trên server hay backup offsite thiếu file |
 | **Ảnh hưởng** | App vẫn chạy bình thường. Khoảng restore có thể không dùng được |
 | **Xử lý** | Email hello@embra.cloud. Data quan trọng thì export ngay (**"Cài đặt"** → **"Dữ liệu"** → **"Export"**) |
 | **Kiểm lại** | Mục **Backup** về **"Restore thử đạt"** sau lần restore thử kế tiếp |
@@ -101,6 +101,6 @@ Kèm các mục sau để đội Embra tìm đúng thao tác: `operation_id`, wo
 ## Xem thêm
 
 - [Mã lỗi và cách sửa](/loi/)
-- [Rollback và khôi phục backup](/huong-dan/rollback-va-khoi-phuc/)
+- [Rollback và restore backup](/huong-dan/rollback-va-khoi-phuc/)
 - [Undo từng dòng](/huong-dan/undo-tung-dong/)
 - [Xem log và theo dõi app](/huong-dan/log-va-theo-doi/)

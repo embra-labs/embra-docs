@@ -62,7 +62,7 @@ const next = {
 const override = {
 	MIGRATION_DATA_LOSS: { vi: 'Approve trên web, gõ `CONFIRM_MIGRATION`', en: 'Approve on the web, type `CONFIRM_MIGRATION`' },
 	MIGRATION_REHEARSAL_FAILED: { vi: 'Sửa SQL, kiểm bằng `embra plan` rồi push', en: 'Fix the SQL, check with `embra plan`, then push' },
-	MIGRATION_UNSUPPORTED: { vi: 'Bỏ câu lệnh lớp E/F, push lại', en: 'Remove the class E/F statement, push again' },
+	MIGRATION_UNSUPPORTED: { vi: 'Bỏ câu lệnh loại E/F, push lại', en: 'Remove the class E/F statement, push again' },
 	MIGRATION_HISTORY_CHANGED: { vi: '`git checkout <commit> -- migrations/<file>`', en: '`git checkout <commit> -- migrations/<file>`' },
 	ROLLBACK_INCOMPATIBLE: { vi: 'Sửa bằng commit mới', en: 'Fix forward with a new commit' },
 	MIGRATION_AFTER_RESTORE_POINT: { vi: 'Chọn mốc sau migration', en: 'Pick a point after the migration' },

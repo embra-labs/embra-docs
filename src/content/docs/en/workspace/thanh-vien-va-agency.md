@@ -13,7 +13,7 @@ An Owner or Admin does this in the browser. The CLI can only list members (`embr
 
 1. Open **Cài đặt** (Settings) → **"Thành viên"** (Members).
 2. In **"Mời người vào"** (Invite someone), enter the **Email**.
-3. Choose a **Vai trò** (Role): Admin, Developer or Chỉ xem (Viewer). An Admin can only invite Developer and Viewer.
+3. Choose a **Vai trò** (Role): Admin, Developer or Viewer. An Admin can only invite Developer and Viewer.
 4. Click **"Mời"** (Invite). The console says "Đã gửi lời mời. Lời mời còn hạn 14 ngày." (Invite sent. It is valid for 14 days.)
 
 ![The Members section: member list and the Mời người vào form](../../../../assets/screens/thanh-vien-moi.png)

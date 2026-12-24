@@ -52,7 +52,7 @@ You can omit `--env` when the directory (or a parent inside the same repo) has `
 | `embra approve <op_id> --binding <sha256:…>` | Only prints a link: approving is web console only. Tokens, `embra login` tokens included, are refused (`HUMAN_REQUIRED`) |
 | `embra cancel <op_id>` | Cancel an operation that has not started running |
 | `embra rollback [--to <release_id>]` | Roll code back to the previous release, or an older one. Production: web only. See [Rollback](/en/huong-dan/rollback-va-khoi-phuc/) |
-| `embra plan` | Rehearse migrations on a copy of the data, without deploying |
+| `embra plan` | Rehearse migrations on a snapshot, without deploying |
 | `embra status [op_id]` / `embra wait <op_id>` | Status / wait until an operation reaches a final state |
 | `embra operation get <op_id>` | Show the status of one operation |
 | `embra events` | The workspace's 20 latest events (`--limit`, `--since <seq>`, `--follow` to keep watching) |

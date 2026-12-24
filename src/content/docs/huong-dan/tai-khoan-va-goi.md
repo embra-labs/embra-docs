@@ -62,7 +62,7 @@ Bạn đã từng có workspace và nó đã kết thúc (bạn tự xoá, hoặ
 
 - Workspace cũ bị tạm dừng vì hết dùng thử mà chưa nạp tiền: workspace mới cũng bị tạm dừng ngay, cho tới khi bạn nạp tiền.
 
-- Data của workspace đã xoá không khôi phục lại được.
+- Data của workspace đã xoá không restore lại được.
 
 ## Nạp tiền bằng VietQR
 

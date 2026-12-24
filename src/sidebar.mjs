@@ -72,7 +72,7 @@ export const sidebar = [
 		],
 	},
 	{
-		label: 'Khôi phục sự cố',
+		label: 'Sự cố và restore',
 		translations: { en: 'Incident recovery' },
 		items: [
 			'huong-dan/runbook-su-co',

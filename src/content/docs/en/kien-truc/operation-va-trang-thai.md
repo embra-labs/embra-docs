@@ -13,7 +13,7 @@ Every change (build, deploy, rollback, restore, import…) is an **operation** w
 |---|---|---|---|
 | `requested` | Đã tiếp nhận (received) | Embra has it, not started yet | — |
 | `planned` | Đã chuẩn bị (prepared) | The deploy has a plan | — |
-| `rehearsing` | Đang chạy thử migration (rehearsing migration) | Rehearsal on a data copy | — |
+| `rehearsing` | Đang chạy rehearsal migration (rehearsing migration) | Rehearsal on a snapshot | — |
 | `awaiting_approval` | Chờ duyệt (awaiting approval) | Waiting for an Owner or Admin | `20` |
 | `ready` | Sẵn sàng deploy (ready to deploy) | Approved (or no approval needed), waiting to run | — |
 | `migrating` | Đang chạy migration (running migration) | Applying migrations to production | — |
@@ -23,7 +23,7 @@ Every change (build, deploy, rollback, restore, import…) is an **operation** w
 | `running` | Đang thực hiện (in progress) | A non-deploy operation is running | — |
 | `healthy` | Deploy thành công (deployed; rollback: Rollback xong) | Deploy or rollback done, new release serving | `0` |
 | `succeeded` | Hoàn tất (done) | A non-deploy operation finished | `0` |
-| `failed` | Thất bại (failed) | Could not be done; see `reason_code` | `10` |
+| `failed` | Failed | Could not be done; see `reason_code` | `10` |
 | `rejected` | Đã từ chối (rejected) | The approver rejected it, or Embra refused it before running | `10` |
 | `cancelled` | Đã huỷ (cancelled) | Cancelled before touching production | `10` |
 | `recovery_required` | Cần đội Embra hỗ trợ (needs the Embra team) | Outcome unknown, environment blocked | `30` |

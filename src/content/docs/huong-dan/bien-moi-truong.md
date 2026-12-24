@@ -1,5 +1,5 @@
 ---
-title: Biến môi trường
+title: Env var
 description: Đặt env var cho app, dán file .env, biến Embra tự đặt, biến lúc build, khi nào app nhận giá trị mới.
 sidebar:
   order: 10
@@ -59,7 +59,7 @@ Repo có `.env.example` (hoặc `.env.sample`) thì mỗi lần build Embra đ�
 |---|---|---|
 | `PORT` | Luôn, trừ khi bạn tự đặt secret `PORT` | `[deploy] port` trong `embra.toml`, mặc định `3000` |
 | `DATABASE_URL` | Có `database = true` | Connection string Postgres của environment. Xem [Database](/huong-dan/database/) |
-| `S3_ENDPOINT`, `S3_PUBLIC_ENDPOINT`, `S3_BUCKET`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_FORCE_PATH_STYLE` | Environment có bucket của Embra | Xem [Lưu file](/huong-dan/luu-file/) |
+| `S3_ENDPOINT`, `S3_PUBLIC_ENDPOINT`, `S3_BUCKET`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_FORCE_PATH_STYLE` | Environment có bucket của Embra | Xem [Bucket](/huong-dan/luu-file/) |
 | `EMBRA_GIT_SHA` | Build từ một commit GitHub | Commit SHA đầy đủ, 40 ký tự. Không có khi build từ thư mục upload (`embra up`) |
 
 Embra **không** đặt `TZ`, nên container chạy giờ UTC. Muốn giờ Việt Nam thì đặt secret `TZ` = `Asia/Ho_Chi_Minh`.
@@ -133,5 +133,5 @@ Cài CLI: [Cài đặt CLI](/cli/cai-dat/). Xem [Lệnh CLI](/cli/lenh/).
 
 - [Secret](/huong-dan/secret/)
 - [Chuẩn bị app](/huong-dan/chuan-bi-app/)
-- [Lưu file (bucket S3)](/huong-dan/luu-file/)
+- [Bucket (S3)](/huong-dan/luu-file/)
 - [Staging, production và duyệt](/huong-dan/staging-production-va-duyet/)

@@ -29,12 +29,12 @@ Lưu secret không restart app, nên secret mới hoặc giá trị mới chỉ 
 | Xem lại giá trị | **Không được**, kể cả Owner. Chỉ thấy tên và version |
 | Bucket của Embra | Các biến `S3_*` Embra đặt ghi đè secret cùng tên |
 
-Config không bí mật (tên shop, URL public, `TZ=Asia/Ho_Chi_Minh` để app in giờ Việt Nam) cũng đặt ở đây. `[build] env` trong `embra.toml` chỉ dùng lúc build và không vào app. Xem [Biến môi trường](/huong-dan/bien-moi-truong/).
+Config không bí mật (tên shop, URL public, `TZ=Asia/Ho_Chi_Minh` để app in giờ Việt Nam) cũng đặt ở đây. `[build] env` trong `embra.toml` chỉ dùng lúc build và không vào app. Xem [Env var](/huong-dan/bien-moi-truong/).
 
 ## Đổi hoặc gỡ secret
 
 - **Đổi giá trị:** lưu lại cùng tên. Embra tạo một version mới, và lần build sau app dùng version mới nhất.
-- **Gỡ:** bấm **"Thu hồi"** trên version mới nhất. Từ lần build sau, secret đó không còn trong app. Embra **không** tự quay về version cũ hơn, nên nếu app vẫn cần secret thì bạn phải lưu giá trị mới.
+- **Gỡ:** bấm **"Thu hồi"** trên version mới nhất. Từ lần build sau, secret đó không còn trong app. Embra **không** tự lùi về version cũ hơn, nên nếu app vẫn cần secret thì bạn phải lưu giá trị mới.
 - **Xoá cả secret:** bấm nút xoá (**"Xoá {name}"**) trên dòng secret → **"Xác nhận xoá"** (hoặc **"Giữ secret"** để thôi). Embra thu hồi mọi version cùng lúc, xoá giá trị và ẩn tên khỏi danh sách. Đặt lại cùng tên thì tạo version kế tiếp.
 - Mỗi bản đã deploy giữ đúng version secret mà nó dùng. Vì vậy khi bạn thu hồi một version hoặc xoá secret, các bản đang dùng version đó không redeploy hay rollback được nữa ([`SECRET_REVOKED`](/loi/#secret_revoked)).
 - App đang chạy vẫn giữ giá trị trong bộ nhớ cho tới lần khởi động kế. Lần khởi động đó sẽ báo `SECRET_REVOKED`.

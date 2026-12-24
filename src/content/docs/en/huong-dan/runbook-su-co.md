@@ -20,7 +20,7 @@ Don't delete the environment, don't run SQL by hand, don't keep pushing, because
 | | |
 |---|---|
 | **Cause** | The new version passed the health check but fails on other routes |
-| **Fix** | No migration in that version: click **"Quay về bản trước"** (roll back), see [Rollback](/en/huong-dan/rollback-va-khoi-phuc/#rolling-back-to-the-previous-version). With a migration: rollback is refused ([`ROLLBACK_INCOMPATIBLE`](/en/loi/#rollback_incompatible)), fix the code and push |
+| **Fix** | No migration in that version: click **"Rollback"** (roll back), see [Rollback](/en/huong-dan/rollback-va-khoi-phuc/#rolling-back-to-the-previous-version). With a migration: rollback is refused ([`ROLLBACK_INCOMPATIBLE`](/en/loi/#rollback_incompatible)), fix the code and push |
 | **Verify** | `embra metrics --env <project>/<env>`: error rate back to the level before the deploy marker; `embra logs --env <project>/<env>` clean |
 
 ## The deploy doesn't go live, the old version still runs
@@ -77,7 +77,7 @@ Pick by what happened:
 | **Fix** | Click **"Liên hệ hỗ trợ"** (contact support). Say whether users are seeing errors |
 | **Verify** | As above |
 
-## Backup: "Restore thử thất bại", "Restore thử thiếu dữ liệu" or "Kho backup thiếu dữ liệu"
+## Backup: "Restore thử fail", "Restore thử thiếu dữ liệu" or "Kho backup thiếu dữ liệu"
 
 | | |
 |---|---|

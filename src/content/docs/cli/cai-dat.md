@@ -36,7 +36,7 @@ sha256sum -c --ignore-missing checksums.txt
 
 ## Tuỳ chọn
 
-| Flag | Biến môi trường | Việc |
+| Flag | Env var | Việc |
 |---|---|---|
 | `--dir DIR` | `EMBRA_INSTALL_DIR` | Thư mục cài, mặc định `~/.local/bin` |
 | `--version VER` | `EMBRA_VERSION` | Cài một version cụ thể |

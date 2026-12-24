@@ -51,7 +51,7 @@ From then on, every push to that branch builds and deploys staging.
 When a build finishes, Embra makes a **plan**, a summary of everything that will change on deploy. The approver reads exactly this plan before deciding, so what you approve is what runs.
 
 ```
-push → build → plan → (diễn tập migration) → chờ duyệt? → deploy
+push → build → plan → (rehearsal migration) → chờ duyệt? → deploy
 ```
 
 (push, build, plan, migration rehearsal, wait for approval?, deploy)
@@ -61,9 +61,9 @@ push → build → plan → (diễn tập migration) → chờ duyệt? → depl
 | **Code mới (image)** (new code) | The old and the new image |
 | **Secret** | Added, removed or re-versioned. Values are never shown |
 | **Environment variables** | Added, removed or changed. See [Environment variables](/en/huong-dan/bien-moi-truong/) |
-| **Migration** | Files waiting to run, the rehearsal result on a copy of the data, schema changes and **Dữ liệu có thể mất** (data that may be lost) |
+| **Migration** | Files waiting to run, the rehearsal result on a snapshot, schema changes and **Dữ liệu có thể mất** (data that may be lost) |
 
-A plan with migrations is **rehearsed on a copy of the data** before it reaches the approver. If the rehearsal fails, the plan stops with [`MIGRATION_REHEARSAL_FAILED`](/en/loi/#migration_rehearsal_failed) and the real database is untouched. Fix the migration and push again.
+A plan with migrations is **rehearsed on a snapshot** before it reaches the approver. If the rehearsal fails, the plan stops with [`MIGRATION_REHEARSAL_FAILED`](/en/loi/#migration_rehearsal_failed) and the real database is untouched. Fix the migration and push again.
 
 ## When a deploy waits for approval
 

@@ -9,7 +9,7 @@ Only changes that are running in production, newest first.
 
 ## 13/12/2026
 
-Create tokens on the web: **Cài đặt › Token & thiết bị** (Settings › Tokens & devices), the **Tạo token** button, pick a role (**CI**, **AI agent**, **Developer**, **Chỉ xem**) and an expiry of 7, 30 or 90 days. The token is shown once; you need a web sign-in from the last 12 hours. [Create a token on the web](/en/workspace/phan-quyen/#create-a-token-on-the-web)
+Create tokens on the web: **Cài đặt › Token & thiết bị** (Settings › Tokens & devices), the **Tạo token** button, pick a role (**CI**, **AI agent**, **Developer**, **Viewer**) and an expiry of 7, 30 or 90 days. The token is shown once; you need a web sign-in from the last 12 hours. [Create a token on the web](/en/workspace/phan-quyen/#create-a-token-on-the-web)
 
 ## 12/12/2026
 
@@ -53,7 +53,7 @@ Paid plans: the backup copy on Cloudfly is locked with S3 Object Lock (COMPLIANC
 
 ## 14/11/2026
 
-**"Kiểm khôi phục"** (restore checks) in the console: the latest restore test, RTO, each backup check, and the **"Kiểm ngay"** (check now) button. [Backups and restore checks](/en/huong-dan/backup-va-kiem-khoi-phuc/)
+**"Kiểm restore"** (restore checks) in the console: the latest restore test, RTO, each backup check, and the **"Kiểm ngay"** (check now) button. [Backups and restore checks](/en/huong-dan/backup-va-kiem-khoi-phuc/)
 
 ## 13/11/2026
 

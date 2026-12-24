@@ -157,8 +157,8 @@ The new version started but did not answer the health check correctly, so Embra 
 | `Bản mới không qua readiness trong thời gian khởi động. Bản cũ vẫn phục vụ.` | The old version keeps running. On a first deploy, nothing is running yet |
 | `Bản mới lỗi sau khi nhận traffic, route đã được trả về bản cũ.` | The new version failed during the 30-second watch; traffic is back on the old version |
 | `App không qua readiness sau khi chạy lại; app vẫn đang tạm dừng.` | You turned a paused app back on but it did not come up; the app stays off |
-| `App không chạy được trên bản khôi phục (không qua readiness). …` | The restore was cancelled; the old app and database keep running |
-| `Deploy đã xong nhưng app chưa trả lời kiểm tra sức khoẻ sau 2 phút. …` (CLI) | `embra deploy` waited 2 minutes and the app is not healthy yet. Check the app log |
+| `App không chạy được trên bản restore (không qua readiness). …` | The restore was cancelled; the old app and database keep running |
+| `Deploy đã xong nhưng app chưa qua health check sau 2 phút. …` (CLI) | `embra deploy` waited 2 minutes and the app is not healthy yet. Check the app log |
 
 Embra sends a `GET` to `health_path` every 2 seconds. The app counts as ready only after **3 consecutive 2xx responses** within `startup_grace_seconds` (60 seconds by default). Details: [Health check](/en/huong-dan/chuan-bi-app/#health-check).
 
@@ -405,7 +405,7 @@ The file you uploaded is larger than your plan's limit. This happens with the so
 
 ## Database and migrations
 
-Migration sentences sometimes give the statement's "lớp" (class). Match it to [How Embra checks migrations](/en/huong-dan/database-va-migration/#how-embra-checks-migrations):
+Migration sentences sometimes give the statement's risk class ("loại", A–F). Match it to [How Embra checks migrations](/en/huong-dan/database-va-migration/#how-embra-checks-migrations):
 
 | Class | Group |
 |---|---|
@@ -429,9 +429,9 @@ A statement in a migration file is of a kind Embra cannot run yet, so the plan i
 
 **Sentences:**
 
-- `File 0003_x.sql, câu lệnh #2 (CreateFunctionStmt) lớp E: …` or `… lớp F: …`
+- `File 0003_x.sql, câu lệnh #2 (CreateFunctionStmt) loại E: …` or `… loại F: …`
 - `File 0003_x.sql: không đọc được SQL nên không thể chứng minh an toàn.`
-- `File 0004_x.sql, câu lệnh #1 (IndexStmt) lớp D: … lệnh không chạy trong transaction (như CREATE INDEX CONCURRENTLY) phải ở file riêng, chỉ có đúng một câu lệnh`
+- `File 0004_x.sql, câu lệnh #1 (IndexStmt) loại D: … lệnh không chạy trong transaction (như CREATE INDEX CONCURRENTLY) phải ở file riêng, chỉ có đúng một câu lệnh`
 - `SQL của migration đã thay đổi bảng nội bộ của Embra. Đã rollback; không được phép.`
 - `Migration không hợp lệ để chạy trên production.`
 
@@ -460,8 +460,8 @@ A migration failed, either in the rehearsal or on production, and Embra stopped 
 
 | Error sentence | Where it failed |
 |---|---|
-| `Diễn tập migration thất bại trên bản sao dữ liệu; chưa đụng production. …` | On a copy of your data. Production was not touched |
-| `Migration lỗi trên production dù đã diễn tập thành công: production khác bản sao. Câu lệnh lỗi đã rollback.` | On production. The failing statement was rolled back |
+| `Rehearsal migration fail trên snapshot; chưa đụng production. …` | On a snapshot of your data. Production was not touched |
+| `Migration lỗi trên production dù rehearsal đã pass: production khác snapshot. Câu lệnh lỗi đã rollback.` | On production. The failing statement was rolled back |
 
 The Postgres error (for example `column "status" of relation "orders" contains null values`) is in the **"Nội dung từ app (không do Embra viết)"** block, with the failing file and statement.
 
@@ -667,7 +667,7 @@ What you just did would go over a limit of your plan or of the server, so Embra 
 | `Gói hiện tại giữ … ngày lịch sử log …`, `… ngày lịch sử metrics …` | Pick a more recent time range |
 | `Workspace đang mở … luồng log, tối đa cho phép. …` | Close some tabs showing logs |
 | `Verify quá dày. …` | Each domain can be checked once every 30 seconds, and each workspace has an hourly limit. Wait, then click **"Kiểm tra"** (check) again |
-| `Node hết dải mạng …`, `Hết dải mạng để cấp cho preview mới.`, `Không đủ chỗ chạy hai database song song để khôi phục …` | A server limit, not a plan limit. Email hello@embra.cloud |
+| `Node hết dải mạng …`, `Hết dải mạng để cấp cho preview mới.`, `Không đủ chỗ chạy hai database song song để restore …` | A server limit, not a plan limit. Email hello@embra.cloud |
 | `Máy chủ chưa đủ ngân sách ghi đĩa để chạy thêm database cũ nên không rollback được. …` | The current app and database keep running normally. Email hello@embra.cloud if you need the rollback urgently |
 
 **Upgrading:** Owner only, in a browser, from the account menu → **"Thanh toán"** (billing). See [Account, trial and payment](/en/huong-dan/tai-khoan-va-goi/).
@@ -858,9 +858,9 @@ Something waiting for approval went past its deadline, so Embra cancelled it and
 | Error sentence | What to do |
 |---|---|
 | `Plan đã hết hạn duyệt nên bị huỷ. …` | Create a new plan: click **"Build lại"** (rebuild), or `embra build` |
-| `Bằng chứng diễn tập migration đã hết hạn nên plan bị huỷ. …` | Create a new plan. A rehearsal result is only valid for 24 hours |
+| `Bằng chứng rehearsal migration đã hết hạn nên plan bị huỷ. …` | Create a new plan. A rehearsal result is only valid for 24 hours |
 | `Lần nhập dữ liệu đã hết hạn duyệt nên bị huỷ; database không đổi và file đã bị xoá. …` | Upload the file again to import it |
-| `Restore đã hết hạn duyệt nên bị huỷ …` | Create the restore again from **"Khôi phục dữ liệu…"** (restore data) |
+| `Restore đã hết hạn duyệt nên bị huỷ …` | Create the restore again from **"Restore dữ liệu…"** (restore data) |
 | `Request fork đã quá hạn duyệt …` | Request the fork again |
 
 **Data safe?** Yes. The cancelled item never touched the running app or database. The old plan cannot be approved again: create a new one.
@@ -1040,7 +1040,7 @@ The version you chose to roll back to uses an old database, one from before a re
 
 <!-- /reason-meta -->
 
-Embra cannot restore to the point you chose, because there is no usable backup yet or the point is outside the restorable range. The sentence gives the valid range. Open **"Xem mốc khôi phục"** (view restore points) and pick a point inside it.
+Embra cannot restore to the point you chose, because there is no usable backup yet or the point is outside the restorable range. The sentence gives the valid range. Open **"Xem mốc restore"** (view restore points) and pick a point inside it.
 
 ### `MIGRATION_AFTER_RESTORE_POINT`
 
@@ -1076,7 +1076,7 @@ The backup is missing part of the data (WAL) before the point you chose, so Embr
 
 <!-- /reason-meta -->
 
-The last automatic test restore found a gap in the backup. The console shows **"Lần restore thử gần nhất thiếu dữ liệu. Vùng khôi phục cần kiểm tra lại."** (the last test restore was missing data; the restorable range needs checking). The running app and database are not affected, but don't rely on the restorable range until the Embra team checks it. Email hello@embra.cloud.
+The last automatic test restore found a gap in the backup. The console shows **"Lần restore thử gần nhất thiếu dữ liệu. Vùng restore cần kiểm tra lại."** (the last test restore was missing data; the restorable range needs checking). The running app and database are not affected, but don't rely on the restorable range until the Embra team checks it. Email hello@embra.cloud.
 
 ### `BACKUP_DATA_CORRUPT`
 

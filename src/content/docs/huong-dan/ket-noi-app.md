@@ -44,7 +44,7 @@ Các bước trên console:
 |---|---|---|---|
 | **Đọc** (luôn bật) | `embra:read` | Xem workspace, project, environment, operation, log, metrics, build log, ước tính, đọc docs | `embra_workspace`, `embra_projects`, `embra_environments`, `embra_environment`, `embra_operation`, `embra_wait`, `embra_get_url`, `embra_search_logs`, `embra_get_metrics`, `embra_get_build_log`, `embra_estimate`, `embra_docs_*`, `embra_explain_reason` |
 | **Build** | `embra:build` | Build từ repo GitHub đã nối | `embra_build` |
-| **Deploy** | `embra:deploy` | Tạo plan và chạy thử migration. Plan production vẫn chờ bạn duyệt | `embra_plan`, `embra_rehearse` |
+| **Deploy** | `embra:deploy` | Tạo plan và chạy rehearsal migration. Plan production vẫn chờ bạn duyệt | `embra_plan`, `embra_rehearse` |
 | **Tự deploy lên production** | `embra:deploy:auto` | Gồm **Deploy**. Một mình nó không mở tool nào: plan của app chỉ bỏ qua bước duyệt khi owner đã bật công tắc ở environment, và vẫn phải đủ [điều kiện](/huong-dan/agent-tu-deploy/). Mặc định không tích | (như **Deploy**) |
 | **Fork** | `embra:fork` | Xin fork production (Owner hoặc Admin duyệt), xem fork, đọc khoá truy cập fork | `embra_fork`, `embra_fork_status`, `embra_fork_access` |
 

@@ -16,7 +16,7 @@ From code to a running app:
  └──────┬───────┘
         │ image pin theo digest (sha256:…)
         ▼
- ┌──────────────┐   rehearsal migration trên bản copy data
+ ┌──────────────┐   rehearsal migration trên snapshot
  │     Plan     │   → chờ approve (production)
  └──────┬───────┘
         ▼
@@ -27,7 +27,7 @@ From code to a running app:
  Internet ──HTTPS──▶ Edge (Caddy) ──▶ App container (gVisor) ──▶ Postgres riêng của environment
 ```
 
-(Diagram labels: single-use build microVM; image pinned by digest; migration rehearsal on a data copy, then approval for production; migration → start container → health check → switch traffic → observe; each environment has its own Postgres.)
+(Diagram labels: single-use build microVM; image pinned by digest; migration rehearsal on a snapshot, then approval for production; migration → start container → health check → switch traffic → observe; each environment has its own Postgres.)
 
 ## Components
 
@@ -51,7 +51,7 @@ Every change goes through an operation. When Embra is not sure a step finished (
 
 ## Migrations and rehearsal
 
-- Rehearsal runs your migrations on a ZFS clone of the production database; production is not touched.
+- Rehearsal runs your migrations on a snapshot (ZFS clone) of the production database; production is not touched.
 - Right before the real migration, Embra checks whether production's schema is still the one that was rehearsed (it reports [`SCHEMA_DRIFT`](/en/loi/#schema_drift) if not), then takes a snapshot.
 - New code starts only after the migration finishes.
 

@@ -1,5 +1,5 @@
 ---
-title: File storage (S3 bucket)
+title: Bucket (S3)
 description: Every environment gets one S3 bucket. How to create it, the env vars your app receives, backend code samples.
 sidebar:
   order: 6

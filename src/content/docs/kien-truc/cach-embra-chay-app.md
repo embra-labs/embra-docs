@@ -16,7 +16,7 @@ Từ code tới app đang chạy:
  └──────┬───────┘
         │ image pin theo digest (sha256:…)
         ▼
- ┌──────────────┐   rehearsal migration trên bản copy data
+ ┌──────────────┐   rehearsal migration trên snapshot
  │     Plan     │   → chờ approve (production)
  └──────┬───────┘
         ▼
@@ -49,8 +49,8 @@ Mọi thay đổi đi qua operation. Bước nào không chắc đã xong (ví d
 
 ## Migration và rehearsal
 
-- Rehearsal chạy migration trên một bản clone ZFS của database production, không đụng production.
-- Ngay trước khi chạy migration thật, Embra kiểm schema production có còn đúng bản đã rehearsal không (nếu khác thì báo [`SCHEMA_DRIFT`](/loi/#schema_drift)), rồi chụp snapshot.
+- Rehearsal chạy migration trên snapshot (ZFS clone) của database production, không đụng production.
+- Ngay trước khi chạy migration thật, Embra kiểm schema production có còn đúng bản lúc rehearsal không (nếu khác thì báo [`SCHEMA_DRIFT`](/loi/#schema_drift)), rồi chụp snapshot.
 - Code mới chỉ start sau khi migration xong.
 
 Chi tiết: [Database và migration](/huong-dan/database-va-migration/).

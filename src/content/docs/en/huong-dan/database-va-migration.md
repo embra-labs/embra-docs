@@ -53,7 +53,7 @@ A Dockerfile based on Alpine needs `RUN apk add --no-cache openssl` before Prism
 
 ## How Embra checks migrations
 
-Every plan with migrations is first **rehearsed on a copy of your data** before it runs for real, so if the rehearsal fails, production hasn't been touched. Embra puts each statement into a group:
+Every plan with migrations is first **rehearsed on a snapshot of your data** before it runs for real, so if the rehearsal fails, production hasn't been touched. Embra puts each statement into a group:
 
 | Group | Examples | Needs approval |
 |---|---|---|

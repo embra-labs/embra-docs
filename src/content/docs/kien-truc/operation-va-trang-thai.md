@@ -13,7 +13,7 @@ Mỗi thao tác thay đổi (build, deploy, rollback, restore, import…) là m�
 |---|---|---|---|
 | `requested` | Đã tiếp nhận | Embra đã nhận, chưa bắt đầu | — |
 | `planned` | Đã chuẩn bị | Deploy đã có plan | — |
-| `rehearsing` | Đang chạy thử migration | Rehearsal trên bản copy data | — |
+| `rehearsing` | Đang chạy rehearsal migration | Rehearsal trên snapshot | — |
 | `awaiting_approval` | Chờ duyệt | Chờ Owner hoặc Admin approve | `20` |
 | `ready` | Sẵn sàng deploy | Đã approve (hoặc không cần), chờ chạy | — |
 | `migrating` | Đang chạy migration | Đang áp migration lên production | — |
@@ -23,7 +23,7 @@ Mỗi thao tác thay đổi (build, deploy, rollback, restore, import…) là m�
 | `running` | Đang thực hiện | Operation khác deploy đang chạy | — |
 | `healthy` | Deploy thành công (rollback: Rollback xong) | Deploy hoặc rollback xong, bản mới phục vụ | `0` |
 | `succeeded` | Hoàn tất | Operation khác deploy xong | `0` |
-| `failed` | Thất bại | Không làm được; xem `reason_code` | `10` |
+| `failed` | Failed | Không làm được; xem `reason_code` | `10` |
 | `rejected` | Đã từ chối | Người duyệt từ chối, hoặc Embra từ chối trước khi chạy | `10` |
 | `cancelled` | Đã huỷ | Bị huỷ trước khi đụng production | `10` |
 | `recovery_required` | Cần đội Embra hỗ trợ | Không rõ kết quả, environment bị chặn | `30` |

@@ -1,6 +1,6 @@
 ---
 title: Có gì mới
-description: "Thay đổi của Embra theo ngày, từ 31/10/2026: backup, khôi phục, gói, CLI, MCP."
+description: "Thay đổi của Embra theo ngày, từ 31/10/2026: backup, restore, gói, CLI, MCP."
 sidebar:
   order: 99
 ---
@@ -9,7 +9,7 @@ Chỉ liệt kê thay đổi đã chạy trên production, mới nhất trước
 
 ## 13/12/2026
 
-Tạo token trên web: **Cài đặt › Token & thiết bị**, nút **Tạo token**, chọn vai trò (**CI**, **AI agent**, **Developer**, **Chỉ xem**) và hạn 7, 30 hoặc 90 ngày. Token chỉ hiện một lần; cần đăng nhập web trong 12 giờ gần nhất. [Tạo token trên web](/workspace/phan-quyen/#tạo-token-trên-web)
+Tạo token trên web: **Cài đặt › Token & thiết bị**, nút **Tạo token**, chọn vai trò (**CI**, **AI agent**, **Developer**, **Viewer**) và hạn 7, 30 hoặc 90 ngày. Token chỉ hiện một lần; cần đăng nhập web trong 12 giờ gần nhất. [Tạo token trên web](/workspace/phan-quyen/#tạo-token-trên-web)
 
 ## 12/12/2026
 
@@ -33,7 +33,7 @@ Giá theo usage cho tài khoản mới: phí tài khoản, phí mỗi database p
 
 ## 27/11/2026
 
-Database không có ghi mới kể từ backup gần nhất: **Mốc mới nhất** trong hộp khôi phục là thời điểm hiện tại, không còn đứng ở lần backup cuối. [Backup và kiểm khôi phục](/huong-dan/backup-va-kiem-khoi-phuc/#khoảng-restore-được)
+Database không có ghi mới kể từ backup gần nhất: **Mốc mới nhất** trong hộp restore là thời điểm hiện tại, không còn đứng ở lần backup cuối. [Backup và kiểm restore](/huong-dan/backup-va-kiem-khoi-phuc/#khoảng-restore-được)
 
 ## 17/11/2026
 
@@ -49,15 +49,15 @@ Workspace gói pool tăng được dung lượng Postgres đang chạy, không c
 
 ## 15/11/2026
 
-Gói trả phí: bản backup copy ở Cloudfly bị khoá S3 Object Lock (COMPLIANCE), 3 tới 4 ngày, gia hạn liên tục. Không ai xoá được trong thời gian khoá, kể cả Embra. [Khoá backup offsite](/huong-dan/backup-va-kiem-khoi-phuc/#khoá-backup-offsite)
+Gói trả phí: backup offsite ở Cloudfly bị khoá S3 Object Lock (COMPLIANCE), 3 tới 4 ngày, gia hạn liên tục. Không ai xoá được trong thời gian khoá, kể cả Embra. [Khoá backup offsite](/huong-dan/backup-va-kiem-khoi-phuc/#khoá-backup-offsite)
 
 ## 14/11/2026
 
-Mục **Kiểm khôi phục** trong console: lần restore thử gần nhất, RTO, kết quả từng lần kiểm backup, nút **Kiểm ngay**. [Backup và kiểm khôi phục](/huong-dan/backup-va-kiem-khoi-phuc/)
+Mục **Kiểm restore** trong console: lần restore thử gần nhất, RTO, kết quả từng lần kiểm backup, nút **Kiểm ngay**. [Backup và kiểm restore](/huong-dan/backup-va-kiem-khoi-phuc/)
 
 ## 13/11/2026
 
-Gói trả phí: mỗi ngày Embra restore thử database trên bản sao cách ly và đo RTO; mỗi giờ kiểm WAL trong backup còn liền mạch. [Backup của database](/huong-dan/backup-va-kiem-khoi-phuc/#backup-của-database)
+Gói trả phí: mỗi ngày Embra restore thử database trên snapshot cách ly và đo RTO; mỗi giờ kiểm WAL trong backup còn liền mạch. [Backup của database](/huong-dan/backup-va-kiem-khoi-phuc/#backup-của-database)
 
 ## 05/11/2026
 
@@ -65,7 +65,7 @@ Gói trả phí: mỗi ngày Embra restore thử database trên bản sao cách 
 
 ## 05/11/2026
 
-Bản copy backup database được đẩy ra object storage của Cloudfly tại Hà Nội, sync khoảng mỗi phút. [Backup của database](/huong-dan/backup-va-kiem-khoi-phuc/#backup-của-database)
+Backup offsite của database được đẩy ra object storage của Cloudfly tại Hà Nội, sync khoảng mỗi phút. [Backup của database](/huong-dan/backup-va-kiem-khoi-phuc/#backup-của-database)
 
 ## 04/11/2026
 

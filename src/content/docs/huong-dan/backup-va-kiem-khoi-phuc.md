@@ -1,5 +1,5 @@
 ---
-title: Backup và kiểm khôi phục
+title: Backup và kiểm restore
 description: Embra backup gì, restore thử bao lâu một lần, đọc trạng thái backup trên console, và khoá offsite không ai xoá được.
 sidebar:
   order: 10
@@ -14,31 +14,31 @@ Environment nào có Postgres cũng được backup tự động, không cần b
 | Liên tục | Mọi thay đổi được ghi lại (WAL), đẩy vào backup ít nhất mỗi phút |
 | Bản đầy đủ | Mỗi 7 ngày, giữ 2 bản gần nhất |
 | Khoảng restore được | Từ bản đầy đủ cũ nhất còn giữ tới khoảng 1–2 phút trước (database không có ghi mới: tới hiện tại). Database mới tạo: tính từ bản đầy đủ đầu tiên. Database chạy hơn 2 tuần: dài 7 tới 14 ngày, tuỳ lúc bản đầy đủ mới nhất chạy |
-| Nơi lưu | Trên server, ổ đĩa riêng tách khỏi ổ chứa database, và bản copy trên object storage của Cloudfly tại Hà Nội (sync khoảng mỗi phút) |
-| Restore thử | Gói trả phí: **mỗi ngày** Embra dựng lại database trên một bản sao cách ly (snapshot + WAL), kiểm toàn vẹn data (database tới 10 GiB) và đo thời gian khôi phục (RTO); **mỗi tuần** restore thử từ bản copy ngoài server. Gói dùng thử: 7 ngày và 30 ngày. Kết quả ở mục **Backup** trong dải trạng thái đầu trang environment |
-| Kiểm backup | Mỗi giờ kiểm WAL trong backup còn liền mạch, mỗi ngày so file với bản copy ngoài server, sau mỗi bản đầy đủ kiểm checksum toàn bộ backup |
+| Nơi lưu | Trên server, ổ đĩa riêng tách khỏi ổ chứa database, và backup offsite trên object storage của Cloudfly tại Hà Nội (sync khoảng mỗi phút) |
+| Restore thử | Gói trả phí: **mỗi ngày** Embra dựng lại database trên một snapshot cách ly (kèm WAL), kiểm toàn vẹn data (database tới 10 GiB) và đo thời gian restore (RTO); **mỗi tuần** restore thử từ backup offsite. Gói dùng thử: 7 ngày và 30 ngày. Kết quả ở mục **Backup** trong dải trạng thái đầu trang environment |
+| Kiểm backup | Mỗi giờ kiểm WAL trong backup còn liền mạch, mỗi ngày so file với backup offsite, sau mỗi bản đầy đủ kiểm checksum toàn bộ backup |
 
 | Console hiện | Nghĩa |
 |---|---|
 | **"Restore thử đạt"** | Lần restore thử gần nhất thành công |
 | **"Chưa restore thử"** | Database mới, chưa tới lần restore thử đầu tiên |
 | **"Restore thử thiếu dữ liệu"** | Backup thiếu một đoạn ([`BACKUP_WAL_GAP`](/loi/#backup_wal_gap)) |
-| **"Restore thử thất bại"** | Không dựng lại được từ backup. Đừng dựa vào khoảng restore, email hello@embra.cloud |
+| **"Restore thử fail"** | Không dựng lại được từ backup. Đừng dựa vào khoảng restore, email hello@embra.cloud |
 | **"Dữ liệu có trang hỏng"** | Restore thử dựng lại được, nhưng kiểm toàn vẹn thấy trang hỏng ngay trong database gốc ([`BACKUP_DATA_CORRUPT`](/loi/#backup_data_corrupt)). Đừng restore đè, email hello@embra.cloud |
-| **"Kho backup thiếu dữ liệu"** | Lần restore thử gần nhất đạt, nhưng backup thiếu WAL, hỏng metadata hoặc bản copy ngoài server thiếu file, nên một số mốc thời gian chưa khôi phục được. Đội Embra đã nhận cảnh báo |
+| **"Kho backup thiếu dữ liệu"** | Lần restore thử gần nhất đạt, nhưng backup thiếu WAL, hỏng metadata hoặc backup offsite thiếu file, nên một số mốc thời gian chưa restore được. Đội Embra đã nhận cảnh báo |
 
-Chi tiết: **Kiến trúc** → bấm vào database → mục **Kiểm khôi phục**. Ở đó có lần restore thử gần nhất và RTO, kết quả từng lần kiểm backup, các lần kiểm 30 ngày qua, và nút **Kiểm ngay** (Owner, Admin, Developer).
+Chi tiết: **Kiến trúc** → bấm vào database → mục **Kiểm restore**. Ở đó có lần restore thử gần nhất và RTO, kết quả từng lần kiểm backup, các lần kiểm 30 ngày qua, và nút **Kiểm ngay** (Owner, Admin, Developer).
 
 ## Khoảng restore được
 
-Khoảng restore được là phần nằm giữa **"Mốc sớm nhất"** và **"Mốc mới nhất"** trong hộp thoại khôi phục. Cách restore ở [Rollback và khôi phục backup](/huong-dan/rollback-va-khoi-phuc/#khôi-phục-database-về-một-mốc-thời-gian).
+Khoảng restore được là phần nằm giữa **"Mốc sớm nhất"** và **"Mốc mới nhất"** trong hộp thoại restore. Cách restore ở [Rollback và restore backup](/huong-dan/rollback-va-khoi-phuc/#restore-database-về-một-mốc-thời-gian).
 
 - Database không có ghi mới kể từ backup gần nhất: **"Mốc mới nhất"** là thời điểm hiện tại, không đứng ở lần backup cuối.
 - Hộp thoại hiện **"Chưa có database"** khi environment không có Postgres, và **"Chờ backup đầu tiên"** khi bản đầy đủ đầu tiên và WAL chưa xong. Với **"Chờ backup đầu tiên"** thì bạn chỉ cần chờ, không cần làm gì.
 
 ## Khoá backup offsite
 
-Ở gói trả phí, bản copy ở Cloudfly được khoá bằng S3 Object Lock (chế độ COMPLIANCE). Trong thời gian khoá, **không ai xoá được bản đó, kể cả Embra**, và có key tài khoản Cloudfly hay quyền root trên server cũng không xoá được.
+Ở gói trả phí, backup offsite ở Cloudfly được khoá bằng S3 Object Lock (chế độ COMPLIANCE). Trong thời gian khoá, **không ai xoá được bản đó, kể cả Embra**, và có key tài khoản Cloudfly hay quyền root trên server cũng không xoá được.
 
 | Mục | Chi tiết |
 |---|---|
@@ -47,7 +47,7 @@ Khoảng restore được là phần nằm giữa **"Mốc sớm nhất"** và *
 | Gói dùng thử | Không khoá |
 | Xoá environment | Bản ở Cloudfly hết khoá rồi tự xoá, theo thời hạn ở [chính sách bảo mật](https://embra.cloud/privacy/#xoa-env) |
 
-Dòng khoá trong mục **Kiểm khôi phục**:
+Dòng khoá trong mục **Kiểm restore**:
 
 | Console hiện | Nghĩa |
 |---|---|
@@ -65,7 +65,7 @@ Backup tạm ngừng khi database đang dừng hoặc environment bị chặn sa
 
 ## Xem thêm
 
-- [Rollback và khôi phục backup](/huong-dan/rollback-va-khoi-phuc/): restore về một mốc, export
+- [Rollback và restore backup](/huong-dan/rollback-va-khoi-phuc/): restore về một mốc, export
 - [Database](/huong-dan/database/)
 - [Giới hạn hệ thống](/kien-truc/gioi-han-he-thong/)
 - [Mã lỗi backup](/loi/)

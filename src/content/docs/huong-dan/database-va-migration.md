@@ -53,7 +53,7 @@ Dockerfile dựa trên Alpine cần thêm `RUN apk add --no-cache openssl` thì 
 
 ## Embra kiểm migration thế nào
 
-Mỗi plan có migration được **rehearsal trên bản copy data** trước khi chạy thật, nên nếu rehearsal fail thì production chưa bị đụng tới. Embra xếp mỗi câu lệnh vào một nhóm:
+Mỗi plan có migration được **rehearsal trên snapshot** trước khi chạy thật, nên nếu rehearsal fail thì production chưa bị đụng tới. Embra xếp mỗi câu lệnh vào một nhóm:
 
 | Nhóm | Ví dụ | Cần approve |
 |---|---|---|
@@ -74,6 +74,8 @@ Production **luôn** cần Owner hoặc Admin approve, kể cả khi không có 
 | Cần đổi tên hoặc xoá cột | Tách làm nhiều lần deploy: [Đổi tên hoặc xoá cột không downtime](/huong-dan/expand-contract/) |
 | Environment hiện **"Cần xác minh dữ liệu"** ([`MIGRATION_UNKNOWN`](/loi/#migration_unknown)) | Embra không chắc migration chạy xong chưa nên dừng mọi thay đổi, không tự retry. Gửi email hello@embra.cloud |
 
-## Backup và khôi phục
+<a id="backup-và-khôi-phục"></a>
 
-Đã chuyển sang [Database](/huong-dan/database/#backup) và [Backup và kiểm khôi phục](/huong-dan/backup-va-kiem-khoi-phuc/#backup-của-database).
+## Backup và restore
+
+Đã chuyển sang [Database](/huong-dan/database/#backup) và [Backup và kiểm restore](/huong-dan/backup-va-kiem-khoi-phuc/#backup-của-database).

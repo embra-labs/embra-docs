@@ -23,11 +23,11 @@ Every environment with Postgres is backed up automatically; nothing to turn on.
 | **"Restore thử đạt"** (restore test passed) | The latest restore test succeeded |
 | **"Chưa restore thử"** (not restore-tested) | New database, first restore test not run yet |
 | **"Restore thử thiếu dữ liệu"** (restore test came up short) | The backup is missing a stretch ([`BACKUP_WAL_GAP`](/en/loi/#backup_wal_gap)) |
-| **"Restore thử thất bại"** (restore test failed) | The backup could not be rebuilt. Don't rely on the restore range; email hello@embra.cloud |
+| **"Restore thử fail"** (restore test failed) | The backup could not be rebuilt. Don't rely on the restore range; email hello@embra.cloud |
 | **"Dữ liệu có trang hỏng"** (damaged pages) | The restore test rebuilt the database, but the integrity check found damaged pages in the original database ([`BACKUP_DATA_CORRUPT`](/en/loi/#backup_data_corrupt)). Don't restore over it; email hello@embra.cloud |
 | **"Kho backup thiếu dữ liệu"** (backup missing data) | The latest restore test passed, but the backup is missing WAL, has damaged metadata, or the offsite copy is missing files, so some points in time cannot be restored yet. The Embra team has been alerted |
 
-Details: **Kiến trúc** (architecture) → click the database → **Kiểm khôi phục** (restore checks). It shows the latest restore test and its RTO, each backup check, the checks of the last 30 days, and **Kiểm ngay** (check now) for Owner, Admin and Developer.
+Details: **Kiến trúc** (architecture) → click the database → **Kiểm restore** (restore checks). It shows the latest restore test and its RTO, each backup check, the checks of the last 30 days, and **Kiểm ngay** (check now) for Owner, Admin and Developer.
 
 ## Restore range
 
@@ -47,7 +47,7 @@ On paid plans, the copy on Cloudfly is locked with S3 Object Lock (COMPLIANCE mo
 | Trial | Not locked |
 | Deleting an environment | The Cloudfly copy is deleted once its lock ends, within the limit in the [privacy policy](https://embra.cloud/privacy/#xoa-env) |
 
-The lock line under **Kiểm khôi phục** (restore checks):
+The lock line under **Kiểm restore** (restore checks):
 
 | Console shows | Meaning |
 |---|---|

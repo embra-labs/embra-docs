@@ -13,7 +13,7 @@ Owner hoặc Admin làm trên browser. CLI chỉ xem danh sách (`embra members 
 
 1. Mở **Cài đặt** → **"Thành viên"**.
 2. Ở **"Mời người vào"**, nhập **Email**.
-3. Chọn **Vai trò**: Admin, Developer hoặc Chỉ xem (Viewer). Admin chỉ mời được Developer và Chỉ xem.
+3. Chọn **Vai trò**: Admin, Developer hoặc Viewer. Admin chỉ mời được Developer và Viewer.
 4. Bấm **"Mời"**. Console báo "Đã gửi lời mời. Lời mời còn hạn 14 ngày."
 
 ![Mục Thành viên: danh sách thành viên và khung Mời người vào](../../../assets/screens/thanh-vien-moi.png)

@@ -5,7 +5,7 @@ sidebar:
   order: 5
 ---
 
-Mọi thay đổi schema đi qua migration gate. Embra rehearsal trên bản copy data, bạn approve, Embra chạy trên production rồi bạn kiểm lại. Cách viết file migration: [Database và migration](/huong-dan/database-va-migration/).
+Mọi thay đổi schema đi qua migration gate. Embra rehearsal trên snapshot, bạn approve, Embra chạy trên production rồi bạn kiểm lại. Cách viết file migration: [Database và migration](/huong-dan/database-va-migration/).
 
 ## Giới hạn
 
@@ -48,7 +48,7 @@ Embra chưa có lệnh kiểm schema drift riêng. Embra tự kiểm ngay trư�
 embra plan --env <project>/<env> --wait
 ```
 
-Lệnh này chạy migration trong `migrations_dir` trên bản copy data. Nó không deploy và không tạo plan deploy, nên bạn bắt lỗi SQL sớm mà không đụng tới production.
+Lệnh này chạy migration trong `migrations_dir` trên snapshot. Nó không deploy và không tạo plan deploy, nên bạn bắt lỗi SQL sớm mà không đụng tới production.
 
 | Exit | Nghĩa | Làm gì |
 |---|---|---|
@@ -64,7 +64,7 @@ Push lên branch đã connect, bấm **"Build lại"**, hoặc:
 embra build --env <project>/<env> --wait
 ```
 
-Build xong, Embra rehearsal lại trên bản copy data mới nhất rồi tạo plan deploy.
+Build xong, Embra rehearsal lại trên snapshot mới nhất rồi tạo plan deploy.
 
 | Exit của `embra build --wait` | Nghĩa |
 |---|---|
@@ -80,7 +80,7 @@ Plan gắn với đúng nội dung bạn đã xem. Nếu có build mới, enviro
 
 | Bước | State | Nếu hỏng |
 |---|---|---|
-| `verify_schema`: schema production còn đúng bản đã rehearsal | `ready` | Plan huỷ, chưa áp gì: [`SCHEMA_DRIFT`](/loi/#schema_drift) |
+| `verify_schema`: schema production còn đúng bản lúc rehearsal | `ready` | Plan huỷ, chưa áp gì: [`SCHEMA_DRIFT`](/loi/#schema_drift) |
 | `pre_snapshot`: snapshot database | `ready` | Operation `failed`, chưa áp gì |
 | `migrate`: áp từng file | `migrating` | File lỗi rollback, code cũ vẫn chạy: [`MIGRATION_LOCK_TIMEOUT`](/loi/#migration_lock_timeout), [`MIGRATION_REHEARSAL_FAILED`](/loi/#migration_rehearsal_failed). Mất kết nối giữa chừng: [`MIGRATION_UNKNOWN`](/loi/#migration_unknown) |
 | `verify_after`: so schema sau migration với kết quả rehearsal | `migrating` | Khác dự đoán: event `migration_diverged`, deploy vẫn tiếp tục |
@@ -133,5 +133,5 @@ Nếu bạn không có export mà cần data cũ, email hello@embra.cloud kèm `
 
 - [Database và migration](/huong-dan/database-va-migration/)
 - [Expand/contract](/huong-dan/expand-contract/)
-- [Rollback và khôi phục backup](/huong-dan/rollback-va-khoi-phuc/)
+- [Rollback và restore backup](/huong-dan/rollback-va-khoi-phuc/)
 - [Mã lỗi: Database và migration](/loi/#database-và-migration)

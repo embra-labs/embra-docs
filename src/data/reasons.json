@@ -375,7 +375,7 @@
 				"en": "https://docs.embra.cloud/en/loi/#migration_unsupported"
 			},
 			"next_step": {
-				"vi": "Bỏ câu lệnh lớp E/F, push lại",
+				"vi": "Bỏ câu lệnh loại E/F, push lại",
 				"en": "Remove the class E/F statement, push again"
 			}
 		},
