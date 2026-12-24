@@ -25,7 +25,7 @@ Dải đầu trang environment có một nhãn tóm tắt, kèm ba mục: **Heal
 | Nhãn | Nghĩa |
 |---|---|
 | **"Mọi thứ ổn"** | Health check đạt, bản mới nhất nhận toàn bộ traffic, backup đã restore thử thành công (nếu có database) |
-| **"Đang chạy"** | Health check đạt, nhưng còn mục chưa xác nhận, ví dụ backup chưa restore thử lần nào |
+| **"Đang chạy, còn mục chưa xác nhận"** | Health check đạt, nhưng còn mục chưa xác nhận, ví dụ backup chưa restore thử lần nào |
 | **"Cần bạn xem"** | Đang chuyển traffic sang bản mới, lần restore thử backup gần nhất fail, hoặc kho backup thiếu dữ liệu |
 | **"Có sự cố"** | App không qua health check, thao tác gần nhất fail, hoặc environment bị chặn |
 | **"Chưa xác nhận"** | Chưa lấy được trạng thái mới, hoặc chưa có kết quả health check |
@@ -36,9 +36,9 @@ Dải đầu trang environment có một nhãn tóm tắt, kèm ba mục: **Heal
 
 | Service hiện | Nghĩa |
 |---|---|
-| **"Khoẻ"** | `health_path` trả mã 2xx |
-| **"Không qua health check"** | `health_path` trả mã lỗi hoặc không nhận kết nối |
-| **"Chưa có kết quả health check"** | Chưa hỏi được server |
+| **"Online"** | `health_path` trả mã 2xx |
+| **"Unhealthy"** | `health_path` trả mã lỗi hoặc không nhận kết nối |
+| **"Unknown"** | Chưa hỏi được server |
 | **"Chưa kiểm tra được worker"** | Worker chưa có health check riêng |
 
 </details>
@@ -108,17 +108,17 @@ Mở **"Lần deploy"**: build, deploy, rollback và restore data, lấy từ 10
 | Trạng thái | Nghĩa |
 |---|---|
 | **"Chờ duyệt"** | Plan chờ Owner hoặc Admin approve |
-| **"Đang chạy thử migration"**, **"Đang chạy migration"** | Đang rehearsal trên bản copy, hoặc đang chạy trên production |
+| **"Đang chạy rehearsal migration"**, **"Đang chạy migration"** | Đang rehearsal trên snapshot, hoặc đang chạy trên production |
 | **"Đang khởi động"**, **"Đang chuyển traffic"** | Bản mới đang lên |
 | **"Đã nhận traffic, đang theo dõi"** | Bản mới đã nhận traffic, Embra đang theo dõi thêm |
 | **"Deploy thành công"**, **"Hoàn tất"** | Xong |
-| **"Thất bại"**, **"Đã huỷ"**, **"Đã từ chối"** | Dừng lại; bản cũ vẫn chạy nếu lỗi trước khi chuyển traffic |
+| **"Failed"**, **"Đã huỷ"**, **"Đã từ chối"** | Dừng lại; bản cũ vẫn chạy nếu lỗi trước khi chuyển traffic |
 | **"Cần đội Embra hỗ trợ"** | Không rõ kết quả, xem [`RECOVERY_REQUIRED`](/loi/#recovery_required) |
 | **"Cần xác minh dữ liệu"** | Không rõ migration đã chạy chưa, xem [`MIGRATION_UNKNOWN`](/loi/#migration_unknown) |
 
 </details>
 
-Dải **"Lịch sử & khôi phục"** ở đầu trang vẽ các lần deploy trong tối đa 48 giờ gần nhất, cạnh khoảng data restore được. Xem [Rollback và khôi phục backup](/huong-dan/rollback-va-khoi-phuc/).
+Dải **"Lịch sử & restore"** ở đầu trang vẽ các lần deploy trong tối đa 48 giờ gần nhất, cạnh khoảng data restore được. Xem [Rollback và restore backup](/huong-dan/rollback-va-khoi-phuc/).
 
 ## Thông báo khi app lỗi
 
@@ -149,5 +149,5 @@ embra events --env <project>/<env>
 
 - [Deploy từ GitHub](/huong-dan/deploy-tu-github/)
 - [Chuẩn bị app: health check](/huong-dan/chuan-bi-app/#health-check)
-- [Rollback và khôi phục backup](/huong-dan/rollback-va-khoi-phuc/)
+- [Rollback và restore backup](/huong-dan/rollback-va-khoi-phuc/)
 - [Mã lỗi và cách sửa](/loi/)

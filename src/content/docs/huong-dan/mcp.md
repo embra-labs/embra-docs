@@ -46,7 +46,7 @@ Quyền chi tiết của token `agent`: [Phân quyền](/workspace/phan-quyen/).
 |---|---|
 | Deploy | `embra_deploy_directory` (lên `dev`; `prod=true` chỉ tạo plan), `embra_build` (từ repo GitHub đã nối), `embra_get_url` |
 | Tìm lỗi | `embra_get_build_log`, `embra_search_logs`, `embra_get_metrics` |
-| Chuẩn bị an toàn | `embra_plan`, `embra_rehearse` (chạy migration trên bản copy database), `embra_estimate` |
+| Chuẩn bị an toàn | `embra_plan`, `embra_rehearse` (chạy migration trên snapshot của database), `embra_estimate` |
 | Đọc trạng thái | `embra_workspace`, `embra_projects`, `embra_environments`, `embra_environment`, `embra_operation`, `embra_wait` |
 | Tra cứu | `embra_explain_reason` (giải thích `reason_code`: retry được không, `next_action`, cách sửa), `embra_docs_search`, `embra_docs_read` (chỉ đọc docs.embra.cloud). Từ CLI 0.1.2 |
 | Fork production | `embra_fork` (chờ Owner hoặc Admin approve), `embra_fork_status`, `embra_fork_access` (khoá truy cập fork, mỗi lần đọc đều được ghi lại) |

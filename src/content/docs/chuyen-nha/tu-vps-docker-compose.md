@@ -19,7 +19,7 @@ Trang này chỉ bạn đổi `docker-compose.yml` (hoặc pm2, systemd) sang `e
 | Service app thứ hai chạy nền (queue worker) | `[processes.<name>]` | Số lượng theo gói |
 | crontab, systemd timer | `[cron.<name>]` | Giờ UTC, 5 field, cách nhau ít nhất 5 phút. Kiểm lại giờ nếu crontab cũ chạy theo giờ địa phương |
 | Service `postgres` | `database = true` | Postgres 18 riêng cho environment, `DATABASE_URL` do Embra đặt |
-| `volumes`, ghi file vào đĩa | Bucket S3 | Filesystem read-only, chỉ `/tmp` ghi được. [Lưu file](/huong-dan/luu-file/) |
+| `volumes`, ghi file vào đĩa | Bucket S3 | Filesystem read-only, chỉ `/tmp` ghi được. [Bucket](/huong-dan/luu-file/) |
 | Service `redis` | Không có tương ứng | Embra chỉ dựng Postgres (`database = true`) |
 
 Nếu entrypoint script của bạn đang chạy lệnh `migrate` lúc start thì bạn bỏ lệnh đó khỏi `start` rồi chuyển schema sang `migrations/NNNN_ten.sql`, vì trên Embra app không tự đổi được schema. Xem thêm ở [Chuẩn bị app](/huong-dan/chuan-bi-app/).

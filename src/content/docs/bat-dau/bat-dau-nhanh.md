@@ -76,7 +76,7 @@ git commit -m "Index pinned notes (migration 0003)"
 git push
 ```
 
-Bạn chờ build xong rồi bấm **"Xem và duyệt"**. Phần **Migration** giờ đã có thêm `0003_notes_pinned_index.sql`. `CREATE INDEX` chặn ghi vào bảng `notes` trong lúc index được tạo, nên gate xếp file này vào lớp C và plan ghi "lớp nặng nhất C". Trước đó Embra đã chạy thử migration trên bản sao dữ liệu, bạn xem ở mục **Chạy thử / thời gian khoá bảng**. Còn thời gian khoá bảng trên production thì Embra chưa đo, nên nếu bảng của bạn lớn thì bạn phải tự tính xem việc ghi sẽ bị chặn bao lâu.
+Bạn chờ build xong rồi bấm **"Xem và duyệt"**. Phần **Migration** giờ đã có thêm `0003_notes_pinned_index.sql`. `CREATE INDEX` chặn ghi vào bảng `notes` trong lúc index được tạo, nên gate xếp file này vào loại C và plan ghi "loại nặng nhất C". Trước đó Embra đã chạy rehearsal migration trên snapshot, bạn xem ở mục **Rehearsal / thời gian khoá bảng**. Còn thời gian khoá bảng trên production thì Embra chưa đo, nên nếu bảng của bạn lớn thì bạn phải tự tính xem việc ghi sẽ bị chặn bao lâu.
 
 Đọc xong thì gõ `production` → **"Duyệt và deploy"**.
 
@@ -85,7 +85,7 @@ Trạng thái chạy qua **"Đang chạy migration"** rồi tới **"Deploy thà
 Nếu thấy:
 
 - Plan không hiện migration mới là do file chưa nằm trong `migrations/`, hoặc tên không theo mẫu `NNNN_ten.sql`. Xem [Database và migration](/huong-dan/database-va-migration/#viết-migration).
-- Chạy thử fail ([`MIGRATION_REHEARSAL_FAILED`](/loi/#migration_rehearsal_failed)) thì bạn sửa SQL rồi push lại. Production chưa bị đụng gì cả.
+- Rehearsal fail ([`MIGRATION_REHEARSAL_FAILED`](/loi/#migration_rehearsal_failed)) thì bạn sửa SQL rồi push lại. Production chưa bị đụng gì cả.
 - **"Cần xác minh dữ liệu"** là lúc Embra không rõ migration đã chạy xong hay chưa, nên dừng lại. Gặp vậy thì bạn đừng sửa file hay chạy SQL tay, mà xem [`MIGRATION_UNKNOWN`](/loi/#migration_unknown).
 
 Muốn xem quy trình đầy đủ thì đọc [Chạy migration an toàn](/huong-dan/migration-an-toan/).
@@ -96,18 +96,18 @@ Rollback là chạy lại code của bản deploy ngay trước đó, còn datab
 
 1. Trong `web/src/pages/index.astro`, đổi chữ trong thẻ `<h1>` rồi commit và push.
 2. Chờ build xong, bấm **"Xem và duyệt"** → gõ `production` → **"Duyệt và deploy"**. Tải lại app thì thấy tiêu đề mới.
-3. Ở dải **"Lịch sử & khôi phục"** trên trang environment, bấm **"Quay về bản trước"**.
-4. Gõ `production` rồi bấm **"Quay về bản trước"** trong hộp thoại.
+3. Ở dải **"Lịch sử & restore"** trên trang environment, bấm **"Rollback"**.
+4. Gõ `production` rồi bấm **"Rollback"** trong hộp thoại.
 
-![Dải Lịch sử & khôi phục với nút Quay về bản trước](../../../assets/screens/rollback-rail.png)
+![Dải Lịch sử & restore với nút Rollback](../../../assets/screens/rollback-rail.png)
 
-Trạng thái chuyển sang **"Đã quay về"** và tiêu đề cũ trở lại, còn ba migration với các note thì vẫn y nguyên. Rollback không cần duyệt, vì bản đó đã từng được duyệt và chạy rồi.
+Trạng thái chuyển sang **"Đã rollback"** và tiêu đề cũ trở lại, còn ba migration với các note thì vẫn y nguyên. Rollback không cần duyệt, vì bản đó đã từng được duyệt và chạy rồi.
 
 Nếu thấy:
 
-- Nút **"Quay về bản trước"** bị khoá thì bạn kiểm hai thứ: environment phải có ít nhất 2 lần deploy thành công, và không có operation nào khác đang chạy.
+- Nút **"Rollback"** bị khoá thì bạn kiểm hai thứ: environment phải có ít nhất 2 lần deploy thành công, và không có operation nào khác đang chạy.
 - Embra từ chối với `ROLLBACK_INCOMPATIBLE`: lần này bạn không gặp, vì thay đổi chỉ có code. Bạn sẽ gặp nếu rollback về bản trước bước 6 (từ `0003` về bản chỉ có `0001`, `0002`). Lúc đó thì sửa bằng một commit mới, xem [`ROLLBACK_INCOMPATIBLE`](/loi/#rollback_incompatible).
-- Bấm lần thứ hai thì nó không lùi thêm, mà đưa bản bạn vừa rời trở lại. Xem [Rollback và khôi phục backup](/huong-dan/rollback-va-khoi-phuc/#bấm-rollback-lần-thứ-hai).
+- Bấm lần thứ hai thì nó không lùi thêm, mà đưa bản bạn vừa rời trở lại. Xem [Rollback và restore backup](/huong-dan/rollback-va-khoi-phuc/#bấm-rollback-lần-thứ-hai).
 
 ## 8. Sau 14 ngày dùng thử
 
@@ -126,7 +126,7 @@ embra login
 embra up
 ```
 
-Nhớ chạy `embra up` trong thư mục app. Muốn chạy thử migration từ máy bạn thì dùng `embra plan`. Rollback staging thì dùng `embra rollback`, còn rollback production thì phải làm trên web. Danh sách lệnh và exit code nằm ở [Lệnh CLI](/cli/lenh/).
+Nhớ chạy `embra up` trong thư mục app. Muốn chạy rehearsal migration từ máy bạn thì dùng `embra plan`. Rollback staging thì dùng `embra rollback`, còn rollback production thì phải làm trên web. Danh sách lệnh và exit code nằm ở [Lệnh CLI](/cli/lenh/).
 
 ## Gặp lỗi
 
@@ -139,6 +139,6 @@ Nhớ chạy `embra up` trong thư mục app. Muốn chạy thử migration từ
 ## Tiếp theo
 
 - Cấu hình của repo mẫu: [NestJS](/framework/nestjs/), [Monorepo](/huong-dan/monorepo/)
-- [Domain riêng](/huong-dan/domain-rieng/), [Secret](/huong-dan/secret/), [Lưu file (bucket S3)](/huong-dan/luu-file/)
+- [Domain riêng](/huong-dan/domain-rieng/), [Secret](/huong-dan/secret/), [Bucket (S3)](/huong-dan/luu-file/)
 - [Thành viên và phân quyền](/workspace/phan-quyen/)
 - [Expand/contract](/huong-dan/expand-contract/): đổi schema mà không làm hỏng bản đang chạy

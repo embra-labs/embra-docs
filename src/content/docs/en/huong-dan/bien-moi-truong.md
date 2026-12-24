@@ -59,7 +59,7 @@ If the repo has a `.env.example` (or `.env.sample`), Embra reads the variable **
 |---|---|---|
 | `PORT` | Always, unless you set a `PORT` secret yourself | `[deploy] port` in `embra.toml`, default `3000` |
 | `DATABASE_URL` | With `database = true` | The environment's Postgres connection string. See [Database](/en/huong-dan/database/) |
-| `S3_ENDPOINT`, `S3_PUBLIC_ENDPOINT`, `S3_BUCKET`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_FORCE_PATH_STYLE` | The environment has an Embra bucket | See [File storage](/en/huong-dan/luu-file/) |
+| `S3_ENDPOINT`, `S3_PUBLIC_ENDPOINT`, `S3_BUCKET`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_FORCE_PATH_STYLE` | The environment has an Embra bucket | See [Bucket](/en/huong-dan/luu-file/) |
 | `EMBRA_GIT_SHA` | Builds from a GitHub commit | The full 40-character commit SHA. Not set for builds from an uploaded folder (`embra up`) |
 
 Embra does **not** set `TZ`, so containers run on UTC. For Vietnam time, set a secret `TZ` = `Asia/Ho_Chi_Minh`.
@@ -133,5 +133,5 @@ Install: [Install the CLI](/en/cli/cai-dat/). See [CLI commands](/en/cli/lenh/).
 
 - [Secrets](/en/huong-dan/secret/)
 - [Preparing your app](/en/huong-dan/chuan-bi-app/)
-- [File storage (S3 bucket)](/en/huong-dan/luu-file/)
+- [Bucket (S3)](/en/huong-dan/luu-file/)
 - [Staging, production and approval](/en/huong-dan/staging-production-va-duyet/)

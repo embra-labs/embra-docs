@@ -26,7 +26,7 @@ database = true
 |---|---|
 | Listen | `next start -H 0.0.0.0 -p 3000`, khớp `[deploy] port`. Không có `-H 0.0.0.0` thì health check không tới được app |
 | Health check | Route `app/healthz/route.js`, phải chạy lúc request |
-| Biến lúc build | `NEXT_PUBLIC_*` đặt trong `[build] env`, không đặt secret. Xem [Biến môi trường](/huong-dan/bien-moi-truong/#biến-lúc-build) |
+| Biến lúc build | `NEXT_PUBLIC_*` đặt trong `[build] env`, không đặt secret. Xem [Env var](/huong-dan/bien-moi-truong/#biến-lúc-build) |
 | `DATABASE_URL` | Embra đặt khi `database = true` |
 
 ## Route `/healthz`

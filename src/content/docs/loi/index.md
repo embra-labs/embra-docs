@@ -405,9 +405,9 @@ File bạn upload lớn hơn giới hạn của gói. Việc này xảy ra với
 
 ## Database và migration
 
-Câu lỗi migration đôi khi ghi "lớp" của câu lệnh. Đối chiếu với [Embra kiểm migration thế nào](/huong-dan/database-va-migration/#embra-kiểm-migration-thế-nào):
+Câu lỗi migration đôi khi ghi "lớp" (loại rủi ro) của câu lệnh. Đối chiếu với [Embra kiểm migration thế nào](/huong-dan/database-va-migration/#embra-kiểm-migration-thế-nào):
 
-| Lớp | Nhóm |
+| Loại | Nhóm |
 |---|---|
 | A | An toàn |
 | B | Đổi hoặc xoá data |
@@ -421,7 +421,7 @@ Câu lỗi migration đôi khi ghi "lớp" của câu lệnh. Đối chiếu v�
 
 | HTTP | Retry tự động | `next_action` | Exit code | Lệnh tiếp |
 |---|---|---|---|---|
-| 422 | Không | `fix_input` | `10` | Bỏ câu lệnh lớp E/F, push lại |
+| 422 | Không | `fix_input` | `10` | Bỏ câu lệnh loại E/F, push lại |
 
 <!-- /reason-meta -->
 
@@ -456,11 +456,11 @@ Tìm câu lệnh theo số `#` (tính từ 1) trong file mà câu lỗi nêu; c�
 
 <!-- /reason-meta -->
 
-Migration báo lỗi khi chạy thử hoặc khi chạy thật, và Embra dừng deploy. Có hai trường hợp:
+Migration báo lỗi khi chạy rehearsal hoặc khi chạy thật, và Embra dừng deploy. Có hai trường hợp:
 
 | Câu lỗi | Lỗi ở đâu |
 |---|---|
-| `Diễn tập migration thất bại trên bản sao dữ liệu; chưa đụng production. …` | Trên bản sao data. Production chưa bị đụng |
+| `Diễn tập migration thất bại trên bản sao dữ liệu; chưa đụng production. …` | Trên snapshot. Production chưa bị đụng |
 | `Migration lỗi trên production dù đã diễn tập thành công: production khác bản sao. Câu lệnh lỗi đã rollback.` | Trên production. Câu lệnh lỗi đã rollback |
 
 Lỗi Postgres (ví dụ `column "status" of relation "orders" contains null values`) nằm trong khối **"Nội dung từ app (không do Embra viết)"**, kèm tên file và câu lệnh lỗi.
@@ -483,11 +483,11 @@ ALTER TABLE orders ALTER COLUMN status SET NOT NULL;
 
 Hoặc gọn hơn: `ALTER TABLE orders ADD COLUMN status text NOT NULL DEFAULT 'paid';`
 
-File lỗi chưa được áp nên sửa thẳng được. **Đừng sửa file đã áp** ở các lần deploy trước. Commit và push lại, Embra diễn tập lại trước khi chạy.
+File lỗi chưa được áp nên sửa thẳng được. **Đừng sửa file đã áp** ở các lần deploy trước. Commit và push lại, Embra chạy rehearsal lại trước khi chạy thật.
 
-**Data an toàn?** Lỗi lúc diễn tập: production không bị đụng. Lỗi trên production: câu lệnh lỗi đã rollback, code cũ vẫn chạy. Mỗi file chạy trong transaction riêng, nên plan nhiều file thì các file trước file lỗi có thể đã áp; Embra ghi nhận và lần sau chỉ chạy các file còn lại.
+**Data an toàn?** Rehearsal fail: production không bị đụng. Lỗi trên production: câu lệnh lỗi đã rollback, code cũ vẫn chạy. Mỗi file chạy trong transaction riêng, nên plan nhiều file thì các file trước file lỗi có thể đã áp; Embra ghi nhận và lần sau chỉ chạy các file còn lại.
 
-**Liên hệ khi:** lỗi trên production mà bạn không tìm ra production khác bản sao ở đâu.
+**Liên hệ khi:** lỗi trên production mà bạn không tìm ra production khác snapshot ở đâu.
 
 ### `MIGRATION_LOCK_TIMEOUT`
 
@@ -525,7 +525,7 @@ Câu lỗi: `Không lấy được khoá bảng trong thời gian cho phép (có
 
 <!-- /reason-meta -->
 
-Đây không phải lỗi. Embra diễn tập migration và thấy nó sẽ **xoá hoặc ghi đè data** (ví dụ `DROP COLUMN`, `DROP TABLE`, `DELETE`), nên plan dừng lại chờ bạn approve. Quy tắc này áp dụng cả ở staging.
+Đây không phải lỗi. Embra chạy rehearsal migration và thấy nó sẽ **xoá hoặc ghi đè data** (ví dụ `DROP COLUMN`, `DROP TABLE`, `DELETE`), nên plan dừng lại chờ bạn approve. Quy tắc này áp dụng cả ở staging.
 
 1. Bấm **"Xem và duyệt"**, đọc phần data sẽ mất: bảng, cột, số dòng ước tính.
 2. Cần giữ data đó thì lấy ra trước: **Cài đặt → "Dữ liệu" → "Export dữ liệu"**, hoặc copy sang bảng khác bằng một migration riêng.
@@ -551,7 +551,7 @@ File migration trong repo không khớp với những file đã chạy trên env
 | Câu lỗi | Cách sửa |
 |---|---|
 | `File 0002_x.sql đã áp lên environment nhưng nội dung đã đổi. …` | Trả file về đúng nội dung đã chạy (ví dụ `git checkout <commit cũ> -- migrations/0002_x.sql`). Muốn đổi tiếp thì thêm file mới |
-| `File đã áp lên environment bị thiếu trong plan: … Giữ nguyên mọi file đã áp.` | Khôi phục file đã xoá hoặc đổi tên về đúng tên cũ |
+| `File đã áp lên environment bị thiếu trong plan: … Giữ nguyên mọi file đã áp.` | Restore file đã xoá hoặc đổi tên về đúng tên cũ |
 | `File mới 0003_x.sql nằm trước file đã áp 0005_y.sql. Đặt số lớn hơn 0005_y.sql.` | Đổi tên file mới với số lớn hơn file đã áp cuối cùng |
 
 **Nguyên nhân hay gặp:**
@@ -573,7 +573,7 @@ File migration trong repo không khớp với những file đã chạy trên env
 
 <!-- /reason-meta -->
 
-Schema production đã đổi kể từ lúc Embra diễn tập migration, nên kết quả diễn tập không còn đúng và plan bị huỷ. Chưa file nào được áp. Bấm **"Build lại"** hoặc chạy `embra build` để tạo plan mới, Embra sẽ diễn tập lại trên schema hiện tại.
+Schema production đã đổi kể từ lúc Embra chạy rehearsal migration, nên kết quả rehearsal không còn đúng và plan bị huỷ. Chưa file nào được áp. Bấm **"Build lại"** hoặc chạy `embra build` để tạo plan mới, Embra sẽ chạy rehearsal lại trên schema hiện tại.
 
 ### `POOL_IOPS_BUDGET_EXCEEDED`
 
@@ -662,7 +662,7 @@ Việc bạn vừa làm sẽ vượt giới hạn của gói hoặc của server
 | `Workspace đã dùng hết số domain riêng của gói …` | Gỡ domain không dùng, hoặc nâng gói |
 | `Gói … không có staging. …`, `Mỗi project có tối đa một staging. …` | Nâng gói, hoặc xoá staging cũ |
 | `Gói … cho tối đa … preview environment …` | Đóng bớt PR, hoặc chờ preview cũ tự xoá |
-| `Gói … không có object storage.`, `Environment đã có bucket; …` | Xem [Lưu file](/huong-dan/luu-file/) |
+| `Gói … không có object storage.`, `Environment đã có bucket; …` | Xem [Bucket](/huong-dan/luu-file/) |
 | Sau build thành công, console hiện **"Không tạo được plan deploy"** vì worker hoặc cron | Bớt `[processes.*]` hoặc `[cron.*]` trong `embra.toml` cho vừa gói, hoặc nâng gói, rồi push lại |
 | `Gói hiện tại giữ … ngày lịch sử log …`, `… ngày lịch sử metrics …` | Chọn khoảng thời gian gần hơn |
 | `Workspace đang mở … luồng log, tối đa cho phép. …` | Đóng bớt tab đang xem log |
@@ -754,7 +754,7 @@ Xem [Đăng nhập](/huong-dan/tai-khoan-va-goi/#đăng-nhập).
 
 Account của bạn vẫn còn, nhưng mọi workspace của nó đã bị xoá: do bạn tự xoá, hoặc do dùng thử hết hạn và bị dọn sau thời gian giữ, nên không còn workspace nào để mở. Console hiện **"Workspace của bạn đã bị xoá"**.
 
-Trial chỉ có một lần mỗi account. Email hello@embra.cloud để mở workspace mới có gói trả phí. Data của workspace đã xoá không khôi phục được.
+Trial chỉ có một lần mỗi account. Email hello@embra.cloud để mở workspace mới có gói trả phí. Data của workspace đã xoá không restore được.
 
 Hiện nay login lại tự mở một workspace chưa có gói (xem [`PLAN_REQUIRED`](#plan_required)); mã này chỉ còn ở bản cũ.
 
@@ -858,9 +858,9 @@ Việc đang chờ approve đã quá hạn nên Embra huỷ nó, và không có 
 | Câu lỗi | Cách xử lý |
 |---|---|
 | `Plan đã hết hạn duyệt nên bị huỷ. …` | Tạo plan mới: bấm **"Build lại"**, hoặc `embra build` |
-| `Bằng chứng diễn tập migration đã hết hạn nên plan bị huỷ. …` | Tạo plan mới. Kết quả diễn tập chỉ dùng được 24 giờ |
+| `Bằng chứng diễn tập migration đã hết hạn nên plan bị huỷ. …` | Tạo plan mới. Kết quả rehearsal chỉ dùng được 24 giờ |
 | `Lần nhập dữ liệu đã hết hạn duyệt nên bị huỷ; database không đổi và file đã bị xoá. …` | Upload file lại để nhập |
-| `Restore đã hết hạn duyệt nên bị huỷ …` | Tạo lại bản restore ở **"Khôi phục dữ liệu…"** |
+| `Restore đã hết hạn duyệt nên bị huỷ …` | Tạo lại bản restore ở **"Restore dữ liệu…"** |
 | `Request fork đã quá hạn duyệt …` | Tạo lại request fork |
 
 **Data an toàn?** Có. Việc bị huỷ chưa đụng app hay database đang chạy. Không approve lại plan cũ được: phải tạo plan mới.
@@ -989,7 +989,9 @@ Bạn đã bấm từ chối khi duyệt login CLI, nên CLI không nhận đư�
 
 Mã login CLI đã hết hạn trước khi bạn duyệt trên browser, nên không dùng được nữa. Chạy lại `embra login` để lấy mã mới.
 
-## Rollback và khôi phục
+<a id="rollback-và-khôi-phục"></a>
+
+## Rollback và restore
 
 ### `ROLLBACK_INCOMPATIBLE`
 
@@ -1028,7 +1030,7 @@ Danh sách migration nằm trong khối **"Nội dung từ app (không do Embra 
 
 <!-- /reason-meta -->
 
-Bản bạn chọn rollback về dùng database cũ, tức database từ trước một lần restore. Database đó đã bị xoá khi hết hạn giữ nên Embra không rollback được. Data cũ chỉ còn trong bản export bạn lấy trước đó, nếu có. Xem [Backup và khôi phục](/huong-dan/database-va-migration/#backup-và-khôi-phục).
+Bản bạn chọn rollback về dùng database cũ, tức database từ trước một lần restore. Database đó đã bị xoá khi hết hạn giữ nên Embra không rollback được. Data cũ chỉ còn trong bản export bạn lấy trước đó, nếu có. Xem [Backup và restore](/huong-dan/database-va-migration/#backup-và-restore).
 
 ### `RESTORE_POINT_UNAVAILABLE`
 
@@ -1040,7 +1042,7 @@ Bản bạn chọn rollback về dùng database cũ, tức database từ trướ
 
 <!-- /reason-meta -->
 
-Embra không restore về mốc bạn chọn được, vì chưa có đủ backup hoặc mốc nằm ngoài khoảng restore được. Câu lỗi ghi khoảng hợp lệ. Mở **"Xem mốc khôi phục"** và chọn một mốc trong khoảng đó.
+Embra không restore về mốc bạn chọn được, vì chưa có đủ backup hoặc mốc nằm ngoài khoảng restore được. Câu lỗi ghi khoảng hợp lệ. Mở **"Xem mốc restore"** và chọn một mốc trong khoảng đó.
 
 ### `MIGRATION_AFTER_RESTORE_POINT`
 
@@ -1076,7 +1078,7 @@ Backup thiếu một phần data (WAL) trước mốc bạn chọn, nên Embra k
 
 <!-- /reason-meta -->
 
-Lần restore thử tự động gần nhất phát hiện backup thiếu một đoạn data. Console hiện **"Lần restore thử gần nhất thiếu dữ liệu. Vùng khôi phục cần kiểm tra lại."** App và database đang chạy không bị ảnh hưởng, nhưng đừng dựa vào khoảng restore tới khi đội Embra kiểm tra. Email hello@embra.cloud.
+Lần restore thử tự động gần nhất phát hiện backup thiếu một đoạn data. Console hiện **"Lần restore thử gần nhất thiếu dữ liệu. Vùng restore cần kiểm tra lại."** App và database đang chạy không bị ảnh hưởng, nhưng đừng dựa vào khoảng restore tới khi đội Embra kiểm tra. Email hello@embra.cloud.
 
 ### `BACKUP_DATA_CORRUPT`
 
@@ -1088,11 +1090,11 @@ Lần restore thử tự động gần nhất phát hiện backup thiếu một 
 
 <!-- /reason-meta -->
 
-Lần kiểm khôi phục tự động dựng được database, nhưng `pg_amcheck` đọc hết các trang và index thì thấy **trang dữ liệu hỏng ngay trên database đang chạy**, không phải trong backup. Nguyên nhân thường là lỗi đĩa hoặc bộ nhớ ở tầng dưới, hiếm khi do app.
+Lần kiểm restore tự động dựng được database, nhưng `pg_amcheck` đọc hết các trang và index thì thấy **trang dữ liệu hỏng ngay trên database đang chạy**, không phải trong backup. Nguyên nhân thường là lỗi đĩa hoặc bộ nhớ ở tầng dưới, hiếm khi do app.
 
 - App vẫn chạy, nhưng đọc trúng trang hỏng có thể lỗi hoặc ra dữ liệu sai.
 - **Đừng restore đè** và đừng chạy lệnh sửa hàng loạt: backup mới chụp sau thời điểm hỏng cũng mang trang hỏng.
-- Email hello@embra.cloud kèm `operation_id`, workspace, environment. Đội Embra tìm bảng bị ảnh hưởng và mốc khôi phục cuối cùng còn sạch.
+- Email hello@embra.cloud kèm `operation_id`, workspace, environment. Đội Embra tìm bảng bị ảnh hưởng và mốc restore cuối cùng còn sạch.
 
 ## Khi Embra dừng lại chờ kiểm tra
 
@@ -1118,7 +1120,7 @@ Một thao tác trên environment (deploy, rollback, restore, bật/tắt app…
 
 **KHÔNG nên:**
 
-- **Xoá environment.** Vẫn xoá được, nhưng xoá luôn database và backup mà đội Embra cần để xác minh và khôi phục.
+- **Xoá environment.** Vẫn xoá được, nhưng xoá luôn database và backup mà đội Embra cần để xác minh và restore.
 - Tự chạy SQL để "sửa" schema hoặc data: làm việc xác minh khó hơn.
 - Push liên tục hoặc thu hồi secret để "gỡ chặn": không có tác dụng.
 

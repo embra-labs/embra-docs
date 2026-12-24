@@ -157,7 +157,7 @@ You need a web session signed in within the last 12 hours; otherwise you get [`R
 |---|---|---|
 | **CI** | A CI job that only runs migration rehearsals (`embra plan`) | Developer or above |
 | **AI agent** | A job or agent that builds and deploys (`embra build`, `embra deploy`). Production plans still wait for your approval unless an owner turned on [auto-deploy](/en/huong-dan/agent-tu-deploy/) | Developer or above |
-| **Developer**, **Chỉ xem** (view only) | Scripts that run with that role's rights | Your role equal to or above the chosen one |
+| **Developer**, **Viewer** | Scripts that run with that role's rights | Your role equal to or above the chosen one |
 
 A `ci` token can't build or create plans. CI job example: [CI example](/en/cli/exit-code-va-json/#ci-example).
 

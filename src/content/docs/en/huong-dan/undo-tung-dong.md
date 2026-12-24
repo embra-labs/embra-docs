@@ -48,7 +48,7 @@ embra db undo start --env <project>/<env> \
   --wait
 ```
 
-Embra builds an isolated copy of the database at that point (no network), then compares each row with production by primary key. This step only reads production, so nothing on production has changed yet.
+Embra builds an isolated snapshot of the database at that point (no network), then compares each row with production by primary key. This step only reads production, so nothing on production has changed yet.
 
 **2. Read the result.**
 
@@ -72,7 +72,7 @@ embra db undo preview <session_id> <op_id>
 Don't paste the preview anywhere public.
 :::
 
-**3. (Optional) Rebuild right before the incident transaction.** A point in seconds can miss rows created between the point and the incident (`incident_new`). Rebuild a copy holding everything committed **before** that transaction:
+**3. (Optional) Rebuild right before the incident transaction.** A point in seconds can miss rows created between the point and the incident (`incident_new`). Rebuild a snapshot holding everything committed **before** that transaction:
 
 ```sh
 embra db undo exact <session_id> --env <project>/<env> --xid <xid> --table public.orders --wait
@@ -100,7 +100,7 @@ embra db undo fix <session_id> <op_id> --out migrations
 
 Files are named `NNNN_embra_undo_<k>.sql`, numbered after the last applied migration. The command checks hashes and never overwrites a file; if one file fails, none are written.
 
-**6. Deploy through the migration gate.** Commit and push. The file counts as **data-changing**, so the gate rehearses it on a copy (row counts must match the preview) and **always needs an Owner or Admin to approve, staging included**. See [Database and migrations](/en/huong-dan/database-va-migration/).
+**6. Deploy through the migration gate.** Commit and push. The file counts as **data-changing**, so the gate rehearses it on a snapshot (row counts must match the preview) and **always needs an Owner or Admin to approve, staging included**. See [Database and migrations](/en/huong-dan/database-va-migration/).
 
 :::caution[Fix files stay in the repo forever]
 An applied migration can't be edited or removed ([`MIGRATION_HISTORY_CHANGED`](/en/loi/#migration_history_changed)), so the fix file stays in the repo. The old values written in the file are also in git history.

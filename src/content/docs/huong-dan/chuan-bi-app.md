@@ -17,7 +17,7 @@ sidebar:
 
 ## Health check
 
-Lúc deploy, bản mới chạy song song với bản cũ, và traffic chỉ chuyển sang khi bản mới tỏ ra khoẻ.
+Lúc deploy, bản mới chạy song song với bản cũ, và traffic chỉ chuyển sang khi bản mới qua health check.
 
 1. Embra gọi `health_path` mỗi 2 giây. Bản mới cần trả **3 lần 2xx liên tiếp** trong thời gian khởi động (`startup_grace_seconds`, mặc định 60 giây).
 2. Đạt thì traffic chuyển sang bản mới. Embra theo dõi thêm 30 giây. Nếu có hơn 2 lỗi trong lúc đó, Embra tự trả traffic về bản cũ.

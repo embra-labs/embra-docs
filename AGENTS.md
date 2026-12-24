@@ -68,3 +68,27 @@ Write like a Vietnamese developer explains to a teammate: short, direct, technic
 - Numbers in prose Vietnamese-style (`232.935đ`); code and output exactly as the machine prints.
 - Keep headings that other pages or the product link to (grep `/<slug>/#` before renaming one); `/loi/` headings never change.
 - Every VI page has an EN page at the same slug, updated in the same commit. EN translates meaning, keeps code blocks identical, follows the same length rules, and quotes Vietnamese console labels with a translation in brackets.
+
+## Từ vựng
+
+Console, CLI, MCP, docs và landing dùng chung một bảng từ (bản đầy đủ nằm trong workspace riêng của founder). Một khái niệm, một từ; thuật ngữ kỹ thuật giữ tiếng Anh (rehearsal, snapshot, rollback, restore, fork, export, health check, release, bucket, env var); việc kinh doanh và hành động của người dùng viết tiếng Việt (gói, dùng thử, nạp tiền, duyệt). `npm run check:glossary` phải pass trước khi báo xong.
+
+Chip trạng thái (bản VI và EN giống nhau): **Online**, **Deploying**, **Failed**, **Stopped**, **Unhealthy**, **Building**, **Creating**, **Paused** (chưa nạp tiền), **Suspended** (Embra khoá), **Unknown**, **Chờ duyệt**, **Live** (release đang nhận traffic), **Running** (cron đang chạy).
+
+| Không dùng | Thay bằng |
+|---|---|
+| diễn tập, chạy thử (migration) | rehearsal |
+| diễn tập (restore) | restore thử |
+| bản sao dữ liệu, bản copy, bản clone | snapshot |
+| bản sao (nghĩa khác) | backup offsite / fork / export |
+| khoẻ, sức khoẻ | Online / health check |
+| giao diện web (loại service) | Frontend |
+| lưu file (loại service) | Bucket |
+| quay về bản trước, bản cũ | rollback |
+| khôi phục | restore (mốc restore, restore theo thời điểm) |
+| thất bại | Failed (chip), fail hoặc "Không … được" (câu) |
+| mức A–F, lớp A–F | loại A–F (loại rủi ro) |
+| Chỉ xem (vai trò) | Viewer |
+| plan (cho giá) | gói; kế hoạch deploy viết **plan deploy** |
+
+Câu lỗi của sản phẩm trích trong `` `code` `` giữ nguyên văn (người đọc tìm đúng chữ đó); sửa ở source sản phẩm trước.

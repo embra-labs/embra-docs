@@ -105,7 +105,7 @@ Với SPA, đường dẫn không có đuôi file rơi về `index.html`. Site A
 
 ## Biến lúc build
 
-Đặt biến trong `[build] env` và đừng đặt secret ở đó ([Biến môi trường](/huong-dan/bien-moi-truong/#biến-lúc-build)):
+Đặt biến trong `[build] env` và đừng đặt secret ở đó ([Env var](/huong-dan/bien-moi-truong/#biến-lúc-build)):
 
 ```toml
 [build]

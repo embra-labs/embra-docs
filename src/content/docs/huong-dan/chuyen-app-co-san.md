@@ -15,7 +15,7 @@ Theo nơi cũ, xem thêm bảng map config và cách lấy dump: [Từ Railway](
 |---|---|---|
 | Port và địa chỉ | App chỉ listen `127.0.0.1` thì Embra không gọi tới được | Listen `0.0.0.0` trên port ở `PORT` (mặc định 3000). [Chuẩn bị app](/huong-dan/chuan-bi-app/) |
 | Health check | Bản mới chỉ nhận traffic sau 3 lần `GET` trả 2xx liên tiếp | Đặt `[deploy] health_path` tới path trả 2xx, không redirect. [Health check](/huong-dan/chuan-bi-app/#health-check) |
-| Ghi file | Filesystem read-only, chỉ `/tmp` ghi được và mất khi restart | Lưu file user upload vào bucket S3. [Lưu file](/huong-dan/luu-file/) |
+| Ghi file | Filesystem read-only, chỉ `/tmp` ghi được và mất khi restart | Lưu file user upload vào bucket S3. [Bucket](/huong-dan/luu-file/) |
 | Schema database | Database user của app không đổi được schema | Đưa schema vào `migrations/NNNN_ten.sql`, bỏ lệnh migrate lúc start. [Database và migration](/huong-dan/database-va-migration/) |
 | Extension, function, trigger, view | Migration có các lệnh này bị từ chối | Viết lại theo [phần bên dưới](#database-có-extension-trigger-function-view) |
 | Env var | App đọc mỗi secret qua env var cùng tên | Dán file `.env` vào Secrets (xem bên dưới). [Secret](/huong-dan/secret/) |
@@ -129,6 +129,6 @@ Domain chưa verify chỉ được giữ 7 ngày, nên đừng thêm domain quá
 - [Chuẩn bị app](/huong-dan/chuan-bi-app/)
 - [Database và migration](/huong-dan/database-va-migration/)
 - [Secret](/huong-dan/secret/)
-- [Lưu file (bucket S3)](/huong-dan/luu-file/)
+- [Bucket (S3)](/huong-dan/luu-file/)
 - [Domain riêng](/huong-dan/domain-rieng/)
 - [Mã lỗi](/loi/)

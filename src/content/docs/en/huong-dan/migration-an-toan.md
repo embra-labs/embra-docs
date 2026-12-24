@@ -5,7 +5,7 @@ sidebar:
   order: 5
 ---
 
-Every schema change goes through the migration gate. Embra rehearses on a copy of your data, you approve, Embra runs it on production, and then you verify. How to write migration files: [Database and migrations](/en/huong-dan/database-va-migration/).
+Every schema change goes through the migration gate. Embra rehearses on a snapshot of your data, you approve, Embra runs it on production, and then you verify. How to write migration files: [Database and migrations](/en/huong-dan/database-va-migration/).
 
 ## Limits
 
@@ -48,7 +48,7 @@ Embra has no standalone schema drift check yet. It checks automatically right be
 embra plan --env <project>/<env> --wait
 ```
 
-This runs the migrations in `migrations_dir` on a copy of your data. It doesn't deploy and doesn't create a deploy plan, so you catch SQL errors early without touching production.
+This runs the migrations in `migrations_dir` on a snapshot of your data. It doesn't deploy and doesn't create a deploy plan, so you catch SQL errors early without touching production.
 
 | Exit | Meaning | Do |
 |---|---|---|
@@ -64,7 +64,7 @@ Push to the connected branch, click **"Build lại"**, or:
 embra build --env <project>/<env> --wait
 ```
 
-When the build finishes, Embra rehearses again on a fresh copy of your data and then creates a deploy plan.
+When the build finishes, Embra rehearses again on a fresh snapshot of your data and then creates a deploy plan.
 
 | Exit of `embra build --wait` | Meaning |
 |---|---|

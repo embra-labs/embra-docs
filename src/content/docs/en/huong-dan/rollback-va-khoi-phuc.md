@@ -21,12 +21,12 @@ A rollback reruns the deploy **right before** the running one: start, health che
 - Owners, Admins and Developers can roll back.
 - No approval needed, even in production, because that version was already approved and ran.
 
-1. Open the environment and find the **"Lịch sử & khôi phục"** (history & restore) rail at the top.
-2. Click **"Quay về bản trước"** (roll back). The button only shows after at least 2 successful deploys, because there must be a previous version to go back to, and it is locked while another operation runs.
-3. Production: type the environment name, then click **"Quay về bản trước"** in the dialog.
+1. Open the environment and find the **"Lịch sử & restore"** (history & restore) rail at the top.
+2. Click **"Rollback"** (roll back). The button only shows after at least 2 successful deploys, because there must be a previous version to go back to, and it is locked while another operation runs.
+3. Production: type the environment name, then click **"Rollback"** in the dialog.
 4. Embra opens the operation page. The old version has traffic when the state reads **"Deploy thành công"** (deployed).
 
-![The Lịch sử & khôi phục rail with the Quay về bản trước and Khôi phục dữ liệu… buttons](../../../../assets/screens/rollback-rail.png)
+![The Lịch sử & restore rail with the Rollback and Restore dữ liệu… buttons](../../../../assets/screens/rollback-rail.png)
 
 The web only goes back exactly one version. Rolling back production is web only: the CLI is refused with an `embra login` token ([`HUMAN_REQUIRED`](/en/loi/#human_required)). To go further back, use the CLI on staging and preview:
 
@@ -39,7 +39,7 @@ embra rollback --env <project>/<env> --to <release_id>
 
 ### Rolling back a second time
 
-A rollback creates a new release, and its "previous version" is the broken one you just left. Clicking **"Quay về bản trước"** again **brings the broken version back**; it doesn't go further. To fix forward, push a new commit.
+A rollback creates a new release, and its "previous version" is the broken one you just left. Clicking **"Rollback"** again **brings the broken version back**; it doesn't go further. To fix forward, push a new commit.
 
 ### When Embra refuses a rollback
 
@@ -68,7 +68,7 @@ Moved to [Backups and restore checks](/en/huong-dan/backup-va-kiem-khoi-phuc/#of
 A restore has two steps: look first, then switch the app.
 
 ```
-Bước 1: Tạo bản khôi phục        Bước 2: Chuyển sang bản này
+Bước 1: Tạo bản restore        Bước 2: Chuyển sang bản này
 (Owner, Admin, Developer)        (Owner hoặc Admin, trong 2 giờ)
 database mới chạy song song  →   app dùng database mới
 app vẫn dùng database cũ         database cũ giữ 72 giờ, chỉ đọc
@@ -78,18 +78,18 @@ app vẫn dùng database cũ         database cũ giữ 72 giờ, chỉ đọc
 
 **Step 1. Create the restored copy**
 
-1. On the **"Lịch sử & khôi phục"** rail, click **"Khôi phục dữ liệu…"** (restore data), or **"Xem mốc khôi phục"** (view restore points) on the overview page.
+1. On the **"Lịch sử & restore"** rail, click **"Restore dữ liệu…"** (restore data), or **"Xem mốc restore"** (view restore points) on the overview page.
 2. Check the restorable range, from **"Mốc sớm nhất"** (earliest) to **"Mốc mới nhất"** (latest).
-3. Enter a **Mốc khôi phục** (restore point) in that range, in your device's time zone.
-4. Click **"Tạo bản khôi phục"** (create restored copy). Embra builds a new database from that point; the running database is not touched.
+3. Enter a **Mốc restore** (restore point) in that range, in your device's time zone.
+4. Click **"Tạo bản restore"** (create restored copy). Embra builds a new database from that point; the running database is not touched.
 
-![The Khôi phục dữ liệu dialog: earliest point, latest point and the restore point field](../../../../assets/screens/rollback-restore.png)
+![The Restore dữ liệu dialog: earliest point, latest point and the restore point field](../../../../assets/screens/rollback-restore.png)
 
 **Step 2. Switch to the restored copy** (Owner or Admin)
 
-1. When the copy is ready, the operation page shows **"Chuyển sang bản khôi phục"** (switch to the restored copy) with an estimated row count per table.
+1. When the copy is ready, the operation page shows **"Chuyển sang bản restore"** (switch to the restored copy) with an estimated row count per table.
 2. Type the environment name to confirm.
-3. Click **"Chuyển sang bản này"** (switch to this copy), or **"Huỷ bản khôi phục"** (cancel this restore) to drop it.
+3. Click **"Chuyển sang bản này"** (switch to this copy), or **"Huỷ bản restore"** (cancel this restore) to drop it.
 4. Embra moves the app to the new database without stopping it.
 
 Whoever switches must have signed in on the web within 12 hours. You have 2 hours to switch; after that Embra cancels and cleans up the restored copy, and you start again from step 1.

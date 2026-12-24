@@ -68,7 +68,7 @@ On plans with previews (see [pricing](https://embra.cloud/bang-gia/)), each PR i
 
 ## Rollback
 
-Click **Quay về bản trước** (roll back) on the **Lịch sử & khôi phục** (history & restore) rail of the environment page. The web always goes back exactly one version.
+Click **Rollback** (roll back) on the **Lịch sử & restore** (history & restore) rail of the environment page. The web always goes back exactly one version.
 
 - No approval is needed, because a rollback only reruns code that was already approved.
 - If a migration has run since that version, Embra refuses the rollback.

@@ -78,7 +78,7 @@ git commit -m "Index pinned notes (migration 0003)"
 git push
 ```
 
-Wait for the build, then click **"Xem và duyệt"**. The **Migration** section now includes `0003_notes_pinned_index.sql`. `CREATE INDEX` blocks writes to `notes` while the index is built, so the gate puts this file in class C and the plan says "lớp nặng nhất C" (heaviest class C). Embra first rehearses the migration on a copy of your data (the **Chạy thử / thời gian khoá bảng** line, rehearsal / table lock time). Embra has not measured the lock time on production, so on a large table you have to estimate for yourself how long writes are blocked.
+Wait for the build, then click **"Xem và duyệt"**. The **Migration** section now includes `0003_notes_pinned_index.sql`. `CREATE INDEX` blocks writes to `notes` while the index is built, so the gate puts this file in class C and the plan says "loại nặng nhất C" (heaviest class C). Embra first rehearses the migration on a snapshot of your data (the **Rehearsal / thời gian khoá bảng** line, rehearsal / table lock time). Embra has not measured the lock time on production, so on a large table you have to estimate for yourself how long writes are blocked.
 
 Type `production` → **"Duyệt và deploy"**.
 
@@ -98,16 +98,16 @@ Rollback re-runs the code of the release just before the current one and does no
 
 1. In `web/src/pages/index.astro`, change the text inside the `<h1>` tag, then commit and push.
 2. Wait for the build, click **"Xem và duyệt"** → type `production` → **"Duyệt và deploy"**. Reload the app: new title.
-3. In the **"Lịch sử & khôi phục"** (history and recovery) strip on the environment page, click **"Quay về bản trước"** (go back to the previous version).
-4. Type `production` and click **"Quay về bản trước"** in the dialog.
+3. In the **"Lịch sử & restore"** (history and recovery) strip on the environment page, click **"Rollback"** (go back to the previous version).
+4. Type `production` and click **"Rollback"** in the dialog.
 
-![History and recovery strip with the Quay về bản trước button](../../../../assets/screens/rollback-rail.png)
+![History and recovery strip with the Rollback button](../../../../assets/screens/rollback-rail.png)
 
-The state shows **"Đã quay về"** (rolled back), the old title is back, and the three migrations and your notes are still there. Rollback needs no approval because that release was approved and ran before.
+The state shows **"Đã rollback"** (rolled back), the old title is back, and the three migrations and your notes are still there. Rollback needs no approval because that release was approved and ran before.
 
 If you see:
 
-- **"Quay về bản trước"** is disabled: the environment needs at least 2 successful deploys and no other operation running.
+- **"Rollback"** is disabled: the environment needs at least 2 successful deploys and no other operation running.
 - Embra refuses with `ROLLBACK_INCOMPATIBLE`: it does not happen here because the change is code-only. It would happen if you rolled back to a release from before step 6 (from `0003` back to the release with only `0001` and `0002`). Fix it with a new commit, see [`ROLLBACK_INCOMPATIBLE`](/en/loi/#rollback_incompatible).
 - A second click does not go back further; it brings back the release you just left. See [Rolling back a second time](/en/huong-dan/rollback-va-khoi-phuc/#rolling-back-a-second-time).
 

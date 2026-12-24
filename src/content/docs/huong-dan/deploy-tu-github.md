@@ -68,9 +68,9 @@ Gói có preview (xem [bảng giá](https://embra.cloud/bang-gia/)): mỗi PR v�
 
 ## Rollback
 
-Bấm **Quay về bản trước** ở dải **Lịch sử & khôi phục** trên trang environment. Web luôn lùi đúng một bản.
+Bấm **Rollback** ở dải **Lịch sử & restore** trên trang environment. Web luôn lùi đúng một bản.
 
 - Không cần approve, vì rollback chỉ chạy lại code đã được approve trước đó.
 - Nếu sau bản đó đã có migration chạy tiếp thì Embra từ chối rollback.
 
-Chi tiết: [Rollback và khôi phục backup](/huong-dan/rollback-va-khoi-phuc/). Cần hỗ trợ gấp: hello@embra.cloud.
+Chi tiết: [Rollback và restore backup](/huong-dan/rollback-va-khoi-phuc/). Cần hỗ trợ gấp: hello@embra.cloud.

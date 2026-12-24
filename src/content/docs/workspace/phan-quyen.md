@@ -25,7 +25,7 @@ Ba nguyên tắc:
 | Token máy | Dùng cho | Tóm tắt |
 |---|---|---|
 | **Agent** (`agent`) | AI agent qua `embra mcp` | Đọc, build, deploy staging, tạo plan production. **Không bao giờ** approve, xoá, export hay đọc URL database |
-| **CI** (`ci`) | Pipeline CI | Đọc và chạy thử migration. Không build, không deploy |
+| **CI** (`ci`) | Pipeline CI | Đọc và chạy rehearsal migration. Không build, không deploy |
 
 Trong CLI và API, role Developer tên là `dev`.
 
@@ -45,7 +45,7 @@ Trong CLI và API, role Developer tên là `dev`.
 | Tạo project, environment, database, bucket | ✓ | ✓ | ✓ | | | | Staging tính tiền: chỉ Owner, chỉ web |
 | Nối hoặc đổi repo GitHub của environment | ✓ | ✓ | ✓ | | | | Production: chỉ web |
 | Build, upload thư mục (`embra up`) | ✓ | ✓ | ✓ | | ✓ | | |
-| Diễn tập migration | ✓ | ✓ | ✓ | | ✓ | ✓ | |
+| Rehearsal migration | ✓ | ✓ | ✓ | | ✓ | ✓ | |
 | Tạo plan deploy | ✓ | ✓ | ✓ | | ✓ | | |
 | **Duyệt deploy production** | ✓ | ✓ | | | | | Chỉ web |
 | **Duyệt chuyển sang database đã restore** | ✓ | ✓ | | | | | Chỉ web |
@@ -53,7 +53,7 @@ Trong CLI và API, role Developer tên là `dev`.
 | Kiểm chứng backup | ✓ | ✓ | ✓ | | ✓ | | |
 | Huỷ operation chưa chạy | ✓ | ✓ | ✓ | | | | |
 | Rollback code về release trước | ✓ | ✓ | ✓ | | | | Production: chỉ web |
-| Rollback kèm quay về database cũ | ✓ | ✓ | | | | | Chỉ web |
+| Rollback kèm chuyển về database cũ | ✓ | ✓ | | | | | Chỉ web |
 | Tạm dừng, chạy lại environment | ✓ | ✓ | ✓ | | | | Production: chỉ web |
 | Thêm, xác minh, xoá domain | ✓ | ✓ | ✓ | | | | Production: chỉ web |
 | Import data từ file dump | ✓ | ✓ | ✓ | | | | Production: chỉ web |
@@ -89,7 +89,7 @@ Trong CLI và API, role Developer tên là `dev`.
 | Developer, AI agent | **Tạo** được plan production, không bao giờ **approve** được |
 | Restore về một thời điểm | Hai bước: Developer trở lên đề xuất → Embra restore ra database mới → Owner hoặc Admin xem rồi approve mới chuyển sang |
 | Rollback code | **Không cần approve**, vì chỉ chạy lại code đã được approve và từng chạy ở environment đó. Production thì chỉ làm trên web. Embra từ chối nếu không an toàn (migration đã đi tiếp, secret đã bị thu hồi) |
-| Rollback kèm quay về database cũ (sau một lần restore) | Mất data ghi từ lúc chuyển, nên chỉ Owner và Admin làm được |
+| Rollback kèm chuyển về database cũ (sau một lần restore) | Mất data ghi từ lúc chuyển, nên chỉ Owner và Admin làm được |
 
 ## Việc cần người thật
 
@@ -157,7 +157,7 @@ Cần phiên web đăng nhập trong 12 giờ gần nhất; quá hạn thì bị
 |---|---|---|
 | **CI** | Job CI chỉ chạy rehearsal migration (`embra plan`) | Developer trở lên |
 | **AI agent** | Job hay agent cần build và deploy (`embra build`, `embra deploy`). Plan production vẫn chờ bạn approve, trừ khi owner bật [tự deploy](/huong-dan/agent-tu-deploy/) | Developer trở lên |
-| **Developer**, **Chỉ xem** | Script chạy với quyền của role đó | Role của bạn bằng hoặc cao hơn role chọn |
+| **Developer**, **Viewer** | Script chạy với quyền của role đó | Role của bạn bằng hoặc cao hơn role chọn |
 
 Token `ci` không build và không tạo plan được. Ví dụ job CI: [Ví dụ CI](/cli/exit-code-va-json/#ví-dụ-ci).
 

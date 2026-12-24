@@ -62,4 +62,4 @@ File rules and how the gate classifies statements: [Database and migrations](/en
 |---|---|
 | [`HEALTHCHECK_FAILED`](/en/loi/#healthcheck_failed) | `listen(port)` without `'0.0.0.0'`, a fixed port other than `[deploy] port`, DB not connected yet, `/healthz` under the `/api` prefix |
 | [`BUILD_FAILED`](/en/loi/#build_failed) | `prisma generate` missing before `nest build` |
-| [`MIGRATION_REHEARSAL_FAILED`](/en/loi/#migration_rehearsal_failed) | The SQL fails on the data copy |
+| [`MIGRATION_REHEARSAL_FAILED`](/en/loi/#migration_rehearsal_failed) | The SQL fails on the snapshot |

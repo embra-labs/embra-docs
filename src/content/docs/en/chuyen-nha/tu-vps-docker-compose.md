@@ -19,7 +19,7 @@ This page maps `docker-compose.yml` (or pm2, systemd) to `embra.toml` and shows 
 | Second app service running in the background (queue worker) | `[processes.<name>]` | Count depends on your plan |
 | crontab, systemd timer | `[cron.<name>]` | UTC, 5 fields, at least 5 minutes apart. Recheck times if your old crontab ran on local time |
 | `postgres` service | `database = true` | A dedicated Postgres 18 per environment, `DATABASE_URL` set by Embra |
-| `volumes`, writing files to disk | S3 bucket | The filesystem is read-only; only `/tmp` is writable. [File storage](/en/huong-dan/luu-file/) |
+| `volumes`, writing files to disk | S3 bucket | The filesystem is read-only; only `/tmp` is writable. [Bucket](/en/huong-dan/luu-file/) |
 | `redis` service | No equivalent | Embra only sets up Postgres (`database = true`) |
 
 If an entrypoint script runs a `migrate` command at startup, remove it from `start` and move the schema to `migrations/NNNN_ten.sql`, because the app can't change the schema itself on Embra. See [Prepare your app](/en/huong-dan/chuan-bi-app/).

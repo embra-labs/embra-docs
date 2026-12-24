@@ -25,7 +25,7 @@ The band at the top of the environment page has one summary label, plus three it
 | Label | Meaning |
 |---|---|
 | **"Mọi thứ ổn"** (all good) | Health check passing, the latest version has all traffic, the backup passed a restore test (if there is a database) |
-| **"Đang chạy"** (running) | Health check passing, but something is not confirmed yet, for example the backup has never been restore-tested |
+| **"Đang chạy, còn mục chưa xác nhận"** (running, not all confirmed) | Health check passing, but something is not confirmed yet, for example the backup has never been restore-tested |
 | **"Cần bạn xem"** (needs a look) | Traffic is switching to a new version, the latest backup restore test failed, or the backup is missing data |
 | **"Có sự cố"** (problem) | The app is failing its health check, the latest operation failed, or the environment is blocked |
 | **"Chưa xác nhận"** (not confirmed) | Fresh status could not be read, or there is no health check result yet |
@@ -36,9 +36,9 @@ The band at the top of the environment page has one summary label, plus three it
 
 | Service shows | Meaning |
 |---|---|
-| **"Khoẻ"** (healthy) | `health_path` returns 2xx |
-| **"Không qua health check"** (failing health check) | `health_path` returns an error code or refuses the connection |
-| **"Chưa có kết quả health check"** (no health check result yet) | The server could not be asked |
+| **"Online"** | `health_path` returns 2xx |
+| **"Unhealthy"** (failing health check) | `health_path` returns an error code or refuses the connection |
+| **"Unknown"** (no health check result yet) | The server could not be asked |
 | **"Chưa kiểm tra được worker"** (worker not checked yet) | Workers have no health check of their own |
 
 </details>
@@ -108,17 +108,17 @@ Open **"Lần deploy"** (deploys): builds, deploys, rollbacks and data restores 
 | State | Meaning |
 |---|---|
 | **"Chờ duyệt"** (awaiting approval) | The plan waits for an Owner or Admin |
-| **"Đang chạy thử migration"**, **"Đang chạy migration"** (rehearsing / running migrations) | Rehearsing on a copy, or running on production |
+| **"Đang chạy rehearsal migration"**, **"Đang chạy migration"** (rehearsing / running migrations) | Rehearsing on a snapshot, or running on production |
 | **"Đang khởi động"**, **"Đang chuyển traffic"** (starting / switching traffic) | The new version is coming up |
 | **"Đã nhận traffic, đang theo dõi"** (taking traffic, observing) | The new version has traffic and Embra keeps watching |
 | **"Deploy thành công"**, **"Hoàn tất"** (deployed / done) | Finished |
-| **"Thất bại"**, **"Đã huỷ"**, **"Đã từ chối"** (failed / cancelled / rejected) | Stopped; the old version keeps running if it failed before the traffic switch |
+| **"Failed"**, **"Đã huỷ"**, **"Đã từ chối"** (failed / cancelled / rejected) | Stopped; the old version keeps running if it failed before the traffic switch |
 | **"Cần đội Embra hỗ trợ"** (needs the Embra team) | Outcome unknown, see [`RECOVERY_REQUIRED`](/en/loi/#recovery_required) |
 | **"Cần xác minh dữ liệu"** (data needs verification) | Unknown whether a migration ran, see [`MIGRATION_UNKNOWN`](/en/loi/#migration_unknown) |
 
 </details>
 
-The **"Lịch sử & khôi phục"** (history & restore) rail at the top of the page draws deploys from up to the last 48 hours, next to the range of data you can restore. See [Rollback and restoring backups](/en/huong-dan/rollback-va-khoi-phuc/).
+The **"Lịch sử & restore"** (history & restore) rail at the top of the page draws deploys from up to the last 48 hours, next to the range of data you can restore. See [Rollback and restoring backups](/en/huong-dan/rollback-va-khoi-phuc/).
 
 ## Notifications when the app fails
 

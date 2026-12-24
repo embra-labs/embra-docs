@@ -62,4 +62,4 @@ Quy tắc file và cách gate phân loại: [Database và migration](/huong-dan/
 |---|---|
 | [`HEALTHCHECK_FAILED`](/loi/#healthcheck_failed) | `listen(port)` không có `'0.0.0.0'`, port cố định khác `[deploy] port`, DB chưa kết nối được, `/healthz` nằm dưới prefix `/api` |
 | [`BUILD_FAILED`](/loi/#build_failed) | Thiếu `prisma generate` trước `nest build` |
-| [`MIGRATION_REHEARSAL_FAILED`](/loi/#migration_rehearsal_failed) | SQL chạy lỗi trên bản copy data |
+| [`MIGRATION_REHEARSAL_FAILED`](/loi/#migration_rehearsal_failed) | SQL chạy lỗi trên snapshot |

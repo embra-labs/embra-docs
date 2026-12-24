@@ -49,17 +49,17 @@ Từ giờ, mỗi lần push lên branch đó, Embra build và deploy staging.
 Build xong, Embra tạo **plan**, một bản tóm tắt mọi thứ sẽ đổi khi deploy. Người duyệt đọc đúng plan này rồi mới quyết định, nên cái bạn duyệt là cái sẽ chạy.
 
 ```
-push → build → plan → (diễn tập migration) → chờ duyệt? → deploy
+push → build → plan → (rehearsal migration) → chờ duyệt? → deploy
 ```
 
 | Phần trong plan | Nội dung |
 |---|---|
 | **Code mới (image)** | Image cũ và image mới |
 | **Secret** | Thêm, bỏ hoặc đổi version. Không bao giờ hiện giá trị |
-| **Environment variables** | Thêm, bỏ hoặc đổi. Xem [Biến môi trường](/huong-dan/bien-moi-truong/) |
-| **Migration** | File chờ chạy, kết quả rehearsal trên bản copy data, thay đổi schema và **Dữ liệu có thể mất** |
+| **Environment variables** | Thêm, bỏ hoặc đổi. Xem [Env var](/huong-dan/bien-moi-truong/) |
+| **Migration** | File chờ chạy, kết quả rehearsal trên snapshot, thay đổi schema và **Dữ liệu có thể mất** |
 
-Plan có migration được **rehearsal trên bản copy data** trước khi tới tay người duyệt. Nếu rehearsal fail, plan dừng với [`MIGRATION_REHEARSAL_FAILED`](/loi/#migration_rehearsal_failed) và database thật chưa bị đụng tới. Bạn sửa migration rồi push lại.
+Plan có migration được **rehearsal trên snapshot** trước khi tới tay người duyệt. Nếu rehearsal fail, plan dừng với [`MIGRATION_REHEARSAL_FAILED`](/loi/#migration_rehearsal_failed) và database thật chưa bị đụng tới. Bạn sửa migration rồi push lại.
 
 ## Khi nào phải chờ duyệt
 

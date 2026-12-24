@@ -4,10 +4,10 @@ description: Sửa đúng các dòng bị một lệnh UPDATE sai ghi đè, gi�
 ---
 
 :::caution[Undo đang tắt]
-Từ 09/12/2026, `embra db undo` bị từ chối với token `embra login` ([`HUMAN_REQUIRED`](/loi/#human_required)): undo chỉ có trên CLI, và Embra đã chuyển các việc đổi hoặc lấy data sang web. Console chưa có màn undo, nên hiện khách không chạy undo được. Trang này giữ lại để mô tả cách undo hoạt động. Sự cố data: [Rollback và khôi phục](/huong-dan/rollback-va-khoi-phuc/), hoặc email hello@embra.cloud.
+Từ 09/12/2026, `embra db undo` bị từ chối với token `embra login` ([`HUMAN_REQUIRED`](/loi/#human_required)): undo chỉ có trên CLI, và Embra đã chuyển các việc đổi hoặc lấy data sang web. Console chưa có màn undo, nên hiện khách không chạy undo được. Trang này giữ lại để mô tả cách undo hoạt động. Sự cố data: [Rollback và restore](/huong-dan/rollback-va-khoi-phuc/), hoặc email hello@embra.cloud.
 :::
 
-Giả sử một lệnh `UPDATE` sai ghi đè data, và sau đó app vẫn ghi tiếp data đúng. Restore về trước lệnh sai sẽ làm mất luôn phần data đúng này. Với trường hợp đó, dùng `embra db undo`: lệnh chỉ trả lại các dòng do giao dịch sự cố sửa, không tua cả database như [restore](/huong-dan/rollback-va-khoi-phuc/#khôi-phục-database-về-một-mốc-thời-gian).
+Giả sử một lệnh `UPDATE` sai ghi đè data, và sau đó app vẫn ghi tiếp data đúng. Restore về trước lệnh sai sẽ làm mất luôn phần data đúng này. Với trường hợp đó, dùng `embra db undo`: lệnh chỉ trả lại các dòng do giao dịch sự cố sửa, không tua cả database như [restore](/huong-dan/rollback-va-khoi-phuc/#restore-database-về-một-mốc-thời-gian).
 
 ## Undo hay restore?
 
@@ -31,7 +31,7 @@ Giả sử một lệnh `UPDATE` sai ghi đè data, và sau đó app vẫn ghi t
 | Giao dịch sự cố mỗi lần `run` | Tối đa 50 `--xid` |
 | Mốc `--at` | Trong khoảng `embra db restore-points`; muộn nhất là lần archive WAL cuối trừ 1 phút |
 | Phiên đồng thời | 1 phiên mỗi workspace, 1 lần so đang chạy mỗi environment |
-| Bản copy | Tự xoá sau **24 giờ**, hoặc ngay khi `discard` |
+| Snapshot | Tự xoá sau **24 giờ**, hoặc ngay khi `discard` |
 | File sửa | Phải vừa ngân sách migration của một lần deploy (kể cả file đã áp: 100 file, 2 MiB). Không vừa thì không sinh, thu hẹp bằng `--where` |
 
 Environment hoặc database đang dừng thì bật lại trước. Undo không chặn deploy hay restore.
@@ -48,7 +48,7 @@ embra db undo start --env <project>/<env> \
   --wait
 ```
 
-Embra dựng bản copy database tại mốc đó (cách ly, không network), rồi so từng dòng với production theo primary key. Bước này chỉ đọc production, nên chưa có gì thay đổi trên production.
+Embra dựng snapshot của database tại mốc đó (cách ly, không network), rồi so từng dòng với production theo primary key. Bước này chỉ đọc production, nên chưa có gì thay đổi trên production.
 
 **2. Xem kết quả.**
 
@@ -72,7 +72,7 @@ embra db undo preview <session_id> <op_id>
 Đừng dán preview vào nơi công khai.
 :::
 
-**3. (Tuỳ chọn) Dựng lại ngay trước giao dịch sự cố.** Mốc theo giây có thể bỏ sót dòng tạo trong khe giữa mốc và sự cố (`incident_new`). Dựng lại bản copy chứa mọi thứ commit **trước** giao dịch đó:
+**3. (Tuỳ chọn) Dựng lại ngay trước giao dịch sự cố.** Mốc theo giây có thể bỏ sót dòng tạo trong khe giữa mốc và sự cố (`incident_new`). Dựng lại snapshot chứa mọi thứ commit **trước** giao dịch đó:
 
 ```sh
 embra db undo exact <session_id> --env <project>/<env> --xid <xid> --table public.orders --wait
@@ -100,20 +100,20 @@ embra db undo fix <session_id> <op_id> --out migrations
 
 File tên `NNNN_embra_undo_<k>.sql`, số đặt sau migration đã áp cuối cùng. Lệnh kiểm hash, không ghi đè file có sẵn; một file lỗi thì không ghi file nào.
 
-**6. Deploy qua migration gate.** Commit file rồi push. File này thuộc lớp **Đổi hoặc xoá data**, nên gate rehearsal nó trên bản copy (số dòng phải khớp preview) và **luôn cần Owner hoặc Admin approve, kể cả staging**. Xem [Database và migration](/huong-dan/database-va-migration/#embra-kiểm-migration-thế-nào).
+**6. Deploy qua migration gate.** Commit file rồi push. File này thuộc loại **Đổi hoặc xoá data**, nên gate rehearsal nó trên snapshot (số dòng phải khớp preview) và **luôn cần Owner hoặc Admin approve, kể cả staging**. Xem [Database và migration](/huong-dan/database-va-migration/#embra-kiểm-migration-thế-nào).
 
 :::caution[File sửa ở lại repo mãi]
 Migration đã áp thì không sửa hay xoá được ([`MIGRATION_HISTORY_CHANGED`](/loi/#migration_history_changed)), nên file sửa ở lại repo mãi. Giá trị cũ ghi trong file cũng nằm trong lịch sử git.
 :::
 
-**7. Kiểm lại rồi xoá bản copy.**
+**7. Kiểm lại rồi xoá snapshot.**
 
 ```sh
 embra db undo run <session_id> --wait
 embra db undo discard <session_id>
 ```
 
-Lệnh `run` này so lại trên cùng bản copy. Kết quả đúng là nhóm `incident_update` về 0, chỉ còn dòng đổi hợp lệ và dòng mới.
+Lệnh `run` này so lại trên cùng snapshot. Kết quả đúng là nhóm `incident_update` về 0, chỉ còn dòng đổi hợp lệ và dòng mới.
 
 <details>
 <summary>Trường hợp đặc biệt</summary>
@@ -138,6 +138,6 @@ Lệnh `run` này so lại trên cùng bản copy. Kết quả đúng là nhóm 
 
 ## Xem thêm
 
-- [Rollback và khôi phục backup](/huong-dan/rollback-va-khoi-phuc/)
+- [Rollback và restore backup](/huong-dan/rollback-va-khoi-phuc/)
 - [Runbook sự cố](/huong-dan/runbook-su-co/)
 - [Database và migration](/huong-dan/database-va-migration/)

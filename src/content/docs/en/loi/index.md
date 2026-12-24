@@ -460,7 +460,7 @@ A migration failed, either in the rehearsal or on production, and Embra stopped 
 
 | Error sentence | Where it failed |
 |---|---|
-| `Diễn tập migration thất bại trên bản sao dữ liệu; chưa đụng production. …` | On a copy of your data. Production was not touched |
+| `Diễn tập migration thất bại trên bản sao dữ liệu; chưa đụng production. …` | On a snapshot of your data. Production was not touched |
 | `Migration lỗi trên production dù đã diễn tập thành công: production khác bản sao. Câu lệnh lỗi đã rollback.` | On production. The failing statement was rolled back |
 
 The Postgres error (for example `column "status" of relation "orders" contains null values`) is in the **"Nội dung từ app (không do Embra viết)"** block, with the failing file and statement.
@@ -860,7 +860,7 @@ Something waiting for approval went past its deadline, so Embra cancelled it and
 | `Plan đã hết hạn duyệt nên bị huỷ. …` | Create a new plan: click **"Build lại"** (rebuild), or `embra build` |
 | `Bằng chứng diễn tập migration đã hết hạn nên plan bị huỷ. …` | Create a new plan. A rehearsal result is only valid for 24 hours |
 | `Lần nhập dữ liệu đã hết hạn duyệt nên bị huỷ; database không đổi và file đã bị xoá. …` | Upload the file again to import it |
-| `Restore đã hết hạn duyệt nên bị huỷ …` | Create the restore again from **"Khôi phục dữ liệu…"** (restore data) |
+| `Restore đã hết hạn duyệt nên bị huỷ …` | Create the restore again from **"Restore dữ liệu…"** (restore data) |
 | `Request fork đã quá hạn duyệt …` | Request the fork again |
 
 **Data safe?** Yes. The cancelled item never touched the running app or database. The old plan cannot be approved again: create a new one.
@@ -1040,7 +1040,7 @@ The version you chose to roll back to uses an old database, one from before a re
 
 <!-- /reason-meta -->
 
-Embra cannot restore to the point you chose, because there is no usable backup yet or the point is outside the restorable range. The sentence gives the valid range. Open **"Xem mốc khôi phục"** (view restore points) and pick a point inside it.
+Embra cannot restore to the point you chose, because there is no usable backup yet or the point is outside the restorable range. The sentence gives the valid range. Open **"Xem mốc restore"** (view restore points) and pick a point inside it.
 
 ### `MIGRATION_AFTER_RESTORE_POINT`
 
@@ -1076,7 +1076,7 @@ The backup is missing part of the data (WAL) before the point you chose, so Embr
 
 <!-- /reason-meta -->
 
-The last automatic test restore found a gap in the backup. The console shows **"Lần restore thử gần nhất thiếu dữ liệu. Vùng khôi phục cần kiểm tra lại."** (the last test restore was missing data; the restorable range needs checking). The running app and database are not affected, but don't rely on the restorable range until the Embra team checks it. Email hello@embra.cloud.
+The last automatic test restore found a gap in the backup. The console shows **"Lần restore thử gần nhất thiếu dữ liệu. Vùng restore cần kiểm tra lại."** (the last test restore was missing data; the restorable range needs checking). The running app and database are not affected, but don't rely on the restorable range until the Embra team checks it. Email hello@embra.cloud.
 
 ### `BACKUP_DATA_CORRUPT`
 

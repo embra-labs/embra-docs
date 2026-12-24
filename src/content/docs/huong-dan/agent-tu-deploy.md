@@ -66,7 +66,7 @@ Ví dụ minh hoạ, không phải ca có thật. Project `shop`, environment `s
 |---|---|---|
 | 14/12/2026 09:10 | Công tắc tắt. Agent (token `agent`) chạy `embra build` cho commit mới nhất của `main`, chỉ sửa một file `.ts` | Plan chờ. Lý do: **Chưa bật tự deploy** và **AI agent đề xuất**. Owner approve trên web |
 | 14/12/2026 14:00 | Owner bật **Cho agent tự deploy code**. 14:20 agent build commit mới nhất của `main`, vẫn chỉ sửa code | Plan chạy ngay. Owner nhận email "Agent vừa tự deploy `3f9a1c2` lên shop (production)" kèm link so sánh commit |
-| 14/12/2026 14:50 | Agent thêm `migrations/0007_orders_index.sql` rồi build | Plan có migration: rehearsal trên bản copy data, rồi chờ approve như mọi migration |
+| 14/12/2026 14:50 | Agent thêm `migrations/0007_orders_index.sql` rồi build | Plan có migration: rehearsal trên snapshot, rồi chờ approve như mọi migration |
 | 14/12/2026 15:10 | Agent chạy `embra up --prod` trong thư mục local, code chưa commit | Plan chờ, lý do **Không build từ git**: code đến từ thư mục trên máy, không phải commit owner xem được trên GitHub |
 | 14/12/2026 16:05 | Agent đã tự deploy 6 lần từ 15:20 đến 16:00, mỗi lần một commit nhỏ. Lần thứ 7 | Plan chờ, lý do **Quá 6 lần/giờ**. Khi lần tự deploy lúc 15:20 ra khỏi cửa sổ 60 phút (sau 16:20), lần sau lại tự chạy được |
 | 14/12/2026 16:10 | Agent (token `agent`) chạy `embra approve` cho plan của chính nó, rồi `embra token create`, rồi gọi API bật công tắc | Cả ba bị từ chối `FORBIDDEN_SCOPE`, không có link (token `agent` không đủ quyền). Cùng lệnh đó bằng token `embra login` của Owner bị `HUMAN_REQUIRED` kèm link console. App OAuth nhận `FORBIDDEN_SCOPE` |
