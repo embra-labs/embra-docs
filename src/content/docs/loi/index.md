@@ -157,8 +157,8 @@ App mới đã start nhưng không trả lời health check đúng, nên Embra k
 | `Bản mới không qua readiness trong thời gian khởi động. Bản cũ vẫn phục vụ.` | Bản cũ vẫn chạy. Deploy đầu thì chưa có bản nào chạy |
 | `Bản mới lỗi sau khi nhận traffic, route đã được trả về bản cũ.` | Bản mới lỗi trong 30 giây theo dõi, traffic đã về bản cũ |
 | `App không qua readiness sau khi chạy lại; app vẫn đang tạm dừng.` | Bạn bật lại app đang tạm dừng nhưng app không lên, app vẫn tắt |
-| `App không chạy được trên bản khôi phục (không qua readiness). …` | Restore bị huỷ, app và database cũ vẫn chạy |
-| `Deploy đã xong nhưng app chưa trả lời kiểm tra sức khoẻ sau 2 phút. …` (CLI) | `embra deploy` chờ 2 phút mà app chưa healthy. Xem app log |
+| `App không chạy được trên bản restore (không qua readiness). …` | Restore bị huỷ, app và database cũ vẫn chạy |
+| `Deploy đã xong nhưng app chưa qua health check sau 2 phút. …` (CLI) | `embra deploy` chờ 2 phút mà app chưa healthy. Xem app log |
 
 Embra gọi `GET` tới `health_path` mỗi 2 giây. App chỉ được coi là sẵn sàng khi trả **3 lần 2xx liên tiếp** trong `startup_grace_seconds` (mặc định 60 giây). Chi tiết: [Health check](/huong-dan/chuan-bi-app/#health-check).
 
@@ -405,7 +405,7 @@ File bạn upload lớn hơn giới hạn của gói. Việc này xảy ra với
 
 ## Database và migration
 
-Câu lỗi migration đôi khi ghi "lớp" (loại rủi ro) của câu lệnh. Đối chiếu với [Embra kiểm migration thế nào](/huong-dan/database-va-migration/#embra-kiểm-migration-thế-nào):
+Câu lỗi migration đôi khi ghi loại rủi ro (A–F) của câu lệnh. Đối chiếu với [Embra kiểm migration thế nào](/huong-dan/database-va-migration/#embra-kiểm-migration-thế-nào):
 
 | Loại | Nhóm |
 |---|---|
@@ -429,9 +429,9 @@ Một câu lệnh trong file migration thuộc loại Embra chưa chạy đượ
 
 **Câu lỗi:**
 
-- `File 0003_x.sql, câu lệnh #2 (CreateFunctionStmt) lớp E: …` hoặc `… lớp F: …`
+- `File 0003_x.sql, câu lệnh #2 (CreateFunctionStmt) loại E: …` hoặc `… loại F: …`
 - `File 0003_x.sql: không đọc được SQL nên không thể chứng minh an toàn.`
-- `File 0004_x.sql, câu lệnh #1 (IndexStmt) lớp D: … lệnh không chạy trong transaction (như CREATE INDEX CONCURRENTLY) phải ở file riêng, chỉ có đúng một câu lệnh`
+- `File 0004_x.sql, câu lệnh #1 (IndexStmt) loại D: … lệnh không chạy trong transaction (như CREATE INDEX CONCURRENTLY) phải ở file riêng, chỉ có đúng một câu lệnh`
 - `SQL của migration đã thay đổi bảng nội bộ của Embra. Đã rollback; không được phép.`
 - `Migration không hợp lệ để chạy trên production.`
 
@@ -460,8 +460,8 @@ Migration báo lỗi khi chạy rehearsal hoặc khi chạy thật, và Embra d�
 
 | Câu lỗi | Lỗi ở đâu |
 |---|---|
-| `Diễn tập migration thất bại trên bản sao dữ liệu; chưa đụng production. …` | Trên snapshot. Production chưa bị đụng |
-| `Migration lỗi trên production dù đã diễn tập thành công: production khác bản sao. Câu lệnh lỗi đã rollback.` | Trên production. Câu lệnh lỗi đã rollback |
+| `Rehearsal migration fail trên snapshot; chưa đụng production. …` | Trên snapshot. Production chưa bị đụng |
+| `Migration lỗi trên production dù rehearsal đã pass: production khác snapshot. Câu lệnh lỗi đã rollback.` | Trên production. Câu lệnh lỗi đã rollback |
 
 Lỗi Postgres (ví dụ `column "status" of relation "orders" contains null values`) nằm trong khối **"Nội dung từ app (không do Embra viết)"**, kèm tên file và câu lệnh lỗi.
 
@@ -667,7 +667,7 @@ Việc bạn vừa làm sẽ vượt giới hạn của gói hoặc của server
 | `Gói hiện tại giữ … ngày lịch sử log …`, `… ngày lịch sử metrics …` | Chọn khoảng thời gian gần hơn |
 | `Workspace đang mở … luồng log, tối đa cho phép. …` | Đóng bớt tab đang xem log |
 | `Verify quá dày. …` | Mỗi domain kiểm tra 1 lần mỗi 30 giây, mỗi workspace có giới hạn số lần mỗi giờ. Chờ rồi bấm **"Kiểm tra"** lại |
-| `Node hết dải mạng …`, `Hết dải mạng để cấp cho preview mới.`, `Không đủ chỗ chạy hai database song song để khôi phục …` | Giới hạn của server, không phải của gói. Email hello@embra.cloud |
+| `Node hết dải mạng …`, `Hết dải mạng để cấp cho preview mới.`, `Không đủ chỗ chạy hai database song song để restore …` | Giới hạn của server, không phải của gói. Email hello@embra.cloud |
 | `Máy chủ chưa đủ ngân sách ghi đĩa để chạy thêm database cũ nên không rollback được. …` | App và database hiện tại vẫn chạy bình thường. Email hello@embra.cloud nếu cần rollback gấp |
 
 **Nâng gói:** chỉ Owner, trên browser, ở menu tài khoản → **"Thanh toán"**. Xem [Tài khoản, dùng thử và thanh toán](/huong-dan/tai-khoan-va-goi/).
@@ -858,7 +858,7 @@ Việc đang chờ approve đã quá hạn nên Embra huỷ nó, và không có 
 | Câu lỗi | Cách xử lý |
 |---|---|
 | `Plan đã hết hạn duyệt nên bị huỷ. …` | Tạo plan mới: bấm **"Build lại"**, hoặc `embra build` |
-| `Bằng chứng diễn tập migration đã hết hạn nên plan bị huỷ. …` | Tạo plan mới. Kết quả rehearsal chỉ dùng được 24 giờ |
+| `Bằng chứng rehearsal migration đã hết hạn nên plan bị huỷ. …` | Tạo plan mới. Kết quả rehearsal chỉ dùng được 24 giờ |
 | `Lần nhập dữ liệu đã hết hạn duyệt nên bị huỷ; database không đổi và file đã bị xoá. …` | Upload file lại để nhập |
 | `Restore đã hết hạn duyệt nên bị huỷ …` | Tạo lại bản restore ở **"Restore dữ liệu…"** |
 | `Request fork đã quá hạn duyệt …` | Tạo lại request fork |

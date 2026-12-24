@@ -130,7 +130,7 @@ This `run` compares again on the same copy. The correct result is `incident_upda
 
 | Message | Fix |
 |---|---|
-| `Mốc nằm ngoài khoảng khôi phục được. …` ([`RESTORE_POINT_UNAVAILABLE`](/en/loi/#restore_point_unavailable)) | Pick a point inside `embra db restore-points` |
+| `Mốc nằm ngoài khoảng restore được. …` ([`RESTORE_POINT_UNAVAILABLE`](/en/loi/#restore_point_unavailable)) | Pick a point inside `embra db restore-points` |
 | `Workspace đang có một phiên hoàn tác (…). …` ([`OPERATION_IN_PROGRESS`](/en/loi/#operation_in_progress)) | `embra db undo discard <session_id>` the old session |
 | `Kết quả của lần so này đã bị xoá (quá 24 giờ hoặc phiên đã xoá).` | Open a new session |
 | `Environment hoặc database đang dừng. …` | Start it first |

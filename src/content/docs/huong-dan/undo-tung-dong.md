@@ -130,7 +130,7 @@ Lệnh `run` này so lại trên cùng snapshot. Kết quả đúng là nhóm `i
 
 | Câu lỗi | Cách xử lý |
 |---|---|
-| `Mốc nằm ngoài khoảng khôi phục được. …` ([`RESTORE_POINT_UNAVAILABLE`](/loi/#restore_point_unavailable)) | Chọn mốc trong `embra db restore-points` |
+| `Mốc nằm ngoài khoảng restore được. …` ([`RESTORE_POINT_UNAVAILABLE`](/loi/#restore_point_unavailable)) | Chọn mốc trong `embra db restore-points` |
 | `Workspace đang có một phiên hoàn tác (…). …` ([`OPERATION_IN_PROGRESS`](/loi/#operation_in_progress)) | `embra db undo discard <session_id>` phiên cũ |
 | `Kết quả của lần so này đã bị xoá (quá 24 giờ hoặc phiên đã xoá).` | Mở phiên mới |
 | `Environment hoặc database đang dừng. …` | Bật lại trước |
