@@ -12,11 +12,11 @@ Ai được mời ai, role nào làm được gì: xem [Thành viên và phân q
 Owner hoặc Admin làm trên browser. CLI chỉ xem danh sách (`embra members list`).
 
 1. Mở **Cài đặt** → **"Thành viên"**.
-2. Ở **"Mời người vào"**, nhập **Email**.
+2. Ở **"Mời thêm người"**, nhập **Email**.
 3. Chọn **Vai trò**: Admin, Developer hoặc Viewer. Admin chỉ mời được Developer và Viewer.
 4. Bấm **"Mời"**. Console báo "Đã gửi lời mời. Lời mời còn hạn 14 ngày."
 
-![Mục Thành viên: danh sách thành viên và khung Mời người vào](../../../assets/screens/thanh-vien-moi.png)
+![Mục Thành viên: danh sách thành viên và khung Mời thêm người](../../../assets/screens/thanh-vien-moi.png)
 
 Lời mời hiện trong danh sách với dòng **"Chờ đăng nhập · hết hạn …"**. Huỷ thì bấm **"Thu hồi"** trên dòng đó.
 

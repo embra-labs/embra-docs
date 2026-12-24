@@ -7,13 +7,13 @@ sidebar:
 
 ## Tạo app lần đầu
 
-1. Bấm **"＋ Tạo mới"** → **"Deploy từ GitHub"**.
+1. Bấm **"Deploy từ GitHub"**. Đã có project thì bấm **"＋ Tạo mới"** → **"Project từ GitHub"**.
 2. Bấm **"Kết nối GitHub ↗"**, cài Embra GitHub App cho account hoặc organization chứa repo. Bạn chọn repo nào thì Embra chỉ thấy repo đó.
-3. Chọn repo → **"Tiếp tục"**.
-4. Đặt **Tên app**: chữ thường, số, dấu `-`, bắt đầu bằng chữ cái. Monorepo hoặc không dùng branch mặc định thì mở **"Cấu hình nâng cao"** để chọn **Git branch** và **Thư mục gốc**.
-5. Bấm **"Tạo và deploy"**. Embra tạo environment `production`, connect repo và branch bạn chọn, rồi bắt đầu build. Bạn theo dõi build ở trang Tổng quan.
+3. Chọn repo.
+4. Đặt **Tên**: chữ thường, số, dấu `-`, bắt đầu bằng chữ cái. Monorepo hoặc không dùng branch mặc định thì mở **"Nâng cao"** để chọn **Branch** và **Thư mục gốc**.
+5. Bấm **"Deploy"**. Embra tạo environment `production`, connect repo và branch bạn chọn, rồi bắt đầu build. Bạn theo dõi build ở trang Tổng quan.
 
-![Hộp thoại Deploy từ GitHub, bước Config & deploy](../../../assets/screens/deploy-github-config.png)
+![Hộp thoại Deploy từ GitHub với repo đã chọn, ô Tên và mục Nâng cao](../../../assets/screens/deploy-github-config.png)
 
 Không thấy repo? Bấm **"Không thấy repo? Cập nhật quyền GitHub ↗"** rồi **"Tải lại"**. Chỉ người login bằng GitHub mới connect được repo, và chỉ repo mà account GitHub đó đọc được.
 

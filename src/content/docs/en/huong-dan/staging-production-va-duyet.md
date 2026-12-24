@@ -35,11 +35,11 @@ That is `<project-name>-<environment-name>-<last 6 characters of the workspace i
 
 ## Creating staging
 
-1. Open the project → **"Tạo mới"** (create) → **"Environment mới"** (new environment).
+1. Open the project → **"Tạo mới"** (create) → **"Environment"**.
 2. Enter **Tên environment** (environment name), for example `staging` (lowercase letters, digits, `-`).
-3. Under **Loại environment** (environment type), pick `staging` → **"Xác nhận tạo environment"** (confirm).
+3. Pick the `staging` type → **"Tạo"** (create).
 
-   ![The Tạo environment dialog with Loại environment set to staging](../../../../assets/screens/staging-create.png)
+   ![The Tạo environment dialog with the staging type selected](../../../../assets/screens/staging-create.png)
 
 4. Open the new environment's **Cài đặt → Source code** (settings, source code) and pick the **Repository**. Under **"Nâng cao"** (advanced), enter a **Branch** (for example `develop`) → **"Kết nối repo"** (connect repo).
 5. Open **Cài đặt → Secrets** and set the secrets for staging. See [Secrets](/en/huong-dan/secret/).

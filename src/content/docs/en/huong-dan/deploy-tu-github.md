@@ -7,13 +7,13 @@ sidebar:
 
 ## Creating the app
 
-1. Click **"＋ Tạo mới"** (create) → **"Deploy từ GitHub"**.
+1. Click **"Deploy từ GitHub"**. If you already have a project, click **"＋ Tạo mới"** (create) → **"Project từ GitHub"** (project from GitHub).
 2. Click **"Kết nối GitHub ↗"** (connect GitHub) and install the Embra GitHub App on the account or organization that owns the repo. Embra only sees the repos you choose.
-3. Pick the repo → **"Tiếp tục"** (continue).
-4. Set **Tên app** (app name): lowercase letters, digits and `-`, starting with a letter. For a monorepo or a non-default branch, open **"Cấu hình nâng cao"** (advanced config) and set **Git branch** and **Thư mục gốc** (root directory).
-5. Click **"Tạo và deploy"** (create and deploy). Embra creates the `production` environment, links the repo and branch you picked, and starts the build. You can follow it on the overview page.
+3. Pick the repo.
+4. Set **Tên** (name): lowercase letters, digits and `-`, starting with a letter. For a monorepo or a non-default branch, open **"Nâng cao"** (advanced) and set **Branch** and **Thư mục gốc** (root directory).
+5. Click **"Deploy"**. Embra creates the `production` environment, links the repo and branch you picked, and starts the build. You can follow it on the overview page.
 
-![The Deploy từ GitHub dialog, Config & deploy step](../../../../assets/screens/deploy-github-config.png)
+![The Deploy từ GitHub dialog with the repo picked, the Tên field and the Nâng cao section](../../../../assets/screens/deploy-github-config.png)
 
 Repo missing? Click **"Không thấy repo? Cập nhật quyền GitHub ↗"** (update GitHub permissions), then **"Tải lại"** (reload). Only people signed in with GitHub can link a repo, and only repos their GitHub account can read.
 
