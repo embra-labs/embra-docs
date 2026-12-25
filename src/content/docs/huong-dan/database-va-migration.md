@@ -57,12 +57,12 @@ Mỗi plan có migration được **rehearsal trên snapshot** trước khi ch�
 
 | Nhóm | Ví dụ | Cần approve |
 |---|---|---|
-| An toàn | `CREATE TABLE`, `ADD COLUMN` cho phép null, `DROP INDEX`, `CREATE TYPE … AS ENUM` | Chỉ ở production |
-| Đổi hoặc xoá data | `DROP TABLE`, `DROP COLUMN`, đổi tên bảng hoặc cột, `UPDATE`, `DELETE`, `INSERT` | Luôn cần, kể cả staging |
+| An toàn | `CREATE TABLE`, `ADD COLUMN` cho phép null, `DROP INDEX`, `CREATE TYPE … AS ENUM`, `CREATE SEQUENCE` | Chỉ ở production |
+| Đổi hoặc xoá data | `DROP TABLE`, `DROP COLUMN`, đổi tên bảng hoặc cột, reset hoặc đổi tên sequence, `UPDATE`, `DELETE`, `INSERT` | Luôn cần, kể cả staging |
 | Lock bảng lâu | `CREATE INDEX` (không `CONCURRENTLY`), `ALTER COLUMN TYPE`, `SET NOT NULL`, thêm foreign key | Chỉ ở production |
 | Không chạy trong transaction | `CREATE INDEX CONCURRENTLY`: phải là câu lệnh duy nhất trong file | Chỉ ở production |
 | Có code chạy trong database | function, procedure, trigger, view, materialized view, khối `DO` | Luôn cần, kể cả staging |
-| **Chưa hỗ trợ** | `CREATE SEQUENCE`, `CREATE DOMAIN`, `CREATE TYPE … AS (…)`, `CREATE SCHEMA` (trừ `CREATE SCHEMA IF NOT EXISTS public`), `COPY`, `BEGIN`/`COMMIT`, function viết bằng ngôn ngữ ngoài `sql` và `plpgsql` | Bị từ chối |
+| **Chưa hỗ trợ** | `CREATE TEMP SEQUENCE`, `CREATE DOMAIN`, `CREATE TYPE … AS (…)`, `CREATE SCHEMA` (trừ `CREATE SCHEMA IF NOT EXISTS public`), `COPY`, `BEGIN`/`COMMIT`, function viết bằng ngôn ngữ ngoài `sql` và `plpgsql` | Bị từ chối |
 
 Production **luôn** cần Owner hoặc Admin approve, kể cả khi không có migration. Nếu migration có thể làm mất data thì người duyệt phải gõ thêm `CONFIRM_MIGRATION`.
 
@@ -89,7 +89,7 @@ CREATE EXTENSION IF NOT EXISTS citext;
 | Extension khác (PostGIS…) | Chưa. Cần thì email hello@embra.cloud kèm tên extension |
 
 - Phải có `IF NOT EXISTS`.
-- Embra cài vào schema `extensions` và đã đặt sẵn `search_path`, nên code gọi `uuid_generate_v4()` hay dùng kiểu `citext` như bình thường. Đừng ghi `WITH SCHEMA public`, `VERSION` hay `CASCADE`.
+- Embra cài vào schema `extensions` và đã đặt sẵn `search_path`, nên code gọi `uuid_generate_v4()` hay dùng kiểu `citext` như bình thường. Muốn ghi rõ schema thì dùng `WITH SCHEMA extensions`. Đừng ghi `WITH SCHEMA public`, `VERSION` hay `CASCADE`.
 - Không cần `DROP EXTENSION`. Để nguyên extension không ảnh hưởng gì tới app.
 
 ## Khi có sự cố
