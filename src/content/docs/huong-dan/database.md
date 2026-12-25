@@ -23,7 +23,7 @@ database = true
 | Network | Chỉ app trong cùng environment kết nối được, không mở ra internet |
 | Quyền của app | Chỉ **đọc/ghi data** (SELECT, INSERT, UPDATE, DELETE), không tạo hay sửa bảng. Schema chỉ đổi qua migration |
 | Dung lượng, RAM | Gói usage: trả theo disk đo thật, RAM tính theo dùng thật. Gói pool cũ: lấy từ pool, Postgres mới có 1,5 GB disk. Tăng sau được: [Đổi cỡ database](#đổi-cỡ-database) |
-| Extension | Chưa hỗ trợ (`CREATE EXTENSION`) |
+| Extension | `citext`, `pg_trgm`, `pgcrypto`, `unaccent`, `uuid-ossp`, bật trong migration. [Extension](/huong-dan/database-va-migration/#extension) |
 
 :::note
 Sau này nếu bạn bỏ `database = true` khỏi `embra.toml`, database đang có **không** bị gỡ hay xoá.
