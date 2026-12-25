@@ -52,10 +52,8 @@ export default defineConfig({
 			customCss: ['./src/styles/fonts.css', './src/styles/theme.css'],
 			components: {
 				SiteTitle: './src/components/SiteTitle.astro',
-				ThemeProvider: './src/components/ThemeProvider.astro',
-				ThemeSelect: './src/components/ThemeSelect.astro',
 			},
-			expressiveCode: { themes: ['github-light'] },
+			expressiveCode: { themes: ['github-dark', 'github-light'] },
 			lastUpdated: true,
 			sidebar,
 		}),

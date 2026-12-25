@@ -1,6 +1,7 @@
 /* Embra docs in the console's Monochrome style. Tokens are copied from embra-dashboard src/lib/ui/tokens.css
    (see its BRAND_GUIDE.md): white surfaces, hairlines, black as the primary action, color only for status.
-   Light only, like the console. Starlight's own styles live in cascade layers, so these unlayered rules win. */
+   Light by default; a dark palette follows the OS or Starlight's theme picker (founder 25/12/2026).
+   Starlight's own styles live in cascade layers, so these unlayered rules win. */
 
 :root {
 	/* Console tokens */
@@ -34,18 +35,51 @@
 	--r-sm: 6px;
 	--r-md: 8px;
 	--shadow-1: 0 1px 2px rgb(0 0 0 / 4%);
+	--ink-hover: #262626;
+	--on-ink: #ffffff;
 
 	color-scheme: light;
 }
 
+/* Dark palette: same roles inverted, contrast checked against WCAG 1.4.3 (body text ≥ 4.5:1 on --paper). */
+:root[data-theme='dark'] {
+	--paper: #0a0a0a;
+	--surface: #111111;
+	--surface-sunk: #141414;
+	--surface-hover: #1f1f1f;
+	--surface-active: #262626;
+	--line: #262626;
+	--line-soft: #1a1a1a;
+	--line-strong: #3f3f46;
+	--ink: #fafafa;
+	--ink-2: #d4d4d4;
+	--ink-3: #a1a1aa;
+	--faint: #71717a;
+	--accent-ink: #4ade80;
+	--accent-soft: #052e16;
+	--accent-line: #166534;
+	--attention-ink: #fbbf24;
+	--attention-soft: #2a1a05;
+	--attention-line: #92400e;
+	--danger-ink: #f87171;
+	--danger-soft: #2a0a0a;
+	--danger-line: #991b1b;
+	--shadow-1: 0 1px 2px rgb(0 0 0 / 40%);
+	--ink-hover: #e4e4e7;
+	--on-ink: #0a0a0a;
+
+	color-scheme: dark;
+}
+
 /* Starlight variables mapped onto the console tokens. */
 :root,
-:root[data-theme='light'] {
+:root[data-theme='light'],
+:root[data-theme='dark'] {
 	--sl-font: var(--font-sans);
 	--sl-font-mono: var(--font-mono);
 
 	--sl-color-white: var(--ink);
-	--sl-color-gray-1: #262626;
+	--sl-color-gray-1: var(--ink-hover);
 	--sl-color-gray-2: var(--ink-2);
 	--sl-color-gray-3: var(--ink-3);
 	--sl-color-gray-4: var(--faint);
@@ -242,12 +276,12 @@ h1#_top {
 .sl-link-button.primary {
 	background: var(--ink);
 	border-color: var(--ink);
-	color: #ffffff;
+	color: var(--on-ink);
 }
 .sl-link-button.primary:hover {
-	background: #262626;
-	border-color: #262626;
-	color: #ffffff;
+	background: var(--ink-hover);
+	border-color: var(--ink-hover);
+	color: var(--on-ink);
 }
 .sl-link-button.secondary,
 .sl-link-button.minimal {
@@ -331,4 +365,9 @@ h1#_top {
 }
 .matrix td:last-child {
 	white-space: nowrap;
+}
+
+/* Starlight gives the theme picker a fixed width, which cuts "Tự động" to "Tự đ…". */
+starlight-theme-select select {
+	width: auto;
 }
