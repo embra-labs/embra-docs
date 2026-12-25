@@ -57,12 +57,12 @@ Every plan with migrations is first **rehearsed on a snapshot of your data** bef
 
 | Group | Examples | Needs approval |
 |---|---|---|
-| Safe | `CREATE TABLE`, nullable `ADD COLUMN`, `DROP INDEX`, `CREATE TYPE … AS ENUM` | Production only |
-| Changes or deletes data | `DROP TABLE`, `DROP COLUMN`, renaming a table or column, `UPDATE`, `DELETE`, `INSERT` | Always, staging included |
+| Safe | `CREATE TABLE`, nullable `ADD COLUMN`, `DROP INDEX`, `CREATE TYPE … AS ENUM`, `CREATE SEQUENCE` | Production only |
+| Changes or deletes data | `DROP TABLE`, `DROP COLUMN`, renaming a table or column, resetting or renaming a sequence, `UPDATE`, `DELETE`, `INSERT` | Always, staging included |
 | Locks a table for long | `CREATE INDEX` (without `CONCURRENTLY`), `ALTER COLUMN TYPE`, `SET NOT NULL`, adding a foreign key | Production only |
 | Cannot run in a transaction | `CREATE INDEX CONCURRENTLY`: must be the only statement in its file | Production only |
 | Code that runs in the database | functions, procedures, triggers, views, materialized views, `DO` blocks | Always, staging included |
-| **Not supported yet** | `CREATE SEQUENCE`, `CREATE DOMAIN`, `CREATE TYPE … AS (…)`, `CREATE SCHEMA` (except `CREATE SCHEMA IF NOT EXISTS public`), `COPY`, `BEGIN`/`COMMIT`, functions in languages other than `sql` and `plpgsql` | Refused |
+| **Not supported yet** | `CREATE TEMP SEQUENCE`, `CREATE DOMAIN`, `CREATE TYPE … AS (…)`, `CREATE SCHEMA` (except `CREATE SCHEMA IF NOT EXISTS public`), `COPY`, `BEGIN`/`COMMIT`, functions in languages other than `sql` and `plpgsql` | Refused |
 
 Production **always** needs an Owner or Admin to approve, even when there is no migration. If a migration may lose data, the approver must also type `CONFIRM_MIGRATION`.
 
@@ -89,7 +89,7 @@ CREATE EXTENSION IF NOT EXISTS citext;
 | Others (PostGIS…) | Not yet. If you need one, email hello@embra.cloud with its name |
 
 - `IF NOT EXISTS` is required.
-- Embra installs into the schema `extensions` and sets `search_path` for you, so calling `uuid_generate_v4()` or using the `citext` type works as usual. Don't write `WITH SCHEMA public`, `VERSION` or `CASCADE`.
+- Embra installs into the schema `extensions` and sets `search_path` for you, so calling `uuid_generate_v4()` or using the `citext` type works as usual. To name the schema, use `WITH SCHEMA extensions`. Don't write `WITH SCHEMA public`, `VERSION` or `CASCADE`.
 - `DROP EXTENSION` isn't needed. Leaving an extension in place doesn't affect the app.
 
 ## When something goes wrong

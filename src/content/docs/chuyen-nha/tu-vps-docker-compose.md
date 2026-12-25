@@ -42,4 +42,4 @@ Nhớ là phải dừng ghi ở app cũ **rồi mới** chạy lệnh dump, vì 
 
 ## Làm tiếp
 
-Các bước còn lại (schema, secret, import, domain) nằm ở [Chuyển app có sẵn sang Embra](/huong-dan/chuyen-app-co-san/). Nếu database của bạn có dùng extension, trigger, function hay view thì nên đọc [phần này](/huong-dan/chuyen-app-co-san/#database-có-extension-trigger-function-view) trước, vì migration có mấy lệnh đó sẽ bị từ chối.
+Các bước còn lại (schema, secret, import, domain) nằm ở [Chuyển app có sẵn sang Embra](/huong-dan/chuyen-app-co-san/). Nếu database của bạn có dùng extension, trigger, function hay view thì nên đọc [phần này](/huong-dan/chuyen-app-co-san/#database-có-extension-trigger-function-view) trước, vì có vài câu trong file `pg_dump` phải sửa.
