@@ -18,7 +18,7 @@ migrations/
   0003_index_orders_created_at.sql
 ```
 
-- Name files like **`NNNN_name.sql`**: 4 digits, then lowercase letters, digits or `_`. Files with other names are skipped, and the build log lists them.
+- Name files like **`NNNN_name.sql`** (4 digits) or **`YYYYMMDDHHMMSS_name.sql`** (14 digits, as Supabase does); the name uses lowercase letters, digits or `_`. Use one style for the whole folder. A `.sql` file with any other name fails the build, and the error names the file.
 - Files run in name order. Embra only reads files directly in the folder, not subfolders.
 - **Never edit a file that has already run.** For a further change, add a new file with a higher number.
 - Each file runs in one transaction, so don't write `BEGIN` or `COMMIT`.
@@ -28,7 +28,7 @@ migrations/
 
 Prisma stores migrations as `prisma/migrations/<timestamp>_<name>/migration.sql`, which Embra can't read. Remove `prisma migrate deploy` from the start command (keep `prisma generate` in the build), then pick one of two ways:
 
-- **The repo already has Prisma migrations:** copy them into a flat folder, numbered in order. After each `prisma migrate dev`, run it again and commit. Existing files keep their names and only new ones are added.
+- **The repo already has Prisma migrations:** copy them into a flat folder, keeping Prisma's timestamps. After each `prisma migrate dev`, run it again and commit.
 - **Write each file yourself:** generate SQL with `prisma migrate diff … --script > migrations/0002_name.sql`, read it, then commit.
 
 <details>
@@ -36,16 +36,16 @@ Prisma stores migrations as `prisma/migrations/<timestamp>_<name>/migration.sql`
 
 ```sh
 mkdir -p migrations
-i=0
 for d in prisma/migrations/*/; do
   [ -f "$d/migration.sql" ] || continue
-  i=$((i + 1))
-  name=$(basename "$d" | sed 's/^[0-9]*_//' | tr 'A-Z-' 'a-z_' | tr -cd 'a-z0-9_')
-  cp "$d/migration.sql" "migrations/$(printf '%04d' "$i")_${name:-migration}.sql"
+  name=$(basename "$d" | tr 'A-Z-' 'a-z_' | tr -cd 'a-z0-9_')
+  cp "$d/migration.sql" "migrations/$name.sql"
 done
 ```
 
-`prisma/migrations/20261027120000_init/migration.sql` becomes `migrations/0001_init.sql`. Don't edit or delete old Prisma migrations, or the numbers shift.
+`prisma/migrations/20261027120000_init/migration.sql` becomes `migrations/20261027120000_init.sql`.
+
+If the environment has already run 4-digit migrations (`0001_init.sql`), stay with 4 digits and keep counting: the two styles can't be mixed, and a file that has run can't be renamed.
 
 </details>
 
@@ -61,9 +61,36 @@ Every plan with migrations is first **rehearsed on a snapshot of your data** bef
 | Changes or deletes data | `DROP TABLE`, `DROP COLUMN`, renaming a table or column, `UPDATE`, `DELETE`, `INSERT` | Always, staging included |
 | Locks a table for long | `CREATE INDEX` (without `CONCURRENTLY`), `ALTER COLUMN TYPE`, `SET NOT NULL`, adding a foreign key | Production only |
 | Cannot run in a transaction | `CREATE INDEX CONCURRENTLY`: must be the only statement in its file | Production only |
-| **Not supported yet** | functions, procedures, triggers, views, `DO`, extensions, `CREATE SCHEMA` (except `CREATE SCHEMA IF NOT EXISTS public`), `GRANT`/`REVOKE`, `BEGIN`/`COMMIT`, `COPY` | Refused |
+| Code that runs in the database | functions, procedures, triggers, views, materialized views, `DO` blocks | Always, staging included |
+| **Not supported yet** | `CREATE SEQUENCE`, `CREATE DOMAIN`, `CREATE TYPE … AS (…)`, `CREATE SCHEMA` (except `CREATE SCHEMA IF NOT EXISTS public`), `COPY`, `BEGIN`/`COMMIT`, functions in languages other than `sql` and `plpgsql` | Refused |
 
 Production **always** needs an Owner or Admin to approve, even when there is no migration. If a migration may lose data, the approver must also type `CONFIRM_MIGRATION`.
+
+### Functions, triggers, views
+
+Embra runs this code on the snapshot too and counts the rows it deletes, so a `DO` block with a `DELETE` inside also shows the lost rows on the approval page. The approver still has to read the SQL, because the trial run only shows what happens to the data at that moment.
+
+- For a `SECURITY DEFINER` function, add `SET search_path = ''` and write schema names in full (`public.orders`). Without it, the approval page shows a warning.
+- `CREATE POLICY` is in the safe group. Enabling RLS on a table counts as changing data, because without a policy the app may not be able to read any row.
+- `GRANT` accepts the app's role, `app_runtime`. `GRANT … TO PUBLIC` and other roles are refused.
+
+### Extensions
+
+Write it in the migration and Embra installs the extension before running the file:
+
+```sql
+CREATE EXTENSION IF NOT EXISTS citext;
+```
+
+| Extension | Available |
+|---|---|
+| `citext`, `pg_trgm`, `pgcrypto`, `unaccent`, `uuid-ossp` | Yes |
+| `vector` (pgvector) | Not yet. A migration with `vector` fails in the rehearsal |
+| Others (PostGIS…) | Not yet. If you need one, email hello@embra.cloud with its name |
+
+- `IF NOT EXISTS` is required.
+- Embra installs into the schema `extensions` and sets `search_path` for you, so calling `uuid_generate_v4()` or using the `citext` type works as usual. Don't write `WITH SCHEMA public`, `VERSION` or `CASCADE`.
+- `DROP EXTENSION` isn't needed. Leaving an extension in place doesn't affect the app.
 
 ## When something goes wrong
 

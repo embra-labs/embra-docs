@@ -23,7 +23,7 @@ On the first build with this line, Embra sets up a dedicated Postgres for the en
 | Network | Only the app in the same environment can connect; not exposed to the internet |
 | App permissions | Only **read/write data** (SELECT, INSERT, UPDATE, DELETE), no creating or altering tables. The schema only changes through migrations |
 | Size, RAM | Usage plan: disk billed as measured, RAM billed by real use. Old pool plan: taken from the pool, a new Postgres gets 1.5 GB of disk. It can grow later: [Resizing a database](#resizing-a-database) |
-| Extensions | Not supported yet (`CREATE EXTENSION`) |
+| Extensions | `citext`, `pg_trgm`, `pgcrypto`, `unaccent`, `uuid-ossp`, enabled in a migration. [Extensions](/en/huong-dan/database-va-migration/#extensions) |
 
 :::note
 If you later remove `database = true` from `embra.toml`, the existing database is **not** detached or deleted.

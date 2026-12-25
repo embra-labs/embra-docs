@@ -18,7 +18,7 @@ migrations/
   0003_index_orders_created_at.sql
 ```
 
-- Đặt tên file theo mẫu **`NNNN_ten.sql`**: 4 chữ số, rồi chữ thường, số hoặc `_`. File sai mẫu bị bỏ qua, và build log có ghi tên file đó.
+- Đặt tên file theo mẫu **`NNNN_ten.sql`** (4 chữ số) hoặc **`YYYYMMDDHHMMSS_ten.sql`** (14 chữ số, kiểu Supabase), phần tên gồm chữ thường, số hoặc `_`. Cả thư mục dùng một kiểu. File `.sql` sai tên thì build fail, và lỗi có ghi tên file đó.
 - File chạy theo thứ tự tên. Embra chỉ đọc file nằm ngay trong thư mục, không đọc thư mục con.
 - **Không sửa file đã chạy.** Muốn đổi tiếp thì thêm một file mới có số lớn hơn.
 - Mỗi file chạy trong một transaction, nên đừng viết `BEGIN` hay `COMMIT`.
@@ -28,7 +28,7 @@ migrations/
 
 Prisma lưu migration dạng `prisma/migrations/<thời gian>_<tên>/migration.sql`, mà Embra không đọc được. Bạn bỏ `prisma migrate deploy` khỏi start command (vẫn giữ `prisma generate` lúc build), rồi chọn một trong hai cách:
 
-- **Repo đã có migration Prisma:** copy sang thư mục phẳng và đánh số theo thứ tự. Sau mỗi `prisma migrate dev`, chạy lại rồi commit. File cũ giữ nguyên tên, chỉ thêm file mới.
+- **Repo đã có migration Prisma:** copy sang thư mục phẳng, giữ nguyên số thời gian của Prisma. Sau mỗi `prisma migrate dev`, chạy lại rồi commit.
 - **Viết từng file:** sinh SQL bằng `prisma migrate diff … --script > migrations/0002_ten.sql`, đọc lại rồi commit.
 
 <details>
@@ -36,16 +36,16 @@ Prisma lưu migration dạng `prisma/migrations/<thời gian>_<tên>/migration.s
 
 ```sh
 mkdir -p migrations
-i=0
 for d in prisma/migrations/*/; do
   [ -f "$d/migration.sql" ] || continue
-  i=$((i + 1))
-  name=$(basename "$d" | sed 's/^[0-9]*_//' | tr 'A-Z-' 'a-z_' | tr -cd 'a-z0-9_')
-  cp "$d/migration.sql" "migrations/$(printf '%04d' "$i")_${name:-migration}.sql"
+  name=$(basename "$d" | tr 'A-Z-' 'a-z_' | tr -cd 'a-z0-9_')
+  cp "$d/migration.sql" "migrations/$name.sql"
 done
 ```
 
-`prisma/migrations/20261027120000_init/migration.sql` thành `migrations/0001_init.sql`. Đừng sửa hay xoá migration cũ của Prisma, vì sẽ làm lệch số.
+`prisma/migrations/20261027120000_init/migration.sql` thành `migrations/20261027120000_init.sql`.
+
+Nếu environment đã chạy migration tên 4 chữ số (`0001_init.sql`) thì bạn giữ kiểu 4 chữ số và đánh số tiếp, vì không trộn được hai kiểu và cũng không đổi tên file đã chạy.
 
 </details>
 
@@ -61,9 +61,36 @@ Mỗi plan có migration được **rehearsal trên snapshot** trước khi ch�
 | Đổi hoặc xoá data | `DROP TABLE`, `DROP COLUMN`, đổi tên bảng hoặc cột, `UPDATE`, `DELETE`, `INSERT` | Luôn cần, kể cả staging |
 | Lock bảng lâu | `CREATE INDEX` (không `CONCURRENTLY`), `ALTER COLUMN TYPE`, `SET NOT NULL`, thêm foreign key | Chỉ ở production |
 | Không chạy trong transaction | `CREATE INDEX CONCURRENTLY`: phải là câu lệnh duy nhất trong file | Chỉ ở production |
-| **Chưa hỗ trợ** | function, procedure, trigger, view, `DO`, extension, `CREATE SCHEMA` (trừ `CREATE SCHEMA IF NOT EXISTS public`), `GRANT`/`REVOKE`, `BEGIN`/`COMMIT`, `COPY` | Bị từ chối |
+| Có code chạy trong database | function, procedure, trigger, view, materialized view, khối `DO` | Luôn cần, kể cả staging |
+| **Chưa hỗ trợ** | `CREATE SEQUENCE`, `CREATE DOMAIN`, `CREATE TYPE … AS (…)`, `CREATE SCHEMA` (trừ `CREATE SCHEMA IF NOT EXISTS public`), `COPY`, `BEGIN`/`COMMIT`, function viết bằng ngôn ngữ ngoài `sql` và `plpgsql` | Bị từ chối |
 
 Production **luôn** cần Owner hoặc Admin approve, kể cả khi không có migration. Nếu migration có thể làm mất data thì người duyệt phải gõ thêm `CONFIRM_MIGRATION`.
+
+### Function, trigger, view
+
+Embra chạy thử cả đoạn code này trên snapshot rồi đếm số dòng bị xoá, nên một khối `DO` có `DELETE` bên trong cũng hiện số dòng mất ở trang duyệt. Người duyệt vẫn phải đọc SQL, vì lần chạy thử chỉ cho thấy những gì xảy ra với data lúc đó.
+
+- Function `SECURITY DEFINER` thì nên thêm `SET search_path = ''` và ghi đủ schema (`public.orders`). Thiếu dòng này thì trang duyệt có cảnh báo.
+- `CREATE POLICY` thuộc nhóm an toàn. Bật RLS trên bảng thuộc nhóm đổi data, vì app có thể không đọc được dòng nào nếu thiếu policy.
+- `GRANT` chỉ nhận role của app là `app_runtime`. `GRANT … TO PUBLIC` hay role khác thì bị từ chối.
+
+### Extension
+
+Viết thẳng vào migration, Embra cài giúp trước khi chạy file:
+
+```sql
+CREATE EXTENSION IF NOT EXISTS citext;
+```
+
+| Extension | Dùng được |
+|---|---|
+| `citext`, `pg_trgm`, `pgcrypto`, `unaccent`, `uuid-ossp` | Có |
+| `vector` (pgvector) | Chưa. Migration có `vector` sẽ fail ở bước rehearsal |
+| Extension khác (PostGIS…) | Chưa. Cần thì email hello@embra.cloud kèm tên extension |
+
+- Phải có `IF NOT EXISTS`.
+- Embra cài vào schema `extensions` và đã đặt sẵn `search_path`, nên code gọi `uuid_generate_v4()` hay dùng kiểu `citext` như bình thường. Đừng ghi `WITH SCHEMA public`, `VERSION` hay `CASCADE`.
+- Không cần `DROP EXTENSION`. Để nguyên extension không ảnh hưởng gì tới app.
 
 ## Khi có sự cố
 
