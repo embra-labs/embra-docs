@@ -7,7 +7,7 @@ sidebar:
 
 Làm theo thứ tự này: sửa app, deploy schema, import data, rồi trỏ domain. Schema phải lên trước vì Embra chỉ import row data vào bảng đã có. Xong thì app chạy trên Embra với Postgres riêng chứa data cũ, domain trỏ về Embra.
 
-Theo nơi cũ, xem thêm bảng map config và cách lấy dump: [Từ Railway](/chuyen-nha/tu-railway/), [Từ Render](/chuyen-nha/tu-render/), [Từ VPS hoặc Docker Compose](/chuyen-nha/tu-vps-docker-compose/).
+Theo nơi cũ, xem thêm bảng map config và cách lấy dump: [Từ Railway](/chuyen-nha/tu-railway/), [Từ Render](/chuyen-nha/tu-render/), [Từ VPS hoặc Docker Compose](/chuyen-nha/tu-vps-docker-compose/), [Từ Supabase](/chuyen-nha/tu-supabase/).
 
 ## Kiểm những gì cần đổi
 
@@ -43,7 +43,7 @@ Nếu file có những câu sau thì sửa trước:
 |---|---|
 | `CREATE EXTENSION … WITH SCHEMA public` | Đổi thành `WITH SCHEMA extensions`. Xem [extension nào dùng được](/huong-dan/database-va-migration/#extension) |
 | `public.citext`, `public.uuid_generate_v4()`, `public.gin_trgm_ops` | Đổi `public.` thành `extensions.`, vì Embra cài extension vào schema đó |
-| `CREATE DOMAIN`, `CREATE TYPE … AS (…)`, `CREATE SCHEMA` khác `public` và `extensions` | Chưa hỗ trợ. Email hello@embra.cloud kèm câu lệnh |
+| `CREATE DOMAIN`, `CREATE TYPE … AS (…)` | Chưa hỗ trợ. Email hello@embra.cloud kèm câu lệnh |
 
 Còn sót câu nào Embra không nhận thì plan dừng với [`MIGRATION_UNSUPPORTED`](/loi/#migration_unsupported) và chỉ đúng file, đúng câu, lúc đó database chưa bị đụng tới.
 
@@ -90,12 +90,12 @@ Chỉ cần một bảng đích có data (ví dụ một người đăng ký th�
    - Developer: bấm **"Mở trang duyệt"**, gửi trang đó cho Owner hoặc Admin.
 7. Chờ **"Đã nhập … dòng vào … bảng."**, rồi mở app kiểm vài record bạn đã biết trước (mã đơn, tổng tiền), vì đếm số dòng không cho thấy giá trị có đúng không.
 
-Cả lần import chạy trong một transaction, nên nếu lỗi ở bước nào thì database không đổi gì và bạn upload lại sau khi sửa. Trong lúc import, deploy của environment phải chờ.
+Nếu lỗi ở bước nào thì database không đổi gì và bạn upload lại sau khi sửa. Trigger của bạn không chạy cho các dòng import, vì data cũ đã có sẵn kết quả của chúng; import xong trigger chạy lại như trước. Trong lúc import, deploy của environment phải chờ.
 
 | Yêu cầu với file | Chi tiết |
 |---|---|
 | Định dạng | Bắt buộc `--data-only`, SQL thuần (gzip được). File có `CREATE` hay `ALTER`, file tạo bằng `--inserts` hoặc custom format (`-Fc`) đều bị từ chối |
-| Schema, encoding | Chỉ bảng trong schema `public`, UTF8 |
+| Schema, encoding | Chỉ bảng trong schema `public`, UTF8. Database Supabase nhận thêm [tài khoản và chủ file](/chuyen-nha/tu-supabase/#dữ-liệu-đang-có) |
 | Cỡ file | Kể cả sau giải nén, không vượt dung lượng database của gói. File đã upload mà không dùng bị xoá sau 24 giờ |
 | Bảng migration của ORM | `_prisma_migrations`, `knex_migrations`, `schema_migrations`, `django_migrations`… được bỏ qua nếu database Embra không có |
 | Ai thấy nút **"Nhập dữ liệu…"** | Owner, Admin, Developer |

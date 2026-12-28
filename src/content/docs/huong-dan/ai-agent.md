@@ -70,6 +70,8 @@ Không đổi hành vi của app ngoài các điểm trên.
 
 Repo đã có migration Prisma hoặc ORM khác thì thêm: "Chuyển migration sang dạng `migrations/NNNN_ten.sql` theo trang Database và migration."
 
+App đang dùng Supabase thì dùng [prompt ở trang chuyển app Supabase](/chuyen-nha/tu-supabase/#giao-cho-ai-agent), vì cách khai database và migration khác mẫu trên.
+
 ## Kiểm lại trước khi push
 
 Agent có thể sai, nên kiểm nhanh bốn việc này trước khi push:

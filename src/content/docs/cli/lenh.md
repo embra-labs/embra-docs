@@ -71,6 +71,7 @@ Bỏ `--env` được khi thư mục (hoặc thư mục cha trong cùng repo) c�
 | `embra db restore-points` | Khoảng thời gian restore được (PITR) |
 | `embra db restore --to <mốc>` | Restore về một mốc thời gian; chờ Owner hoặc Admin approve rồi mới chuyển. `--dry-run`: chỉ kiểm mốc `--to` có trong khoảng restore được, không gửi gì |
 | `embra db import --env <project>/<env> <file>` | Import data từ file `pg_dump --data-only` (gzip được). Bảng đích phải trống; production: import chỉ làm trên web, rồi chờ Owner hoặc Admin approve. Xem [Chuyển app có sẵn](/huong-dan/chuyen-app-co-san/) |
+| `embra db supabase copy-files --env <project>/<env> --from <url>` | Chép file Storage từ project Supabase cũ. Xem [Chuyển app Supabase](/chuyen-nha/tu-supabase/#dữ-liệu-đang-có) |
 | `embra db undo start` / `run` / `fix` … | Đang tắt: lệnh bị từ chối với token `embra login`. Xem [Undo từng dòng](/huong-dan/undo-tung-dong/) |
 
 ## Secret, log, metrics, size app

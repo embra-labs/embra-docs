@@ -57,12 +57,12 @@ Every plan with migrations is first **rehearsed on a snapshot of your data** bef
 
 | Group | Examples | Needs approval |
 |---|---|---|
-| Safe | `CREATE TABLE`, nullable `ADD COLUMN`, `DROP INDEX`, `CREATE TYPE … AS ENUM`, `CREATE SEQUENCE` | Production only |
+| Safe | `CREATE TABLE`, nullable `ADD COLUMN`, `DROP INDEX`, `CREATE TYPE … AS ENUM`, `CREATE SEQUENCE`, `CREATE SCHEMA` | Production only |
 | Changes or deletes data | `DROP TABLE`, `DROP COLUMN`, renaming a table or column, resetting or renaming a sequence, `UPDATE`, `DELETE`, `INSERT` | Always, staging included |
 | Locks a table for long | `CREATE INDEX` (without `CONCURRENTLY`), `ALTER COLUMN TYPE`, `SET NOT NULL`, adding a foreign key | Production only |
 | Cannot run in a transaction | `CREATE INDEX CONCURRENTLY`: must be the only statement in its file | Production only |
 | Code that runs in the database | functions, procedures, triggers, views, materialized views, `DO` blocks | Always, staging included |
-| **Not supported yet** | `CREATE TEMP SEQUENCE`, `CREATE DOMAIN`, `CREATE TYPE … AS (…)`, `CREATE SCHEMA` (except `CREATE SCHEMA IF NOT EXISTS public`), `COPY`, `BEGIN`/`COMMIT`, functions in languages other than `sql` and `plpgsql` | Refused |
+| **Not supported yet** | `CREATE TEMP SEQUENCE`, `CREATE DOMAIN`, `CREATE TYPE … AS (…)`, `CREATE SCHEMA … AUTHORIZATION`, `COPY`, `BEGIN`/`COMMIT`, functions in languages other than `sql` and `plpgsql` | Refused |
 
 Production **always** needs an Owner or Admin to approve, even when there is no migration. If a migration may lose data, the approver must also type `CONFIRM_MIGRATION`.
 
@@ -72,7 +72,7 @@ Embra runs this code on the snapshot too and counts the rows it deletes, so a `D
 
 - For a `SECURITY DEFINER` function, add `SET search_path = ''` and write schema names in full (`public.orders`). Without it, the approval page shows a warning.
 - `CREATE POLICY` is in the safe group. Enabling RLS on a table counts as changing data, because without a policy the app may not be able to read any row.
-- `GRANT` accepts the app's role, `app_runtime`. `GRANT … TO PUBLIC` and other roles are refused.
+- `GRANT` accepts the app's role, `app_runtime`, plus `anon`, `authenticated` and `service_role` on a [Supabase database](/en/chuyen-nha/tu-supabase/). `GRANT … TO PUBLIC` and other roles are refused.
 
 ### Extensions
 

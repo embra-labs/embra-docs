@@ -57,12 +57,12 @@ Mỗi plan có migration được **rehearsal trên snapshot** trước khi ch�
 
 | Nhóm | Ví dụ | Cần approve |
 |---|---|---|
-| An toàn | `CREATE TABLE`, `ADD COLUMN` cho phép null, `DROP INDEX`, `CREATE TYPE … AS ENUM`, `CREATE SEQUENCE` | Chỉ ở production |
+| An toàn | `CREATE TABLE`, `ADD COLUMN` cho phép null, `DROP INDEX`, `CREATE TYPE … AS ENUM`, `CREATE SEQUENCE`, `CREATE SCHEMA` | Chỉ ở production |
 | Đổi hoặc xoá data | `DROP TABLE`, `DROP COLUMN`, đổi tên bảng hoặc cột, reset hoặc đổi tên sequence, `UPDATE`, `DELETE`, `INSERT` | Luôn cần, kể cả staging |
 | Lock bảng lâu | `CREATE INDEX` (không `CONCURRENTLY`), `ALTER COLUMN TYPE`, `SET NOT NULL`, thêm foreign key | Chỉ ở production |
 | Không chạy trong transaction | `CREATE INDEX CONCURRENTLY`: phải là câu lệnh duy nhất trong file | Chỉ ở production |
 | Có code chạy trong database | function, procedure, trigger, view, materialized view, khối `DO` | Luôn cần, kể cả staging |
-| **Chưa hỗ trợ** | `CREATE TEMP SEQUENCE`, `CREATE DOMAIN`, `CREATE TYPE … AS (…)`, `CREATE SCHEMA` (trừ `CREATE SCHEMA IF NOT EXISTS public`), `COPY`, `BEGIN`/`COMMIT`, function viết bằng ngôn ngữ ngoài `sql` và `plpgsql` | Bị từ chối |
+| **Chưa hỗ trợ** | `CREATE TEMP SEQUENCE`, `CREATE DOMAIN`, `CREATE TYPE … AS (…)`, `CREATE SCHEMA … AUTHORIZATION`, `COPY`, `BEGIN`/`COMMIT`, function viết bằng ngôn ngữ ngoài `sql` và `plpgsql` | Bị từ chối |
 
 Production **luôn** cần Owner hoặc Admin approve, kể cả khi không có migration. Nếu migration có thể làm mất data thì người duyệt phải gõ thêm `CONFIRM_MIGRATION`.
 
@@ -72,7 +72,7 @@ Embra chạy thử cả đoạn code này trên snapshot rồi đếm số dòng
 
 - Function `SECURITY DEFINER` thì nên thêm `SET search_path = ''` và ghi đủ schema (`public.orders`). Thiếu dòng này thì trang duyệt có cảnh báo.
 - `CREATE POLICY` thuộc nhóm an toàn. Bật RLS trên bảng thuộc nhóm đổi data, vì app có thể không đọc được dòng nào nếu thiếu policy.
-- `GRANT` chỉ nhận role của app là `app_runtime`. `GRANT … TO PUBLIC` hay role khác thì bị từ chối.
+- `GRANT` chỉ nhận role của app là `app_runtime`, thêm `anon`, `authenticated`, `service_role` với [database Supabase](/chuyen-nha/tu-supabase/). `GRANT … TO PUBLIC` hay role khác thì bị từ chối.
 
 ### Extension
 
