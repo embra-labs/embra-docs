@@ -21,6 +21,8 @@ Embra runs Supabase Auth, REST, Storage and Realtime next to the environment's P
 | Extensions | Only [these](/en/huong-dan/database-va-migration/#extensions) |
 | Users and files you already have on Supabase | Yes, see [below](#existing-data). Each user signs in again once |
 
+The five Supabase services use about 430 MiB of RAM even when nobody opens the app (measured on 28/12/2026), billed like [your app's RAM](/en/huong-dan/goi-gioi-han-va-hoa-don/#prices): about 109.000đ more per month.
+
 The workspace must be on trial or on usage-based billing. PR previews and database forks don't work with this kind of database yet.
 
 ## Change the repo
