@@ -25,6 +25,31 @@ Năm service của Supabase dùng khoảng 430 MiB RAM ngay cả khi không ai m
 
 Workspace phải đang dùng thử hoặc trả tiền theo usage. Preview theo PR và fork database chưa chạy với loại database này.
 
+## Giao cho AI agent
+
+Claude Code, Cursor hay Antigravity làm được phần soát và sửa repo. Mở repo rồi dán:
+
+```text
+Chuyển app này từ Supabase Cloud sang Embra theo https://docs.embra.cloud/chuyen-nha/tu-supabase.md.
+Làm trên nhánh mới `chuyen-embra`, không push vào main, không đổi gì trên project Supabase đang chạy.
+1. Đối chiếu app với bảng "Kiểm trước khi chuyển". App dùng phần chưa có thì liệt kê kèm file:dòng, đừng tự viết lại.
+2. Kiểm supabase/migrations/ có đủ để dựng lại mọi bảng, policy, function không. Thiếu thì báo tôi.
+3. Làm mục "Sửa repo" và "Tạo secret cho Auth". Chỉ liệt kê tên secret, không ghi giá trị.
+4. Chạy build và test, rồi tóm tắt đã sửa gì và còn vướng gì.
+Dừng ở đó. Lấy key, nhập dữ liệu và đổi domain tôi tự làm.
+```
+
+Bạn chạy thêm câu này trong **SQL Editor** của Supabase để biết phải chuyển bao nhiêu. Câu này chỉ đọc:
+
+```sql
+select 'database' as muc, pg_size_pretty(pg_database_size(current_database())) as gia_tri
+union all select 'user', count(*)::text from auth.users
+union all select 'login: ' || provider, count(*)::text from auth.identities group by provider
+union all select 'file: ' || bucket_id, count(*) || ', ' || coalesce(pg_size_pretty(sum((metadata->>'size')::bigint)), '0') from storage.objects group by bucket_id
+union all select 'file > 32 MB', count(*)::text from storage.objects where (metadata->>'size')::bigint > 33554432
+union all select 'extension', string_agg(extname, ', ' order by extname) from pg_extension;
+```
+
 ## Sửa repo
 
 1. Thêm vào `embra.toml`:
@@ -120,7 +145,7 @@ Deploy xong là bạn có database trống với đủ bảng. Tài khoản, d�
    Lệnh tạo bucket còn thiếu và giữ nguyên bucket đã có. File trên 32 MB không chép được, lệnh liệt kê ra.
 
 2. Dừng ghi ở app cũ (bật trang bảo trì). Chạy lại lệnh ở bước 1, lần này nó chỉ chép file mới hoặc vừa đổi.
-3. Lấy connection string của project cũ ở nút **Connect** trên Supabase, rồi dump dữ liệu, tài khoản và danh sách chủ file:
+3. Lấy connection string của project cũ ở nút **Connect** trên Supabase (chọn **Session pooler** nếu mạng của bạn không có IPv6), rồi dump dữ liệu, tài khoản và danh sách chủ file:
 
    ```sh
    pg_dump --data-only --no-owner --no-acl \

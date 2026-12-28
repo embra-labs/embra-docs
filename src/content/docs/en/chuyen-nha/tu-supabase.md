@@ -25,6 +25,31 @@ The five Supabase services use about 430 MiB of RAM even when nobody opens the a
 
 The workspace must be on trial or on usage-based billing. PR previews and database forks don't work with this kind of database yet.
 
+## Hand it to an AI agent
+
+Claude Code, Cursor or Antigravity can check and change the repo. Open the repo and paste:
+
+```text
+Move this app from Supabase Cloud to Embra following https://docs.embra.cloud/en/chuyen-nha/tu-supabase.md.
+Work on a new branch `move-to-embra`; don't push to main and don't change anything in the running Supabase project.
+1. Compare the app with the table "Check before you move". If it uses something that isn't there yet, list it with file:line; don't rewrite it.
+2. Check that supabase/migrations/ can rebuild every table, policy and function. Tell me what is missing.
+3. Do "Change the repo" and "Create secrets for Auth". List secret names only, never values.
+4. Run the build and tests, then summarise what you changed and what still blocks the move.
+Stop there. I will get the keys, import the data and switch the domain myself.
+```
+
+Run this in Supabase's **SQL Editor** to see how much there is to move. It only reads:
+
+```sql
+select 'database' as muc, pg_size_pretty(pg_database_size(current_database())) as gia_tri
+union all select 'user', count(*)::text from auth.users
+union all select 'login: ' || provider, count(*)::text from auth.identities group by provider
+union all select 'file: ' || bucket_id, count(*) || ', ' || coalesce(pg_size_pretty(sum((metadata->>'size')::bigint)), '0') from storage.objects group by bucket_id
+union all select 'file > 32 MB', count(*)::text from storage.objects where (metadata->>'size')::bigint > 33554432
+union all select 'extension', string_agg(extname, ', ' order by extname) from pg_extension;
+```
+
 ## Change the repo
 
 1. Add to `embra.toml`:
@@ -120,7 +145,7 @@ After the deploy you have an empty database with all its tables. Accounts, data 
    The command creates missing buckets and leaves existing ones as they are. It can't copy files above 32 MB and lists them.
 
 2. Stop writes on the old app (turn on a maintenance page). Run the command from step 1 again; this time it only copies files that are new or just changed.
-3. Get the old project's connection string from the **Connect** button on Supabase, then dump the data, the accounts and the list of file owners:
+3. Get the old project's connection string from the **Connect** button on Supabase (pick **Session pooler** if your network has no IPv6), then dump the data, the accounts and the list of file owners:
 
    ```sh
    pg_dump --data-only --no-owner --no-acl \

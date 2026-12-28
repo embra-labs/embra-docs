@@ -70,6 +70,8 @@ Don't change the app's behaviour beyond these points.
 
 If the repo already has Prisma or other ORM migrations, add: "Convert the migrations to `migrations/NNNN_name.sql` following the Database and migrations page."
 
+For an app that uses Supabase, take [the prompt on the Supabase page](/en/chuyen-nha/tu-supabase/#hand-it-to-an-ai-agent): its database and migrations are set up differently.
+
 ## Check before you push
 
 Agents make mistakes, so run these four quick checks before pushing:
