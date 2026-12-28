@@ -21,6 +21,10 @@ Embra chạy Auth, REST, Storage và Realtime của Supabase ngay cạnh Postgre
 | Extension | Chỉ các [extension này](/huong-dan/database-va-migration/#extension) |
 | User và file đang có trên Supabase | Chuyển được, xem [bên dưới](#dữ-liệu-đang-có). Mỗi user đăng nhập lại một lần |
 
+:::note[Lệnh CLI]
+CLI v0.1.5 chưa có `embra db supabase`, `embra db supabase copy-files` và `embra logs --service`. Địa chỉ API, key và log xem được trên console. Chép file thì cần bản CLI mới hơn, nên app có file người dùng thì email hello@embra.cloud trước khi chuyển.
+:::
+
 Năm service của Supabase dùng khoảng 430 MiB RAM ngay cả khi không ai mở app (đo ngày 28/12/2026), và tính tiền như [RAM của app](/huong-dan/goi-gioi-han-va-hoa-don/#giá): thêm khoảng 109.000đ mỗi tháng.
 
 Workspace phải đang dùng thử hoặc trả tiền theo usage. Preview theo PR và fork database chưa chạy với loại database này.
