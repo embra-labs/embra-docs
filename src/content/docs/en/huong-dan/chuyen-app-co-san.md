@@ -90,12 +90,12 @@ If even one target table has data (for example one test sign-up), the import is 
    - Developer: click **"Mở trang duyệt"** (open approval page) and send that page to an Owner or Admin.
 7. Wait for **"Đã nhập … dòng vào … bảng."** (imported … rows into … tables), then open the app and check a few records you already know (an order number, a total), because a row count doesn't show whether the values are right.
 
-The whole import runs in one transaction, so if any step fails the database is left unchanged and you upload again after fixing it. Deploys of the environment wait while the import runs.
+If any step fails the database is left unchanged and you upload again after fixing it. Your triggers do not run for imported rows, because the old data already holds what they wrote; after the import they work as before. Deploys of the environment wait while the import runs.
 
 | File requirement | Detail |
 |---|---|
 | Format | `--data-only` is required, plain SQL (gzip allowed). Files with `CREATE` or `ALTER`, files made with `--inserts` and the custom format (`-Fc`) are refused |
-| Schema, encoding | Only tables in the `public` schema, UTF8 |
+| Schema, encoding | Only tables in the `public` schema, UTF8. A Supabase database also takes [accounts and file owners](/en/chuyen-nha/tu-supabase/#existing-data) |
 | Size | Also after decompression, no larger than your plan's database storage. An uploaded file that is not used is deleted after 24 hours |
 | ORM migration tables | `_prisma_migrations`, `knex_migrations`, `schema_migrations`, `django_migrations`… are skipped when Embra's database doesn't have them |
 | Who sees **"Nhập dữ liệu…"** | Owners, Admins, Developers |

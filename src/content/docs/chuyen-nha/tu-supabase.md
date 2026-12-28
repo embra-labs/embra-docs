@@ -19,7 +19,7 @@ Embra chạy Auth, REST, Storage và Realtime của Supabase ngay cạnh Postgre
 | Đăng nhập bằng SMS, passkey, web3, Auth hook, third-party auth | Chưa có. Đang bật trong `config.toml` thì build fail |
 | GraphQL, Vault, Studio | Chưa có |
 | Extension | Chỉ các [extension này](/huong-dan/database-va-migration/#extension) |
-| User và file đang có trên Supabase | Chưa tự chuyển được, xem [bên dưới](#dữ-liệu-đang-có) |
+| User và file đang có trên Supabase | Chuyển được, xem [bên dưới](#dữ-liệu-đang-có). Mỗi user đăng nhập lại một lần |
 
 Workspace phải đang dùng thử hoặc trả tiền theo usage. Preview theo PR và fork database chưa chạy với loại database này.
 
@@ -105,9 +105,34 @@ embra db supabase --env <project>/<env>
 
 ## Dữ liệu đang có
 
-Deploy xong là bạn có database trống với đủ bảng. [Nhập dữ liệu](/huong-dan/chuyen-app-co-san/#nhập-dữ-liệu-postgres) hiện chỉ nhận bảng trong schema `public`, còn user nằm ở `auth.users` và file nằm ở Storage thì chưa nhận. Bảng nào có foreign key tới `auth.users` cũng chưa nhập được, vì user chưa có ở đó.
+Deploy xong là bạn có database trống với đủ bảng. Tài khoản, dữ liệu và file chuyển sang sau, theo thứ tự dưới đây. Làm thử một lượt trên staging trước, vì lượt đó cho bạn biết app phải ngừng ghi bao lâu.
 
-App đang có người dùng thật thì email hello@embra.cloud trước khi chuyển, kèm dung lượng database, số user và các cách đăng nhập app đang dùng. Đừng tắt project Supabase cũ.
+1. Chép file, app cũ vẫn chạy bình thường. File đi qua máy bạn, key của project cũ không gửi cho Embra:
+
+   ```sh
+   export SUPABASE_SERVICE_ROLE_KEY="<service_role key của project cũ>"
+   export EMBRA_SERVICE_ROLE_KEY="<Service role key trên console Embra>"
+   embra db supabase copy-files --env <project>/<env> --from https://<ref>.supabase.co
+   ```
+
+   Lệnh tạo bucket còn thiếu và giữ nguyên bucket đã có. File trên 32 MB không chép được, lệnh liệt kê ra.
+
+2. Dừng ghi ở app cũ (bật trang bảo trì). Chạy lại lệnh ở bước 1, lần này nó chỉ chép file mới hoặc vừa đổi.
+3. Lấy connection string của project cũ ở nút **Connect** trên Supabase, rồi dump dữ liệu, tài khoản và danh sách chủ file:
+
+   ```sh
+   pg_dump --data-only --no-owner --no-acl \
+     -t 'public.*' -t auth.users -t auth.identities -t auth.mfa_factors -t storage.objects \
+     -d "<DATABASE_URL>" | gzip > data.sql.gz
+   ```
+
+4. Trên environment mới, xoá các tài khoản đã đăng ký thử. `auth.users` còn dòng nào thì Embra từ chối nhập.
+5. Nhập file như [các bước này](/huong-dan/chuyen-app-co-san/#nhập-dữ-liệu-postgres). Production cần Owner hoặc Admin approve.
+6. Đăng nhập bằng một tài khoản cũ, mở một file của tài khoản đó, rồi mới đổi domain.
+
+User đăng nhập lại một lần, vẫn bằng email và mật khẩu cũ. User ID giữ nguyên. Ai đã bật TOTP thì dùng tiếp mã trong app cũ.
+
+Nhập lỗi giữa chừng thì Embra xoá các tài khoản vừa nhập, bạn sửa file rồi nhập lại. Giữ project Supabase cũ tới khi app mới chạy ổn.
 
 ## Lỗi hay gặp
 

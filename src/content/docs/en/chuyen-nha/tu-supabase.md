@@ -19,7 +19,7 @@ Embra runs Supabase Auth, REST, Storage and Realtime next to the environment's P
 | SMS sign-in, passkeys, web3, Auth hooks, third-party auth | Not yet. The build fails if one is on in `config.toml` |
 | GraphQL, Vault, Studio | Not yet |
 | Extensions | Only [these](/en/huong-dan/database-va-migration/#extensions) |
-| Users and files you already have on Supabase | No self-service move yet, see [below](#existing-data) |
+| Users and files you already have on Supabase | Yes, see [below](#existing-data). Each user signs in again once |
 
 The workspace must be on trial or on usage-based billing. PR previews and database forks don't work with this kind of database yet.
 
@@ -105,9 +105,34 @@ embra db supabase --env <project>/<env>
 
 ## Existing data
 
-After the deploy you have an empty database with all its tables. [Data import](/en/huong-dan/chuyen-app-co-san/#import-your-postgres-data) takes tables in the `public` schema only; users live in `auth.users` and files live in Storage, and neither can be imported yet. Tables with a foreign key to `auth.users` can't be imported either, because the users aren't there.
+After the deploy you have an empty database with all its tables. Accounts, data and files move afterwards, in the order below. Do a full run on staging first, because that tells you how long the app has to stop writing.
 
-If the app has real users, email hello@embra.cloud before you move, with the database size, the number of users and the sign-in methods the app uses. Don't shut down the old Supabase project.
+1. Copy the files while the old app keeps running. They pass through your machine, and the old project's key is never sent to Embra:
+
+   ```sh
+   export SUPABASE_SERVICE_ROLE_KEY="<service_role key of the old project>"
+   export EMBRA_SERVICE_ROLE_KEY="<Service role key from the Embra console>"
+   embra db supabase copy-files --env <project>/<env> --from https://<ref>.supabase.co
+   ```
+
+   The command creates missing buckets and leaves existing ones as they are. It can't copy files above 32 MB and lists them.
+
+2. Stop writes on the old app (turn on a maintenance page). Run the command from step 1 again; this time it only copies files that are new or just changed.
+3. Get the old project's connection string from the **Connect** button on Supabase, then dump the data, the accounts and the list of file owners:
+
+   ```sh
+   pg_dump --data-only --no-owner --no-acl \
+     -t 'public.*' -t auth.users -t auth.identities -t auth.mfa_factors -t storage.objects \
+     -d "<DATABASE_URL>" | gzip > data.sql.gz
+   ```
+
+4. Delete the accounts you signed up for testing on the new environment. Embra refuses the import while `auth.users` has any row.
+5. Import the file with [these steps](/en/huong-dan/chuyen-app-co-san/#import-your-postgres-data). Production needs approval from an Owner or Admin.
+6. Sign in with an old account, open one of its files, and only then switch the domain.
+
+Users sign in again once, with the same email and password. User IDs stay the same. Anyone who turned on TOTP keeps using the code in their authenticator app.
+
+If the import fails halfway, Embra removes the accounts it just added, and you fix the file and import again. Keep the old Supabase project until the new app runs well.
 
 ## Common errors
 

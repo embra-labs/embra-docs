@@ -71,6 +71,7 @@ You can omit `--env` when the directory (or a parent inside the same repo) has `
 | `embra db restore-points` | The time range you can restore to (PITR) |
 | `embra db restore --to <time>` | Restore to a point in time; switches only after an Owner or Admin approves. `--dry-run`: only checks that `--to` is inside the restorable range, sends nothing |
 | `embra db import --env <project>/<env> <file>` | Import data from a `pg_dump --data-only` file (gzip allowed). Target tables must be empty; production: the import is web only, then waits for an Owner or Admin to approve. See [Move an existing app](/en/huong-dan/chuyen-app-co-san/) |
+| `embra db supabase copy-files --env <project>/<env> --from <url>` | Copy Storage files from an old Supabase project. See [Move a Supabase app](/en/chuyen-nha/tu-supabase/#existing-data) |
 | `embra db undo start` / `run` / `fix` … | Turned off: the command is refused with an `embra login` token. See [Row-level undo](/en/huong-dan/undo-tung-dong/) |
 
 ## Secrets, logs, metrics, app size

@@ -90,12 +90,12 @@ Chỉ cần một bảng đích có data (ví dụ một người đăng ký th�
    - Developer: bấm **"Mở trang duyệt"**, gửi trang đó cho Owner hoặc Admin.
 7. Chờ **"Đã nhập … dòng vào … bảng."**, rồi mở app kiểm vài record bạn đã biết trước (mã đơn, tổng tiền), vì đếm số dòng không cho thấy giá trị có đúng không.
 
-Cả lần import chạy trong một transaction, nên nếu lỗi ở bước nào thì database không đổi gì và bạn upload lại sau khi sửa. Trong lúc import, deploy của environment phải chờ.
+Nếu lỗi ở bước nào thì database không đổi gì và bạn upload lại sau khi sửa. Trigger của bạn không chạy cho các dòng import, vì data cũ đã có sẵn kết quả của chúng; import xong trigger chạy lại như trước. Trong lúc import, deploy của environment phải chờ.
 
 | Yêu cầu với file | Chi tiết |
 |---|---|
 | Định dạng | Bắt buộc `--data-only`, SQL thuần (gzip được). File có `CREATE` hay `ALTER`, file tạo bằng `--inserts` hoặc custom format (`-Fc`) đều bị từ chối |
-| Schema, encoding | Chỉ bảng trong schema `public`, UTF8 |
+| Schema, encoding | Chỉ bảng trong schema `public`, UTF8. Database Supabase nhận thêm [tài khoản và chủ file](/chuyen-nha/tu-supabase/#dữ-liệu-đang-có) |
 | Cỡ file | Kể cả sau giải nén, không vượt dung lượng database của gói. File đã upload mà không dùng bị xoá sau 24 giờ |
 | Bảng migration của ORM | `_prisma_migrations`, `knex_migrations`, `schema_migrations`, `django_migrations`… được bỏ qua nếu database Embra không có |
 | Ai thấy nút **"Nhập dữ liệu…"** | Owner, Admin, Developer |
