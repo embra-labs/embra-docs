@@ -1,0 +1,129 @@
+---
+title: Chuyển app Supabase sang Embra
+description: Deploy repo có thư mục supabase/ lên Embra cùng Auth, REST, Storage và Realtime; đổi địa chỉ API và key; phần nào của Supabase chưa chạy được.
+sidebar:
+  order: 4
+---
+
+Embra chạy Auth, REST, Storage và Realtime của Supabase ngay cạnh Postgres của environment. App vẫn dùng `supabase-js` như cũ, bạn chỉ đổi địa chỉ API và key.
+
+## Kiểm trước khi chuyển
+
+| Phần của Supabase | Trên Embra |
+|---|---|
+| Postgres, RLS, function, trigger | Có. File trong `supabase/migrations/` đi qua [migration gate](/huong-dan/database-va-migration/#embra-kiểm-migration-thế-nào) |
+| Auth | Email và mật khẩu, 20 nhà cung cấp OAuth (Google, GitHub, Facebook, Apple, Discord…), MFA bằng TOTP |
+| Storage | Có. Mỗi file tối đa 32 MB. Ảnh trả về nguyên kích thước, chưa có image transformation |
+| Realtime | Có `postgres_changes`, Broadcast, Presence |
+| Edge Functions | Chưa có. Repo có `supabase/functions/<tên>/` thì build fail. Chuyển code đó vào server của app rồi xoá thư mục |
+| Đăng nhập bằng SMS, passkey, web3, Auth hook, third-party auth | Chưa có. Đang bật trong `config.toml` thì build fail |
+| GraphQL, Vault, Studio | Chưa có |
+| Extension | Chỉ các [extension này](/huong-dan/database-va-migration/#extension) |
+| User và file đang có trên Supabase | Chưa tự chuyển được, xem [bên dưới](#dữ-liệu-đang-có) |
+
+Workspace phải đang dùng thử hoặc trả tiền theo usage. Preview theo PR và fork database chưa chạy với loại database này.
+
+## Sửa repo
+
+1. Thêm vào `embra.toml`:
+
+   ```toml
+   [deploy]
+   database = "supabase"
+   ```
+
+   Thiếu dòng này thì Embra không dựng Supabase, kể cả khi repo có thư mục `supabase/`. Nhiều app vẫn dùng project ở Supabase Cloud, nên Embra không tự đoán.
+
+2. Giữ nguyên `supabase/migrations/` và `supabase/config.toml`. Embra đọc migration từ đó, bạn không cần chép sang `migrations/`. `supabase/seed.sql` không chạy.
+
+3. Tìm chỗ code ghi thẳng `https://….supabase.co` hoặc anon key, rồi đổi sang đọc env var:
+
+   ```js
+   createClient(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_ANON_KEY)
+   ```
+
+   Embra đặt sẵn các biến này lúc build và lúc chạy, nên bạn không phải tạo secret cho chúng.
+
+| Biến Embra đặt sẵn | Lúc build | Lúc chạy |
+|---|---|---|
+| `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_PUBLISHABLE_KEY` | Có | Có |
+| Ba tên trên với tiền tố `VITE_`, `NEXT_PUBLIC_`, `PUBLIC_`, `NUXT_PUBLIC_`, `REACT_APP_` | Có | Có |
+| `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_SECRET_KEY`, `SUPABASE_JWKS_URL` | Không | Có |
+
+:::caution[Bỏ giá trị của project cũ]
+Biến bạn tự đặt được giữ nguyên. Nếu Secrets hoặc `[build] env` còn `VITE_SUPABASE_URL` của project cũ thì app vẫn gọi về project đó.
+:::
+
+<details>
+<summary>App build bằng Dockerfile</summary>
+
+Biến lúc build chỉ vào được lệnh `RUN` khi bạn khai `ARG` trước lệnh build:
+
+```dockerfile
+ARG VITE_SUPABASE_URL
+ARG VITE_SUPABASE_ANON_KEY
+RUN npm run build
+```
+
+</details>
+
+## Tạo secret cho Auth
+
+Mật khẩu SMTP, client secret của Google và captcha secret không được ghi thẳng trong `config.toml`. Viết `env(TÊN)`, rồi tạo secret cùng tên ở **Cài đặt → Secrets**:
+
+```toml
+[auth.external.google]
+enabled = true
+client_id = "1234.apps.googleusercontent.com"
+secret = "env(GOOGLE_SECRET)"
+```
+
+Thiếu secret nào thì build fail và nêu đúng tên secret đó. Embra không đọc file `.env` trong repo.
+
+App gửi mail xác nhận (`enable_confirmations = true`) thì phải khai `[auth.email.smtp]`, vì Embra không có server mail dùng chung như Supabase Cloud. Chưa có SMTP thì mail quên mật khẩu cũng không gửi được.
+
+## Deploy
+
+1. Tạo app theo [Deploy từ GitHub](/huong-dan/deploy-tu-github/). Lần build đầu, Embra tạo luôn Postgres và năm service của Supabase.
+2. Đọc plan rồi approve. Migration của Supabase thường có function và trigger, nên environment nào cũng cần Owner hoặc Admin approve.
+3. Mở **Kiến trúc**, bấm ô **supabase**. Cả năm service hiện **"Đang chạy"** là xong.
+4. Lấy **"Địa chỉ API"** ở đó. Có đăng nhập Google hay nhà cung cấp khác thì thêm địa chỉ này vào danh sách redirect URI ở phía họ:
+
+   ```txt
+   https://<địa-chỉ-api>/auth/v1/callback
+   ```
+
+5. Thử một vòng trên app: đăng ký, đăng nhập, upload một file, rồi mở hai tab để xem Realtime.
+
+App điện thoại và máy dev không nhận biến của Embra, nên bạn chép **"Địa chỉ API"** và **"Anon key"** vào config của chúng. Dùng CLI thì lấy bằng lệnh này:
+
+```sh
+embra db supabase --env <project>/<env>
+```
+
+**"Service role key"** bỏ qua RLS, chỉ dùng ở server. Của production thì chỉ xem được trên console.
+
+## Dữ liệu đang có
+
+Deploy xong là bạn có database trống với đủ bảng. [Nhập dữ liệu](/huong-dan/chuyen-app-co-san/#nhập-dữ-liệu-postgres) hiện chỉ nhận bảng trong schema `public`, còn user nằm ở `auth.users` và file nằm ở Storage thì chưa nhận. Bảng nào có foreign key tới `auth.users` cũng chưa nhập được, vì user chưa có ở đó.
+
+App đang có người dùng thật thì email hello@embra.cloud trước khi chuyển, kèm dung lượng database, số user và các cách đăng nhập app đang dùng. Đừng tắt project Supabase cũ.
+
+## Lỗi hay gặp
+
+| Bạn thấy | Cách sửa |
+|---|---|
+| `repo có Edge Functions trong supabase/functions` | Chuyển code vào server của app, xoá thư mục `supabase/functions/` |
+| `supabase/config.toml: … đang bật nhưng Embra chưa hỗ trợ` | Tắt mục đó trong `config.toml` |
+| `supabase/config.toml dùng env() với secret chưa có trên environment` | Tạo secret có tên trong câu lỗi rồi build lại |
+| `auth.email.enable_confirmations đang bật nhưng chưa có [auth.email.smtp]` | Khai SMTP, hoặc đặt `enable_confirmations = false` |
+| App vẫn hiện dữ liệu của project cũ | Tìm địa chỉ `supabase.co` còn trong code, Secrets và `[build] env` |
+| Migration bị từ chối với [`MIGRATION_UNSUPPORTED`](/loi/#migration_unsupported) | Hay gặp là `CREATE PUBLICATION` (Embra có sẵn `supabase_realtime`), `GRANT … TO PUBLIC` và extension chưa có. Xoá hoặc sửa câu đó |
+
+Mục trong `config.toml` không có tác dụng trên Embra thì được liệt kê trong build log, build vẫn chạy tiếp.
+
+## Xem thêm
+
+- [Chuyển app có sẵn sang Embra](/huong-dan/chuyen-app-co-san/)
+- [Database và migration](/huong-dan/database-va-migration/)
+- [Secret](/huong-dan/secret/)

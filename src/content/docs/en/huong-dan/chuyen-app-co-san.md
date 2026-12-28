@@ -7,7 +7,7 @@ sidebar:
 
 Follow this order: adapt the app, deploy the schema, import the data, then point the domain. The schema comes first because Embra only imports row data into tables that already exist. When you're done, the app runs on Embra with its own Postgres holding your existing data, and your domain points to Embra.
 
-Per old host, see the config mapping and how to get the dump: [From Railway](/en/chuyen-nha/tu-railway/), [From Render](/en/chuyen-nha/tu-render/), [From a VPS or Docker Compose](/en/chuyen-nha/tu-vps-docker-compose/).
+Per old host, see the config mapping and how to get the dump: [From Railway](/en/chuyen-nha/tu-railway/), [From Render](/en/chuyen-nha/tu-render/), [From a VPS or Docker Compose](/en/chuyen-nha/tu-vps-docker-compose/), [From Supabase](/en/chuyen-nha/tu-supabase/).
 
 ## Check what needs to change
 
@@ -43,7 +43,7 @@ If the file has any of these, edit them first:
 |---|---|
 | `CREATE EXTENSION … WITH SCHEMA public` | Change it to `WITH SCHEMA extensions`. See [which extensions work](/en/huong-dan/database-va-migration/#extensions) |
 | `public.citext`, `public.uuid_generate_v4()`, `public.gin_trgm_ops` | Change `public.` to `extensions.`, because Embra installs extensions in that schema |
-| `CREATE DOMAIN`, `CREATE TYPE … AS (…)`, `CREATE SCHEMA` other than `public` and `extensions` | Not supported yet. Email hello@embra.cloud with the statement |
+| `CREATE DOMAIN`, `CREATE TYPE … AS (…)` | Not supported yet. Email hello@embra.cloud with the statement |
 
 If a statement Embra doesn't accept is left in, the plan stops with [`MIGRATION_UNSUPPORTED`](/en/loi/#migration_unsupported) and names the file and statement; the database hasn't been touched.
 

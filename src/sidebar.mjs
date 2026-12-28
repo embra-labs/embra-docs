@@ -26,6 +26,7 @@ export const sidebar = [
 			'chuyen-nha/tu-railway',
 			'chuyen-nha/tu-render',
 			'chuyen-nha/tu-vps-docker-compose',
+			'chuyen-nha/tu-supabase',
 			'huong-dan/ai-agent',
 			'huong-dan/mcp',
 			'huong-dan/ket-noi-app',

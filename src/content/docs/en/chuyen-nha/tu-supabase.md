@@ -1,0 +1,129 @@
+---
+title: Move a Supabase app to Embra
+description: Deploy a repo with a supabase/ directory to Embra with Auth, REST, Storage and Realtime; change the API address and keys; which parts of Supabase don't run yet.
+sidebar:
+  order: 4
+---
+
+Embra runs Supabase Auth, REST, Storage and Realtime next to the environment's Postgres. The app keeps using `supabase-js`; you only change the API address and the keys.
+
+## Check before you move
+
+| Part of Supabase | On Embra |
+|---|---|
+| Postgres, RLS, functions, triggers | Yes. Files in `supabase/migrations/` go through the [migration gate](/en/huong-dan/database-va-migration/#how-embra-checks-migrations) |
+| Auth | Email and password, 20 OAuth providers (Google, GitHub, Facebook, Apple, Discord…), TOTP MFA |
+| Storage | Yes. Up to 32 MB per file. Images come back at full size; there is no image transformation yet |
+| Realtime | `postgres_changes`, Broadcast and Presence |
+| Edge Functions | Not yet. A repo with `supabase/functions/<name>/` fails to build. Move that code into the app's server and delete the directory |
+| SMS sign-in, passkeys, web3, Auth hooks, third-party auth | Not yet. The build fails if one is on in `config.toml` |
+| GraphQL, Vault, Studio | Not yet |
+| Extensions | Only [these](/en/huong-dan/database-va-migration/#extensions) |
+| Users and files you already have on Supabase | No self-service move yet, see [below](#existing-data) |
+
+The workspace must be on trial or on usage-based billing. PR previews and database forks don't work with this kind of database yet.
+
+## Change the repo
+
+1. Add to `embra.toml`:
+
+   ```toml
+   [deploy]
+   database = "supabase"
+   ```
+
+   Without this line Embra does not set up Supabase, even when the repo has a `supabase/` directory. Many apps still use a project on Supabase Cloud, so Embra doesn't guess.
+
+2. Keep `supabase/migrations/` and `supabase/config.toml` as they are. Embra reads migrations from there, so don't copy them to `migrations/`. `supabase/seed.sql` does not run.
+
+3. Find code that hard-codes `https://….supabase.co` or the anon key, and read env vars instead:
+
+   ```js
+   createClient(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_ANON_KEY)
+   ```
+
+   Embra sets these at build time and at run time, so you don't create secrets for them.
+
+| Variables Embra sets | At build | At run |
+|---|---|---|
+| `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_PUBLISHABLE_KEY` | Yes | Yes |
+| The same three with the prefix `VITE_`, `NEXT_PUBLIC_`, `PUBLIC_`, `NUXT_PUBLIC_`, `REACT_APP_` | Yes | Yes |
+| `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_SECRET_KEY`, `SUPABASE_JWKS_URL` | No | Yes |
+
+:::caution[Remove values of the old project]
+Variables you set yourself are kept. If Secrets or `[build] env` still has the old project's `VITE_SUPABASE_URL`, the app keeps calling that project.
+:::
+
+<details>
+<summary>Apps built with a Dockerfile</summary>
+
+Build-time variables reach a `RUN` command only when you declare `ARG` before it:
+
+```dockerfile
+ARG VITE_SUPABASE_URL
+ARG VITE_SUPABASE_ANON_KEY
+RUN npm run build
+```
+
+</details>
+
+## Create secrets for Auth
+
+The SMTP password, Google's client secret and the captcha secret can't be written in `config.toml`. Write `env(NAME)`, then create a secret with the same name in **Cài đặt → Secrets** (Settings → Secrets):
+
+```toml
+[auth.external.google]
+enabled = true
+client_id = "1234.apps.googleusercontent.com"
+secret = "env(GOOGLE_SECRET)"
+```
+
+If a secret is missing, the build fails and names it. Embra does not read `.env` files in the repo.
+
+If the app sends confirmation mail (`enable_confirmations = true`), configure `[auth.email.smtp]`: Embra has no shared mail server like Supabase Cloud. Without SMTP, password reset mail isn't sent either.
+
+## Deploy
+
+1. Create the app as in [Deploy from GitHub](/en/huong-dan/deploy-tu-github/). On the first build Embra also creates Postgres and the five Supabase services.
+2. Read the plan and approve it. Supabase migrations usually contain functions and triggers, so an Owner or Admin has to approve in every environment.
+3. Open **Kiến trúc** (Architecture) and click the **supabase** tile. You're done when all five services show **"Đang chạy"** (Running).
+4. Copy **"Địa chỉ API"** (API address) from there. If you use Google or another provider, add this address to the redirect URIs on their side:
+
+   ```txt
+   https://<api-address>/auth/v1/callback
+   ```
+
+5. Try the app once end to end: sign up, sign in, upload a file, then open two tabs to see Realtime.
+
+Mobile apps and dev machines don't get Embra's variables, so copy **"Địa chỉ API"** and **"Anon key"** into their config. With the CLI:
+
+```sh
+embra db supabase --env <project>/<env>
+```
+
+**"Service role key"** bypasses RLS: use it on a server only. For production it can be read only in the console.
+
+## Existing data
+
+After the deploy you have an empty database with all its tables. [Data import](/en/huong-dan/chuyen-app-co-san/#import-your-postgres-data) takes tables in the `public` schema only; users live in `auth.users` and files live in Storage, and neither can be imported yet. Tables with a foreign key to `auth.users` can't be imported either, because the users aren't there.
+
+If the app has real users, email hello@embra.cloud before you move, with the database size, the number of users and the sign-in methods the app uses. Don't shut down the old Supabase project.
+
+## Common errors
+
+| You see | Fix |
+|---|---|
+| `repo có Edge Functions trong supabase/functions` | Move the code into the app's server and delete `supabase/functions/` |
+| `supabase/config.toml: … đang bật nhưng Embra chưa hỗ trợ` | Turn that setting off in `config.toml` |
+| `supabase/config.toml dùng env() với secret chưa có trên environment` | Create the secret named in the message and build again |
+| `auth.email.enable_confirmations đang bật nhưng chưa có [auth.email.smtp]` | Configure SMTP, or set `enable_confirmations = false` |
+| The app still shows the old project's data | Look for a `supabase.co` address left in the code, Secrets and `[build] env` |
+| A migration is refused with [`MIGRATION_UNSUPPORTED`](/en/loi/#migration_unsupported) | Usually `CREATE PUBLICATION` (Embra already has `supabase_realtime`), `GRANT … TO PUBLIC` or an extension Embra doesn't have. Remove or change that statement |
+
+Settings in `config.toml` that have no effect on Embra are listed in the build log; the build continues.
+
+## See also
+
+- [Move an existing app to Embra](/en/huong-dan/chuyen-app-co-san/)
+- [Database and migrations](/en/huong-dan/database-va-migration/)
+- [Secrets](/en/huong-dan/secret/)

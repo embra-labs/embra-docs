@@ -438,9 +438,9 @@ A statement in a migration file is of a kind Embra cannot run yet, so the plan i
 | Cause | Fix |
 |---|---|
 | `CREATE EXTENSION` without `IF NOT EXISTS`, with `WITH SCHEMA public`, or for an extension Embra doesn't have | Write `CREATE EXTENSION IF NOT EXISTS <name>;`. See [available extensions](/en/huong-dan/database-va-migration/#extensions) |
-| `CREATE DOMAIN`, `CREATE TYPE … AS (…)`, `CREATE SCHEMA`, `COPY` | Embra can't run these yet |
+| `CREATE DOMAIN`, `CREATE TYPE … AS (…)`, `CREATE SCHEMA … AUTHORIZATION`, `COPY` | Embra can't run these yet |
 | A `pg_dump` file whose comment lines at the top were edited or removed, so `\restrict`, `SET …` or `COMMENT ON EXTENSION` is refused | Dump again and keep the top of the file as it is. See [moving an existing database](/en/huong-dan/chuyen-app-co-san/#database-with-extensions-triggers-functions-views) |
-| `GRANT`/`REVOKE` for a role other than `app_runtime`, or `GRANT … TO PUBLIC` | Delete the statement. The app already has read/write access |
+| `GRANT`/`REVOKE` for a role Embra doesn't have (it takes `app_runtime`; a Supabase database adds `anon`, `authenticated`, `service_role`), or `GRANT … TO PUBLIC` | Delete the statement. The app already has read/write access |
 | The file has `BEGIN`/`COMMIT` | Remove them. Embra wraps each file in a transaction itself |
 | `CREATE INDEX CONCURRENTLY` shares a file with other statements | Move it to its own file, with only that statement |
 | SQL for another database (MySQL, SQLite) or Postgres syntax Embra cannot parse | Rewrite it as Postgres SQL |

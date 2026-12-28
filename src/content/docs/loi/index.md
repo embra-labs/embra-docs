@@ -438,9 +438,9 @@ Một câu lệnh trong file migration thuộc loại Embra chưa chạy đượ
 | Nguyên nhân | Cách sửa |
 |---|---|
 | `CREATE EXTENSION` thiếu `IF NOT EXISTS`, có `WITH SCHEMA public`, hoặc extension chưa có trên Embra | Viết `CREATE EXTENSION IF NOT EXISTS <tên>;`. Xem [extension dùng được](/huong-dan/database-va-migration/#extension) |
-| `CREATE DOMAIN`, `CREATE TYPE … AS (…)`, `CREATE SCHEMA`, `COPY` | Embra chưa chạy được các câu này |
+| `CREATE DOMAIN`, `CREATE TYPE … AS (…)`, `CREATE SCHEMA … AUTHORIZATION`, `COPY` | Embra chưa chạy được các câu này |
 | File của `pg_dump` bị sửa hoặc mất các dòng comment ở đầu, nên `\restrict`, `SET …` hay `COMMENT ON EXTENSION` bị từ chối | Dump lại và giữ nguyên phần đầu file. Xem [chuyển database có sẵn](/huong-dan/chuyen-app-co-san/#database-có-extension-trigger-function-view) |
-| `GRANT`/`REVOKE` cho role khác `app_runtime`, hoặc `GRANT … TO PUBLIC` | Xoá câu đó. App đã có sẵn quyền đọc/ghi |
+| `GRANT`/`REVOKE` cho role Embra không có (nhận `app_runtime`; database Supabase thêm `anon`, `authenticated`, `service_role`), hoặc `GRANT … TO PUBLIC` | Xoá câu đó. App đã có sẵn quyền đọc/ghi |
 | File có `BEGIN`/`COMMIT` | Bỏ đi. Embra tự bọc mỗi file trong một transaction |
 | `CREATE INDEX CONCURRENTLY` chung file với câu khác | Tách ra file riêng, chỉ có đúng câu đó |
 | SQL viết cho database khác (MySQL, SQLite) hoặc cú pháp Postgres không parse được | Viết lại bằng SQL Postgres |

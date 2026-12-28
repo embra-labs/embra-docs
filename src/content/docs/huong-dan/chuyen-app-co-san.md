@@ -7,7 +7,7 @@ sidebar:
 
 Làm theo thứ tự này: sửa app, deploy schema, import data, rồi trỏ domain. Schema phải lên trước vì Embra chỉ import row data vào bảng đã có. Xong thì app chạy trên Embra với Postgres riêng chứa data cũ, domain trỏ về Embra.
 
-Theo nơi cũ, xem thêm bảng map config và cách lấy dump: [Từ Railway](/chuyen-nha/tu-railway/), [Từ Render](/chuyen-nha/tu-render/), [Từ VPS hoặc Docker Compose](/chuyen-nha/tu-vps-docker-compose/).
+Theo nơi cũ, xem thêm bảng map config và cách lấy dump: [Từ Railway](/chuyen-nha/tu-railway/), [Từ Render](/chuyen-nha/tu-render/), [Từ VPS hoặc Docker Compose](/chuyen-nha/tu-vps-docker-compose/), [Từ Supabase](/chuyen-nha/tu-supabase/).
 
 ## Kiểm những gì cần đổi
 
@@ -43,7 +43,7 @@ Nếu file có những câu sau thì sửa trước:
 |---|---|
 | `CREATE EXTENSION … WITH SCHEMA public` | Đổi thành `WITH SCHEMA extensions`. Xem [extension nào dùng được](/huong-dan/database-va-migration/#extension) |
 | `public.citext`, `public.uuid_generate_v4()`, `public.gin_trgm_ops` | Đổi `public.` thành `extensions.`, vì Embra cài extension vào schema đó |
-| `CREATE DOMAIN`, `CREATE TYPE … AS (…)`, `CREATE SCHEMA` khác `public` và `extensions` | Chưa hỗ trợ. Email hello@embra.cloud kèm câu lệnh |
+| `CREATE DOMAIN`, `CREATE TYPE … AS (…)` | Chưa hỗ trợ. Email hello@embra.cloud kèm câu lệnh |
 
 Còn sót câu nào Embra không nhận thì plan dừng với [`MIGRATION_UNSUPPORTED`](/loi/#migration_unsupported) và chỉ đúng file, đúng câu, lúc đó database chưa bị đụng tới.
 
