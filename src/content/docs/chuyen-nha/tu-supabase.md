@@ -169,6 +169,9 @@ Nhập lỗi giữa chừng thì Embra xoá các tài khoản vừa nhập, bạ
 | `supabase/config.toml: … đang bật nhưng Embra chưa hỗ trợ` | Tắt mục đó trong `config.toml` |
 | `supabase/config.toml dùng env() với secret chưa có trên environment` | Tạo secret có tên trong câu lỗi rồi build lại |
 | `auth.email.enable_confirmations đang bật nhưng chưa có [auth.email.smtp]` | Khai SMTP, hoặc đặt `enable_confirmations = false` |
+| Đăng nhập Google hay nhà cung cấp khác không được | Mở ô **supabase** ở **Kiến trúc**, bấm **"Logs"** cạnh Auth (hoặc `embra logs --env <project>/<env> --service auth`). Thường là redirect URI chưa khớp |
+| Quên mật khẩu không thấy mail | Chưa khai `[auth.email.smtp]` |
+| Upload file báo `AccessDenied` | Bucket hết dung lượng. Xem ô **Bucket** ở **Kiến trúc** |
 | App vẫn hiện dữ liệu của project cũ | Tìm địa chỉ `supabase.co` còn trong code, Secrets và `[build] env` |
 | Migration bị từ chối với [`MIGRATION_UNSUPPORTED`](/loi/#migration_unsupported) | Hay gặp là `CREATE PUBLICATION` (Embra có sẵn `supabase_realtime`), `GRANT … TO PUBLIC` và extension chưa có. Xoá hoặc sửa câu đó |
 

@@ -169,6 +169,9 @@ If the import fails halfway, Embra removes the accounts it just added, and you f
 | `supabase/config.toml: … đang bật nhưng Embra chưa hỗ trợ` | Turn that setting off in `config.toml` |
 | `supabase/config.toml dùng env() với secret chưa có trên environment` | Create the secret named in the message and build again |
 | `auth.email.enable_confirmations đang bật nhưng chưa có [auth.email.smtp]` | Configure SMTP, or set `enable_confirmations = false` |
+| Sign-in with Google or another provider fails | Open the **supabase** tile in **Kiến trúc** (Architecture) and click **"Logs"** next to Auth (or `embra logs --env <project>/<env> --service auth`). Usually the redirect URI doesn't match |
+| Password reset mail never arrives | `[auth.email.smtp]` is not configured |
+| Uploads fail with `AccessDenied` | The bucket is full. Check the **Bucket** tile in **Kiến trúc** (Architecture) |
 | The app still shows the old project's data | Look for a `supabase.co` address left in the code, Secrets and `[build] env` |
 | A migration is refused with [`MIGRATION_UNSUPPORTED`](/en/loi/#migration_unsupported) | Usually `CREATE PUBLICATION` (Embra already has `supabase_realtime`), `GRANT … TO PUBLIC` or an extension Embra doesn't have. Remove or change that statement |
 
