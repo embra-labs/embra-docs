@@ -21,10 +21,6 @@ Embra runs Supabase Auth, REST, Storage and Realtime next to the environment's P
 | Extensions | Only [these](/en/huong-dan/database-va-migration/#extensions) |
 | Users and files you already have on Supabase | Yes, see [below](#existing-data). Each user signs in again once |
 
-:::note[CLI commands]
-CLI v0.1.5 does not have `embra db supabase`, `embra db supabase copy-files` and `embra logs --service`. The API address, keys and logs are in the console. Copying files needs a newer CLI, so if your app has user files, email hello@embra.cloud before you move.
-:::
-
 The five Supabase services use about 430 MiB of RAM even when nobody opens the app (measured on 28/12/2026), billed like [your app's RAM](/en/huong-dan/goi-gioi-han-va-hoa-don/#prices): about 109.000đ more per month.
 
 The workspace must be on trial or on usage-based billing. PR previews and database forks don't work with this kind of database yet.
@@ -126,7 +122,7 @@ If the app sends confirmation mail (`enable_confirmations = true`), configure `[
 
 5. Try the app once end to end: sign up, sign in, upload a file, then open two tabs to see Realtime.
 
-Mobile apps and dev machines don't get Embra's variables, so copy **"Địa chỉ API"** and **"Anon key"** into their config. With the CLI:
+Mobile apps and dev machines don't get Embra's variables, so copy **"Địa chỉ API"** and **"Anon key"** into their config. With the CLI (v0.1.6 or later):
 
 ```sh
 embra db supabase --env <project>/<env>
