@@ -673,7 +673,7 @@ What you just did would go over a limit of your plan or of the server, so Embra 
 | `Node hết dải mạng …`, `Hết dải mạng để cấp cho preview mới.`, `Không đủ chỗ chạy hai database song song để restore …` | A server limit, not a plan limit. Email hello@embra.cloud |
 | `Máy chủ chưa đủ ngân sách ghi đĩa để chạy thêm database cũ nên không rollback được. …` | The current app and database keep running normally. Email hello@embra.cloud if you need the rollback urgently |
 
-**Upgrading:** Owner only, in a browser, from the account menu → **"Thanh toán"** (billing). See [Account, trial and payment](/en/huong-dan/tai-khoan-va-goi/).
+**Upgrading:** Owner only, in a browser, from the account menu → **"Thanh toán"** (billing). See [Account, free plan and payment](/en/huong-dan/tai-khoan-va-goi/).
 
 **Data safe?** Yes. Embra refuses before doing anything; nothing changes.
 

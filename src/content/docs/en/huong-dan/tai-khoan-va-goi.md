@@ -44,18 +44,6 @@ Your usage is under the account menu → **"Thanh toán"** (billing).
 - **Running hours or bandwidth:** apps pause until the start of next month, then run again by themselves. Data and backups stay, and you can still export. Embra emails you at 80% and when apps pause.
 - **A database over 500 MB:** it becomes read-only. The app can read, but writes fail with `cannot execute … in a read-only transaction`. Embra measures every 5 minutes, and writes work again once the size is below the limit.
 
-<details><summary>Delete data while the database is read-only</summary>
-
-Turn writes on for your own session, then delete. `DELETE` alone doesn't give the space back; run `VACUUM FULL` too, which locks the table while it runs.
-
-```sql
-SET default_transaction_read_only = off;
-DELETE FROM <table> WHERE <condition>;
-VACUUM FULL <table>;
-```
-
-</details>
-
 ### Moving to paid
 
 [Top up](#topping-up-with-vietqr) once and the workspace moves to [usage pricing](/en/huong-dan/goi-gioi-han-va-hoa-don/) from that day. Apps and data stay; paused apps run again within minutes. Until you top up, Embra charges nothing.

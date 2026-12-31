@@ -17,7 +17,7 @@ This page maps your Railway config to `embra.toml` and shows how to get a Postgr
 | `deploy.startCommand` | `[deploy] start` | Write it as an array: `["node", "dist/main.js"]` |
 | `deploy.healthcheckPath` | `[deploy] health_path` | Must return 2xx; a redirect does not count |
 | `deploy.healthcheckTimeout` | `[deploy] startup_grace_seconds` | 5–300, default 60 |
-| `deploy.cronSchedule` | `[cron.<name>]` with `schedule` and `command` | UTC, 5 fields, at least 5 minutes apart. The trial plan has no cron |
+| `deploy.cronSchedule` | `[cron.<name>]` with `schedule` and `command` | UTC, 5 fields, at least 5 minutes apart. The free plan and the trial have no cron |
 | Background service, no HTTP | `[processes.<name>]` | Count depends on your plan |
 | `deploy.preDeployCommand` | None | See below |
 | `deploy.restartPolicyType`, `deploy.restartPolicyMaxRetries`, `build.watchPatterns`, `deploy.multiRegionConfig` | No matching key in `embra.toml` | |

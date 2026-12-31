@@ -17,7 +17,7 @@ Trang này chỉ bạn đổi config Railway sang `embra.toml`, rồi lấy dump
 | `deploy.startCommand` | `[deploy] start` | Viết dạng mảng: `["node", "dist/main.js"]` |
 | `deploy.healthcheckPath` | `[deploy] health_path` | Phải trả 2xx, redirect không tính |
 | `deploy.healthcheckTimeout` | `[deploy] startup_grace_seconds` | 5–300, mặc định 60 |
-| `deploy.cronSchedule` | `[cron.<name>]` với `schedule` và `command` | Giờ UTC, 5 field, cách nhau ít nhất 5 phút. Gói dùng thử không có cron |
+| `deploy.cronSchedule` | `[cron.<name>]` với `schedule` và `command` | Giờ UTC, 5 field, cách nhau ít nhất 5 phút. Gói miễn phí và dùng thử không có cron |
 | Service chạy nền, không nhận HTTP | `[processes.<name>]` | Số lượng theo gói |
 | `deploy.preDeployCommand` | Không có | Xem bên dưới |
 | `deploy.restartPolicyType`, `deploy.restartPolicyMaxRetries`, `build.watchPatterns`, `deploy.multiRegionConfig` | Không có key tương ứng trong `embra.toml` | |

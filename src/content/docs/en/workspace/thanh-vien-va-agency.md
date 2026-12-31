@@ -135,6 +135,6 @@ To change the workspace Owner, follow [Agencies working for a business](/en/work
 ## See also
 
 - [Members and permissions](/en/workspace/phan-quyen/)
-- [Account, trial and payment](/en/huong-dan/tai-khoan-va-goi/)
+- [Account, free plan and payment](/en/huong-dan/tai-khoan-va-goi/)
 - [Plans, limits and invoices](/en/huong-dan/goi-gioi-han-va-hoa-don/)
 - [Terms, section 4](https://embra.cloud/terms/#goi) (Vietnamese)

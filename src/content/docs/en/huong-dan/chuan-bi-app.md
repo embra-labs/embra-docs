@@ -82,4 +82,4 @@ That works. On the next build, Embra sets up Postgres for the environment first,
 | `[build] env` | Names match `^[A-Z][A-Z0-9_]{0,63}$`, don't start with `EMBRA_`, each value at most 4 KiB |
 | `[processes.<name>]` | Lowercase letters and digits, at most 16 characters, not `web` |
 | `[cron.<name>]` | Standard 5-field cron, in UTC. `@hourly` and `@every` are not supported. Two runs at least 5 minutes apart |
-| Workers, cron | Count follows your plan. The trial has no cron |
+| Workers, cron | Count follows your plan. The free plan has no workers or cron, the trial has no cron |

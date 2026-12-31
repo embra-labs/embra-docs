@@ -673,7 +673,7 @@ Việc bạn vừa làm sẽ vượt giới hạn của gói hoặc của server
 | `Node hết dải mạng …`, `Hết dải mạng để cấp cho preview mới.`, `Không đủ chỗ chạy hai database song song để restore …` | Giới hạn của server, không phải của gói. Email hello@embra.cloud |
 | `Máy chủ chưa đủ ngân sách ghi đĩa để chạy thêm database cũ nên không rollback được. …` | App và database hiện tại vẫn chạy bình thường. Email hello@embra.cloud nếu cần rollback gấp |
 
-**Nâng gói:** chỉ Owner, trên browser, ở menu tài khoản → **"Thanh toán"**. Xem [Tài khoản, dùng thử và thanh toán](/huong-dan/tai-khoan-va-goi/).
+**Nâng gói:** chỉ Owner, trên browser, ở menu tài khoản → **"Thanh toán"**. Xem [Tài khoản, gói miễn phí và thanh toán](/huong-dan/tai-khoan-va-goi/).
 
 **Data an toàn?** Có. Embra từ chối trước khi làm, không có gì thay đổi.
 

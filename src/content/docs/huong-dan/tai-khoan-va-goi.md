@@ -44,18 +44,6 @@ Xem đã dùng bao nhiêu ở menu tài khoản → **"Thanh toán"**.
 - **Giờ chạy hoặc băng thông:** app tạm dừng tới đầu tháng sau rồi tự chạy lại. Data và backup giữ nguyên, bạn vẫn export được. Embra gửi email khi bạn dùng tới 80% và khi app tạm dừng.
 - **Database vượt 500 MB:** database chuyển sang chỉ đọc, nên app đọc được nhưng lệnh ghi báo lỗi `cannot execute … in a read-only transaction`. Embra đo 5 phút một lần, dung lượng xuống dưới mức thì ghi lại được.
 
-<details><summary>Xoá bớt data khi database đang chỉ đọc</summary>
-
-Bật ghi cho riêng phiên đang mở rồi xoá. `DELETE` chưa trả lại dung lượng ngay, phải chạy thêm `VACUUM FULL`; lệnh này khoá bảng trong lúc chạy.
-
-```sql
-SET default_transaction_read_only = off;
-DELETE FROM <table> WHERE <condition>;
-VACUUM FULL <table>;
-```
-
-</details>
-
 ### Chuyển sang trả tiền
 
 [Nạp tiền](#nạp-tiền-bằng-vietqr) một lần là workspace chuyển sang [giá theo usage](/huong-dan/goi-gioi-han-va-hoa-don/), tính từ ngày nạp. App và data giữ nguyên, app đang tạm dừng thì chạy lại sau vài phút. Chưa nạp thì Embra không tính tiền.
