@@ -789,7 +789,13 @@ Owner vào **Thanh toán**, chọn gói và chuyển khoản theo mã VietQR. Ti
 
 <!-- /reason-meta -->
 
-Đội Embra đã tạm ngưng workspace, thường sau một báo cáo lạm dụng.
+Workspace đang tạm dừng, vì một trong hai lý do. Câu lỗi cho biết bạn gặp lý do nào.
+
+**Hết dùng thử mà chưa nạp tiền.** Câu lỗi bắt đầu bằng `Dùng thử đã hết hạn nên workspace đang tạm dừng`. App dừng, còn data được giữ 30 ngày kể từ ngày hết hạn rồi bị xoá.
+
+**Cách xử lý:** Owner vào **Thanh toán** trên console và [nạp tiền bằng VietQR](/huong-dan/tai-khoan-va-goi/#nạp-tiền-bằng-vietqr). App chạy lại trong khoảng 10 phút sau khi tiền về. Trong lúc tạm dừng bạn vẫn export data hoặc xoá workspace được.
+
+**Đội Embra tạm ngưng**, thường sau một báo cáo lạm dụng.
 
 Câu lỗi: `Workspace đang bị tạm ngưng: chỉ đọc được, mọi thao tác ghi bị từ chối. Dữ liệu được giữ nguyên. Liên hệ abuse@embra.cloud để khiếu nại.`
 
@@ -798,7 +804,7 @@ Câu lỗi: `Workspace đang bị tạm ngưng: chỉ đọc được, mọi tha
 
 **Cách xử lý:** email **abuse@embra.cloud** kèm tên workspace, giải thích app làm gì và vì sao bạn cho rằng tạm ngưng là nhầm.
 
-**Retry?** Không. Mọi thao tác ghi bị từ chối tới khi đội Embra gỡ tạm ngưng.
+**Retry?** Không. Mọi thao tác ghi khác bị từ chối tới khi bạn nạp tiền, hoặc tới khi đội Embra gỡ tạm ngưng.
 
 ### `ENVIRONMENT_SUSPENDED`
 

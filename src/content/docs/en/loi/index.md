@@ -789,7 +789,13 @@ The owner opens **Thanh toán** (Billing), chooses a plan and pays by bank trans
 
 <!-- /reason-meta -->
 
-The Embra team suspended the workspace, usually after an abuse report.
+The workspace is paused, for one of two reasons. The sentence tells you which one.
+
+**The trial ended without a top-up.** The sentence starts with `Dùng thử đã hết hạn nên workspace đang tạm dừng`. Apps stop; data is kept for 30 days from the end of the trial, then deleted.
+
+**What to do:** the Owner opens **Thanh toán** (Billing) in the console and [tops up by VietQR](/en/huong-dan/tai-khoan-va-goi/#topping-up-with-vietqr). Apps run again about 10 minutes after the money arrives. While paused you can still export data or delete the workspace.
+
+**The Embra team suspended it**, usually after an abuse report.
 
 Sentence: `Workspace đang bị tạm ngưng: chỉ đọc được, mọi thao tác ghi bị từ chối. Dữ liệu được giữ nguyên. Liên hệ abuse@embra.cloud để khiếu nại.`
 
@@ -798,7 +804,7 @@ Sentence: `Workspace đang bị tạm ngưng: chỉ đọc được, mọi thao 
 
 **What to do:** email **abuse@embra.cloud** with the workspace name, explaining what the app does and why you think the suspension is a mistake.
 
-**Retry?** No. Every write is refused until the Embra team lifts the suspension.
+**Retry?** No. Every other write is refused until you top up, or until the Embra team lifts the suspension.
 
 ### `ENVIRONMENT_SUSPENDED`
 
