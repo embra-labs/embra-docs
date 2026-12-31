@@ -7,6 +7,10 @@ sidebar:
 
 Chỉ liệt kê thay đổi đã chạy trên production, mới nhất trước.
 
+## 31/12/2026
+
+RAM tính theo mức trung bình cả ngày thay cho p95 mỗi ngày, đơn giá giữ 260.000đ mỗi GiB. Áp dụng cho chu kỳ bắt đầu từ 01/01/2027. [Hoá đơn được tính thế nào](/huong-dan/goi-gioi-han-va-hoa-don/#hoá-đơn-được-tính-thế-nào)
+
 ## 13/12/2026
 
 Tạo token trên web: **Cài đặt › Token & thiết bị**, nút **Tạo token**, chọn vai trò (**CI**, **AI agent**, **Developer**, **Viewer**) và hạn 7, 30 hoặc 90 ngày. Token chỉ hiện một lần; cần đăng nhập web trong 12 giờ gần nhất. [Tạo token trên web](/workspace/phan-quyen/#tạo-token-trên-web)

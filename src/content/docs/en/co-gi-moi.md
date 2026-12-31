@@ -7,6 +7,10 @@ sidebar:
 
 Only changes that are running in production, newest first.
 
+## 31/12/2026
+
+RAM is billed at the average over the whole day instead of the daily p95, still at 260.000đ per GiB. It applies to cycles starting on or after 01/01/2027. [How invoices are computed](/en/huong-dan/goi-gioi-han-va-hoa-don/#how-invoices-are-computed)
+
 ## 13/12/2026
 
 Create tokens on the web: **Cài đặt › Token & thiết bị** (Settings › Tokens & devices), the **Tạo token** button, pick a role (**CI**, **AI agent**, **Developer**, **Viewer**) and an expiry of 7, 30 or 90 days. The token is shown once; you need a web sign-in from the last 12 hours. [Create a token on the web](/en/workspace/phan-quyen/#create-a-token-on-the-web)
