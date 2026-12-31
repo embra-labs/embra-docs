@@ -46,7 +46,7 @@ If the app is not awake after 25 seconds, browsers get a "starting" page that re
 - A connection is open, for example a WebSocket.
 - A deploy, a backup or another operation is still running.
 - It already slept 6 times within an hour. Embra leaves it awake until that hour has passed.
-- It was last deployed before 31/12/2026. Deploy it once more.
+- It was last deployed before 01/01/2027. Deploy it once more.
 
 Bots wake an app just like people do, so a public URL may wake many times without you visiting it.
 

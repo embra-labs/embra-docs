@@ -46,7 +46,7 @@ Quá 25 giây mà app chưa dậy thì trình duyệt hiện trang "Ứng dụng
 - Đang có kết nối mở, ví dụ WebSocket.
 - Đang deploy, backup hoặc có thao tác khác chưa xong.
 - Đã ngủ 6 lần trong một giờ. Embra để app thức tới khi qua giờ đó.
-- App deploy lần cuối trước 31/12/2026. Deploy lại một lần là được.
+- App deploy lần cuối trước 01/01/2027. Deploy lại một lần là được.
 
 Bot cũng đánh thức app như người thật, nên một URL công khai có thể dậy nhiều lần dù bạn không vào.
 
