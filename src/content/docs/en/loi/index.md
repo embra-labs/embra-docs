@@ -409,7 +409,7 @@ Migration sentences sometimes give the statement's risk class ("loại", A–F).
 
 | Class | Group |
 |---|---|
-| A | Safe |
+| A | Low risk |
 | B | Changes or deletes data |
 | C | Long table lock |
 | D | Cannot run in a transaction |

@@ -9,6 +9,9 @@ Public docs for Embra, built with Astro Starlight. See `README.md` for commands 
 - Agent outputs (`/llms.txt`, `/<slug>.md`, bundles, `/reasons.json`) are built from page Markdown by `src/lib/agent-docs.ts`. A new page needs a good `description` (it is the agent's index line) and, if outside `bat-dau`/`loi`/`cli`, an entry in `src/sidebar.mjs`; add it to a topic set in `agent-docs.ts` if it fits one.
 - Dev server: `astro dev --background`; manage with `astro dev stop|status|logs`.
 - Style follows the console (`embra-dashboard` BRAND_GUIDE.md, tokens.css): light by default plus a dark palette in `theme.css` (founder 25/12/2026), color only for status. Keep `src/styles/theme.css` in sync with the dashboard tokens.
+- Two things come from the landing page (embra.cloud) instead: the blue accent `--acc` (last word of the home title, the open section in the table of contents, text selection) and the migration gate's class tiles `.gr`. Nothing else gets the accent.
+- The home page (`index.mdx`, `en/index.mdx`) is built from `src/components/home/`. Its panel quotes the agent prompt from `huong-dan/ai-agent.md` and its error lookup reads the codes from `loi/index.md` (see `home/source.ts`), so renaming the heading "Prompt mẫu để giao việc" / "A prompt to hand over the work" or dropping its `text` block fails the build.
+- `src/lib/markdown.mjs` changes how Markdown renders, never the source: tables get a frame, numbered lists become steps, `## 1. Title` gets a step number, and gate classes get their tile. Write classes as plain text: `loại C` / `class C` in prose, and a table headed `Loại | Nhóm` (EN `Class | Group`) with the letter in the first column. That table's tiles carry the anchors `#loai-a` … (`#class-a` …) the home page links to.
 
 ## How to write a page
 

@@ -1,0 +1,46 @@
+---
+// A row of brand tiles: each mark in its own colour on a neutral tile, the name beside it.
+import { logos } from './logos';
+
+interface Props {
+	title: string;
+	text?: string;
+	href?: string;
+	more?: string;
+	items: { logo: keyof typeof logos; label: string; href: string }[];
+}
+const { title, text, href, more, items } = Astro.props;
+---
+
+<section class="h-row h-tiles not-content">
+	<div class="h-side">
+		<h2>{title}</h2>
+		{text && <p>{text}</p>}
+		{
+			href && more && (
+				<a class="h-more" href={href}>
+					{more}
+					<svg viewBox="0 0 16 16" aria-hidden="true">
+						<path d="M3 8h10m-4-4 4 4-4 4" />
+					</svg>
+				</a>
+			)
+		}
+	</div>
+	<ul class="h-grid">
+		{
+			items.map(({ logo, label, href }) => (
+				<li>
+					<a href={href}>
+						<span class="h-tile" style={logos[logo].color && `--brand:${logos[logo].color}`}>
+							<svg viewBox="0 0 24 24" aria-hidden="true">
+								<path d={logos[logo].d} />
+							</svg>
+						</span>
+						<span>{label}</span>
+					</a>
+				</li>
+			))
+		}
+	</ul>
+</section>

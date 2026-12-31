@@ -53,16 +53,16 @@ Dockerfile dựa trên Alpine cần thêm `RUN apk add --no-cache openssl` thì 
 
 ## Embra kiểm migration thế nào
 
-Mỗi plan có migration được **rehearsal trên snapshot** trước khi chạy thật, nên nếu rehearsal fail thì production chưa bị đụng tới. Embra xếp mỗi câu lệnh vào một nhóm:
+Mỗi plan có migration được **rehearsal trên snapshot** trước khi chạy thật, nên nếu rehearsal fail thì production chưa bị đụng tới. Embra xếp mỗi câu lệnh vào một loại, nặng dần từ trên xuống. Plan ghi loại nặng nhất trong các file:
 
-| Nhóm | Ví dụ | Cần approve |
-|---|---|---|
-| An toàn | `CREATE TABLE`, `ADD COLUMN` cho phép null, `DROP INDEX`, `CREATE TYPE … AS ENUM`, `CREATE SEQUENCE`, `CREATE SCHEMA` | Chỉ ở production |
-| Đổi hoặc xoá data | `DROP TABLE`, `DROP COLUMN`, đổi tên bảng hoặc cột, reset hoặc đổi tên sequence, `UPDATE`, `DELETE`, `INSERT` | Luôn cần, kể cả staging |
-| Lock bảng lâu | `CREATE INDEX` (không `CONCURRENTLY`), `ALTER COLUMN TYPE`, `SET NOT NULL`, thêm foreign key | Chỉ ở production |
-| Không chạy trong transaction | `CREATE INDEX CONCURRENTLY`: phải là câu lệnh duy nhất trong file | Chỉ ở production |
-| Có code chạy trong database | function, procedure, trigger, view, materialized view, khối `DO` | Luôn cần, kể cả staging |
-| **Chưa hỗ trợ** | `CREATE TEMP SEQUENCE`, `CREATE DOMAIN`, `CREATE TYPE … AS (…)`, `CREATE SCHEMA … AUTHORIZATION`, `COPY`, `BEGIN`/`COMMIT`, function viết bằng ngôn ngữ ngoài `sql` và `plpgsql` | Bị từ chối |
+| Loại | Nhóm | Ví dụ | Cần approve |
+|---|---|---|---|
+| A | Rủi ro thấp | `CREATE TABLE`, `ADD COLUMN` cho phép null, `DROP INDEX`, `CREATE TYPE … AS ENUM`, `CREATE SEQUENCE`, `CREATE SCHEMA` | Chỉ ở production |
+| C | Lock bảng lâu | `CREATE INDEX` (không `CONCURRENTLY`), `ALTER COLUMN TYPE`, `SET NOT NULL`, thêm foreign key | Chỉ ở production |
+| D | Không chạy trong transaction | `CREATE INDEX CONCURRENTLY`: phải là câu lệnh duy nhất trong file | Chỉ ở production |
+| B | Đổi hoặc xoá data | `DROP TABLE`, `DROP COLUMN`, đổi tên bảng hoặc cột, reset hoặc đổi tên sequence, `UPDATE`, `DELETE`, `INSERT` | Luôn cần, kể cả staging |
+| P | Có code chạy trong database | function, procedure, trigger, view, materialized view, khối `DO` | Luôn cần, kể cả staging |
+| E, F | **Chưa hỗ trợ** | `CREATE TEMP SEQUENCE`, `CREATE DOMAIN`, `CREATE TYPE … AS (…)`, `CREATE SCHEMA … AUTHORIZATION`, `COPY`, `BEGIN`/`COMMIT`, function viết bằng ngôn ngữ ngoài `sql` và `plpgsql` | Bị từ chối |
 
 Production **luôn** cần Owner hoặc Admin approve, kể cả khi không có migration. Nếu migration có thể làm mất data thì người duyệt phải gõ thêm `CONFIRM_MIGRATION`.
 
@@ -71,7 +71,7 @@ Production **luôn** cần Owner hoặc Admin approve, kể cả khi không có 
 Embra chạy thử cả đoạn code này trên snapshot rồi đếm số dòng bị xoá, nên một khối `DO` có `DELETE` bên trong cũng hiện số dòng mất ở trang duyệt. Người duyệt vẫn phải đọc SQL, vì lần chạy thử chỉ cho thấy những gì xảy ra với data lúc đó.
 
 - Function `SECURITY DEFINER` thì nên thêm `SET search_path = ''` và ghi đủ schema (`public.orders`). Thiếu dòng này thì trang duyệt có cảnh báo.
-- `CREATE POLICY` thuộc nhóm an toàn. Bật RLS trên bảng thuộc nhóm đổi data, vì app có thể không đọc được dòng nào nếu thiếu policy.
+- `CREATE POLICY` thuộc nhóm rủi ro thấp. Bật RLS trên bảng thuộc nhóm đổi data, vì app có thể không đọc được dòng nào nếu thiếu policy.
 - `GRANT` chỉ nhận role của app là `app_runtime`, thêm `anon`, `authenticated`, `service_role` với [database Supabase](/chuyen-nha/tu-supabase/). `GRANT … TO PUBLIC` hay role khác thì bị từ chối.
 
 ### Extension

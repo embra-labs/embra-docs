@@ -5,73 +5,130 @@ head:
   - tag: title
     content: Embra Docs
 description: Tài liệu Embra — hosting app kèm Postgres riêng cho Việt Nam.
-template: splash
+# Not `template: splash`: a splash page has no sidebar, so a phone gets no menu and no way to change
+# language. src/styles/home.css hides the sidebar on wide screens instead.
+tableOfContents: false
+prev: false
+next: false
 hero:
   tagline: Connect repo GitHub, Embra build và deploy app kèm Postgres riêng. Deploy nào cũng có đường lui.
   actions:
     - text: Bắt đầu nhanh
       link: /bat-dau/bat-dau-nhanh/
       icon: right-arrow
-    - text: Lệnh CLI
-      link: /cli/lenh/
-      variant: minimal
 ---
 
-import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import Lookup from '../../components/home/Lookup.astro';
+import Tiles from '../../components/home/Tiles.astro';
+import Gate from '../../components/home/Gate.astro';
+import Links from '../../components/home/Links.astro';
+import Foot from '../../components/home/Foot.astro';
 
-## Bạn là ai
+<Lookup
+	title="Gặp lỗi?"
+	text="Tra mã lỗi CLI hoặc console báo: nguyên nhân, cách sửa, data có an toàn không."
+	href="/loi/"
+	more="Mã lỗi và cách sửa"
+	label="Mã lỗi"
+	submit="Tra mã"
+	missing="Không có mã này."
+/>
 
-<CardGrid>
-	<Card title="Agency" icon="star">
-		Quản lý app cho khách.
+<Tiles
+	title="Theo framework"
+	items={[
+		{ logo: 'nextjs', label: 'Next.js', href: '/framework/nextjs/' },
+		{ logo: 'nestjs', label: 'NestJS', href: '/framework/nestjs/' },
+		{ logo: 'astro', label: 'Astro', href: '/framework/astro/' },
+		{ logo: 'express', label: 'Express', href: '/framework/express/' },
+		{ logo: 'fastapi', label: 'FastAPI', href: '/framework/fastapi/' },
+	]}
+/>
 
-		1. [Monorepo: frontend + API + Postgres](/huong-dan/monorepo/)
-		2. [Mời thành viên và làm việc với agency](/workspace/thanh-vien-va-agency/)
-		3. [Staging, production và duyệt](/huong-dan/staging-production-va-duyet/)
-		4. [Gói, giới hạn và hoá đơn](/huong-dan/goi-gioi-han-va-hoa-don/)
-	</Card>
-	<Card title="Solo dev" icon="laptop">
-		Một người, một hay vài app.
+<Tiles
+	title="Chuyển app có sẵn"
+	text="Sửa gì trong app, import data, chuyển domain."
+	href="/huong-dan/chuyen-app-co-san/"
+	more="Xem cách chuyển"
+	items={[
+		{ logo: 'railway', label: 'Railway', href: '/chuyen-nha/tu-railway/' },
+		{ logo: 'render', label: 'Render', href: '/chuyen-nha/tu-render/' },
+		{ logo: 'supabase', label: 'Supabase', href: '/chuyen-nha/tu-supabase/' },
+		{ logo: 'docker', label: 'VPS, Docker Compose', href: '/chuyen-nha/tu-vps-docker-compose/' },
+	]}
+/>
 
-		1. [Bắt đầu nhanh](/bat-dau/bat-dau-nhanh/)
-		2. Theo framework: [Next.js](/framework/nextjs/), [NestJS](/framework/nestjs/), [Astro](/framework/astro/), [Express](/framework/express/), [FastAPI](/framework/fastapi/)
-		3. [Deploy từ GitHub](/huong-dan/deploy-tu-github/)
-		4. [Database và migration](/huong-dan/database-va-migration/)
-	</Card>
-	<Card title="Chuyển từ Railway, Render, VPS" icon="right-arrow">
-		App đang chạy ở nơi khác.
+<Gate
+	title="Migration gate"
+	order="Nặng dần"
+	more="Embra kiểm migration thế nào"
+	href="/huong-dan/database-va-migration/#embra-kiểm-migration-thế-nào"
+	anchor="loai"
+	items={[
+		{ c: 'A', label: 'Rủi ro thấp' },
+		{ c: 'C', label: 'Lock bảng lâu' },
+		{ c: 'D', label: 'Ngoài transaction' },
+		{ c: 'B', label: 'Đổi hoặc xoá data' },
+		{ c: 'P', label: 'Code của bạn' },
+		{ c: 'E', label: 'Không hiểu' },
+		{ c: 'F', label: 'Bị cấm' },
+	]}
+/>
 
-		1. Từ [Railway](/chuyen-nha/tu-railway/), [Render](/chuyen-nha/tu-render/) hoặc [VPS, Docker Compose](/chuyen-nha/tu-vps-docker-compose/)
-		2. [Chuyển app có sẵn sang Embra](/huong-dan/chuyen-app-co-san/)
-		3. [Database và migration](/huong-dan/database-va-migration/)
-		4. [Domain riêng](/huong-dan/domain-rieng/)
-	</Card>
-</CardGrid>
+<Links
+	title="Việc hay làm"
+	items={[
+		{ title: 'Deploy từ GitHub', description: 'Connect GitHub, auto build khi push, approve production.', href: '/huong-dan/deploy-tu-github/' },
+		{ title: 'Chuẩn bị app và embra.toml', description: 'Port, health check, thư mục ghi được, build config.', href: '/huong-dan/chuan-bi-app/' },
+		{ title: 'Monorepo: frontend + API + Postgres', description: 'Cấu trúc thư mục, embra.toml, thứ tự build, health check.', href: '/huong-dan/monorepo/' },
+		{ title: 'Env var và secret', description: 'Dán .env, env var Embra tự đặt, khi nào có hiệu lực.', href: '/huong-dan/bien-moi-truong/' },
+		{ title: 'Database và migration', description: 'Bật Postgres, viết migration, Embra kiểm migration thế nào.', href: '/huong-dan/database-va-migration/' },
+		{ title: 'Staging, production và duyệt', description: 'Plan deploy, ai approve, approve ở đâu.', href: '/huong-dan/staging-production-va-duyet/' },
+		{ title: 'Rollback và restore backup', description: 'Rollback về bản trước, restore data về một thời điểm.', href: '/huong-dan/rollback-va-khoi-phuc/' },
+		{ title: 'Xem log và theo dõi app', description: 'Build log, app log, trạng thái app, metrics.', href: '/huong-dan/log-va-theo-doi/' },
+		{ title: 'Domain riêng', description: 'DNS record cần thêm, HTTPS, lưu ý khi dùng Cloudflare.', href: '/huong-dan/domain-rieng/' },
+		{ title: 'Mời thành viên và làm việc với agency', description: 'Mời và gỡ thành viên, agency trả tiền cho workspace của khách.', href: '/workspace/thanh-vien-va-agency/' },
+		{ title: 'Gói, giới hạn và hoá đơn', description: 'Giới hạn từng gói, vượt giới hạn thì sao, ví dụ hoá đơn.', href: '/huong-dan/goi-gioi-han-va-hoa-don/' },
+		{ title: 'Danh sách lệnh CLI', description: 'Các lệnh của CLI embra.', href: '/cli/lenh/' },
+	]}
+/>
 
-## Bắt đầu
-
-<CardGrid>
-	<Card title="Bắt đầu nhanh" icon="rocket">
-		9 bước từ login tới app chạy kèm Postgres, secret, domain riêng. [Bắt đầu](/bat-dau/bat-dau-nhanh/)
-	</Card>
-	<Card title="Chuyển app có sẵn" icon="right-arrow">
-		Đang ở Vercel, Railway, Render hay VPS? Sửa gì trong app, import data, chuyển domain. [Xem cách chuyển](/huong-dan/chuyen-app-co-san/)
-	</Card>
-	<Card title="Gặp lỗi?" icon="warning">
-		Tra mã lỗi CLI hoặc console báo: nguyên nhân, cách sửa, data có an toàn không. [Mã lỗi và cách sửa](/loi/)
-	</Card>
-	<Card title="Cho AI agent" icon="puzzle">
-		Mẫu `AGENTS.md`, prompt giao việc và [`/llms.txt`](/llms.txt) để agent tự chọn trang cần đọc. [Xem hướng dẫn](/huong-dan/ai-agent/)
-	</Card>
-</CardGrid>
-
-## Việc hay làm
-
-<CardGrid>
-	<LinkCard title="Chuẩn bị app và embra.toml" description="Port, health check, thư mục ghi được, build config." href="/huong-dan/chuan-bi-app/" />
-	<LinkCard title="Database và migration" description="Bật Postgres, viết migration, Embra kiểm migration thế nào." href="/huong-dan/database-va-migration/" />
-	<LinkCard title="Staging, production và duyệt" description="Plan deploy, ai approve, approve ở đâu." href="/huong-dan/staging-production-va-duyet/" />
-	<LinkCard title="Rollback và restore backup" description="Rollback về bản trước, restore data về một thời điểm." href="/huong-dan/rollback-va-khoi-phuc/" />
-	<LinkCard title="Env var và secret" description="Dán .env, env var Embra tự đặt, khi nào có hiệu lực." href="/huong-dan/bien-moi-truong/" />
-	<LinkCard title="Gói, giới hạn và hoá đơn" description="Giới hạn từng gói, vượt giới hạn thì sao, ví dụ hoá đơn." href="/huong-dan/goi-gioi-han-va-hoa-don/" />
-</CardGrid>
+<Foot
+	columns={[
+		{
+			title: 'Tài liệu',
+			links: [
+				{ text: 'Bắt đầu nhanh', href: '/bat-dau/bat-dau-nhanh/' },
+				{ text: 'Kiến trúc', href: '/kien-truc/cach-embra-chay-app/' },
+				{ text: 'Mã lỗi và cách sửa', href: '/loi/' },
+				{ text: 'Có gì mới', href: '/co-gi-moi/' },
+			],
+		},
+		{
+			title: 'Cho AI agent',
+			links: [
+				{ text: 'llms.txt', href: '/llms.txt' },
+				{ text: 'Dùng Embra với AI agent', href: '/huong-dan/ai-agent/' },
+				{ text: 'MCP remote', href: '/huong-dan/ket-noi-app/' },
+			],
+		},
+		{
+			title: 'Embra',
+			links: [
+				{ text: 'Console', href: 'https://console.embra.cloud/' },
+				{ text: 'Bảng giá', href: 'https://embra.cloud/bang-gia/' },
+				{ text: 'Trạng thái', href: 'https://status.embra.cloud/' },
+				{ text: 'Engineering', href: 'https://embra.cloud/engineering/' },
+			],
+		},
+		{
+			title: 'Hỗ trợ',
+			links: [
+				{ text: 'GitHub', href: 'https://github.com/embra-labs/.github/blob/main/SUPPORT.md' },
+				{ text: 'Telegram', href: 'https://t.me/hxuan190' },
+				{ text: 'Facebook', href: 'https://www.facebook.com/embracloud' },
+				{ text: 'hello@embra.cloud', href: 'mailto:hello@embra.cloud' },
+			],
+		},
+	]}
+/>

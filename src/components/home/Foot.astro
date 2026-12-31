@@ -1,0 +1,25 @@
+---
+// The last row of the home page: where else to go, in short columns. Links outside the docs are the
+// landing page's own footer links (embra-cloud index.html); keep them the same.
+interface Props {
+	columns: { title: string; links: { text: string; href: string }[] }[];
+}
+const { columns } = Astro.props;
+---
+
+<footer class="h-foot not-content">
+	{
+		columns.map(({ title, links }) => (
+			<div>
+				<h2>{title}</h2>
+				<ul>
+					{links.map(({ text, href }) => (
+						<li>
+							<a href={href}>{text}</a>
+						</li>
+					))}
+				</ul>
+			</div>
+		))
+	}
+</footer>
