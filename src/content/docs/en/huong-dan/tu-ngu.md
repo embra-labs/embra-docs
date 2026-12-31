@@ -1,22 +1,27 @@
 ---
 title: Auto-sleep without requests
-description: Turn on auto-sleep for staging and preview, how long waking takes, which apps stay awake, and how RAM is billed.
+description: Turn on auto-sleep for staging, preview or production, how long waking takes, which apps stay awake, and how RAM is billed.
 sidebar:
   order: 10
 ---
 
-Staging and preview often get only a few visits a day. With auto-sleep on, an environment with no request for 5 minutes stops using RAM for its app and database, and its data stays as it is. The next request wakes the environment and then gets its answer.
+Staging, preview and small apps often get only a few visits a day. With auto-sleep on, an environment that gets no request for a while uses almost no RAM for its app and database, and its data stays as it is. The next request wakes the environment and then gets its answer.
 
-Auto-sleep is off by default. Production never sleeps on its own.
+Auto-sleep is off by default in every environment.
+
+| Environment | Sleeps after | Who can turn it on | Where |
+|---|---|---|---|
+| Staging, preview | 5 minutes | Owner, Admin, Developer | Console or CLI |
+| Production | 15 minutes | Owner, Admin | Console |
+
+In production, the first visitor after the app falls asleep waits 1–2 seconds longer. Keep an app awake if every request must be fast, for example when it receives payment webhooks with a time limit.
 
 ## Turn it on
 
-Owners, Admins and Developers can do this.
+1. Open the environment → **Cài đặt** (Settings) → **Automation**.
+2. Turn on **Tự ngủ sau 5 phút không có request** (Sleep after 5 minutes without a request; production says 15).
 
-1. Open the staging or preview environment → **Cài đặt** (Settings) → **Automation**.
-2. Turn on **Tự ngủ sau 5 phút không có request** (Sleep after 5 minutes without a request).
-
-Or use the CLI:
+For staging and preview you can also use the CLI:
 
 ```bash
 embra env auto-sleep <project>/<env> on

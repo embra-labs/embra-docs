@@ -9,7 +9,7 @@ Only changes that are running in production, newest first.
 
 ## 31/12/2026
 
-Staging and preview can sleep after 5 minutes without a request and wake on the next one. The switch is under **Cài đặt › Automation** (Settings › Automation) and is off by default. Apps with a worker or cron stay awake. [Auto-sleep without requests](/en/huong-dan/tu-ngu/)
+Environments can sleep when no request comes in and wake on the next one: staging and preview after 5 minutes, production after 15. The switch is under **Cài đặt › Automation** (Settings › Automation) and is off by default. Apps with a worker or cron stay awake. [Auto-sleep without requests](/en/huong-dan/tu-ngu/)
 
 RAM is billed at the average over the whole day instead of the daily p95, still at 260.000đ per GiB. It applies to cycles starting on or after 01/01/2027. [How invoices are computed](/en/huong-dan/goi-gioi-han-va-hoa-don/#how-invoices-are-computed)
 

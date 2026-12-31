@@ -1,22 +1,27 @@
 ---
 title: Tự ngủ khi không có request
-description: Bật tự ngủ cho staging và preview, app dậy mất bao lâu, app nào không tự ngủ, và tiền RAM tính thế nào.
+description: Bật tự ngủ cho staging, preview hoặc production, app dậy mất bao lâu, app nào không tự ngủ, và tiền RAM tính thế nào.
 sidebar:
   order: 10
 ---
 
-Staging và preview thường chỉ có người vào vài lần một ngày. Khi bật tự ngủ, environment không có request trong 5 phút thì app và database ngừng dùng RAM, còn dữ liệu giữ nguyên. Có request mới thì environment tự dậy rồi trả lời request đó.
+Staging, preview và những app ít người dùng thường chỉ có người vào vài lần một ngày. Khi bật tự ngủ, environment không có request trong một lúc thì app và database gần như không dùng RAM nữa, còn dữ liệu giữ nguyên. Có request mới thì environment tự dậy rồi trả lời request đó.
 
-Tự ngủ mặc định tắt. Production không tự ngủ.
+Tự ngủ mặc định tắt ở mọi environment.
+
+| Environment | Ngủ sau | Ai bật được | Bật ở đâu |
+|---|---|---|---|
+| Staging, preview | 5 phút | Owner, Admin, Developer | Console hoặc CLI |
+| Production | 15 phút | Owner, Admin | Console |
+
+Bật ở production thì người đầu tiên vào sau lúc app ngủ phải chờ thêm 1–2 giây. App cần trả lời nhanh ở mọi request, ví dụ nhận webhook thanh toán có giới hạn thời gian, thì nên để thức.
 
 ## Bật tự ngủ
 
-Owner, Admin và Developer bật được.
+1. Mở environment → **Cài đặt** → **Automation**.
+2. Bật **Tự ngủ sau 5 phút không có request** (production ghi 15 phút).
 
-1. Mở environment staging hoặc preview → **Cài đặt** → **Automation**.
-2. Bật **Tự ngủ sau 5 phút không có request**.
-
-Hoặc dùng CLI:
+Với staging và preview, bạn dùng CLI cũng được:
 
 ```bash
 embra env auto-sleep <project>/<env> on
