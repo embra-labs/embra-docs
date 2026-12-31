@@ -9,6 +9,8 @@ Chỉ liệt kê thay đổi đã chạy trên production, mới nhất trước
 
 ## 31/12/2026
 
+Environment tự ngủ được khi không có request, và tự dậy khi có request: staging, preview sau 5 phút, production sau 15 phút. Công tắc nằm ở **Cài đặt › Automation**, mặc định tắt. App có worker hoặc cron không tự ngủ. [Tự ngủ khi không có request](/huong-dan/tu-ngu/)
+
 RAM tính theo mức trung bình cả ngày thay cho p95 mỗi ngày, đơn giá giữ 260.000đ mỗi GiB. Áp dụng cho chu kỳ bắt đầu từ 01/01/2027. [Hoá đơn được tính thế nào](/huong-dan/goi-gioi-han-va-hoa-don/#hoá-đơn-được-tính-thế-nào)
 
 ## 13/12/2026
