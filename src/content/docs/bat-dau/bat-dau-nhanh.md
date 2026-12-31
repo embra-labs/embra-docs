@@ -18,9 +18,9 @@ Nếu bạn muốn dùng luôn repo của mình thì làm theo [Chuẩn bị app
 
 1. Mở [console](https://console.embra.cloud/), bấm **"Đăng nhập bằng GitHub"**.
 
-Đăng nhập xong thì Embra tạo cho bạn một workspace dùng thử 14 ngày (1 project, 1 environment, 1 Postgres). Banner **"Dùng thử tới DD/MM · sau đó tính theo usage"** hiện ở đầu trang.
+Đăng nhập xong thì Embra tạo cho bạn một workspace miễn phí, không hết hạn, đủ cho 3 app và mỗi app một Postgres.
 
-Nếu bạn thấy **"Chưa vào được Embra"** là do account GitHub chưa đủ 30 ngày, hoặc hôm nay đã hết lượt dùng thử. Xem thêm ở [Tài khoản, dùng thử và thanh toán](/huong-dan/tai-khoan-va-goi/#đăng-nhập).
+Nếu bạn thấy **"Chưa vào được Embra"** là do account GitHub chưa đủ 30 ngày, hoặc hôm nay đã hết chỗ miễn phí. Xem thêm ở [Tài khoản, gói miễn phí và thanh toán](/huong-dan/tai-khoan-va-goi/#đăng-nhập).
 
 ## 2. Fork repo mẫu
 
@@ -109,13 +109,11 @@ Nếu thấy:
 - Embra từ chối với `ROLLBACK_INCOMPATIBLE`: lần này bạn không gặp, vì thay đổi chỉ có code. Bạn sẽ gặp nếu rollback về bản trước bước 6 (từ `0003` về bản chỉ có `0001`, `0002`). Lúc đó thì sửa bằng một commit mới, xem [`ROLLBACK_INCOMPATIBLE`](/loi/#rollback_incompatible).
 - Bấm lần thứ hai thì nó không lùi thêm, mà đưa bản bạn vừa rời trở lại. Xem [Rollback và restore backup](/huong-dan/rollback-va-khoi-phuc/#bấm-rollback-lần-thứ-hai).
 
-## 8. Sau 14 ngày dùng thử
+## 8. App ngủ khi không ai vào
 
-Nếu bạn đã nạp tiền ít nhất một lần thì hết dùng thử workspace vẫn chạy tiếp, chỉ là chuyển sang tính theo usage, còn data giữ nguyên. Owner nạp bằng VietQR, cách làm ở [Nạp tiền bằng VietQR](/huong-dan/tai-khoan-va-goi/#nạp-tiền-bằng-vietqr).
+Ở gói miễn phí thì app tự ngủ sau 5 phút không có request, nên lần tới bạn mở lại trang thường chờ thêm 1–2 giây. Mỗi tháng bạn có 500 giờ chạy, dùng hết thì app tạm dừng tới đầu tháng sau còn data vẫn giữ.
 
-Nếu bạn chưa nạp lần nào thì app tạm dừng và không bị tính tiền. Data được giữ 30 ngày, hết 30 ngày mà bạn vẫn chưa nạp thì Embra xoá workspace và toàn bộ data. Xem [Chưa từng nạp tiền](/huong-dan/tai-khoan-va-goi/#chưa-từng-nạp-tiền).
-
-Còn nếu đã nạp mà không muốn bị tính tiền nữa thì bạn xoá workspace trước ngày hết dùng thử.
+Muốn app chạy liên tục, hoặc cần domain riêng và cron, thì Owner [nạp tiền bằng VietQR](/huong-dan/tai-khoan-va-goi/#nạp-tiền-bằng-vietqr). Từ ngày nạp, workspace tính theo usage.
 
 ## Dùng CLI?
 

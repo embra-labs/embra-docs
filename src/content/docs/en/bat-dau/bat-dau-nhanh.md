@@ -20,9 +20,9 @@ If you use your own repo, follow [Prepare your app](/en/huong-dan/chuan-bi-app/)
 
 1. Open the [console](https://console.embra.cloud/) and click **"Đăng nhập bằng GitHub"** (sign in with GitHub).
 
-Embra creates a 14-day trial workspace (1 project, 1 environment, 1 Postgres). The banner **"Dùng thử tới DD/MM · sau đó tính theo usage"** (trial until DD/MM, then usage pricing) shows at the top.
+Embra creates a free workspace that doesn't expire, with room for 3 apps and one Postgres each.
 
-If you see **"Chưa vào được Embra"** (cannot enter Embra yet): your GitHub account is under 30 days old, or today's trial slots are used up. See [Account, trial and payment](/en/huong-dan/tai-khoan-va-goi/#signing-in).
+If you see **"Chưa vào được Embra"** (cannot enter Embra yet): your GitHub account is under 30 days old, or today's free places are used up. See [Account, free plan and payment](/en/huong-dan/tai-khoan-va-goi/#signing-in).
 
 ## 2. Fork the sample repo
 
@@ -111,9 +111,11 @@ If you see:
 - Embra refuses with `ROLLBACK_INCOMPATIBLE`: it does not happen here because the change is code-only. It would happen if you rolled back to a release from before step 6 (from `0003` back to the release with only `0001` and `0002`). Fix it with a new commit, see [`ROLLBACK_INCOMPATIBLE`](/en/loi/#rollback_incompatible).
 - A second click does not go back further; it brings back the release you just left. See [Rolling back a second time](/en/huong-dan/rollback-va-khoi-phuc/#rolling-back-a-second-time).
 
-## 8. After the 14-day trial
+## 8. Apps sleep when nobody visits
 
-If you have topped up at least once, the workspace keeps running when the trial ends and switches to usage pricing; data stays. If you never topped up, the app is paused, nothing is billed, and data is kept for 30 days, then deleted: [You never topped up](/en/huong-dan/tai-khoan-va-goi/#you-never-topped-up). The Owner tops up by VietQR: [Topping up with VietQR](/en/huong-dan/tai-khoan-va-goi/#topping-up-with-vietqr). To avoid charges, delete the workspace before the trial ends.
+On the free plan an app goes to sleep after 5 minutes without a request, so the next visit usually takes 1–2 seconds longer. You have 500 running hours a month; when they run out, apps pause until the start of next month and your data stays.
+
+To keep an app running all the time, or to get custom domains and cron, the Owner [tops up by VietQR](/en/huong-dan/tai-khoan-va-goi/#topping-up-with-vietqr). From that day the workspace is billed by usage.
 
 ## Using the CLI?
 
