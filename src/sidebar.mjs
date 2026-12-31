@@ -69,6 +69,7 @@ export const sidebar = [
 		translations: { en: 'Operate' },
 		items: [
 			'huong-dan/staging-production-va-duyet',
+			'huong-dan/tu-ngu',
 			'huong-dan/log-va-theo-doi',
 		],
 	},

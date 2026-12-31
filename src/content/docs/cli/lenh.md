@@ -34,6 +34,7 @@ Chạy `embra <lệnh> --help` để xem đủ flag. Thêm `--json` để lấy 
 | `embra project create <slug>` / `list` | Tạo / liệt kê project |
 | `embra env create <project> <slug> --kind <production\|staging>` / `list <project>` | Tạo / liệt kê environment. `--kind` bắt buộc |
 | `embra env pause <project>/<env>` / `resume <project>/<env>` | Tạm dừng app (không xoá data, backup giữ nguyên) / chạy lại đúng release đang active, bật cả database nếu đang dừng. Production: chỉ web |
+| `embra env auto-sleep <project>/<env> on` / `off` | Bật / tắt [tự ngủ](/huong-dan/tu-ngu/) ở staging, preview |
 | `embra github connect` | Connect GitHub |
 | `embra source set` | Connect environment với repo + branch qua GitHub App đã cài. Production: chỉ web |
 | `embra link <project>/<env>` / `embra unlink` | Gắn thư mục với một environment (ghi `.embra/link.json`, `embra up` cũng ghi) / gỡ |

@@ -34,6 +34,7 @@ Run `embra <command> --help` to see every flag. Add `--json` for machine-readabl
 | `embra project create <slug>` / `list` | Create / list projects |
 | `embra env create <project> <slug> --kind <production\|staging>` / `list <project>` | Create / list environments. `--kind` is required |
 | `embra env pause <project>/<env>` / `resume <project>/<env>` | Pause the app (data kept, backups kept) / run the active release again, starting the database too if it is stopped. Production: web only |
+| `embra env auto-sleep <project>/<env> on` / `off` | Turn [auto-sleep](/en/huong-dan/tu-ngu/) on or off for staging and preview |
 | `embra github connect` | Connect GitHub |
 | `embra source set` | Link an environment to a repo + branch through the installed GitHub App. Production: web only |
 | `embra link <project>/<env>` / `embra unlink` | Tie the directory to an environment (writes `.embra/link.json`; `embra up` writes it too) / remove it |
