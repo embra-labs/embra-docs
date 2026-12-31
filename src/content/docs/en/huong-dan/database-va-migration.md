@@ -53,16 +53,16 @@ A Dockerfile based on Alpine needs `RUN apk add --no-cache openssl` before Prism
 
 ## How Embra checks migrations
 
-Every plan with migrations is first **rehearsed on a snapshot of your data** before it runs for real, so if the rehearsal fails, production hasn't been touched. Embra puts each statement into a group:
+Every plan with migrations is first **rehearsed on a snapshot of your data** before it runs for real, so if the rehearsal fails, production hasn't been touched. Embra puts each statement into a class, heavier further down the table. The plan shows the heaviest class among its files:
 
-| Group | Examples | Needs approval |
-|---|---|---|
-| Safe | `CREATE TABLE`, nullable `ADD COLUMN`, `DROP INDEX`, `CREATE TYPE … AS ENUM`, `CREATE SEQUENCE`, `CREATE SCHEMA` | Production only |
-| Changes or deletes data | `DROP TABLE`, `DROP COLUMN`, renaming a table or column, resetting or renaming a sequence, `UPDATE`, `DELETE`, `INSERT` | Always, staging included |
-| Locks a table for long | `CREATE INDEX` (without `CONCURRENTLY`), `ALTER COLUMN TYPE`, `SET NOT NULL`, adding a foreign key | Production only |
-| Cannot run in a transaction | `CREATE INDEX CONCURRENTLY`: must be the only statement in its file | Production only |
-| Code that runs in the database | functions, procedures, triggers, views, materialized views, `DO` blocks | Always, staging included |
-| **Not supported yet** | `CREATE TEMP SEQUENCE`, `CREATE DOMAIN`, `CREATE TYPE … AS (…)`, `CREATE SCHEMA … AUTHORIZATION`, `COPY`, `BEGIN`/`COMMIT`, functions in languages other than `sql` and `plpgsql` | Refused |
+| Class | Group | Examples | Needs approval |
+|---|---|---|---|
+| A | Low risk | `CREATE TABLE`, nullable `ADD COLUMN`, `DROP INDEX`, `CREATE TYPE … AS ENUM`, `CREATE SEQUENCE`, `CREATE SCHEMA` | Production only |
+| C | Locks a table for long | `CREATE INDEX` (without `CONCURRENTLY`), `ALTER COLUMN TYPE`, `SET NOT NULL`, adding a foreign key | Production only |
+| D | Cannot run in a transaction | `CREATE INDEX CONCURRENTLY`: must be the only statement in its file | Production only |
+| B | Changes or deletes data | `DROP TABLE`, `DROP COLUMN`, renaming a table or column, resetting or renaming a sequence, `UPDATE`, `DELETE`, `INSERT` | Always, staging included |
+| P | Code that runs in the database | functions, procedures, triggers, views, materialized views, `DO` blocks | Always, staging included |
+| E, F | **Not supported yet** | `CREATE TEMP SEQUENCE`, `CREATE DOMAIN`, `CREATE TYPE … AS (…)`, `CREATE SCHEMA … AUTHORIZATION`, `COPY`, `BEGIN`/`COMMIT`, functions in languages other than `sql` and `plpgsql` | Refused |
 
 Production **always** needs an Owner or Admin to approve, even when there is no migration. If a migration may lose data, the approver must also type `CONFIRM_MIGRATION`.
 
@@ -71,7 +71,7 @@ Production **always** needs an Owner or Admin to approve, even when there is no 
 Embra runs this code on the snapshot too and counts the rows it deletes, so a `DO` block with a `DELETE` inside also shows the lost rows on the approval page. The approver still has to read the SQL, because the trial run only shows what happens to the data at that moment.
 
 - For a `SECURITY DEFINER` function, add `SET search_path = ''` and write schema names in full (`public.orders`). Without it, the approval page shows a warning.
-- `CREATE POLICY` is in the safe group. Enabling RLS on a table counts as changing data, because without a policy the app may not be able to read any row.
+- `CREATE POLICY` is in the low-risk group. Enabling RLS on a table counts as changing data, because without a policy the app may not be able to read any row.
 - `GRANT` accepts the app's role, `app_runtime`, plus `anon`, `authenticated` and `service_role` on a [Supabase database](/en/chuyen-nha/tu-supabase/). `GRANT … TO PUBLIC` and other roles are refused.
 
 ### Extensions

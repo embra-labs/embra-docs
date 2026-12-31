@@ -1,7 +1,9 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import { satteri } from '@astrojs/markdown-satteri';
 import { sidebar } from './src/sidebar.mjs';
+import { embraMarkdown } from './src/lib/markdown.mjs';
 
 // Ties the docs to the same organization @id declared on embra.cloud.
 const siteGraph = {
@@ -21,6 +23,7 @@ const siteGraph = {
 
 export default defineConfig({
 	site: 'https://docs.embra.cloud',
+	markdown: { processor: satteri({ hastPlugins: [embraMarkdown] }) },
 	integrations: [
 		starlight({
 			title: 'Embra Docs',
@@ -49,11 +52,34 @@ export default defineConfig({
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/embra-labs' },
 				{ icon: 'open-book', label: 'Blog', href: 'https://embra.cloud/engineering/' },
 			],
-			customCss: ['./src/styles/fonts.css', './src/styles/theme.css'],
+			customCss: ['./src/styles/fonts.css', './src/styles/theme.css', './src/styles/home.css'],
 			components: {
 				SiteTitle: './src/components/SiteTitle.astro',
+				Hero: './src/components/Hero.astro',
+				PageTitle: './src/components/PageTitle.astro',
 			},
-			expressiveCode: { themes: ['github-dark', 'github-light'] },
+			expressiveCode: {
+				themes: ['github-dark', 'github-light'],
+				// Code sits on the sunk grey inside a hairline, as on embra.cloud; no drop shadow.
+				styleOverrides: {
+					borderRadius: '8px',
+					borderColor: 'var(--line)',
+					codeBackground: 'var(--surface-sunk)',
+					frames: {
+						frameBoxShadowCssValue: 'none',
+						editorTabBarBackground: 'var(--surface)',
+						editorTabBarBorderBottomColor: 'var(--line)',
+						editorActiveTabBackground: 'var(--surface)',
+						editorActiveTabIndicatorTopColor: 'transparent',
+						editorActiveTabIndicatorBottomColor: 'var(--ink)',
+						editorBackground: 'var(--surface-sunk)',
+						terminalBackground: 'var(--surface-sunk)',
+						terminalTitlebarBackground: 'var(--surface)',
+						terminalTitlebarBorderBottomColor: 'var(--line)',
+						terminalTitlebarDotsOpacity: '0.35',
+					},
+				},
+			},
 			lastUpdated: true,
 			sidebar,
 		}),

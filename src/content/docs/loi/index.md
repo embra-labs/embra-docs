@@ -409,9 +409,9 @@ Câu lỗi migration đôi khi ghi loại rủi ro (A–F) của câu lệnh. Đ
 
 | Loại | Nhóm |
 |---|---|
-| A | An toàn |
+| A | Rủi ro thấp |
 | B | Đổi hoặc xoá data |
-| C | Khoá bảng lâu |
+| C | Lock bảng lâu |
 | D | Không chạy trong transaction |
 | E, F | Chưa hỗ trợ (E: Embra không parse được câu lệnh; F: bị cấm) |
 

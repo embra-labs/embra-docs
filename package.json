@@ -12,6 +12,7 @@
     "check:glossary": "node scripts/check-glossary.mjs"
   },
   "dependencies": {
+    "@astrojs/markdown-satteri": "^0.4.5",
     "@astrojs/starlight": "^0.42.7",
     "astro": "^7.2.10",
     "sharp": "^0.35.3"

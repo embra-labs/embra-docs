@@ -1,0 +1,79 @@
+---
+// Look an error code up: type what the CLI or console printed, land on its entry in /loi/.
+// Codes are read from the error page itself (home/source.ts), so a code offered here always has an entry.
+import { errorCodes } from './source';
+
+interface Props {
+	title: string;
+	text: string;
+	/** The error page. */
+	href: string;
+	more: string;
+	label: string;
+	submit: string;
+	missing: string;
+}
+const { title, text, href, more, label, submit, missing } = Astro.props;
+---
+
+<section class="h-row h-lookup not-content">
+	<div class="h-side">
+		<h2>{title}</h2>
+		<p>{text}</p>
+	</div>
+	<home-lookup class="h-lookup-in" data-missing={missing}>
+		<form action={href} role="search">
+			<label class="sr-only" for="loi-code">{label}</label>
+			<input
+				id="loi-code"
+				name="code"
+				list="loi-codes"
+				placeholder={errorCodes.includes('HEALTHCHECK_FAILED') ? 'HEALTHCHECK_FAILED' : errorCodes[0]}
+				autocomplete="off"
+				autocapitalize="characters"
+				spellcheck="false"
+				aria-describedby="loi-said"
+			/>
+			<datalist id="loi-codes">{errorCodes.map((c) => <option value={c} />)}</datalist>
+			<button type="submit" class="hbtn dark">{submit}</button>
+		</form>
+		<p class="h-lookup-foot">
+			<span id="loi-said" role="status"></span>
+			<a class="h-more" href={href}>
+				{more}
+				<svg viewBox="0 0 16 16" aria-hidden="true">
+					<path d="M3 8h10m-4-4 4 4-4 4" />
+				</svg>
+			</a>
+		</p>
+	</home-lookup>
+</section>
+
+<script>
+	class HomeLookup extends HTMLElement {
+		connectedCallback() {
+			const form = this.querySelector('form');
+			const input = this.querySelector('input');
+			const said = this.querySelector('[role="status"]');
+			if (!form || !input || !said) return;
+			const known = new Set([...this.querySelectorAll('option')].map((o) => o.value));
+			input.addEventListener('input', () => {
+				input.removeAttribute('aria-invalid');
+				said.textContent = '';
+			});
+			form.addEventListener('submit', (e) => {
+				e.preventDefault();
+				// People paste the code with the backticks or the brackets it was printed in.
+				const code = input.value.toUpperCase().replace(/[^A-Z0-9_]/g, '');
+				if (!code) return input.focus();
+				if (known.has(code)) {
+					location.href = `${form.getAttribute('action')}#${code.toLowerCase()}`;
+					return;
+				}
+				input.setAttribute('aria-invalid', 'true');
+				said.textContent = this.dataset.missing ?? '';
+			});
+		}
+	}
+	customElements.define('home-lookup', HomeLookup);
+</script>

@@ -1,0 +1,145 @@
+---
+// The panel in the home page's hero: one tab per way in, a copy button for the open tab.
+// Tabs are stacked in one grid cell, so the panel keeps the height of its tallest tab when you switch.
+interface Tab {
+	label: string;
+	/** `shell`: one command per line, a trailing "# …" is a comment. `prompt`: prose handed to an agent. */
+	kind: 'shell' | 'prompt';
+	code: string;
+	href: string;
+	more: string;
+}
+interface Props {
+	label: string;
+	tabs: Tab[];
+	copyLabel: string;
+	copiedLabel: string;
+}
+const { label, tabs, copyLabel, copiedLabel } = Astro.props;
+
+// The comment is shown muted and left out of what the copy button takes.
+const split = (line: string) => {
+	const at = line.search(/\s+# /);
+	return at < 0 ? { cmd: line, note: '' } : { cmd: line.slice(0, at), note: line.slice(at).trim() };
+};
+const id = 'start';
+---
+
+<home-start class="h-stage">
+	<div class="h-panel">
+		<div class="h-panel-bar">
+			<div class="h-tabs" role="tablist" aria-label={label}>
+				{
+					tabs.map((t, i) => (
+						<button
+							type="button"
+							role="tab"
+							id={`${id}-tab-${i}`}
+							aria-controls={`${id}-panel-${i}`}
+							aria-selected={i === 0 ? 'true' : 'false'}
+							tabindex={i === 0 ? 0 : -1}
+						>
+							{t.label}
+						</button>
+					))
+				}
+			</div>
+			<button type="button" class="h-copy" data-copy data-copied={copiedLabel} aria-label={copyLabel}>
+				<svg viewBox="0 0 16 16" aria-hidden="true" class="i-copy">
+					<rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect>
+					<path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"></path>
+				</svg>
+				<svg viewBox="0 0 16 16" aria-hidden="true" class="i-done">
+					<path d="m3.5 8.5 3 3 6-7"></path>
+				</svg>
+				<span aria-live="polite" class="sr-only"></span>
+			</button>
+		</div>
+		<div class="h-panel-stack">
+			{
+				tabs.map((t, i) => {
+					const lines = t.code.split('\n').map(split);
+					return (
+						<div
+							class="h-panel-body"
+							role="tabpanel"
+							id={`${id}-panel-${i}`}
+							aria-labelledby={`${id}-tab-${i}`}
+							hidden={i !== 0}
+							data-text={t.kind === 'prompt' ? t.code : lines.map((l) => l.cmd).join('\n')}
+						>
+							{t.kind === 'prompt' ? (
+								<p class="h-prompt" tabindex="0">{t.code.replace(/\n/g, ' ')}</p>
+							) : (
+								<pre tabindex="0">{lines.map((l) => (
+									<span class="ln"><span class="pr" aria-hidden="true">$ </span>{l.cmd}{l.note && <span class="c">{'  ' + l.note}</span>}{'\n'}</span>
+								))}</pre>
+							)}
+							<a class="h-more" href={t.href}>
+								{t.more}
+								<svg viewBox="0 0 16 16" aria-hidden="true">
+									<path d="M3 8h10m-4-4 4 4-4 4" />
+								</svg>
+							</a>
+						</div>
+					);
+				})
+			}
+		</div>
+	</div>
+</home-start>
+
+<script>
+	class HomeStart extends HTMLElement {
+		connectedCallback() {
+			const tabs = [...this.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+			const panels = [...this.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+			const pick = (n: number, focus = false) => {
+				tabs.forEach((t, i) => {
+					t.setAttribute('aria-selected', String(i === n));
+					t.tabIndex = i === n ? 0 : -1;
+					panels[i].hidden = i !== n;
+				});
+				if (focus) tabs[n].focus();
+			};
+			const last = tabs.length - 1;
+			tabs.forEach((t, i) => {
+				t.addEventListener('click', () => pick(i));
+				t.addEventListener('keydown', (e) => {
+					const to =
+						e.key === 'ArrowRight' ? (i + 1) % tabs.length
+						: e.key === 'ArrowLeft' ? (i + last) % tabs.length
+						: e.key === 'Home' ? 0
+						: e.key === 'End' ? last
+						: -1;
+					if (to < 0) return;
+					e.preventDefault();
+					pick(to, true);
+				});
+			});
+
+			const copy = this.querySelector<HTMLButtonElement>('[data-copy]');
+			const said = copy?.querySelector('span');
+			let timer = 0;
+			copy?.addEventListener('click', async () => {
+				const open = panels.find((p) => !p.hidden);
+				try {
+					await navigator.clipboard.writeText(open?.dataset.text ?? '');
+				} catch {
+					// No clipboard (an insecure origin, a refused permission): select the text so Ctrl+C takes it.
+					const text = open?.querySelector('pre, .h-prompt');
+					if (text) getSelection()?.selectAllChildren(text);
+					return;
+				}
+				copy.classList.add('done');
+				if (said) said.textContent = copy.dataset.copied ?? '';
+				clearTimeout(timer);
+				timer = window.setTimeout(() => {
+					copy.classList.remove('done');
+					if (said) said.textContent = '';
+				}, 1600);
+			});
+		}
+	}
+	customElements.define('home-start', HomeStart);
+</script>

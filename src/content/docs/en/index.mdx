@@ -5,73 +5,130 @@ head:
   - tag: title
     content: Embra Docs
 description: Embra documentation — app hosting with a dedicated Postgres, built for Vietnam.
-template: splash
+# Not `template: splash`: a splash page has no sidebar, so a phone gets no menu and no way to change
+# language. src/styles/home.css hides the sidebar on wide screens instead.
+tableOfContents: false
+prev: false
+next: false
 hero:
   tagline: Connect a GitHub repo; Embra builds it, deploys your app with its own Postgres, and every deploy has a way back.
   actions:
     - text: Quick start
       link: /en/bat-dau/bat-dau-nhanh/
       icon: right-arrow
-    - text: CLI commands
-      link: /en/cli/lenh/
-      variant: minimal
 ---
 
-import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import Lookup from '../../../components/home/Lookup.astro';
+import Tiles from '../../../components/home/Tiles.astro';
+import Gate from '../../../components/home/Gate.astro';
+import Links from '../../../components/home/Links.astro';
+import Foot from '../../../components/home/Foot.astro';
 
-## Who are you
+<Lookup
+	title="Hit an error?"
+	text="Look up the code the CLI or console shows: cause, fix, whether your data is safe."
+	href="/en/loi/"
+	more="Error codes and fixes"
+	label="Error code"
+	submit="Look up"
+	missing="No such code."
+/>
 
-<CardGrid>
-	<Card title="Agency" icon="star">
-		Managing apps for clients.
+<Tiles
+	title="By framework"
+	items={[
+		{ logo: 'nextjs', label: 'Next.js', href: '/en/framework/nextjs/' },
+		{ logo: 'nestjs', label: 'NestJS', href: '/en/framework/nestjs/' },
+		{ logo: 'astro', label: 'Astro', href: '/en/framework/astro/' },
+		{ logo: 'express', label: 'Express', href: '/en/framework/express/' },
+		{ logo: 'fastapi', label: 'FastAPI', href: '/en/framework/fastapi/' },
+	]}
+/>
 
-		1. [Monorepo: frontend + API + Postgres](/en/huong-dan/monorepo/)
-		2. [Inviting members and working with an agency](/en/workspace/thanh-vien-va-agency/)
-		3. [Staging, production and approval](/en/huong-dan/staging-production-va-duyet/)
-		4. [Plans, limits and invoices](/en/huong-dan/goi-gioi-han-va-hoa-don/)
-	</Card>
-	<Card title="Solo dev" icon="laptop">
-		One person, one or a few apps.
+<Tiles
+	title="Move an existing app"
+	text="What to change, importing data, moving the domain."
+	href="/en/huong-dan/chuyen-app-co-san/"
+	more="See how"
+	items={[
+		{ logo: 'railway', label: 'Railway', href: '/en/chuyen-nha/tu-railway/' },
+		{ logo: 'render', label: 'Render', href: '/en/chuyen-nha/tu-render/' },
+		{ logo: 'supabase', label: 'Supabase', href: '/en/chuyen-nha/tu-supabase/' },
+		{ logo: 'docker', label: 'VPS, Docker Compose', href: '/en/chuyen-nha/tu-vps-docker-compose/' },
+	]}
+/>
 
-		1. [Quick start](/en/bat-dau/bat-dau-nhanh/)
-		2. By framework: [Next.js](/en/framework/nextjs/), [NestJS](/en/framework/nestjs/), [Astro](/en/framework/astro/), [Express](/en/framework/express/), [FastAPI](/en/framework/fastapi/)
-		3. [Deploy from GitHub](/en/huong-dan/deploy-tu-github/)
-		4. [Database and migrations](/en/huong-dan/database-va-migration/)
-	</Card>
-	<Card title="Moving from Railway, Render or a VPS" icon="right-arrow">
-		An app already running elsewhere.
+<Gate
+	title="Migration gate"
+	order="Heavier"
+	more="How Embra checks migrations"
+	href="/en/huong-dan/database-va-migration/#how-embra-checks-migrations"
+	anchor="class"
+	items={[
+		{ c: 'A', label: 'Low risk' },
+		{ c: 'C', label: 'Long table lock' },
+		{ c: 'D', label: 'Outside a transaction' },
+		{ c: 'B', label: 'Changes or deletes data' },
+		{ c: 'P', label: 'Your code' },
+		{ c: 'E', label: 'Not understood' },
+		{ c: 'F', label: 'Forbidden' },
+	]}
+/>
 
-		1. From [Railway](/en/chuyen-nha/tu-railway/), [Render](/en/chuyen-nha/tu-render/) or [a VPS, Docker Compose](/en/chuyen-nha/tu-vps-docker-compose/)
-		2. [Move an existing app to Embra](/en/huong-dan/chuyen-app-co-san/)
-		3. [Database and migrations](/en/huong-dan/database-va-migration/)
-		4. [Custom domains](/en/huong-dan/domain-rieng/)
-	</Card>
-</CardGrid>
+<Links
+	title="Common tasks"
+	items={[
+		{ title: 'Deploy from GitHub', description: 'Connect GitHub, auto build on push, approve production.', href: '/en/huong-dan/deploy-tu-github/' },
+		{ title: 'Prepare your app and embra.toml', description: 'Port, health check, writable paths, build config.', href: '/en/huong-dan/chuan-bi-app/' },
+		{ title: 'Monorepo: frontend + API + Postgres', description: 'Folder layout, embra.toml, build order, health check.', href: '/en/huong-dan/monorepo/' },
+		{ title: 'Environment variables and secrets', description: 'Paste a .env, variables Embra sets, when changes apply.', href: '/en/huong-dan/bien-moi-truong/' },
+		{ title: 'Database and migrations', description: 'Turn on Postgres, write migrations, how they are checked.', href: '/en/huong-dan/database-va-migration/' },
+		{ title: 'Staging, production and approval', description: 'Deploy plans, who approves, where.', href: '/en/huong-dan/staging-production-va-duyet/' },
+		{ title: 'Rollback and restoring backups', description: 'Go back to an earlier release, restore data to a point in time.', href: '/en/huong-dan/rollback-va-khoi-phuc/' },
+		{ title: 'Logs and monitoring', description: 'Build logs, app logs, app status, metrics.', href: '/en/huong-dan/log-va-theo-doi/' },
+		{ title: 'Custom domains', description: 'DNS records to add, HTTPS, what to watch for on Cloudflare.', href: '/en/huong-dan/domain-rieng/' },
+		{ title: 'Inviting members and working with an agency', description: 'Invite and remove members, the agency account that pays for client workspaces.', href: '/en/workspace/thanh-vien-va-agency/' },
+		{ title: 'Plans, limits and invoices', description: 'Limits per plan, what happens past them, a sample invoice.', href: '/en/huong-dan/goi-gioi-han-va-hoa-don/' },
+		{ title: 'CLI command list', description: 'The commands of the embra CLI.', href: '/en/cli/lenh/' },
+	]}
+/>
 
-## Get started
-
-<CardGrid>
-	<Card title="Quick start" icon="rocket">
-		9 steps from sign-in to an app running with Postgres, secrets and your own domain. [Start](/en/bat-dau/bat-dau-nhanh/)
-	</Card>
-	<Card title="Move an existing app" icon="right-arrow">
-		Running on Vercel, Railway, Render or a VPS? What to change, importing data, moving the domain. [See how](/en/huong-dan/chuyen-app-co-san/)
-	</Card>
-	<Card title="Hit an error?" icon="warning">
-		Look up the code the CLI or console shows: cause, fix, whether your data is safe. [Error codes and fixes](/en/loi/)
-	</Card>
-	<Card title="For AI agents" icon="puzzle">
-		An `AGENTS.md` template, a prompt to hand over the work, and [`/en/llms.txt`](/en/llms.txt) so the agent picks the pages it needs. [Read the guide](/en/huong-dan/ai-agent/)
-	</Card>
-</CardGrid>
-
-## Common tasks
-
-<CardGrid>
-	<LinkCard title="Prepare your app and embra.toml" description="Port, health check, writable paths, build config." href="/en/huong-dan/chuan-bi-app/" />
-	<LinkCard title="Database and migrations" description="Turn on Postgres, write migrations, how they are checked." href="/en/huong-dan/database-va-migration/" />
-	<LinkCard title="Staging, production and approval" description="Deploy plans, who approves, where." href="/en/huong-dan/staging-production-va-duyet/" />
-	<LinkCard title="Rollback and restoring backups" description="Go back to an earlier release, restore data to a point in time." href="/en/huong-dan/rollback-va-khoi-phuc/" />
-	<LinkCard title="Environment variables and secrets" description="Paste a .env, variables Embra sets, when changes apply." href="/en/huong-dan/bien-moi-truong/" />
-	<LinkCard title="Plans, limits and invoices" description="Limits per plan, what happens past them, a sample invoice." href="/en/huong-dan/goi-gioi-han-va-hoa-don/" />
-</CardGrid>
+<Foot
+	columns={[
+		{
+			title: 'Docs',
+			links: [
+				{ text: 'Quick start', href: '/en/bat-dau/bat-dau-nhanh/' },
+				{ text: 'Architecture', href: '/en/kien-truc/cach-embra-chay-app/' },
+				{ text: 'Error codes and fixes', href: '/en/loi/' },
+				{ text: "What's new", href: '/en/co-gi-moi/' },
+			],
+		},
+		{
+			title: 'For AI agents',
+			links: [
+				{ text: 'llms.txt', href: '/en/llms.txt' },
+				{ text: 'Using Embra with an AI agent', href: '/en/huong-dan/ai-agent/' },
+				{ text: 'Remote MCP', href: '/en/huong-dan/ket-noi-app/' },
+			],
+		},
+		{
+			title: 'Embra',
+			links: [
+				{ text: 'Console', href: 'https://console.embra.cloud/' },
+				{ text: 'Pricing', href: 'https://embra.cloud/en/pricing/' },
+				{ text: 'Status', href: 'https://status.embra.cloud/' },
+				{ text: 'Engineering', href: 'https://embra.cloud/engineering/' },
+			],
+		},
+		{
+			title: 'Support',
+			links: [
+				{ text: 'GitHub', href: 'https://github.com/embra-labs/.github/blob/main/SUPPORT.md' },
+				{ text: 'Telegram', href: 'https://t.me/hxuan190' },
+				{ text: 'Facebook', href: 'https://www.facebook.com/embracloud' },
+				{ text: 'hello@embra.cloud', href: 'mailto:hello@embra.cloud' },
+			],
+		},
+	]}
+/>

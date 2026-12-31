@@ -1,0 +1,68 @@
+---
+// The home page's first row: the title and the one button on the left, what to paste or run on the right.
+// Title, tagline and button come from the page's `hero` frontmatter; the panel's text is quoted from the
+// pages it links to (cli/cai-dat, huong-dan/ket-noi-app, and huong-dan/ai-agent through home/source.ts).
+import Start from './home/Start.astro';
+import { agentPrompt } from './home/source';
+
+const { entry, lang } = Astro.locals.starlightRoute;
+const { title = entry.data.title, tagline, actions = [] } = entry.data.hero || {};
+
+const words = title.split(' ');
+const last = words.length > 1 ? words.pop() : undefined;
+
+const en = lang === 'en';
+const to = (path: string) => (en ? '/en' : '') + path;
+const install = 'curl -fsSL https://console.embra.cloud/install.sh | sh';
+const start = {
+	label: en ? 'Ways to ship your app' : 'Cách đưa app lên',
+	copyLabel: 'Copy',
+	copiedLabel: en ? 'Copied' : 'Đã copy',
+	tabs: [
+		{
+			label: 'AI agent',
+			kind: 'prompt' as const,
+			code: en ? agentPrompt.en : agentPrompt.vi,
+			href: to('/huong-dan/ai-agent/') + (en ? '#add-agentsmd-to-the-repo' : '#thêm-agentsmd-vào-repo'),
+			more: en ? 'Add AGENTS.md to the repo' : 'Thêm AGENTS.md vào repo',
+		},
+		{
+			label: 'CLI',
+			kind: 'shell' as const,
+			code: en
+				? `${install}\nembra login   # opens the browser to approve\nembra up   # deploy the current directory`
+				: `${install}\nembra login   # mở browser để approve\nembra up   # deploy thư mục hiện tại`,
+			href: to('/cli/cai-dat/'),
+			more: en ? 'Install the CLI' : 'Cài đặt CLI',
+		},
+		{
+			label: 'Claude Code',
+			kind: 'shell' as const,
+			code: 'claude mcp add --transport http embra https://mcp.embra.cloud/mcp',
+			href: to('/huong-dan/ket-noi-app/'),
+			more: en ? 'Connect through remote MCP' : 'Kết nối qua MCP remote',
+		},
+	],
+};
+---
+
+<div class="h-row h-hero not-content">
+	<div class="h-side">
+		<h1 id="_top" data-page-title>
+			{words.join(' ')}{last && ' '}{last && <span class="acc">{last}</span>}
+		</h1>
+		{tagline && <p class="lede">{tagline}</p>}
+		{
+			actions.length > 0 && (
+				<div class="acts">
+					{actions.map(({ link, text, variant }) => (
+						<a class:list={['hbtn', variant === 'primary' ? 'dark' : 'line']} href={link}>
+							{text}
+						</a>
+					))}
+				</div>
+			)
+		}
+	</div>
+	<Start {...start} />
+</div>

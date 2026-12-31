@@ -1,0 +1,26 @@
+---
+// A ruled grid of page links: title, one line on what the page answers.
+interface Props {
+	title: string;
+	items: { title: string; description: string; href: string }[];
+}
+const { title, items } = Astro.props;
+---
+
+<section class="h-row h-links not-content">
+	<div class="h-side">
+		<h2>{title}</h2>
+	</div>
+	<ul class="h-grid">
+		{
+			items.map(({ title, description, href }) => (
+				<li>
+					<a href={href}>
+						<b>{title}</b>
+						<span>{description}</span>
+					</a>
+				</li>
+			))
+		}
+	</ul>
+</section>

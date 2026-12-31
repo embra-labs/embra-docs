@@ -1,0 +1,72 @@
+---
+// The page title with the two things a reader does with a whole page: copy it for an agent, or open
+// the raw Markdown. Both use /<slug>.md, built by src/pages/[...slug].md.ts.
+const { entry, lang } = Astro.locals.starlightRoute;
+const md = entry.id === '404' || entry.id.endsWith('/404') ? undefined : `/${entry.id}.md`;
+const t =
+	lang === 'en'
+		? { copy: 'Copy page', copied: 'Copied', failed: 'Copy failed', view: 'View as Markdown' }
+		: { copy: 'Copy trang', copied: 'Đã copy', failed: 'Không copy được', view: 'Xem Markdown' };
+---
+
+<div class="page-head">
+	<h1 id="_top">{entry.data.title}</h1>
+	{
+		md && (
+			<page-actions class="page-acts print:hidden" data-md={md}>
+				<button type="button" data-copy data-copied={t.copied} data-failed={t.failed}>
+					<svg viewBox="0 0 16 16" aria-hidden="true" class="i-copy">
+						<rect x="5.5" y="5.5" width="8" height="8" rx="1.5" />
+						<path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2" />
+					</svg>
+					<svg viewBox="0 0 16 16" aria-hidden="true" class="i-done">
+						<path d="m3.5 8.5 3 3 6-7" />
+					</svg>
+					<span aria-live="polite">{t.copy}</span>
+				</button>
+				<a href={md}>
+					<svg viewBox="0 0 16 16" aria-hidden="true">
+						<path d="M9.5 2.5h-5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1v-7z" />
+						<path d="M9.5 2.5v3h3M6 8.5h4M6 10.5h4" />
+					</svg>
+					{t.view}
+				</a>
+			</page-actions>
+		)
+	}
+</div>
+
+<script>
+	class PageActions extends HTMLElement {
+		connectedCallback() {
+			const btn = this.querySelector<HTMLButtonElement>('[data-copy]');
+			const label = btn?.querySelector('span');
+			const idle = label?.textContent ?? '';
+			const md = this.dataset.md ?? '';
+			let timer = 0;
+			btn?.addEventListener('click', async () => {
+				let ok = true;
+				const body = fetch(md).then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status)))));
+				try {
+					// Safari only lets a page write the clipboard inside the click, so hand it the pending text.
+					const item = new ClipboardItem({ 'text/plain': body.then((s) => new Blob([s], { type: 'text/plain' })) });
+					await navigator.clipboard.write([item]);
+				} catch {
+					try {
+						await navigator.clipboard.writeText(await body);
+					} catch {
+						ok = false;
+					}
+				}
+				btn.classList.toggle('done', ok);
+				if (label) label.textContent = (ok ? btn.dataset.copied : btn.dataset.failed) ?? idle;
+				clearTimeout(timer);
+				timer = window.setTimeout(() => {
+					btn.classList.remove('done');
+					if (label) label.textContent = idle;
+				}, 1800);
+			});
+		}
+	}
+	customElements.define('page-actions', PageActions);
+</script>
