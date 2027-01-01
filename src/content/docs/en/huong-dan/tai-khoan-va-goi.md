@@ -32,6 +32,7 @@ The plan doesn't expire and needs no card.
 |---|---|
 | Apps | 3, each with up to 512 MB of RAM |
 | Postgres | 1 database per app, 500 MB each |
+| Supabase-kind database | 1 of the 3 apps. See [Move a Supabase app to Embra](/en/chuyen-nha/tu-supabase/) |
 | Running hours | 500 a month, shared by all apps. Sleeping time doesn't count |
 | Bandwidth | 5 GB a month, shared |
 | Auto-sleep | After 5 minutes without a request; can't be turned off. See [Auto-sleep](/en/huong-dan/tu-ngu/) |
