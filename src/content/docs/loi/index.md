@@ -737,13 +737,13 @@ Embra chưa cho account này đăng ký hoặc vào workspace. Console hiện **
 | Câu lỗi | Cách xử lý |
 |---|---|
 | `Email Google này chưa được mời vào workspace nào. …` | Login Google chỉ dành cho người được mời. Nhờ Owner mời đúng email đó, hoặc login bằng GitHub |
-| `Tài khoản GitHub phải được tạo ít nhất … ngày trước mới đăng ký dùng thử được.` | Gửi username GitHub tới hello@embra.cloud để được mở riêng |
-| `Đợt dùng thử hôm nay đã đầy. …` | Thử lại hôm sau, hoặc email hello@embra.cloud để được mời |
-| `Đăng ký dùng thử đang đóng. …` | Email hello@embra.cloud để được mời |
+| `Tài khoản GitHub phải được tạo ít nhất … ngày trước mới đăng ký được.` | Gửi username GitHub tới hello@embra.cloud để được mở riêng |
+| `Hôm nay đã hết lượt đăng ký mới. …` | Thử lại hôm sau, hoặc email hello@embra.cloud để được mời |
+| `Embra đang tạm đóng đăng ký mới. …` | Email hello@embra.cloud để được mời |
 
 Xem [Đăng nhập](/huong-dan/tai-khoan-va-goi/#đăng-nhập).
 
-**Retry?** Chỉ khi lượt dùng thử trong ngày đã đầy: thử lại hôm sau. Các trường hợp khác cần lời mời hoặc email đội Embra trước. Chưa có workspace nào được tạo nên không data nào bị ảnh hưởng.
+**Retry?** Chỉ khi hôm nay đã hết lượt đăng ký mới: thử lại hôm sau. Các trường hợp khác cần lời mời hoặc email đội Embra trước. Chưa có workspace nào được tạo nên không data nào bị ảnh hưởng.
 
 ### `WORKSPACE_DELETED`
 

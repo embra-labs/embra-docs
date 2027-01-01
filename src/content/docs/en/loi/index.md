@@ -737,13 +737,13 @@ Embra is not letting this account sign up or enter a workspace yet. The console 
 | Error sentence | What to do |
 |---|---|
 | `Email Google này chưa được mời vào workspace nào. …` | Google sign-in is only for invited people. Ask an Owner to invite that exact email, or sign in with GitHub |
-| `Tài khoản GitHub phải được tạo ít nhất … ngày trước mới đăng ký dùng thử được.` | Email your GitHub username to hello@embra.cloud to have that account let in |
-| `Đợt dùng thử hôm nay đã đầy. …` | Try again tomorrow, or email hello@embra.cloud for an invitation |
-| `Đăng ký dùng thử đang đóng. …` | Email hello@embra.cloud for an invitation |
+| `Tài khoản GitHub phải được tạo ít nhất … ngày trước mới đăng ký được.` | Email your GitHub username to hello@embra.cloud to have that account let in |
+| `Hôm nay đã hết lượt đăng ký mới. …` | Try again tomorrow, or email hello@embra.cloud for an invitation |
+| `Embra đang tạm đóng đăng ký mới. …` | Email hello@embra.cloud for an invitation |
 
 See [Signing in](/en/huong-dan/tai-khoan-va-goi/#signing-in).
 
-**Retry?** Only when today's trial slots are full: try again tomorrow. The other cases need an invitation or an email to the Embra team first. No workspace was created, so no data is affected.
+**Retry?** Only when today's new sign-ups are used up: try again tomorrow. The other cases need an invitation or an email to the Embra team first. No workspace was created, so no data is affected.
 
 ### `WORKSPACE_DELETED`
 
