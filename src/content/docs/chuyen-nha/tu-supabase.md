@@ -23,7 +23,7 @@ Embra chạy Auth, REST, Storage và Realtime của Supabase ngay cạnh Postgre
 
 Năm service của Supabase dùng khoảng 430 MiB RAM ngay cả khi không ai mở app (đo ngày 28/12/2026), và tính tiền như [RAM của app](/huong-dan/goi-gioi-han-va-hoa-don/#giá): thêm khoảng 109.000đ mỗi tháng.
 
-Workspace phải đang dùng thử hoặc trả tiền theo usage. Preview theo PR và fork database chưa chạy với loại database này.
+Workspace phải đang trả tiền theo usage: [gói miễn phí](/huong-dan/tai-khoan-va-goi/#gói-miễn-phí) chưa tạo được loại database này, còn workspace dùng thử cũ thì vẫn tạo được tới khi hết hạn. Preview theo PR và fork database chưa chạy với loại database này.
 
 ## Giao cho AI agent
 

@@ -173,7 +173,7 @@ Mời trên web ở **Cài đặt → Thành viên**. `embra members list` chỉ
 | Nhận bằng GitHub | Email **chính** đã verify của account GitHub phải trùng email được mời. Email phụ không dùng được |
 | Nhận bằng Google | Account Google phải có email đã verify, và email đó chưa gắn với account Embra khác |
 | Owner cuối cùng | Workspace luôn còn ít nhất một owner. Gỡ hoặc hạ owner cuối cùng bị từ chối (`LAST_OWNER`) |
-| Người đã bị gỡ | Không tự tạo được workspace dùng thử mới, cần owner mời lại |
+| Người đã bị gỡ | Không tự tạo được workspace miễn phí mới, cần owner mời lại |
 
 **Đã có workspace riêng vẫn nhận lời mời được** (ví dụ workspace dùng thử, hoặc người của agency làm cho nhiều khách). Lời mời được nhận ở **lần login sau**, bằng đúng email được mời. Người đang login thấy dòng "Lời mời vào …: đăng xuất rồi đăng nhập lại để nhận" trong menu **Workspace**. Nhận xong thì đổi qua lại giữa các workspace ở menu đó.
 

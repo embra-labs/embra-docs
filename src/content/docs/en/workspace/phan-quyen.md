@@ -173,7 +173,7 @@ Invite on the web under **Cài đặt → Thành viên** (settings, members). `e
 | Accepting with GitHub | The GitHub account's **primary** verified email must match the invited email. A secondary email doesn't count |
 | Accepting with Google | The Google account needs a verified email, not already used by another Embra account |
 | Last owner | A workspace always keeps at least one owner. Removing or demoting the last owner is refused (`LAST_OWNER`) |
-| Removed people | Can't start a new trial workspace on their own; an owner has to invite them again |
+| Removed people | Can't open a new free workspace on their own; an owner has to invite them again |
 
 **People who already have a workspace can still accept** (a trial workspace, or an agency member working for several clients). The invite is accepted on their **next sign-in**, with the invited email. Someone already signed in sees "Lời mời vào …: đăng xuất rồi đăng nhập lại để nhận" (invite to …: sign out and back in to accept) in the **Workspace** menu, and switches between workspaces from that menu afterwards.
 

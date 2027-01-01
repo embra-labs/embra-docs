@@ -100,7 +100,7 @@ The new database only has data up to the point you chose, so anything the app wr
 
 ### Going back to the old database after a restore
 
-The old database is kept for **72 hours** after the switch (trial: 24 hours). During that time, rolling back to the deploy that ran before the restore moves the app back to the old database.
+The old database is kept for **72 hours** after the switch (free plan and trial: 24 hours). During that time, rolling back to the deploy that ran before the restore moves the app back to the old database.
 
 - Owner or Admin only, and a real person (a web session within 12 hours).
 - After the retention period the old database is deleted: the rollback fails with [`ROLLBACK_DB_GONE`](/en/loi/#rollback_db_gone).

@@ -102,7 +102,7 @@ Database mới chỉ có data tới mốc bạn chọn, nên mọi thứ app ghi
 
 ### Quay lại database cũ sau khi restore
 
-Database cũ được giữ **72 giờ** sau khi chuyển (dùng thử: 24 giờ). Trong thời gian đó, rollback về bản deploy chạy trước lúc restore sẽ đưa app về database cũ.
+Database cũ được giữ **72 giờ** sau khi chuyển (miễn phí và dùng thử: 24 giờ). Trong thời gian đó, rollback về bản deploy chạy trước lúc restore sẽ đưa app về database cũ.
 
 - Chỉ Owner hoặc Admin, và phải là người thật (session web trong 12 giờ).
 - Hết thời gian giữ thì database cũ bị xoá: rollback báo [`ROLLBACK_DB_GONE`](/loi/#rollback_db_gone).
