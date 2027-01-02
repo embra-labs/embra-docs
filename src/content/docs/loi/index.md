@@ -673,7 +673,7 @@ Việc bạn vừa làm sẽ vượt giới hạn của gói hoặc của server
 | `Node hết dải mạng …`, `Hết dải mạng để cấp cho preview mới.`, `Không đủ chỗ chạy hai database song song để restore …` | Giới hạn của server, không phải của gói. Email hello@embra.cloud |
 | `Máy chủ chưa đủ ngân sách ghi đĩa để chạy thêm database cũ nên không rollback được. …` | App và database hiện tại vẫn chạy bình thường. Email hello@embra.cloud nếu cần rollback gấp |
 
-**Nâng gói:** chỉ Owner, trên browser, ở menu tài khoản → **"Thanh toán"**. Xem [Tài khoản, dùng thử và thanh toán](/huong-dan/tai-khoan-va-goi/).
+**Nâng gói:** chỉ Owner, trên browser, ở menu tài khoản → **"Thanh toán"**. Xem [Tài khoản, gói miễn phí và thanh toán](/huong-dan/tai-khoan-va-goi/).
 
 **Data an toàn?** Có. Embra từ chối trước khi làm, không có gì thay đổi.
 
@@ -737,13 +737,13 @@ Embra chưa cho account này đăng ký hoặc vào workspace. Console hiện **
 | Câu lỗi | Cách xử lý |
 |---|---|
 | `Email Google này chưa được mời vào workspace nào. …` | Login Google chỉ dành cho người được mời. Nhờ Owner mời đúng email đó, hoặc login bằng GitHub |
-| `Tài khoản GitHub phải được tạo ít nhất … ngày trước mới đăng ký dùng thử được.` | Gửi username GitHub tới hello@embra.cloud để được mở riêng |
-| `Đợt dùng thử hôm nay đã đầy. …` | Thử lại hôm sau, hoặc email hello@embra.cloud để được mời |
-| `Đăng ký dùng thử đang đóng. …` | Email hello@embra.cloud để được mời |
+| `Tài khoản GitHub phải được tạo ít nhất … ngày trước mới đăng ký được.` | Gửi username GitHub tới hello@embra.cloud để được mở riêng |
+| `Hôm nay đã hết lượt đăng ký mới. …` | Thử lại hôm sau, hoặc email hello@embra.cloud để được mời |
+| `Embra đang tạm đóng đăng ký mới. …` | Email hello@embra.cloud để được mời |
 
 Xem [Đăng nhập](/huong-dan/tai-khoan-va-goi/#đăng-nhập).
 
-**Retry?** Chỉ khi lượt dùng thử trong ngày đã đầy: thử lại hôm sau. Các trường hợp khác cần lời mời hoặc email đội Embra trước. Chưa có workspace nào được tạo nên không data nào bị ảnh hưởng.
+**Retry?** Chỉ khi hôm nay đã hết lượt đăng ký mới: thử lại hôm sau. Các trường hợp khác cần lời mời hoặc email đội Embra trước. Chưa có workspace nào được tạo nên không data nào bị ảnh hưởng.
 
 ### `WORKSPACE_DELETED`
 

@@ -64,7 +64,7 @@ On plans with previews (see [pricing](https://embra.cloud/bang-gia/)), each PR i
 
 - **Build log:** **"Xem build logs"** (view build logs) on the overview page. Look up error codes in [Error codes and fixes](/en/loi/).
 - **App log:** the **"Logs"** section. Containers run on UTC; for Vietnam time set the secret `TZ` = `Asia/Ho_Chi_Minh`.
-- Log and metrics retention depends on the plan (trial: 1 day).
+- Log and metrics retention depends on the plan (free and trial: 1 day).
 
 ## Rollback
 

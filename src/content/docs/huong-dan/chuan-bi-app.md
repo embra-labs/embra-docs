@@ -82,4 +82,4 @@ seed = "seed/preview.sql"    # dữ liệu mẫu cho preview theo PR
 | `[build] env` | Tên khớp `^[A-Z][A-Z0-9_]{0,63}$`, không bắt đầu bằng `EMBRA_`, mỗi giá trị tối đa 4 KiB |
 | `[processes.<tên>]` | Tên chữ thường và số, tối đa 16 ký tự, không được là `web` |
 | `[cron.<tên>]` | Cron 5 field chuẩn, giờ UTC. Không hỗ trợ `@hourly` hay `@every`. Hai lần chạy cách nhau ít nhất 5 phút |
-| Worker, cron | Số lượng theo giới hạn gói. Gói dùng thử không có cron |
+| Worker, cron | Số lượng theo giới hạn gói. Gói miễn phí không có worker và cron, gói dùng thử không có cron |

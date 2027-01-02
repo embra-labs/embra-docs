@@ -13,7 +13,7 @@ This page maps `render.yaml` to `embra.toml` and shows how to get a Postgres dum
 |---|---|---|
 | `type: web` | `[deploy]` | The main web app of the environment |
 | `type: worker` | `[processes.<name>]` | Lowercase letters and digits, up to 16 characters, not `web` |
-| `type: cron` + `schedule` | `[cron.<name>]` with `schedule` and `command` | UTC, 5 fields, at least 5 minutes apart. The trial plan has no cron |
+| `type: cron` + `schedule` | `[cron.<name>]` with `schedule` and `command` | UTC, 5 fields, at least 5 minutes apart. The free plan and the trial have no cron |
 | `type: pserv`, `type: keyvalue` | No matching declaration in `embra.toml` | Embra only sets up Postgres (`database = true`) |
 | `runtime: docker`, `dockerfilePath` | `[build] builder = "dockerfile"`, `[build] dockerfile` | A `Dockerfile` at the root is used automatically |
 | `runtime: node`, `python`… | Railpack auto-detection | To force it, set `[build] builder = "railpack"` |

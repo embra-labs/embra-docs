@@ -1,30 +1,68 @@
 ---
-title: Tài khoản, dùng thử và thanh toán
-description: Login, dùng thử 14 ngày rồi tính theo usage, nạp tiền bằng VietQR, gói pool cũ.
+title: Tài khoản, gói miễn phí và thanh toán
+description: Login, gói miễn phí và hạn mức, nạp tiền bằng VietQR, gói pool cũ.
 sidebar:
   order: 1
 ---
 
 ## Đăng nhập
 
-Vào console và bấm **"Đăng nhập bằng GitHub"**. Ở lần login đầu tiên, Embra tạo cho bạn một **workspace dùng thử** 14 ngày, và bạn là Owner của workspace đó.
+Vào console và bấm **"Đăng nhập bằng GitHub"**. Ở lần login đầu tiên, Embra tạo cho bạn một workspace [gói miễn phí](#gói-miễn-phí), và bạn là Owner của workspace đó.
 
 | Quy tắc | Chi tiết |
 |---|---|
 | Tuổi account GitHub | Ít nhất **30 ngày**. Account mới hơn: gửi username GitHub tới hello@embra.cloud để được mở riêng |
-| Lượt dùng thử | Số lượt dùng thử mới mỗi ngày có giới hạn |
-| **"Đăng nhập bằng Google"** | Chỉ cho người được mời vào workspace có sẵn. Google không tạo workspace dùng thử. Account Google không còn workspace nào thì mở được workspace mới, tính theo usage ngay từ đầu |
-| Email GitHub đang có lời mời | Bạn vào thẳng workspace đó và **không** nhận gói dùng thử |
+| Chỗ miễn phí | Số workspace mới mỗi ngày và tổng số app miễn phí có giới hạn |
+| **"Đăng nhập bằng Google"** | Chỉ cho người được mời vào workspace có sẵn. Google không tạo workspace miễn phí. Account Google không còn workspace nào thì mở được workspace mới, tính theo usage ngay từ đầu |
+| Email GitHub đang có lời mời | Bạn vào thẳng workspace đó và **không** nhận workspace miễn phí |
 
 Gặp **"Chưa vào được Embra"**? Có ba khả năng:
 
 - Bạn login Google bằng email chưa được mời. Nhờ Owner mời đúng email đó.
 - Account GitHub chưa đủ 30 ngày.
-- Hôm nay đã hết lượt dùng thử. Bạn thử lại vào hôm sau.
+- Hôm nay đã hết chỗ miễn phí. Bạn thử lại vào hôm sau.
 
 Cần giúp thì email hello@embra.cloud.
 
+## Gói miễn phí
+
+Gói này không hết hạn và không cần thẻ.
+
+| Mục | Hạn mức |
+|---|---|
+| App | 3 app, mỗi app tối đa 512 MB RAM |
+| Postgres | Mỗi app 1 database, mỗi database 500 MB |
+| Giờ chạy | 500 giờ mỗi tháng, dùng chung cho mọi app. Lúc app ngủ không tính |
+| Băng thông | 5 GB mỗi tháng, dùng chung |
+| Tự ngủ | Sau 5 phút không có request, không tắt được. Xem [Tự ngủ](/huong-dan/tu-ngu/) |
+| Domain riêng, preview theo PR, worker, cron | Không có |
+
+Xem đã dùng bao nhiêu ở menu tài khoản → **"Thanh toán"**.
+
+### Khi hết hạn mức
+
+- **Giờ chạy hoặc băng thông:** app tạm dừng tới đầu tháng sau rồi tự chạy lại. Data và backup giữ nguyên, bạn vẫn export được. Embra gửi email khi bạn dùng tới 80% và khi app tạm dừng.
+- **Database vượt 500 MB:** database chuyển sang chỉ đọc, nên app đọc được nhưng lệnh ghi báo lỗi `cannot execute … in a read-only transaction`. Xem cách ghi lại được ở [Dọn database](#dọn-database). Embra đo dung lượng 5 phút một lần.
+
+### Dọn database
+
+Xoá dòng thì Postgres giữ chỗ trống đó trong bảng, nên dung lượng chưa giảm ngay. Muốn giảm thì phải nén lại bảng. Trong console, mở database rồi xem phần **Dung lượng**:
+
+1. Bấm **Mở ghi 60 phút**, nếu database đang chỉ đọc.
+2. Xoá bớt dữ liệu từ app của bạn, hoặc bằng một migration.
+3. Bấm **Dọn database**. Embra nén từng bảng bằng `VACUUM FULL`. Bảng đang nén bị khoá, nên app phải chờ cả khi đọc lẫn khi ghi bảng đó. Embra đo thử một database 565 MB đã xoá 90% số dòng của bảng lớn nhất: nén mất 2 phút, còn 73 MB.
+
+Dung lượng xuống dưới 500 MB thì database ghi bình thường trở lại. Hết 60 phút mà vẫn vượt thì database lại chuyển sang chỉ đọc.
+
+Mỗi environment bấm được 6 lần trong 24 giờ, tính cả hai nút. Bảng đang có transaction giữ khoá thì Embra bỏ qua và báo lại, bạn dọn thêm lần nữa sau.
+
+### Chuyển sang trả tiền
+
+[Nạp tiền](#nạp-tiền-bằng-vietqr) một lần là workspace chuyển sang [giá theo usage](/huong-dan/goi-gioi-han-va-hoa-don/), tính từ ngày nạp. App và data giữ nguyên, app đang tạm dừng thì chạy lại sau vài phút. Chưa nạp thì Embra không tính tiền.
+
 ## Gói dùng thử
+
+Dành cho workspace tạo trước khi có gói miễn phí.
 
 | Mục | Dùng thử |
 |---|---|

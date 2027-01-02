@@ -1,30 +1,68 @@
 ---
-title: Account, trial and payment
-description: Sign in, the 14-day trial then usage pricing, top up by VietQR, the old pool plans.
+title: Account, free plan and payment
+description: Sign in, the free plan and its limits, top up by VietQR, the old pool plans.
 sidebar:
   order: 1
 ---
 
 ## Signing in
 
-Open the [console](https://console.embra.cloud/) and click **"Đăng nhập bằng GitHub"** (sign in with GitHub). On your first sign-in, Embra creates a 14-day **trial workspace**, and you are its Owner.
+Open the [console](https://console.embra.cloud/) and click **"Đăng nhập bằng GitHub"** (sign in with GitHub). On your first sign-in, Embra creates a workspace on the [free plan](#the-free-plan), and you are its Owner.
 
 | Rule | Detail |
 |---|---|
 | GitHub account age | At least **30 days**. Newer account: email your GitHub username to hello@embra.cloud to have it let in individually |
-| Trials | The number of new trials per day is limited |
-| **"Đăng nhập bằng Google"** (sign in with Google) | Only for people invited to an existing workspace. Google sign-in never creates a trial workspace. A Google account with no workspace left can open a new one, billed on usage from the start |
-| GitHub email with a pending invite | You go straight into that workspace and do **not** get a trial |
+| Free places | New workspaces per day and free apps in total are limited |
+| **"Đăng nhập bằng Google"** (sign in with Google) | Only for people invited to an existing workspace. Google sign-in never creates a free workspace. A Google account with no workspace left can open a new one, billed on usage from the start |
+| GitHub email with a pending invite | You go straight into that workspace and do **not** get a free workspace |
 
 Seeing **"Chưa vào được Embra"** (you can't sign in yet)? Three possible reasons:
 
 - You signed in with a Google email nobody invited. Ask an Owner to invite that exact email.
 - Your GitHub account is younger than 30 days.
-- Today's trials are used up. Try again tomorrow.
+- Today's free places are used up. Try again tomorrow.
 
 For help, email hello@embra.cloud.
 
+## The free plan
+
+The plan doesn't expire and needs no card.
+
+| Item | Limit |
+|---|---|
+| Apps | 3, each with up to 512 MB of RAM |
+| Postgres | 1 database per app, 500 MB each |
+| Running hours | 500 a month, shared by all apps. Sleeping time doesn't count |
+| Bandwidth | 5 GB a month, shared |
+| Auto-sleep | After 5 minutes without a request; can't be turned off. See [Auto-sleep](/en/huong-dan/tu-ngu/) |
+| Custom domains, PR previews, workers, cron | Not included |
+
+Your usage is under the account menu → **"Thanh toán"** (billing).
+
+### When you reach a limit
+
+- **Running hours or bandwidth:** apps pause until the start of next month, then run again by themselves. Data and backups stay, and you can still export. Embra emails you at 80% and when apps pause.
+- **A database over 500 MB:** it becomes read-only. The app can read, but writes fail with `cannot execute … in a read-only transaction`. See [Clean the database](#clean-the-database) for how to write again. Embra measures the size every 5 minutes.
+
+### Clean the database
+
+When you delete rows, Postgres keeps the space inside the table, so the size does not drop right away. The table has to be compacted. In the console, open the database and find **Storage**:
+
+1. Press **Allow writes for 60 min** if the database is read-only.
+2. Delete data from your app, or with a migration.
+3. Press **Clean database**. Embra compacts each table with `VACUUM FULL`. A table is locked while it is compacted, so reads and writes of that table wait. In our test, a 565 MB database with 90% of its largest table deleted took 2 minutes and came down to 73 MB.
+
+Once the size is below 500 MB, the database takes writes as usual. If it is still over the limit after 60 minutes, it becomes read-only again.
+
+Each environment allows 6 presses in 24 hours, both buttons together. A table locked by an open transaction is skipped and reported, and you can clean again later.
+
+### Moving to paid
+
+[Top up](#topping-up-with-vietqr) once and the workspace moves to [usage pricing](/en/huong-dan/goi-gioi-han-va-hoa-don/) from that day. Apps and data stay; paused apps run again within minutes. Until you top up, Embra charges nothing.
+
 ## The trial
+
+For workspaces created before the free plan existed.
 
 | Item | Trial |
 |---|---|

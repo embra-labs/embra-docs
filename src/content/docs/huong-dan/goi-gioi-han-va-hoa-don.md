@@ -5,7 +5,7 @@ sidebar:
   order: 13
 ---
 
-Embra tính tiền theo thứ bạn dùng, bằng VND. Bạn nạp tiền vào số dư trước, cuối mỗi chu kỳ Embra trừ hoá đơn vào số dư đó. Giá là đúng số tiền bạn chuyển, vì Embra chưa có pháp nhân nên không cộng VAT và chưa xuất hoá đơn VAT. Cách nạp tiền: [Tài khoản, dùng thử và thanh toán](/huong-dan/tai-khoan-va-goi/#nạp-tiền-bằng-vietqr).
+Embra tính tiền theo thứ bạn dùng, bằng VND. Bạn nạp tiền vào số dư trước, cuối mỗi chu kỳ Embra trừ hoá đơn vào số dư đó. Giá là đúng số tiền bạn chuyển, vì Embra chưa có pháp nhân nên không cộng VAT và chưa xuất hoá đơn VAT. Cách nạp tiền: [Tài khoản, gói miễn phí và thanh toán](/huong-dan/tai-khoan-va-goi/#nạp-tiền-bằng-vietqr).
 
 ## Giá
 
@@ -38,7 +38,7 @@ Hoá đơn = phí tài khoản + database + RAM, cộng disk, bucket và egress 
 
 RAM, disk, egress và bucket tính cho mọi workspace, kể cả preview và fork.
 
-Chu kỳ bắt đầu từ ngày hết dùng thử. Chưa từng nạp tiền thì hết dùng thử workspace bị tạm dừng, không tính tiền, và chu kỳ bắt đầu từ ngày bạn nạp: xem [Gói dùng thử](/huong-dan/tai-khoan-va-goi/#chưa-từng-nạp-tiền). Nếu bạn đã từng có workspace và giờ mở workspace mới thì chu kỳ bắt đầu từ ngày mở. Để xem số đang phát sinh, mở **"Thanh toán"** và đọc thẻ **"Dự kiến tháng này"**. Đây là ước tính từ usage đã đo, hoá đơn thật theo usage cuối chu kỳ.
+Từ gói miễn phí chuyển sang thì chu kỳ bắt đầu từ ngày bạn nạp tiền. Từ gói dùng thử thì chu kỳ bắt đầu từ ngày hết dùng thử. Chưa từng nạp tiền thì hết dùng thử workspace bị tạm dừng, không tính tiền, và chu kỳ bắt đầu từ ngày bạn nạp: xem [Gói dùng thử](/huong-dan/tai-khoan-va-goi/#chưa-từng-nạp-tiền). Nếu bạn đã từng có workspace và giờ mở workspace mới thì chu kỳ bắt đầu từ ngày mở. Để xem số đang phát sinh, mở **"Thanh toán"** và đọc thẻ **"Dự kiến tháng này"**. Đây là ước tính từ usage đã đo, hoá đơn thật theo usage cuối chu kỳ.
 
 ### Ví dụ: app nhỏ
 
@@ -77,7 +77,7 @@ Hai ví dụ lấy từ bảng giá, không trừ khuyến mãi. Hoá đơn th�
 
 - Thao tác vượt giới hạn trên console, CLI hay API bị từ chối với [`QUOTA_EXCEEDED`](/loi/#quota_exceeded), và message ghi rõ giới hạn nào. Embra từ chối trước khi làm, nên app và data đang chạy không bị ảnh hưởng.
 - Domain được đếm chung cho mọi environment của workspace, và `shop.vn` với `www.shop.vn` là hai domain.
-- Gói dùng thử có giới hạn riêng: xem [Gói dùng thử](/huong-dan/tai-khoan-va-goi/#gói-dùng-thử).
+- Gói miễn phí và gói dùng thử có giới hạn riêng: xem [Gói miễn phí](/huong-dan/tai-khoan-va-goi/#gói-miễn-phí) và [Gói dùng thử](/huong-dan/tai-khoan-va-goi/#gói-dùng-thử).
 
 ## Trần RAM và disk
 
@@ -141,7 +141,7 @@ Chỉ **Owner** đổi được pool, ở **"Thanh toán"** → **"Pool của wo
 
 ## Xem thêm
 
-- [Tài khoản, dùng thử và thanh toán](/huong-dan/tai-khoan-va-goi/)
+- [Tài khoản, gói miễn phí và thanh toán](/huong-dan/tai-khoan-va-goi/)
 - [Mời thành viên và làm việc với agency](/workspace/thanh-vien-va-agency/)
 - [`QUOTA_EXCEEDED`](/loi/#quota_exceeded)
 - [Bảng giá](https://embra.cloud/bang-gia/) và [Điều khoản](https://embra.cloud/terms/)

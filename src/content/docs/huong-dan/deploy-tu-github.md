@@ -64,7 +64,7 @@ Gói có preview (xem [bảng giá](https://embra.cloud/bang-gia/)): mỗi PR v�
 
 - **Build log:** bấm **"Xem build logs"** ở trang Tổng quan. Tra mã lỗi ở [Mã lỗi và cách sửa](/loi/).
 - **App log:** mục **"Logs"**. Container chạy giờ UTC; muốn giờ Việt Nam thì đặt secret `TZ` = `Asia/Ho_Chi_Minh`.
-- Log và metrics giữ bao lâu tuỳ gói (dùng thử: 1 ngày).
+- Log và metrics giữ bao lâu tuỳ gói (miễn phí và dùng thử: 1 ngày).
 
 ## Rollback
 

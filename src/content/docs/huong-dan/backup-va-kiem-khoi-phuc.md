@@ -15,7 +15,7 @@ Environment nào có Postgres cũng được backup tự động, không cần b
 | Bản đầy đủ | Mỗi 7 ngày, giữ 2 bản gần nhất |
 | Khoảng restore được | Từ bản đầy đủ cũ nhất còn giữ tới khoảng 1–2 phút trước (database không có ghi mới: tới hiện tại). Database mới tạo: tính từ bản đầy đủ đầu tiên. Database chạy hơn 2 tuần: dài 7 tới 14 ngày, tuỳ lúc bản đầy đủ mới nhất chạy |
 | Nơi lưu | Trên server, ổ đĩa riêng tách khỏi ổ chứa database, và backup offsite trên object storage của Cloudfly tại Hà Nội (sync khoảng mỗi phút) |
-| Restore thử | Gói trả phí: **mỗi ngày** Embra dựng lại database trên một snapshot cách ly (kèm WAL), kiểm toàn vẹn data (database tới 10 GiB) và đo thời gian restore (RTO); **mỗi tuần** restore thử từ backup offsite. Gói dùng thử: 7 ngày và 30 ngày. Kết quả ở mục **Backup** trong dải trạng thái đầu trang environment |
+| Restore thử | Gói trả phí: **mỗi ngày** Embra dựng lại database trên một snapshot cách ly (kèm WAL), kiểm toàn vẹn data (database tới 10 GiB) và đo thời gian restore (RTO); **mỗi tuần** restore thử từ backup offsite. Gói miễn phí và dùng thử: 7 ngày và 30 ngày. Kết quả ở mục **Backup** trong dải trạng thái đầu trang environment |
 | Kiểm backup | Mỗi giờ kiểm WAL trong backup còn liền mạch, mỗi ngày so file với backup offsite, sau mỗi bản đầy đủ kiểm checksum toàn bộ backup |
 
 | Console hiện | Nghĩa |
@@ -44,7 +44,7 @@ Khoảng restore được là phần nằm giữa **"Mốc sớm nhất"** và *
 |---|---|
 | Thời gian khoá | 3 tới 4 ngày, gia hạn liên tục: còn dưới 3 ngày thì Embra đẩy lên lại 4 ngày (kiểm mỗi 10 phút) |
 | Kiểm khoá | Mỗi giờ đọc khoá trực tiếp từ S3; mỗi ngày thử xoá một bản đã khoá, S3 phải từ chối |
-| Gói dùng thử | Không khoá |
+| Gói miễn phí, dùng thử | Không khoá |
 | Xoá environment | Bản ở Cloudfly hết khoá rồi tự xoá, theo thời hạn ở [chính sách bảo mật](https://embra.cloud/privacy/#xoa-env) |
 
 Dòng khoá trong mục **Kiểm restore**:
@@ -57,7 +57,7 @@ Dòng khoá trong mục **Kiểm restore**:
 | **"Backup offsite bị khoá dài bất thường, đội Embra đang kiểm"** | Có khoá dài hơn mức Embra đặt, nghĩa là có người khác đặt khoá |
 | **"Lệnh xoá thử backup offsite không bị chặn, đội Embra đang kiểm"** | Lần thử xoá hằng ngày không bị S3 chặn |
 | **"Chưa đọc được khoá backup offsite"** | Lần đọc khoá gần nhất lỗi hoặc đã quá 3 giờ. Không có nghĩa là mất khoá |
-| **"Backup offsite chưa khoá (chỉ gói trả phí)"** | Database thuộc gói dùng thử |
+| **"Backup offsite chưa khoá (chỉ gói trả phí)"** | Database thuộc gói miễn phí hoặc dùng thử |
 
 CLI: `embra db insurance --env <project>/<env>` in dòng `Khoá offsite: …`; `--json` có `offsite_lock_state` (`locked`, `short`, `tampered`, `unknown`, `not_covered`) và `offsite_locked_until` trong `repo`.
 

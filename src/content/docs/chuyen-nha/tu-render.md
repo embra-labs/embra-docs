@@ -13,7 +13,7 @@ Trang này chỉ bạn đổi `render.yaml` sang `embra.toml`, rồi lấy dump 
 |---|---|---|
 | `type: web` | `[deploy]` | App web chính của environment |
 | `type: worker` | `[processes.<name>]` | Tên chữ thường và số, tối đa 16 ký tự, không được là `web` |
-| `type: cron` + `schedule` | `[cron.<name>]` với `schedule` và `command` | Giờ UTC, 5 field, cách nhau ít nhất 5 phút. Gói dùng thử không có cron |
+| `type: cron` + `schedule` | `[cron.<name>]` với `schedule` và `command` | Giờ UTC, 5 field, cách nhau ít nhất 5 phút. Gói miễn phí và dùng thử không có cron |
 | `type: pserv`, `type: keyvalue` | Không có khai báo tương ứng trong `embra.toml` | Embra chỉ dựng Postgres (`database = true`) |
 | `runtime: docker`, `dockerfilePath` | `[build] builder = "dockerfile"`, `[build] dockerfile` | Có `Dockerfile` ở root thì Embra tự dùng |
 | `runtime: node`, `python`… | Railpack tự nhận diện | Cần ép thì đặt `[build] builder = "railpack"` |

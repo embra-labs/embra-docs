@@ -15,7 +15,7 @@ Every environment with Postgres is backed up automatically; nothing to turn on.
 | Full backups | Every 7 days; the 2 most recent are kept |
 | Restorable range | From the oldest full backup kept up to about 1–2 minutes ago (database with no new writes: up to now). New database: starts at the first full backup. Database older than 2 weeks: 7 to 14 days long, depending on when the latest full backup ran |
 | Where | On the server, on a separate disk from the database, plus a copy on Cloudfly object storage in Hanoi (synced about every minute) |
-| Restore tests | Paid plans: **every day** Embra rebuilds the database on an isolated copy (snapshot + WAL), checks data integrity (databases up to 10 GiB) and measures the recovery time (RTO); **every week** it test-restores the offsite copy. Trial: every 7 and 30 days. The result shows under **Backup** in the status band at the top of the environment page |
+| Restore tests | Paid plans: **every day** Embra rebuilds the database on an isolated copy (snapshot + WAL), checks data integrity (databases up to 10 GiB) and measures the recovery time (RTO); **every week** it test-restores the offsite copy. Free plan and trial: every 7 and 30 days. The result shows under **Backup** in the status band at the top of the environment page |
 | Backup checks | Every hour Embra checks that the WAL in the backup has no gap, every day it compares the files with the offsite copy, and after each full backup it verifies the checksum of the whole backup |
 
 | Console shows | Meaning |
@@ -44,7 +44,7 @@ On paid plans, the copy on Cloudfly is locked with S3 Object Lock (COMPLIANCE mo
 |---|---|
 | Lock length | 3 to 4 days, extended continuously: when less than 3 days are left Embra moves it back to 4 days (checked every 10 minutes) |
 | Lock checks | Every hour Embra reads the lock directly from S3; every day it tries to delete a locked copy, and S3 must refuse |
-| Trial | Not locked |
+| Free plan, trial | Not locked |
 | Deleting an environment | The Cloudfly copy is deleted once its lock ends, within the limit in the [privacy policy](https://embra.cloud/privacy/#xoa-env) |
 
 The lock line under **Kiểm restore** (restore checks):
@@ -57,7 +57,7 @@ The lock line under **Kiểm restore** (restore checks):
 | **"Backup offsite bị khoá dài bất thường, đội Embra đang kiểm"** (locked unusually long) | A lock is longer than the one Embra sets, so someone else set it |
 | **"Lệnh xoá thử backup offsite không bị chặn, đội Embra đang kiểm"** (test delete not blocked) | The daily test delete was not blocked by S3 |
 | **"Chưa đọc được khoá backup offsite"** (could not read the lock) | The latest lock read failed or is more than 3 hours old. It does not mean the lock is gone |
-| **"Backup offsite chưa khoá (chỉ gói trả phí)"** (not locked, paid plans only) | The database is on a trial |
+| **"Backup offsite chưa khoá (chỉ gói trả phí)"** (not locked, paid plans only) | The database is on the free plan or a trial |
 
 CLI: `embra db insurance --env <project>/<env>` prints a `Khoá offsite: …` line; `--json` has `offsite_lock_state` (`locked`, `short`, `tampered`, `unknown`, `not_covered`) and `offsite_locked_until` under `repo`.
 

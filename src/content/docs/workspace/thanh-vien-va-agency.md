@@ -135,6 +135,6 @@ Console chưa có nút bàn giao, nên khi muốn đổi người trả tiền c
 ## Xem thêm
 
 - [Thành viên và phân quyền](/workspace/phan-quyen/)
-- [Tài khoản, dùng thử và thanh toán](/huong-dan/tai-khoan-va-goi/)
+- [Tài khoản, gói miễn phí và thanh toán](/huong-dan/tai-khoan-va-goi/)
 - [Gói, giới hạn và hoá đơn](/huong-dan/goi-gioi-han-va-hoa-don/)
 - [Điều khoản, mục 4](https://embra.cloud/terms/#goi)

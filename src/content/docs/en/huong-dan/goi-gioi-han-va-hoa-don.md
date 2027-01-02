@@ -5,7 +5,7 @@ sidebar:
   order: 13
 ---
 
-Embra bills what you use, in VND. You top up your balance first, and at the end of each cycle Embra deducts the invoice from it. The price is exactly the amount you transfer: Embra has no legal entity yet, so no VAT is added and no VAT invoice is issued. How to top up: [Account, trial and payment](/en/huong-dan/tai-khoan-va-goi/#topping-up-with-vietqr).
+Embra bills what you use, in VND. You top up your balance first, and at the end of each cycle Embra deducts the invoice from it. The price is exactly the amount you transfer: Embra has no legal entity yet, so no VAT is added and no VAT invoice is issued. How to top up: [Account, free plan and payment](/en/huong-dan/tai-khoan-va-goi/#topping-up-with-vietqr).
 
 ## Prices
 
@@ -38,7 +38,7 @@ Invoice = account fee + databases + RAM, plus disk, bucket and egress if you use
 
 RAM, disk, egress and bucket count for every workspace, including previews and forks.
 
-The cycle starts on the day the trial ends. If you never topped up, the workspace is paused when the trial ends, nothing is billed, and the cycle starts on the day you top up: see [The trial](/en/huong-dan/tai-khoan-va-goi/#you-never-topped-up). If you had a workspace before and open a new one, the cycle starts on the day you open it. To see what has accrued, open **"Thanh toán"** (Billing) and read the **"Dự kiến tháng này"** (estimate this month) card. It is an estimate from measured usage; the real invoice follows usage at the end of the cycle.
+Coming from the free plan, the cycle starts on the day you top up. Coming from the trial, it starts on the day the trial ends. If you never topped up, the workspace is paused when the trial ends, nothing is billed, and the cycle starts on the day you top up: see [The trial](/en/huong-dan/tai-khoan-va-goi/#you-never-topped-up). If you had a workspace before and open a new one, the cycle starts on the day you open it. To see what has accrued, open **"Thanh toán"** (Billing) and read the **"Dự kiến tháng này"** (estimate this month) card. It is an estimate from measured usage; the real invoice follows usage at the end of the cycle.
 
 ### Example: small app
 
@@ -77,7 +77,7 @@ Both examples come from the price list, with no promo credit. The real invoice f
 
 - Console, CLI or API actions over the limits above are refused with [`QUOTA_EXCEEDED`](/en/loi/#quota_exceeded), and the message names which limit it hit. Embra refuses before doing anything, so running apps and data are not affected.
 - Domains are counted across all environments of the workspace, and `shop.vn` and `www.shop.vn` are two domains.
-- The trial has its own limits: see [The trial](/en/huong-dan/tai-khoan-va-goi/#the-trial).
+- The free plan and the trial have their own limits: see [The free plan](/en/huong-dan/tai-khoan-va-goi/#the-free-plan) and [The trial](/en/huong-dan/tai-khoan-va-goi/#the-trial).
 
 ## RAM and disk ceilings
 
@@ -141,7 +141,7 @@ Only the **Owner** can change the pool, under **"Thanh toán"** (Billing) → **
 
 ## See also
 
-- [Account, trial and payment](/en/huong-dan/tai-khoan-va-goi/)
+- [Account, free plan and payment](/en/huong-dan/tai-khoan-va-goi/)
 - [Inviting members and working with an agency](/en/workspace/thanh-vien-va-agency/)
 - [`QUOTA_EXCEEDED`](/en/loi/#quota_exceeded)
 - [Pricing](https://embra.cloud/bang-gia/) and [Terms](https://embra.cloud/terms/) (Vietnamese)
