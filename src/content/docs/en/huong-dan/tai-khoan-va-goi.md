@@ -43,7 +43,7 @@ Your usage is under the account menu → **"Thanh toán"** (billing).
 ### When you reach a limit
 
 - **Running hours or bandwidth:** apps pause until the start of next month, then run again by themselves. Data and backups stay, and you can still export. Embra emails you at 80% and when apps pause.
-- **A database over 500 MB:** it becomes read-only. The app can read, but writes fail with `cannot execute … in a read-only transaction`. See [Clean the database](#clean-the-database) for how to write again. Embra measures the size every 5 minutes.
+- **A database over 500 MB:** it becomes read-only. The app can read, but writes fail with `cannot execute … in a read-only transaction`. On a Supabase-kind database, writes through REST get a 405 with that message, while sign-in, file uploads and Realtime keep working. See [Clean the database](#clean-the-database) for how to write again. Embra measures the size every 5 minutes.
 
 ### Clean the database
 

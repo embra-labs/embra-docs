@@ -43,7 +43,7 @@ Xem đã dùng bao nhiêu ở menu tài khoản → **"Thanh toán"**.
 ### Khi hết hạn mức
 
 - **Giờ chạy hoặc băng thông:** app tạm dừng tới đầu tháng sau rồi tự chạy lại. Data và backup giữ nguyên, bạn vẫn export được. Embra gửi email khi bạn dùng tới 80% và khi app tạm dừng.
-- **Database vượt 500 MB:** database chuyển sang chỉ đọc, nên app đọc được nhưng lệnh ghi báo lỗi `cannot execute … in a read-only transaction`. Xem cách ghi lại được ở [Dọn database](#dọn-database). Embra đo dung lượng 5 phút một lần.
+- **Database vượt 500 MB:** database chuyển sang chỉ đọc, nên app đọc được nhưng lệnh ghi báo lỗi `cannot execute … in a read-only transaction`. Với database kiểu Supabase, ghi qua REST trả mã 405 kèm câu lỗi đó, còn đăng nhập, upload file và Realtime vẫn chạy. Xem cách ghi lại được ở [Dọn database](#dọn-database). Embra đo dung lượng 5 phút một lần.
 
 ### Dọn database
 
