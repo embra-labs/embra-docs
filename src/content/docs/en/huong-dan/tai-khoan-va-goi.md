@@ -50,7 +50,7 @@ When you delete rows, Postgres keeps the space inside the table, so the size doe
 
 1. Press **Allow writes for 60 min** if the database is read-only.
 2. Delete data from your app, or with a migration.
-3. Press **Clean database**. Embra compacts each table with `VACUUM FULL`. A table is locked while it is compacted, so reads and writes of that table wait.
+3. Press **Clean database**. Embra compacts each table with `VACUUM FULL`. A table is locked while it is compacted, so reads and writes of that table wait. In our test, a 565 MB database with 90% of its largest table deleted took 2 minutes and came down to 73 MB.
 
 Once the size is below 500 MB, the database takes writes as usual. If it is still over the limit after 60 minutes, it becomes read-only again.
 
