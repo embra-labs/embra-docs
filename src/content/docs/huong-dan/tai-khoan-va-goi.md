@@ -108,7 +108,7 @@ Bạn đã từng có workspace và nó đã kết thúc (bạn tự xoá, hoặ
 Chỉ **Owner** nạp được, và chỉ trên browser. Embra nhận chuyển khoản ngân hàng, không cần thẻ.
 
 1. Mở menu tài khoản → **"Thanh toán"**.
-2. Ở thẻ **"Dự kiến tháng này"**, bấm **"Nạp tiền"**.
+2. Ở thẻ **"Dự kiến tháng này"**, bấm **"Nạp tiền"**. Workspace đang tạm dừng vì hết dùng thử thì thẻ này tên là **"Số dư"**.
 3. Chọn nhanh một mức **"Nạp {số tiền}"**, hoặc nhập vào ô **"Số tiền (₫)"**. Console ghi giới hạn: từ 100.000 ₫ đến 500.000.000 ₫.
 4. Bấm **"Tạo mã QR"**.
 5. Quét mã bằng app ngân hàng, hoặc chuyển khoản tay đúng **số tiền** và **nội dung chuyển khoản** hiển thị (có nút **"Chép"**).

@@ -108,7 +108,7 @@ If you had a workspace and it ended (you deleted it, or an old plan expired), a 
 Only the **Owner** can top up, and only in the browser. Embra accepts bank transfer; you don't need a card.
 
 1. Open the account menu → **"Thanh toán"** (Billing).
-2. On the **"Dự kiến tháng này"** (estimate this month) card, click **"Nạp tiền"** (top up).
+2. On the **"Dự kiến tháng này"** (estimate this month) card, click **"Nạp tiền"** (top up). If the workspace is paused because the trial ended, the card is called **"Số dư"** (Balance).
 3. Pick a quick amount **"Nạp {amount}"**, or type it in **"Số tiền (₫)"** (amount). The console states the range: 100.000 ₫ to 500.000.000 ₫.
 4. Click **"Tạo mã QR"** (create QR code).
 5. Scan the code with your banking app, or transfer by hand with exactly the **amount** and **transfer note** shown (each has a **"Chép"** copy button).
