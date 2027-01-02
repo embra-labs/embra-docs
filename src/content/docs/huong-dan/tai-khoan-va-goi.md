@@ -32,7 +32,6 @@ Gói này không hết hạn và không cần thẻ.
 |---|---|
 | App | 3 app, mỗi app tối đa 512 MB RAM |
 | Postgres | Mỗi app 1 database, mỗi database 500 MB |
-| Database kiểu Supabase | 1 trong 3 app. Xem [Chuyển app Supabase sang Embra](/chuyen-nha/tu-supabase/) |
 | Giờ chạy | 500 giờ mỗi tháng, dùng chung cho mọi app. Lúc app ngủ không tính |
 | Băng thông | 5 GB mỗi tháng, dùng chung |
 | Tự ngủ | Sau 5 phút không có request, không tắt được. Xem [Tự ngủ](/huong-dan/tu-ngu/) |
