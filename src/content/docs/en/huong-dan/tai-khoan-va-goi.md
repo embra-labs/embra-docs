@@ -42,7 +42,19 @@ Your usage is under the account menu → **"Thanh toán"** (billing).
 ### When you reach a limit
 
 - **Running hours or bandwidth:** apps pause until the start of next month, then run again by themselves. Data and backups stay, and you can still export. Embra emails you at 80% and when apps pause.
-- **A database over 500 MB:** it becomes read-only. The app can read, but writes fail with `cannot execute … in a read-only transaction`. Embra measures every 5 minutes, and writes work again once the size is below the limit.
+- **A database over 500 MB:** it becomes read-only. The app can read, but writes fail with `cannot execute … in a read-only transaction`. See [Clean the database](#clean-the-database) for how to write again. Embra measures the size every 5 minutes.
+
+### Clean the database
+
+When you delete rows, Postgres keeps the space inside the table, so the size does not drop right away. The table has to be compacted. In the console, open the database and find **Storage**:
+
+1. Press **Allow writes for 60 min** if the database is read-only.
+2. Delete data from your app, or with a migration.
+3. Press **Clean database**. Embra compacts each table with `VACUUM FULL`. A table is locked while it is compacted, so reads and writes of that table wait.
+
+Once the size is below 500 MB, the database takes writes as usual. If it is still over the limit after 60 minutes, it becomes read-only again.
+
+Each environment allows 6 presses in 24 hours, both buttons together. A table locked by an open transaction is skipped and reported, and you can clean again later.
 
 ### Moving to paid
 

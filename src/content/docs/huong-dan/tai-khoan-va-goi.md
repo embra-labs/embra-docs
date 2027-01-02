@@ -42,7 +42,19 @@ Xem đã dùng bao nhiêu ở menu tài khoản → **"Thanh toán"**.
 ### Khi hết hạn mức
 
 - **Giờ chạy hoặc băng thông:** app tạm dừng tới đầu tháng sau rồi tự chạy lại. Data và backup giữ nguyên, bạn vẫn export được. Embra gửi email khi bạn dùng tới 80% và khi app tạm dừng.
-- **Database vượt 500 MB:** database chuyển sang chỉ đọc, nên app đọc được nhưng lệnh ghi báo lỗi `cannot execute … in a read-only transaction`. Embra đo 5 phút một lần, dung lượng xuống dưới mức thì ghi lại được.
+- **Database vượt 500 MB:** database chuyển sang chỉ đọc, nên app đọc được nhưng lệnh ghi báo lỗi `cannot execute … in a read-only transaction`. Xem cách ghi lại được ở [Dọn database](#dọn-database). Embra đo dung lượng 5 phút một lần.
+
+### Dọn database
+
+Xoá dòng thì Postgres giữ chỗ trống đó trong bảng, nên dung lượng chưa giảm ngay. Muốn giảm thì phải nén lại bảng. Trong console, mở database rồi xem phần **Dung lượng**:
+
+1. Bấm **Mở ghi 60 phút**, nếu database đang chỉ đọc.
+2. Xoá bớt dữ liệu từ app của bạn, hoặc bằng một migration.
+3. Bấm **Dọn database**. Embra nén từng bảng bằng `VACUUM FULL`. Bảng đang nén bị khoá, nên app phải chờ cả khi đọc lẫn khi ghi bảng đó.
+
+Dung lượng xuống dưới 500 MB thì database ghi bình thường trở lại. Hết 60 phút mà vẫn vượt thì database lại chuyển sang chỉ đọc.
+
+Mỗi environment bấm được 6 lần trong 24 giờ, tính cả hai nút. Bảng đang có transaction giữ khoá thì Embra bỏ qua và báo lại, bạn dọn thêm lần nữa sau.
 
 ### Chuyển sang trả tiền
 
