@@ -32,6 +32,7 @@ Gói này không hết hạn và không cần thẻ.
 |---|---|
 | App | 3 app, mỗi app tối đa 512 MB RAM |
 | Postgres | Mỗi app 1 database, mỗi database 500 MB |
+| Database kiểu Supabase | 1 trong 3 app. Xem [Chuyển app Supabase sang Embra](/chuyen-nha/tu-supabase/) |
 | Giờ chạy | 500 giờ mỗi tháng, dùng chung cho mọi app. Lúc app ngủ không tính |
 | Băng thông | 5 GB mỗi tháng, dùng chung |
 | Tự ngủ | Sau 5 phút không có request, không tắt được. Xem [Tự ngủ](/huong-dan/tu-ngu/) |
@@ -42,7 +43,7 @@ Xem đã dùng bao nhiêu ở menu tài khoản → **"Thanh toán"**.
 ### Khi hết hạn mức
 
 - **Giờ chạy hoặc băng thông:** app tạm dừng tới đầu tháng sau rồi tự chạy lại. Data và backup giữ nguyên, bạn vẫn export được. Embra gửi email khi bạn dùng tới 80% và khi app tạm dừng.
-- **Database vượt 500 MB:** database chuyển sang chỉ đọc, nên app đọc được nhưng lệnh ghi báo lỗi `cannot execute … in a read-only transaction`. Xem cách ghi lại được ở [Dọn database](#dọn-database). Embra đo dung lượng 5 phút một lần.
+- **Database vượt 500 MB:** database chuyển sang chỉ đọc, nên app đọc được nhưng lệnh ghi báo lỗi `cannot execute … in a read-only transaction`. Với database kiểu Supabase, ghi qua REST trả mã 405 kèm câu lỗi đó, còn đăng nhập, upload file và Realtime vẫn chạy. Xem cách ghi lại được ở [Dọn database](#dọn-database). Embra đo dung lượng 5 phút một lần.
 
 ### Dọn database
 
