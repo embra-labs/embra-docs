@@ -707,7 +707,7 @@ Cách xử lý: console chưa có chỗ nâng trần, dù câu lỗi nhắc tran
 
 <!-- /reason-meta -->
 
-Gói dùng thử 7 ngày đã hết hạn. Lỗi này chỉ gặp ở workspace tạo trước 08/12/2026; workspace mới hết 14 ngày dùng thử thì chuyển sang tính theo usage, không bị chặn. Console hiện **"Dùng thử đã hết hạn"**.
+Gói dùng thử 7 ngày đã hết hạn. Lỗi này chỉ gặp ở workspace tạo trước 08/12/2026. Console hiện **"Dùng thử đã hết hạn"**.
 
 Câu lỗi: `Gói dùng thử đã hết hạn: mọi request tới workspace này bị từ chối và dữ liệu sắp bị xoá. Dữ liệu cần lấy phải export trước hạn.`
 

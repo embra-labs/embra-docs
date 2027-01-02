@@ -707,7 +707,7 @@ Fix: the console has no place to raise the cap yet, even though the error mentio
 
 <!-- /reason-meta -->
 
-Your 7-day trial has ended. Only workspaces created before 08/12/2026 get this error; a new workspace switches to usage pricing after its 14-day trial and is not blocked. The console shows **"Dùng thử đã hết hạn"** (trial expired).
+Your 7-day trial has ended. Only workspaces created before 08/12/2026 get this error. The console shows **"Dùng thử đã hết hạn"** (trial expired).
 
 Sentence: `Gói dùng thử đã hết hạn: mọi request tới workspace này bị từ chối và dữ liệu sắp bị xoá. Dữ liệu cần lấy phải export trước hạn.`
 
